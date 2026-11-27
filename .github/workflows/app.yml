@@ -1,0 +1,103 @@
+name: App
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'content/**', 'tools/**', 'CLAUDE.md', '.github/workflows/app.yml']
+  pull_request:
+    paths: ['app/**', 'content/**', 'tools/**', 'CLAUDE.md', '.github/workflows/app.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
+# The repo is public; licensed text stays encrypted (git-crypt) and the APK goes to the private
+# storage repo named in the PRIVATE_REPO variable, never to this repo's releases.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      # Licensed modern Mass text is encrypted in the repo; pull requests from forks have no key.
+      - name: Unlock licensed files
+        working-directory: .
+        env:
+          GIT_CRYPT_KEY: ${{ secrets.GIT_CRYPT_KEY }}
+        run: |
+          sudo apt-get install -y git-crypt >/dev/null
+          echo "$GIT_CRYPT_KEY" | base64 -d > "$RUNNER_TEMP/git-crypt.key"
+          git-crypt unlock "$RUNNER_TEMP/git-crypt.key"
+          rm "$RUNNER_TEMP/git-crypt.key"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # Code covenant (CLAUDE.md): file size and comment length.
+      - name: Covenant check
+        working-directory: .
+        run: python3 tools/covenant_check.py
+      # The Lectionary texts for the dev/beta pack (licensed, never committed) live as an
+      # asset of the private storage repo's "lectionary-texts" release; without it the pack
+      # keeps the psalm-only sets. See content/tools/usccb_pages.py.
+      - name: Fetch Lectionary texts (dev/beta only)
+        working-directory: content
+        env:
+          GH_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+        run: |
+          mkdir -p sources
+          gh release download lectionary-texts --repo "${{ vars.PRIVATE_REPO }}" \
+            --pattern usccb-readings.json --dir sources --clobber \
+            || echo "No lectionary-texts release yet: the dev pack keeps the psalm-only sets."
+      # Content pipeline: fetch pinned sources, run its tests, build the packs
+      # into app/assets/packs. Fails if any line ID would change (R4.7).
+      - name: Build content packs
+        working-directory: content
+        run: |
+          pip install -r requirements.txt
+          make test packs
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.47.9'
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter analyze
+      - run: flutter test
+      # One signing key for every beta build (repo secrets), so a new build
+      # installs over the last one. Pull requests build with the debug key.
+      - name: Beta signing key
+        env:
+          BETA_KEYSTORE_BASE64: ${{ secrets.BETA_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$BETA_KEYSTORE_BASE64" ]; then
+            echo "$BETA_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/beta.keystore"
+            echo "BETA_KEYSTORE_PATH=$RUNNER_TEMP/beta.keystore" >> "$GITHUB_ENV"
+          fi
+      - run: flutter build apk --release --build-number=${{ github.run_number }}
+        env:
+          BETA_KEYSTORE_PASSWORD: ${{ secrets.BETA_KEYSTORE_PASSWORD }}
+      # On main (a push, or Run workflow), publish the APK as the private storage repo's "Latest build"
+      # pre-release. The APK holds the licensed texts, so it is never an artifact or release here.
+      - name: Publish latest build
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          GH_REPO: ${{ vars.PRIVATE_REPO }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk missal-build-${{ github.run_number }}.apk
+          gh release delete latest-build --cleanup-tag --yes || true
+          gh release create latest-build missal-build-${{ github.run_number }}.apk \
+            --prerelease \
+            --title "Latest build (#${{ github.run_number }})" \
+            --notes "Built from ${{ github.sha }}. Download the .apk on an Android phone and tap it to install."

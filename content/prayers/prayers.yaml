@@ -1,0 +1,365 @@
+# Prayers for the Library (task 1.7; R7.4, R7.5).
+# Traditional texts in English and, where one exists, Latin. Each prayer records
+# its source. `checked: true` marks a text compared word for word with a printed
+# edition; until then the texts are as typed for the mock-up.
+#
+# Fields: id, group, en (title), la (Latin title, or null), note, source, lines.
+# A line has `who` (℣ or ℟) when it is a versicle or response.
+
+prayers:
+- id: sign
+  group: Basic prayers
+  en: Sign of the Cross
+  la: Signum Crucis
+  source: Traditional Catholic prayer; English in common use. Public domain.
+  lines:
+  - la: In nómine Patris, et Fílii, et Spíritus Sancti. Amen.
+    en: In the name of the Father, and of the Son, and of the Holy Spirit. Amen.
+- id: pater
+  group: Basic prayers
+  en: Our Father
+  la: Pater Noster
+  source: Traditional Catholic prayer; English in common use. Public domain.
+  lines:
+  - la: Pater noster, qui es in cælis, sanctificétur nomen tuum. Advéniat regnum tuum. Fiat volúntas tua,
+      sicut in cælo et in terra. Panem nostrum quotidiánum da nobis hódie, et dimítte nobis débita nostra,
+      sicut et nos dimíttimus debitóribus nostris. Et ne nos indúcas in tentatiónem, sed líbera nos a
+      malo. Amen.
+    en: Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth
+      as it is in heaven. Give us this day our daily bread; and forgive us our trespasses, as we forgive
+      those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen.
+- id: ave
+  group: Basic prayers
+  en: Hail Mary
+  la: Ave Maria
+  source: Traditional Catholic prayer; English in common use. Public domain.
+  lines:
+  - la: Ave María, grátia plena, Dóminus tecum. Benedícta tu in muliéribus, et benedíctus fructus ventris
+      tui, Iesus. Sancta María, Mater Dei, ora pro nobis peccatóribus, nunc et in hora mortis nostræ.
+      Amen.
+    en: Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is
+      the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour
+      of our death. Amen.
+- id: gloria
+  group: Basic prayers
+  en: Glory Be
+  la: Gloria Patri
+  source: Traditional Catholic prayer; English in common use. Public domain.
+  lines:
+  - la: Glória Patri, et Fílio, et Spirítui Sancto. Sicut erat in princípio, et nunc, et semper, et in
+      sǽcula sæculórum. Amen.
+    en: Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is
+      now, and ever shall be, world without end. Amen.
+- id: credo
+  group: Basic prayers
+  en: Apostles’ Creed
+  la: Symbolum Apostolorum
+  source: Traditional Catholic prayer; English in common use. Public domain.
+  lines:
+  - la: Credo in Deum Patrem omnipoténtem, Creatórem cæli et terræ. Et in Iesum Christum, Fílium eius
+      únicum, Dóminum nostrum, qui concéptus est de Spíritu Sancto, natus ex María Vírgine, passus sub
+      Póntio Piláto, crucifíxus, mórtuus, et sepúltus, descéndit ad ínferos, tértia die resurréxit a mórtuis,
+      ascéndit ad cælos, sedet ad déxteram Dei Patris omnipoténtis, inde ventúrus est iudicáre vivos et
+      mórtuos. Credo in Spíritum Sanctum, sanctam Ecclésiam cathólicam, Sanctórum communiónem, remissiónem
+      peccatórum, carnis resurrectiónem, vitam ætérnam. Amen.
+    en: I believe in God, the Father almighty, Creator of heaven and earth; and in Jesus Christ, his only
+      Son, our Lord; who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius
+      Pilate, was crucified, died, and was buried. He descended into hell; the third day he rose again
+      from the dead; he ascended into heaven, and sits at the right hand of God, the Father almighty;
+      from thence he shall come to judge the living and the dead. I believe in the Holy Spirit, the holy
+      Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body,
+      and life everlasting. Amen.
+- id: contrition
+  group: Basic prayers
+  en: Act of Contrition
+  la: Actus Contritionis
+  source: Traditional Catholic prayer; English in common use. Public domain.
+  lines:
+  - la: Deus meus, ex toto corde pǽnitet me ómnium meórum peccatórum, eáque detéstor, quia peccándo, non
+      solum pœnas a te iuste statútas proméritus sum, sed præsértim quia offéndi te, summum bonum, ac
+      dignum qui super ómnia diligáris. Ídeo fírmiter propóno, adiuvánte grátia tua, de cétero me non
+      peccatúrum peccandíque occasiónes próximas fugitúrum. Amen.
+    en: O my God, I am heartily sorry for having offended thee, and I detest all my sins because of thy
+      just punishments, but most of all because they offend thee, my God, who art all good and deserving
+      of all my love. I firmly resolve, with the help of thy grace, to sin no more and to avoid the near
+      occasion of sin. Amen.
+- id: confiteor
+  group: Basic prayers
+  en: Confiteor
+  la: Confiteor
+  note: The traditional form, as said in confession and at the Latin Mass.
+  source: Roman Missal (1962), Prayers at the Foot of the Altar. Public domain.
+  lines:
+  - la: 'Confíteor Deo omnipoténti, beátæ Maríæ semper Vírgini, beáto Michaéli Archángelo, beáto Ioánni
+      Baptístæ, sanctis Apóstolis Petro et Paulo, ómnibus Sanctis, et tibi, Pater: quia peccávi nimis
+      cogitatióne, verbo et ópere: mea culpa, mea culpa, mea máxima culpa. Ídeo precor beátam Maríam semper
+      Vírginem, beátum Michaélem Archángelum, beátum Ioánnem Baptístam, sanctos Apóstolos Petrum et Paulum,
+      omnes Sanctos, et te, Pater, oráre pro me ad Dóminum Deum nostrum. Amen.'
+    en: 'I confess to almighty God, to blessed Mary ever Virgin, to blessed Michael the Archangel, to
+      blessed John the Baptist, to the holy Apostles Peter and Paul, to all the saints, and to you, Father,
+      that I have sinned exceedingly in thought, word, and deed: through my fault, through my fault, through
+      my most grievous fault. Therefore I beseech blessed Mary ever Virgin, blessed Michael the Archangel,
+      blessed John the Baptist, the holy Apostles Peter and Paul, all the saints, and you, Father, to
+      pray for me to the Lord our God. Amen.'
+- id: salve
+  group: Prayers to Mary
+  en: Hail, Holy Queen
+  la: Salve Regina
+  note: Said at the end of the Rosary.
+  source: Traditional Catholic prayer; English in common use. Public domain.
+  lines:
+  - la: Salve, Regína, Mater misericórdiæ, vita, dulcédo, et spes nostra, salve. Ad te clamámus, éxsules
+      fílii Hevæ. Ad te suspirámus, geméntes et flentes in hac lacrimárum valle. Eia ergo, advocáta nostra,
+      illos tuos misericórdes óculos ad nos convérte. Et Iesum, benedíctum fructum ventris tui, nobis
+      post hoc exsílium osténde. O clemens, O pia, O dulcis Virgo María.
+    en: Hail, holy Queen, Mother of mercy, our life, our sweetness and our hope. To thee do we cry, poor
+      banished children of Eve. To thee do we send up our sighs, mourning and weeping in this valley of
+      tears. Turn then, most gracious advocate, thine eyes of mercy toward us, and after this our exile
+      show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary.
+  - who: ℣
+    la: Ora pro nobis, sancta Dei Génetrix.
+    en: Pray for us, O holy Mother of God.
+  - who: ℟
+    la: Ut digni efficiámur promissiónibus Christi.
+    en: That we may be made worthy of the promises of Christ.
+- id: memorare
+  group: Prayers to Mary
+  en: Memorare
+  la: Memorare
+  source: Traditional Catholic prayer; English in common use. Public domain.
+  lines:
+  - la: Memoráre, o piíssima Virgo María, non esse audítum a sǽculo, quemquam ad tua curréntem præsídia,
+      tua implorántem auxília, tua peténtem suffrágia, esse derelíctum. Ego tali animátus confidéntia,
+      ad te, Virgo Vírginum, Mater, curro, ad te vénio, coram te gemens peccátor assísto. Noli, Mater
+      Verbi, verba mea despícere; sed áudi propítia et exáudi. Amen.
+    en: Remember, O most gracious Virgin Mary, that never was it known that anyone who fled to thy protection,
+      implored thy help, or sought thine intercession was left unaided. Inspired by this confidence, I
+      fly unto thee, O Virgin of virgins, my Mother. To thee do I come, before thee I stand, sinful and
+      sorrowful. O Mother of the Word Incarnate, despise not my petitions, but in thy mercy hear and answer
+      me. Amen.
+- id: angelus
+  group: Prayers to Mary
+  en: The Angelus
+  la: Angelus Domini
+  note: Prayed at 6 a.m., noon and 6 p.m. In Easter time the Regina Caeli is said instead.
+  source: Traditional (Raccolta). Public domain.
+  lines:
+  - who: ℣
+    la: Ángelus Dómini nuntiávit Maríæ.
+    en: The Angel of the Lord declared unto Mary.
+  - who: ℟
+    la: Et concépit de Spíritu Sancto.
+    en: And she conceived of the Holy Spirit.
+  - la: Ave María…
+    en: Hail Mary…
+  - who: ℣
+    la: Ecce ancílla Dómini.
+    en: Behold the handmaid of the Lord.
+  - who: ℟
+    la: Fiat mihi secúndum verbum tuum.
+    en: Be it done unto me according to thy word.
+  - la: Ave María…
+    en: Hail Mary…
+  - who: ℣
+    la: Et Verbum caro factum est.
+    en: And the Word was made flesh.
+  - who: ℟
+    la: Et habitávit in nobis.
+    en: And dwelt among us.
+  - la: Ave María…
+    en: Hail Mary…
+  - who: ℣
+    la: Ora pro nobis, sancta Dei Génetrix.
+    en: Pray for us, O holy Mother of God.
+  - who: ℟
+    la: Ut digni efficiámur promissiónibus Christi.
+    en: That we may be made worthy of the promises of Christ.
+  - la: 'Orémus. Grátiam tuam, quǽsumus, Dómine, méntibus nostris infúnde: ut qui, Ángelo nuntiánte, Christi
+      Fílii tui incarnatiónem cognóvimus, per passiónem eius et crucem ad resurrectiónis glóriam perducámur.
+      Per eúndem Christum Dóminum nostrum. Amen.'
+    en: Let us pray. Pour forth, we beseech thee, O Lord, thy grace into our hearts; that we, to whom
+      the Incarnation of Christ thy Son was made known by the message of an angel, may by his Passion
+      and Cross be brought to the glory of his Resurrection. Through the same Christ our Lord. Amen.
+- id: regina
+  group: Prayers to Mary
+  en: Queen of Heaven
+  la: Regina Caeli
+  note: Said in place of the Angelus from Easter to Pentecost.
+  source: Traditional (Raccolta). Public domain.
+  lines:
+  - la: Regína cæli, lætáre, allelúia. Quia quem meruísti portáre, allelúia. Resurréxit, sicut dixit,
+      allelúia. Ora pro nobis Deum, allelúia.
+    en: Queen of heaven, rejoice, alleluia. For he whom thou didst merit to bear, alleluia, has risen,
+      as he said, alleluia. Pray for us to God, alleluia.
+  - who: ℣
+    la: Gaude et lætáre, Virgo María, allelúia.
+    en: Rejoice and be glad, O Virgin Mary, alleluia.
+  - who: ℟
+    la: Quia surréxit Dóminus vere, allelúia.
+    en: For the Lord has truly risen, alleluia.
+  - la: 'Orémus. Deus, qui per resurrectiónem Fílii tui, Dómini nostri Iesu Christi, mundum lætificáre
+      dignátus es: præsta, quǽsumus; ut per eius Genetrícem Vírginem Maríam, perpétuæ capiámus gáudia
+      vitæ. Per eúndem Christum Dóminum nostrum. Amen.'
+    en: Let us pray. O God, who by the resurrection of thy Son, our Lord Jesus Christ, didst vouchsafe
+      to give joy to the world, grant, we beseech thee, that through his Mother, the Virgin Mary, we may
+      obtain the joys of everlasting life. Through the same Christ our Lord. Amen.
+- id: rosaryclose
+  group: Rosary closing prayers
+  en: Prayer after the Rosary
+  la: Oratio post Rosarium
+  note: Follows the Hail, Holy Queen at the end of the Rosary. The full Rosary guide comes in version
+    2.
+  source: Collect of the Feast of the Holy Rosary (Roman Missal). Public domain.
+  lines:
+  - la: 'Orémus. Deus, cuius Unigénitus per vitam, mortem et resurrectiónem suam nobis salútis ætérnæ
+      prǽmia comparávit: concéde, quǽsumus; ut hæc mystéria sacratíssimo beátæ Maríæ Vírginis Rosário
+      recoléntes, et imitémur quod cóntinent, et quod promíttunt assequámur. Per eúndem Christum Dóminum
+      nostrum. Amen.'
+    en: Let us pray. O God, whose only-begotten Son, by his life, death, and resurrection, has purchased
+      for us the rewards of eternal life; grant, we beseech thee, that meditating upon these mysteries
+      of the most holy Rosary of the Blessed Virgin Mary, we may imitate what they contain and obtain
+      what they promise. Through the same Christ our Lord. Amen.
+- id: fatima
+  group: Rosary closing prayers
+  en: Fatima Prayer
+  la: Oratio Fatimae
+  note: Said after the Glory Be in each decade of the Rosary. Taught at Fatima in 1917; the Latin is a
+    common rendering, not an official text.
+  source: Taught at Fatima (1917). English in common use; Latin a common rendering. Public domain.
+  lines:
+  - la: O mi Iesu, dimítte nobis débita nostra, líbera nos ab igne inférni, perduc in cælum omnes ánimas,
+      præsértim illas quæ máxime índigent misericórdia tua. Amen.
+    en: O my Jesus, forgive us our sins, save us from the fires of hell; lead all souls to heaven, especially
+      those in most need of thy mercy. Amen.
+- id: pardon
+  group: Rosary closing prayers
+  en: Pardon Prayer (Fatima)
+  la: null
+  note: Taught by the angel at Fatima in 1916. No traditional Latin text.
+  source: Taught at Fatima (1916). English in common use. Public domain.
+  lines:
+  - la: ''
+    en: My God, I believe, I adore, I hope, and I love thee! I ask pardon for those who do not believe,
+      do not adore, do not hope, and do not love thee.
+- id: michael
+  group: Prayers to the angels
+  en: Prayer to St Michael
+  la: Sancte Michael Archangele
+  note: Composed by Pope Leo XIII. Said after Low Mass in the 1962 Missal.
+  source: Pope Leo XIII (1886); said after Low Mass. Public domain.
+  lines:
+  - la: 'Sancte Míchaël Archángele, defénde nos in prǽlio; contra nequítiam et insídias diáboli esto præsídium.
+      Ímperet illi Deus, súpplices deprecámur: tuque, Princeps milítiæ cæléstis, Sátanam aliósque spíritus
+      malígnos, qui ad perditiónem animárum pervagántur in mundo, divína virtúte in inférnum detrúde.
+      Amen.'
+    en: St Michael the Archangel, defend us in battle; be our protection against the wickedness and snares
+      of the devil. May God rebuke him, we humbly pray; and do thou, O Prince of the heavenly host, by
+      the power of God, thrust into hell Satan and all the evil spirits who prowl about the world seeking
+      the ruin of souls. Amen.
+- id: angel
+  group: Prayers to the angels
+  en: Guardian Angel Prayer
+  la: Angele Dei
+  source: Traditional Catholic prayer; English in common use. Public domain.
+  lines:
+  - la: Ángele Dei, qui custos es mei, me, tibi commíssum pietáte supérna, hódie illúmina, custódi, rege
+      et gubérna. Amen.
+    en: Angel of God, my guardian dear, to whom God’s love commits me here, ever this day be at my side,
+      to light and guard, to rule and guide. Amen.
+- id: anima
+  group: Other prayers
+  en: Soul of Christ
+  la: Anima Christi
+  note: A prayer after Communion.
+  source: Traditional Catholic prayer; English in common use. Public domain.
+  lines:
+  - la: Ánima Christi, sanctífica me. Corpus Christi, salva me. Sanguis Christi, inébria me. Aqua láteris
+      Christi, lava me. Pássio Christi, confórta me. O bone Iesu, exáudi me. Intra tua vúlnera abscónde
+      me. Ne permíttas me separári a te. Ab hoste malígno defénde me. In hora mortis meæ voca me, et iube
+      me veníre ad te, ut cum Sanctis tuis laudem te in sǽcula sæculórum. Amen.
+    en: Soul of Christ, sanctify me. Body of Christ, save me. Blood of Christ, inebriate me. Water from
+      the side of Christ, wash me. Passion of Christ, strengthen me. O good Jesus, hear me. Within thy
+      wounds hide me. Suffer me not to be separated from thee. From the malicious enemy defend me. In
+      the hour of my death call me, and bid me come to thee, that with thy saints I may praise thee for
+      ever and ever. Amen.
+- id: veni
+  group: Other prayers
+  en: Come, Holy Spirit
+  la: Veni, Sancte Spiritus
+  source: Traditional Catholic prayer; English in common use. Public domain.
+  lines:
+  - la: Veni, Sancte Spíritus, reple tuórum corda fidélium, et tui amóris in eis ignem accénde.
+    en: Come, Holy Spirit, fill the hearts of thy faithful and kindle in them the fire of thy love.
+  - who: ℣
+    la: Emítte Spíritum tuum, et creabúntur.
+    en: Send forth thy Spirit, and they shall be created.
+  - who: ℟
+    la: Et renovábis fáciem terræ.
+    en: And thou shalt renew the face of the earth.
+  - la: 'Orémus. Deus, qui corda fidélium Sancti Spíritus illustratióne docuísti: da nobis in eódem Spíritu
+      recta sápere; et de eius semper consolatióne gaudére. Per Christum Dóminum nostrum. Amen.'
+    en: Let us pray. O God, who didst instruct the hearts of the faithful by the light of the Holy Spirit,
+      grant that by the same Spirit we may be truly wise, and ever rejoice in his consolation. Through
+      Christ our Lord. Amen.
+- id: morning
+  group: Other prayers
+  en: Morning Offering
+  la: null
+  note: From the Apostleship of Prayer. No traditional Latin text.
+  source: Apostleship of Prayer, traditional form. Public domain.
+  lines:
+  - la: ''
+    en: O Jesus, through the Immaculate Heart of Mary, I offer you my prayers, works, joys, and sufferings
+      of this day, for all the intentions of your Sacred Heart, in union with the Holy Sacrifice of the
+      Mass throughout the world, in reparation for my sins, for the intentions of all our associates,
+      and in particular for the intention of the Holy Father this month. Amen.
+- id: acts
+  group: Other prayers
+  en: Acts of Faith, Hope and Love
+  la: null
+  note: Latin versions exist but vary; English only for now.
+  source: Traditional Catholic prayer; English in common use. Public domain.
+  lines:
+  - la: ''
+    en: Act of Faith. O my God, I firmly believe that thou art one God in three divine Persons, Father,
+      Son, and Holy Spirit. I believe that thy divine Son became man and died for our sins, and that he
+      will come to judge the living and the dead. I believe these and all the truths which the holy Catholic
+      Church teaches, because thou hast revealed them, who canst neither deceive nor be deceived. Amen.
+  - la: ''
+    en: Act of Hope. O my God, relying on thy almighty power and infinite mercy and promises, I hope to
+      obtain pardon of my sins, the help of thy grace, and life everlasting, through the merits of Jesus
+      Christ, my Lord and Redeemer. Amen.
+  - la: ''
+    en: Act of Love. O my God, I love thee above all things, with my whole heart and soul, because thou
+      art all good and worthy of all love. I love my neighbor as myself for the love of thee. I forgive
+      all who have injured me, and ask pardon of all whom I have injured. Amen.
+- id: gracebefore
+  group: Other prayers
+  en: Grace before Meals
+  la: Benedictio mensae
+  source: Traditional Catholic prayer; English in common use. Public domain.
+  lines:
+  - la: Bénedic, Dómine, nos et hæc tua dona, quæ de tua largitáte sumus sumptúri. Per Christum Dóminum
+      nostrum. Amen.
+    en: Bless us, O Lord, and these thy gifts, which we are about to receive from thy bounty. Through
+      Christ our Lord. Amen.
+- id: graceafter
+  group: Other prayers
+  en: Grace after Meals
+  la: Gratiarum actio
+  source: Traditional Catholic prayer; English in common use. Public domain.
+  lines:
+  - la: Ágimus tibi grátias, omnípotens Deus, pro univérsis benefíciis tuis, qui vivis et regnas in sǽcula
+      sæculórum. Amen.
+    en: We give thee thanks, almighty God, for all thy benefits, who livest and reignest for ever and
+      ever. Amen.
+- id: requiem
+  group: Other prayers
+  en: Eternal Rest
+  la: Requiem aeternam
+  note: For the faithful departed.
+  source: Traditional Catholic prayer; English in common use. Public domain.
+  lines:
+  - la: Réquiem ætérnam dona eis, Dómine, et lux perpétua lúceat eis. Requiéscant in pace. Amen.
+    en: Eternal rest grant unto them, O Lord, and let perpetual light shine upon them. May they rest in
+      peace. Amen.

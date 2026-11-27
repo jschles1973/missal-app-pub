@@ -1,0 +1,105 @@
+# Hand corrections for the Roman Missal import (missal_content/roman_missal.py).
+#
+# The text layer of the archive.org scan is clean apart from a few misread words. Each
+# entry here was found by the spelling report and checked against the Missal's wording.
+# Edit here, not in the code.
+
+# Words or phrases the scan misread: misread -> printed.
+words:
+  pattake: partake
+  patticipate: participate
+  wotship: worship
+  Ihave: I have
+  Ino: I no
+  Aman: A man
+  we Offer: we offer
+  may We: may we
+  may Strive: may strive
+  may Share: may share
+  as Sacrificial: as sacrificial
+  acommunion: a communion
+  metcy: mercy
+  Thérese: Thérèse
+
+# Antiphon citations the scan misread.
+cites:
+  "iFe22": "1 Pt 2: 2"
+  # Citations the scan garbled, typed from the antiphon's wording (checked against the
+  # Bible). Those not listed are left out (an antiphon shows without its citation).
+  "Pe27": "Ps 2: 7"
+  "Cf, jn 20: 27": "Cf. Jn 20: 27"
+  "Ci Is 9: 1,5; L236": "Cf. Is 9: 1, 5; Lk 1: 33"
+  "Ch. Zee 9:9": "Cf. Zec 9: 9"
+  "Cf Is Ti: 1-40: 5: LE 3:6": "Cf. Is 11: 1; 40: 5; Lk 3: 6"
+  "Lkis3l": "Lk 1: 31"
+  "ChLiITeZ9": "Cf. 1 Pt 2: 9"
+  "CLI?": "Cf. 1 Pt 2: 9"
+  "Chika?": "Cf. 1 Pt 2: 9"
+  "CLIN?": "Cf. 1 Pt 2: 9"
+  "Col 2°12": "Col 2: 12"
+  "2Cers: 15": "2 Cor 5: 15"
+  "Ch Ps 18 (17): 50) 22 (21): 23": "Cf. Ps 18 (17): 50; 22 (21): 23"
+  "[nr 14: 18: 16: 22": "Jn 14: 18; 16: 22"
+  "Ch Bar iS": "Cf. Bar 5: 5"
+  "1 jn is2": "1 Jn 1: 2"
+  "ci jit": "Cf. Jn 1: 1"
+  "jnie 16": "Jn 1: 16"
+  "Ch Psa) 12": "Cf. Ps 5: 12"
+  "Cf. Ps: 5: 2-3": "Cf. Ps 5: 2-3"
+  "Pe il? (116): 1,2": "Ps 117 (116): 1, 2"
+  "Cr Pei6 (15) T1": "Cf. Ps 16 (15): 11"
+  "Cisse: 1": "Cf. Is 55: 1"
+  "Jie3: 17": "Jn 3: 17"
+  "Cr.Ps 1875.7": "Cf. Ps 18 (17): 5-7"
+  "Jn T2r82": "Jn 12: 32"
+  "Cf Ps 2221); 20,7": "Cf. Ps 22 (21): 20, 7"
+  "Cr Jn 1is82": "Cf. Jn 11: 52"
+  "Jat 2 11": "Jn 17: 11"
+  "Jn D0: 11,15": "Jn 10: 11, 15"
+  "Ps 147; 12; 14": "Ps 147: 12, 14"
+  "Cf. r.6251": "Jn 6: 51"
+  "1 Jv: 16": "1 Jn 3: 16"
+  "Ch Ps 34.(33): 11": "Cf. Ps 34 (33): 11"
+  "Lins: 2": "1 Jn 3: 2"
+  "Jn 2 27": "Jn 11: 27"
+  "Ch Ps 13 (12y:6": "Cf. Ps 13 (12): 6"
+  "Romi 5:57. 8: 11": "Rom 5: 5; 8: 11"
+  "Pa.o3 (2): 11,19": "Ps 33 (32): 11, 19"
+  "Cf, Ps.52 (51): 10": "Cf. Ps 52 (51): 10"
+  "Lk d2? 42": "Lk 12: 42"
+  "ch On la3": "Cf. Dn 12: 3"
+  "Ch Danis": "Cf. Dn 12: 3"
+  "Ch, In 15: 13": "Cf. Jn 15: 13"
+  "CF. fn 15: 13": "Cf. Jn 15: 13"
+  "CE Fey 31s30,28": "Cf. Prv 31: 30, 28"
+  "cr ijeh?": "Cf. 1 Jn 1: 7"
+  "CE Jn 10; 11": "Cf. Jn 10: 11"
+  "Ch siria:s": "Cf. Sir 15: 5"
+  "Ch Sir ih &": "Cf. Sir 15: 5"
+  "Chesiri1as": "Cf. Sir 15: 5"
+  "Crsiria.S": "Cf. Sir 15: 5"
+  "Cr sir 15: 5": "Cf. Sir 15: 5"
+  "Ci. 1 Car22": "Cf. 1 Cor 2: 2"
+  "Cf. fn 1S: 15": "Cf. Jn 15: 15"
+  "Cf Ps 118 (117); 28, 21": "Cf. Ps 118 (117): 28, 21"
+  "Ch, Ji 13235": "Cf. Jn 13: 35"
+  "ja tie27": "Jn 11: 27"
+  "Cf 1jn2:2": "Cf. 1 Jn 3: 2"
+  "CLLR ia": "Cf. Lk 11: 27"
+  "Ch Lee": "Cf. Lk 8: 15"
+  "Lie 1:31": "Lk 1: 31"
+  "CE LE 10:1,9": "Cf. Lk 10: 1, 9"
+  "CLIT 2S": "Cf. 1 Pt 2: 5"
+  "CLPsh2,2": "Cf. Ps 1: 2-3"
+  "Lie i; 2": "Lk 1: 52"
+  "Peis (2:6": "Ps 13 (12): 6"
+
+# Parts printed outside the usual headings, found by their first line.
+#   mass/variant: the Proper of Time key; slot: the slot; or: the next "Or:" text is a choice.
+anchors:
+  - {mass: good-friday, slot: collect, first_line: "Remember your mercies, O Lord,", or: true}
+  - {mass: good-friday, slot: postcommunion, first_line: "Almighty ever-living God,", next_line: "who have restored us to life"}
+  - {mass: easter, variant: vigil, slot: collect, first_line: "O God, who make this most sacred night radiant"}
+
+# Saints: "none" where the 2011 Missal has no Mass for that calendar entry.
+saints: {}

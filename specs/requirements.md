@@ -1,0 +1,312 @@
+# Missal App: Requirements
+
+Status: **approved** by Jason · 2026-11-01
+Scope: release **v1**. Requirements for v2 and Later are listed at the end so we don't design them out by accident.
+Related: [style-guide.md](style-guide.md) · [backlog.md](backlog.md)
+
+## Introduction
+
+The Missal App is a portable missal for phones. **Release v1 is Android only**; the iPhone version is v2 (decided 2026-11-01). It covers the modern Mass and the Latin Mass of 1962 (Low, High and Solemn High). It shows every part of the day's Mass, in order, on one continuous scroll, so you never flip between the Ordinary, the Propers and a hymnal. It is for Catholics who lose their place at Mass or want to learn the Latin Mass, and it is complete enough for an experienced layperson. The app works fully offline.
+
+## Glossary
+
+- **Celebration:** what is celebrated on a date (a Sunday, feast or weekday), as decided by the calendar for a given form.
+- **Form:** Modern Mass (1970 Missal) or Latin Mass (1962 Missal).
+- **Kind:** for the Latin Mass, Low Mass, High Mass (Missa Cantata) or Solemn High Mass.
+- **Part:** a named part of the Mass, such as the Kyrie or the Canon.
+- **Line:** one unit of text with a speaker and a voice (aloud, silent or sung).
+- **Rubric:** an instruction in red.
+- **Reading line:** the fixed gold line in the text area; the line beneath it is the current line.
+- **Your posture:** what the congregation does at the current line: stand, sit, kneel or walk (to Communion).
+- **Content pack:** a versioned bundle of texts and calendar rules stored on the device.
+
+Requirement format: EARS. "The app shall" applies always; "When" applies to an event; "While" applies to a state; "Where" applies to an option; "If … then" applies to an unwanted situation.
+
+---
+
+## R1. Today screen
+
+**User story:** As a churchgoer, I want a calm opening screen that tells me what today is and starts the Mass in one tap.
+
+1. The Today screen (opened from the Missal button of the main menu, R21) shall show only: today's date, the celebration's title, the liturgical season, its rank and liturgical color, the chosen form and kind, a Settings button, and a Begin Mass button.
+2. The app shall let the user choose the form in two levels: first Modern Mass or Latin Mass; and where Latin Mass is chosen, the kind (Low, High or Solemn High) from a menu.
+3. When the user taps Begin Mass, the app shall open the Mass screen for the chosen date, form and kind.
+4. Where the user has chosen another date in the calendar, the Today screen shall show that date and a way back to today.
+
+## R2. Settings
+
+**User story:** As a user, I want all choices in one place, out of the way of the Mass.
+
+1. When the user taps Settings, the app shall open the Settings screen.
+2. Settings shall contain: text size (A−/A+ with a sample line shown at the chosen size), the default diagram setting, the Latin display mode, the reading line on or off, and auto-silence.
+3. Settings shall contain links to the Calendar, Prayers, and Parts of the Mass.
+4. The Latin display mode shall be one of: Latin only, English only, side by side, or over and under. The modern Mass shall always show English.
+5. The diagram setting shall be one of: Off, In the text, Floating solid, Floating see-through, or At the top.
+6. The app shall remember all settings between sessions, without an account.
+
+## R3. The Mass screen
+
+**User story:** As someone following Mass, I want the whole Mass in order on one scroll with nothing in the way, so I always know where we are.
+
+1. The app shall show every part of the chosen Mass, Ordinary and Propers merged, in the order celebrated, as one continuous scroll.
+2. The Mass screen shall contain only a title card, the rail, the text area, and the floating diagram or its corner icon where enabled. The title card stays fixed (it never scrolls with the Mass): the day's title runs across its whole width beside the back button; below it, a line separates the left side (the form of the Mass, with Low, High or Solemn Mass on its own line; the date with the short month, such as "Monday, Nov 2, 2026"; the rank and color) from the right side (the sound button (R8.7), A−, A+ and Settings, all in the same boxed style, then the auto-silence status line). Where the diagram setting is At the top, the diagram sits centered below both sides. A pull handle at the card's bottom edge pushes the card up to hide it and pulls it back down (a tap also works).
+3. The page shall not scroll. Only the text area shall scroll.
+4. No element inside the text area shall open another screen.
+5. The app shall show each part's English name, Latin name and posture.
+6. The app shall start each line with its speaker letter and voice icon (aloud, silent or sung), inline at the start of the text, with no column reserved for them.
+7. The app shall render text by the conventions in the style guide: bold for the user's words, italic for English, the silent color for silent lines, and red for rubrics.
+8. The app shall show a one-line key to the conventions at the top of the Mass.
+9. The app shall show a bell line wherever a bell customarily rings, with one or three bell icons leading a short inline label (for example "Elevation of the Host").
+10. When the user taps A− or A+, the app shall change the text size in 2 pt steps between 15 and 31 pt, and shall keep the current line in place.
+11. Where the kind is High Mass or Solemn High Mass, the app shall mark the parts sung by the priest, ministers or choir as sung, and shall show the Asperges before the principal Sunday Mass.
+12. Where the kind is Solemn High Mass, the app shall show the deacon's and subdeacon's parts, with speaker letters D and Sd.
+13. Where the Mass offers a choice the parish makes (for example the form of the Penitential Act, the Eucharistic Prayer, the memorial acclamation, the long or short form of a reading, or optional texts), the app shall show a choice control inline, where the choice begins, with one labeled option per alternative; when the user picks an option, the app shall show that alternative in place, keep the current line in place, and remember the pick for the next Mass with that choice.
+
+14. Where the user picks Red text: Brief in Settings, the app shall show each rubric as a short phrase of at most 60 characters with no paragraphs, and shall leave out rubrics that only give background or sources; Verbose (the default) shows the full text (Jason, 2026-11-05).
+15. Where the Latin Mass shows Latin and English together, the app shall draw a thin line between them in each text block: across, over and under; down the middle, side by side. In the Season style the line takes the day's liturgical color; otherwise it is grey (Jason, 2026-11-05).
+16. Where a mouse is used (the Linux build), dragging with the left button shall scroll the text, the rail and the choice rows as a finger does; the pointer shall be an open hand over the text, the rail, the choice rows and the diagram, a closed hand while the button is held, and the arrow over the scroll bar, the reading line handles and the title card (Jason, 2026-11-05).
+
+## R4. Reading line and rail
+
+**User story:** As someone who loses my place, I want a steady marker and a list of parts, so I can find my place and jump to it.
+
+1. Where the reading line is on, the app shall show a fixed line about one quarter of the way down the text area and highlight the line (or bell line) under it as the current line.
+2. Where the reading line is off, the app shall show no line or highlight, and shall still track the current line as the line nearest that position.
+3. The app shall let the first and last lines of the Mass reach the reading line.
+4. The app shall show a horizontal rail of part names below the title bar.
+5. While the current line changes part, the app shall highlight that part in the rail and scroll the rail to keep it visible.
+6. When the user taps a part in the rail, the app shall scroll so the part's first line sits at the reading line.
+7. The current line shall be addressable by a stable line ID, so that a later listening mode can move it.
+
+## R5. Sanctuary diagram and your posture
+
+**User story:** As a learner, I want to see where the priest and servers are, where the missal is, and what I should be doing.
+
+1. The diagram shall show the altar, the priest (with the direction he faces), the servers, and the missal's position. For the Latin Mass it shall also show the steps, credence table and altar rail, and for Solemn High Mass the deacon and subdeacon. For the modern Mass it shall show the chair, ambo, credence table and reader.
+2. Attached to the left of the diagram, the app shall show a small side-view figure of your posture: standing, sitting, kneeling, or walking (kneeling with an arrow to walking, for going to Communion).
+3. Each line shall carry a diagram position and your posture, inherited from its part unless the line changes them.
+4. Where the diagram setting is Floating (solid or see-through), the app shall show the diagram for the current line in a small box over the text, update it as the current line changes, and let the user drag it anywhere over the text area.
+5. Where the diagram setting is Floating, when the user taps the box's minimize control, the app shall shrink it to a small icon in the upper-right corner of the text area; when the user taps that icon, the app shall restore the box.
+6. Where the diagram setting is In the text, the app shall insert a small diagram with posture figure and a one-line caption before each line where the position or posture changes, and nowhere else, and shall show no corner icon.
+7. Where the diagram setting is Off, the app shall show no diagram and no corner icon.
+8. Where the diagram setting is At the top, the app shall show the diagram for the current line in the title card, centered below its two sides (R2.2), with no box shadow and no corner icon.
+9. The user shall be able to drag the diagram between the title card and the Mass. While the finger is over the title card, the diagram sits docked there (centered below its two sides); once the finger goes back below the card's bottom edge, it floats under the finger again; it switches back and forth live during the drag, with no prompt. When the finger lifts, the diagram setting follows (At the top, or Floating solid or see-through as it was before), so the box starts where the user last left it, and the floating box comes back to the spot where it was last left.
+10. The diagram and posture figure sit on their own light tint of the theme's accent color, in the title card, floating, and in the text, so they stand apart from what is around them.
+8. Diagram captions shall scale with the text size.
+
+## R6. Liturgical calendar
+
+**User story:** As a Catholic, I want to see the seasons and feasts and open any day's Mass, so I can read ahead or catch up.
+
+1. The app shall compute the celebration for any date from calendar rules, separately for each form.
+2. The calendar shall cover at least the whole previous year through the whole next year.
+3. The app shall show a month view in which each day is tinted by its season, with a dot in the vestment color on days with a feast or memorial.
+4. When the user taps a day, the app shall show its celebration, rank and color, with a button to open that day's Mass.
+5. The app shall show a timeline view listing every Sunday, solemnity, feast and memorial in date order, grouped under season headings, starting at today.
+6. When the user opens a past or future day's Mass, the app shall show it as it would appear on that day.
+7. The calendar shall use the United States calendar for the modern Mass in v1.
+8. The timeline shall have two switches under the year (Jason, 2026-11-27): "Key days | Every day" (Key days lists Sundays and the higher feasts as in item 5; Every day lists every date) and, for the Latin Mass only, "English | Both | Latin" for the day titles, where Both shows the English title on the left half of each row and the Latin on the right. Both are sliders, the same height as Month | Timeline. They start on Key days and English, and the app remembers the choice. Tapping a row still opens the day's "Open this Mass" card. The month view has an "English | Latin" slider for the Latin Mass in the same place and size as the timeline's title slider (no Both), switching the picked day's title; it is remembered too (Jason, 2026-11-27).
+
+## R7. Library
+
+**User story:** As a learner, I want to read what each part of the Mass means and learn common prayers, outside of Mass.
+
+1. The app shall offer a Library, from the main menu (R21) and from Settings, with: Parts of the Mass and Prayers in v1; Hymnal and Saints and feast days in v2; Rosary and devotions in v2; Catechism later.
+2. The app shall show shelves that are not yet available as "coming later" and shall not open them.
+3. Parts of the Mass shall have one entry per part, each with an image, English and Latin names, what the part is, what the user does, and how it differs between the two forms.
+4. Prayers shall include at least: Sign of the Cross, Our Father, Hail Mary, Glory Be, Apostles' Creed, Act of Contrition, Hail Holy Queen, Prayer to St Michael, the Fatima Prayer ("O my Jesus"), the Rosary closing prayer ("O God, whose only-begotten Son"), the Memorare, the Angelus, the Regina Caeli, the Guardian Angel Prayer, the Anima Christi, Grace before and after meals, Eternal Rest, Come Holy Spirit, the Morning Offering, and the Acts of Faith, Hope and Love.
+5. The app shall show each prayer in English, Latin (where a traditional Latin text exists), or both, using the Latin display modes.
+6. The app shall let the user search the Library by English or Latin name.
+
+## R8. Auto-silence
+
+**User story:** As a churchgoer, I want my phone to go silent during Mass without my remembering, so it never rings in church.
+
+1. Auto-silence shall have three modes, kept until the user changes them, whether or not the app is running: **Off** (the phone's own sound), **On** (silenced), and **Scheduled** (silenced during the scheduled times, sound the rest of the time). Settings shall have an Auto-silence panel to choose the mode.
+2. Where the mode is Scheduled, the app shall provide a scheduler to create up to 10 times, each with days of the week, a start time and an end time (for example, Sundays 6:00 a.m. to 1:00 p.m.). Settings shall list every time, one per line. The scheduler names each time (Time 1, Time 2…) and checks every change simply, without merging or guessing: an end at the same minute as the start is refused; an end before the start asks whether the time really runs into the next day (and how many hours); and a time that would overlap another is refused with a message naming the other time. A refused change leaves the time as it was; a new time starts with no days, so it overlaps nothing until a day is picked.
+3. Silencing shall be done once, at the moment it starts: the app first saves a snapshot of the phone's sound settings (a small file on the phone: Do Not Disturb, ringer mode and each volume, the alarm volume included), then mutes them all, alarms included. After that the app shall not watch the phone: sounds the user turns back on with the phone's own controls are left alone.
+4. Turning the silencer off shall put every setting back to the snapshot and delete it. If the phone was already muted when the silencer started, the snapshot is muted, so nothing changes. If the silencer is started while it is already on, the first snapshot is kept.
+5. The silencer starts when the mode becomes On, or when a scheduled time starts (mode Scheduled), or when the mode becomes Scheduled during a scheduled time. It is turned off when the mode becomes Off, or when a scheduled time ends (mode Scheduled), or when the mode becomes Scheduled outside a scheduled time.
+6. Opening or closing the app, restarting the phone, or changing the time shall not change the mode or the sound: an On silence stays on, and the schedule keeps running.
+7. The Mass screen shall always show a sound button in the title bar, to the left of the A− button. Its icon shall show at a glance: sound on (a speaker with sound waves); silenced (a speaker crossed out); or silenced by the schedule (a speaker crossed out with a small clock). Under the row of buttons, the Mass screen and the home screen shall show the same thin status (one self-contained widget, so a future overall home screen can show it too): "Phone currently silenced" with the scheduled time's range on the next line (such as "9:00 AM–10:30 AM") during a scheduled time, or without a range when silenced with the button; "Next scheduled silence today," (or the weekday) with the range on the next line when the schedule is on but not running; and "No scheduled silence" otherwise. It may wrap at larger text sizes, but never inside the range. When a scheduled time starts or ends while the app is open, the app shall also say so in a pop-up, since the phone's notification is easy to miss inside the app; only while the app is in front (a change that happens while it is in the background gets no pop-up, then or on return; the notification shade has it), and a new pop-up replaces any still open, so they never pile up.
+8. The sound button is a toggle that always overrides the schedule; the mode is one of Off, On or Scheduled, never two at once. When the phone has its sound (mode Off, or mode Scheduled outside a scheduled time), tapping it shall set the mode to On at once, with no question (so it also works as a panic button when the phone makes a noise during Mass).
+9. When the phone is silenced (mode On, or mode Scheduled during a scheduled time), tapping it shall ask "Turn on the sound?" with two choices, **Turn on sound** and **Cancel**. Turn on sound sets the mode to Off. To go back to Scheduled, the user picks it in Settings; the times are still there.
+10. Changing the mode shall never change or clear the scheduled times. Times can be removed only on the scheduler screen (each time's Remove, and a "Remove all times" button that asks first).
+11. Where the mode is Scheduled, when a scheduled time starts and when it ends, the app shall post a notification with the app's icon in the status bar and its full chalice-and-host icon beside the text ("Missal silenced your phone until 1:00 PM" / "Missal turned your sound back on"), every time, whether the app is open, in the background or closed, and whatever brought the change about. The notice has no sound of its own, and the start's notice is posted only after everything is muted. When the app is open it also shows its own pop-up (R8.7); the two are separate. If the user has not allowed notifications, silencing still works and Settings says notifications are off.
+12. If the operating system denies permission to change the sound settings, then the app shall explain how to grant it and shall not fail silently.
+13. Where the mode is Scheduled, the app shall never leave the phone silenced after a scheduled end time.
+14. When the user taps the thin status (R8.7) on the Today screen, the app shall open the scheduler screen that lists every scheduled time (R8.2); Back returns to the Today screen. On the Mass screen the status stays a plain label, so nothing interrupts a Mass in progress (Jason; approved 2026-11-22, PR #66).
+
+Note (v2, iPhone): iOS does not let apps change the sound mode. On iPhone, R8 will be met by a one-time guided setup of a Focus schedule and Shortcuts automations (see design §8.1).
+
+## R9. Offline content
+
+**User story:** As someone in a church with no signal, I want everything stored on my phone.
+
+1. The app shall work with no network connection for every feature in v1.
+2. The app shall store texts by celebration, not by date, and shall compute dates from calendar rules.
+3. The app shall install with complete content packs for both forms: the Ordinary, Propers and readings for the whole year (all three Sunday cycles and both weekday cycles for the modern Mass).
+4. Each content pack shall carry a version, and the app shall show pack versions and sources in an About screen.
+5. The installed size of text content shall stay under 30 MB.
+6. The content-pack format shall allow a later version of the app to download updated packs (update checks are v2).
+
+## R10. Accessibility and comfort
+
+1. The app shall meet WCAG 2.1 AA contrast for all text in light and dark themes.
+2. The app shall follow the phone's light or dark setting.
+3. Touch targets shall be at least 40 px.
+4. The app shall not rely on color alone: silent, aloud and sung lines each carry an icon.
+5. The app shall keep the screen awake while the Mass screen is open (user can turn this off).
+
+## R11. Content integrity and licensing
+
+1. The app shall record the source and license of every text, image and icon in its content packs.
+2. Licensed texts (current English Mass texts, US Lectionary, hymnals) shall be kept in separate content packs from code and public-domain texts.
+3. The app shall not be publicly released with a licensed text until that license is granted (see backlog, Release prerequisites).
+
+## R16. Start-up splash
+
+Numbered after the P2 items so their numbers stay. Approved by Jason 2026-11-07.
+
+**User story:** As someone opening the app, I want a short, calm title screen that says what the app is and who made it.
+
+1. When the app starts, it shall show one splash screen on the splash navy: the chalice under slowly turning beams of light, the word MISSAL, and under it the tagline "Two Forms. One Mass. One App." in italics.
+2. Near the bottom, the splash shall show the maker's line: the word FROM, the Quinidore Labs sun mark, and QUINIDORE LABS.
+3. The splash shall show the app's version ("Version X (build N)") at the very bottom, under the maker's line and smaller than it. A build made on a computer, which has no GitHub build number, shows "(local build)" there and "Beta, local build" in About (Jason, 2026-11-27).
+4. The maker's line shall fade in shortly after the chalice and MISSAL appear.
+5. The splash shall last about 3 seconds and then fade into the app; when the user taps it, the app shall skip it.
+6. While the phone's "remove animations" setting is on, the splash shall show everything at once with still beams.
+7. A screen reader shall read the splash as "Missal. Two Forms. One Mass. One App. From Quinidore Labs."
+8. The app icon on the home screen shall stay the chalice. The Quinidore Labs sun mark is the maker's mark, not the app's icon.
+9. On Android 12 and later, the phone's own brief start-up screen shall keep showing the app icon (the chalice) on the splash navy.
+
+---
+
+## R21. Main menu
+
+**User story:** As a user, I want one starting point that separates following a live Mass from training and from the Library, so each is easy to find.
+
+Status: **approved** by Jason · 2026-11-22 (PR #66). Built before speaker mode (R18).
+
+1. When the app starts, after the splash (R16), the app shall open the main menu.
+2. The main menu shall show, centered down the page: the chalice, the word MISSAL, today's date and today's celebration title for the chosen form; then five buttons of equal size, in this order: **Missal**, **Training**, **Library**, **Settings** and **About**; and, at the foot, an **Exit** button (Jason's mock-up 3, 2026-11-22).
+3. When the user taps Missal, the app shall open the Today screen (R1), which keeps its Calendar, Library and Settings buttons.
+4. When the user taps Training, the app shall open the Training screen, which lists **Hear the Mass spoken** (speaker mode, R18), **Responses**, **Latin primer** and **Quizzes** (see the backlog). Until each is built, it shall show as "coming soon" and shall not open.
+5. Speaker mode shall be started only from Training, never from the Mass screen. Listening mode (R17) shall stay a switch inside the Mass screen, not a main-menu item.
+6. When the user taps Library, Settings or About, the app shall open the Library (R7) exactly as it is today (its shelves, each an icon followed by a title and description), the Settings screen (R2) or the About screen.
+7. When the user taps Exit, the app shall close.
+8. Android's Back shall go up one level at a time: from the Mass screen (normal or listening) to the Today screen, from the Today screen to the main menu, and from any screen reached from the menu back to the menu. Every screen below the menu, the Today screen included, shall show a back arrow at its top left that does the same. On the main menu, Back shall close the app.
+9. The app shall not show a shortcut button to the main menu in v1; a shortcut is later polish.
+10. The main menu shall follow the chosen theme and text size, and shall give every button a spoken label for TalkBack.
+11. The main menu, Training, the Library (and its Prayers and Parts of the Mass pages), the Calendar and the Today screen shall show a settings gear at the top right that opens Settings. The menu keeps its Settings button as well; the Mass screen keeps its own gear; About has none (Jason, 2026-11-27).
+
+**Feasibility** (5 = no problem, 0 = impossible)
+
+| Capability | Score | Why |
+|---|---|---|
+| Menu screen with five buttons and Exit | 5 | Plain Flutter screen in a new `app/lib/features/menu/` folder. |
+| Today's date and title on the menu | 5 | Read from the calendar already in the content pack. |
+| Opening on the menu after the splash | 5 | One change to the app's first screen. |
+| Exit button | 5 | Flutter's standard call to close an Android app. |
+| Training screen with four "coming soon" items | 5 | A short list screen. |
+| Back one level at a time, with a back arrow on Today | 5 | Android's normal behaviour once the menu is the first screen. |
+
+## R22. Theme materials and ornaments
+
+Status: **approved** by Jason · 2026-11-27. Built before the voice work (Jason). Mock-ups approved by Jason 2026-11-27: https://claude.ai/artifact/CmfeMzxuV6CKZe55UN6riu (art in the project files, `theme-redo/`).
+
+**User story:** As a user, I want each theme to feel like a real material, such as cloth, linen or paper, with a few simple ornaments, while the text stays easy to read.
+
+1. The app shall keep its five themes, Linen, Parchment and Season (light) and Vespers and Night Chapel (dark), and shall draw each one as in the approved mock-ups: colors, line weights, shading, textures and ornaments.
+2. Every card, button, two- or three-way switch and chip shall take its look from the chosen theme through one shared surface, so a theme looks the same on every screen.
+3. Each theme shall have its own surface: Vespers, woven navy cloth; Linen, woven linen; Parchment, fine paper grain; Season, soft paper tinted with the day's color; Night Chapel, dark grain. Cards and buttons shall look slightly raised, with a gold double border; selected switch segments shall look pressed in.
+4. Corner ornaments: Season shall show the season's branch in all four screen corners, the top two placed lower so they drape in front of the feast card's top corners (the card keeps the same place and width as in the other themes and has no branches of its own), and at the same place on every screen, where they drape in front of the top of the calendar and the timeline, and the bottom two raised to the foot picture's lower edge, clear of Android's buttons (Jason, 2026-11-27); Parchment shall show red-berry curls in the two top screen corners; Linen shall show small brackets in the feast card's corners; Vespers and Night Chapel shall show none.
+5. Season shall pick its branch by season: Ordinary Time, olive; Advent, evergreen; Christmas, holly; Lent, thorns; Gaudete and Laetare Sundays, rose; Easter, lily; Pentecost, flames; feasts of martyrs, palm; Requiem Masses, cypress.
+6. Where the theme is Season, the feast card and the selected switch segments shall take the day's liturgical color. Vespers keeps its fixed navy and red palette: its feast card and selected segments are always red (Jason, 2026-11-27). Parchment's ribbon and every theme's color dot shall take it too. The colors (main surface, deep shadow) are: red #70242B, #350B12; green #24513E, #10251D; violet #50335E, #27172F; white and gold #65503A, #30241B; rose #74434E, #3F222C; black #292727, #101010. Borders stay antique gold #C79A50.
+7. The Begin Mass button and the dividers shall carry a small mark: Vespers and Night Chapel, a dark four-pointed star; Season, the season's small picture (olive, evergreen, holly, thorns, rose, lily, flames, palm or cypress); Linen, a gold cluster of four diamonds; Parchment, a red four-pointed star. The foot of the Missal start screen shall show a small crucifix (Jason's picture, about 58 pixels tall), except in Season, whose foot picture takes that room (Jason, 2026-11-27).
+8. Any theme may have one optional watermark picture, drawn behind all text and controls; it shall never cover a control or take a tap. Night Chapel's watermark shall be a lit Gothic window at the top and a candle in each bottom corner, pinned as separate pieces so they do not stretch on taller phones. Parchment's watermark shall be an old paper sheet stretched to fill the whole screen, 60% see-through. Linen, Season and Vespers shall also show a picture along the foot of the Missal start and Calendar screens, there at once (no fade) and half see-through: Linen, an altar cloth with the IHS monogram; Season, the season's picture (Advent wreath, Nativity, empty tomb, rose, cross with purple cloth, martyr's crown, Chi-Rho, Holy Spirit dove, cross with cypress), chosen by the same rule as its branch; Vespers, a gold embroidered chalice and host with wheat and vines, filling about the bottom quarter (Jason, 2026-11-27). On Season, the Begin Mass marks shall be Jason's small picture for the season, flipped on the right.
+9. Textures, ornaments and watermarks shall be hidden from TalkBack, and all text shall still meet WCAG AA contrast (R10.1).
+10. The themes shall keep the app's present fonts (EB Garamond for text, Source Sans 3 for small labels), so text size works as it does now (Jason, 2026-11-27).
+11. On the Mass screen, the theme's surface texture shall show, but not its screen corners or watermark, so the long scrolling text stays clean; Parchment's paper watermark is the exception and stays. The Mass screen's top row is laid out exactly like the Missal screen's: back arrow, name, then sound, smaller and larger text, and Settings as plain icons, the gear in the same place. Its lower-right buttons and the options of every choice (such as alternative readings), picked or not, wear the theme's control material, texture and shading. A standard top bar (back arrow, the screen name "Mass" centered, sound, text size, Settings) always shows; below it the title and details sit on the theme's feast card, and pushing the card up hides all but the title. Parchment's paper fills the whole screen, and a plain bar in the page's color covers it behind the standard top bar. The floating diagram, when solid, takes the theme's texture and shading too; its people are satin-finish beads with a soft shadow and a larger facing arrow, and the posture figure has the same finish. Tall panels keep their light to about 18 px at the top and, at the foot, rise faintly then drop into shadow. The text size buttons also scale the parts rail, the choice options, the title card's details and silence status, the day card at the start, the key sheet and the floating or docked diagram (which starts 1.3 times larger and grows almost as fast as the text, up to 85% of the screen width); the rail and option buttons keep their height and only grow wider. Only the highlighted text block, the one you are on, is bold; all other Mass text, the words of consecration included, is regular weight (the consecration stays in capitals, and the people's words keep their color); small round up and down buttons hugging the top right of the text, above the shortened scroll bar, step to the previous or next text block (anything spoken, sung or prayed silently, skipping rubrics); sliding the reading line leaves the text where it is. The parts rail's buttons wear the theme's material on its light strip. On the Missal start screen, Change date sits on a beveled rectangular button in the theme's material, and five small round style buttons on the same row, right-aligned, switch the style at once. On every other screen, stock buttons, chips, radios and switches take the theme's material, Settings groups and the Training and Library lists sit on textured panels with the gold edge, the schedule's times sit on the theme's cards, and every top bar is 60 px tall with one full-width line under it, in the style's own line color but the same weight and place on every screen. The style buttons on the Missal screen and the swatches in Settings are the same: the style's page color and pattern, its first letter in its own font, and its border. Settings' text size buttons are the same icons as the Mass screen's. Every view toggle (Month | Timeline, Key days | Every day, English | Latin) is the same slider; the textured switch is only for choosing the Mass. The Library's prayer and part lists sit on the same textured panels as its shelves. Every screen's name sits halfway between beside the back arrow and the middle of its top row, in the Missal title's style (text font, 26). The parts rail's buttons are beveled rectangles like the top buttons, so they differ from the pill-shaped choice options (Jason, 2026-11-27).
+12. All theme pictures together shall add no more than about 850 KB to the app (raised from 400 KB for the foot and button pictures, 2026-11-27).
+
+**Feasibility** (5 = no problem, 0 = impossible)
+
+| Capability | Score | Why |
+|---|---|---|
+| Colors, gradients, gold borders, shadows | 5 | Built into Flutter. |
+| Raised and pressed-in look | 4 | Flutter has no inner shadow; done with gradient layers. |
+| Woven, linen and paper textures | 4 | One small repeating picture per theme. |
+| Season branches, corners and marks | 5 | Jason's SVG drawings; flutter_svg is already in the app. |
+| Day's color on Season (Vespers fixed red) | 5 | The calendar already gives each day's color. |
+| Watermark layer | 5 | A picture layer under the screen's content. |
+| Same look on every screen | 4 | Every card and button moves to one shared surface; most of the work. |
+
+## Approved for P2
+
+Added and approved by Jason 2026-11-02, from ideas Jason saw in another missal app's store screenshots. The ideas are borrowed; the design is our own. These are P2 requirements, written now so v1 does not design them out.
+
+### R12. Roman Martyrology
+
+**User story:** As a Catholic who wants to honor the saints, I want to read the day's entry in the Roman Martyrology.
+
+1. The app shall include the traditional Roman Martyrology as read with the 1962 calendar, in Latin from the 1956 Vatican edition and in English from the 1916 English translation (public domain).
+2. The Today screen shall show one short line for the Martyrology (for example, the first saint named), for both forms; when the user taps it, the app shall open that day's full entry. This amends R1.1, which lists what Today shows.
+3. The app shall show the saints commemorated on the date shown, with a note that in choir the entry is read on the day before.
+4. The app shall show the entry in English, Latin or both, using the Latin display modes.
+5. Where the 1962 calendar changed a saint's date after 1916, the English entry shall follow the 1962 Latin order and note the difference.
+6. The Martyrology shall work offline.
+
+### R13. Daily reflections
+
+**User story:** As someone preparing for Mass, I want a short reading about today's saint or feast.
+
+1. The app shall offer, for each date, reflections from Butler's Lives of the Saints and from Dom Prosper Guéranger's The Liturgical Year, in public-domain English editions (sources recorded per R11.1).
+2. The Today screen shall show at most two reflection titles beneath the Martyrology line; when the user taps one, the app shall open it.
+3. The Saints and feast days shelf of the Library shall list every reflection by date and by saint, with search.
+4. If a date has no reflection in a source, then the app shall leave that source out for the day and shall not show an empty entry.
+5. Reflections shall work offline.
+6. Bishop Richard Challoner's Meditations for Every Day in the Year shall be added as a third source in a later phase.
+
+### R14. Prayer cards
+
+**User story:** As someone who wants to share a prayer, I want to make a card with a prayer on it to send or print.
+
+1. When the user long-presses a prayer in the Library, or a Mass prayer outside the Mass screen (for example from a day opened in the calendar), the app shall offer Make a card. Per the rule that nothing in the Mass screen opens other screens, the Mass screen shall not offer it.
+2. A card shall show the prayer's title, its text in English, Latin or both (side by side or over and under), the feast or source, and a small app mark.
+3. The app shall offer a few card designs in our own style (border, color and an optional image from the app's image library).
+4. The app shall let the user share the card as an image through the phone's share menu, or save it as a printable PDF (letter-size page and holy-card size).
+5. Cards shall be made on the phone and work offline.
+6. Card designs and images shall carry their source and license per R11.1.
+
+### R15. Mass and confession times map
+
+**User story:** As a traveler or a newcomer, I want to find nearby Latin Masses and confession times.
+
+1. The app shall show a map and a list of nearby venues offering the Latin Mass, with their Mass and confession times.
+2. The map shall be the only feature that needs internet. This is an exception to R9.1. The venue list shall be one file we publish alongside the app's builds (no server; decided 2026-11-02). When online, the app shall fetch the latest copy of that file; while offline, it shall show the last list it fetched and say how old it is.
+3. When the user allows location, the app shall center on the user; otherwise it shall let the user search by city or ZIP code. The app shall not store or send the user's location.
+4. Each venue shall show: name, address, who offers the Mass (diocese or religious community), Mass times by day with the kind (Low, High or Solemn High), confession times, a link to the parish's own page, and the date the times were last confirmed.
+5. The app shall let the user filter by day (today, tomorrow, Sunday) and by distance.
+6. When the user taps Directions, the app shall open the phone's map app.
+7. The app shall let the user suggest a new venue, a change, or confirm that the times are still right; suggestions shall be sent by email or a simple form, and a change shall appear only after Jason reviews it and the file is republished. A live shared database may replace the file later without changing the map.
+8. The app shall advise checking the parish's own page before travelling.
+9. The venue list shall be our own, typed from parishes' and dioceses' public pages; church locations may come from OpenStreetMap (open map data, credited in the About screen). The app shall not copy another directory's listings.
+10. Modern Masses may be added to the map in a later phase.
+
+### Later
+
+- Private prayer intentions (a personal list kept on the phone; no social media).
+
+---
+
+## Not in v1 (kept in view)
+
+- **v2:** the iPhone version (and beta builds for iPhone); content-pack update checks; listening mode (follow the Mass by sound); hymn identification; Hymnal; Saints and feast days; Rosary and similar devotions (including Psalms); training mode; tithing to the user's parish.
+- **Later:** Catechism; other languages; accounts.
+
+Design implication to protect now: every line carries a stable ID, speaker, voice (aloud, silent, sung), diagram position and your posture. Listening mode and training mode will build on those.
+
+## Open questions
+
+None at the moment.

@@ -1,0 +1,77 @@
+# Solemn High Mass (Missa Solemnis), 1962 rubrics: the High Mass (rules/tlm_high.yaml)
+# with a deacon (D) and subdeacon (Sd) and incense (design §3.2, task 4.3, R3.12).
+# missal_content/tlm_kinds.py applies the High Mass overlay first, then this one.
+#
+# The texts added here are Divinum Officium's (its Ordo's parts for a Solemn Mass,
+# Latin_Ordo_Ordo.txt and English_Ordo_Ordo.txt), copied word for word.
+# The day's Epistle (subdeacon) and Gospel (deacon) are sung by rule in the app
+# (latin_mass.dart, styleProper).
+#
+# Besides the operations of tlm_high.yaml:
+#   replace: [{when, items}]: the first matching item gives way to these items
+#   add: a section's `items` may be listed here instead of `text`
+
+name: Solemn High Mass
+base: high
+
+add:
+  - before: introit
+    section: {name: Incensation of the Altar, la: Incensatio, rite: catechumens, posture: Kneel, pos: center}
+    rubric: >-
+      The priest goes up to the altar with the deacon and subdeacon. The deacon asks him
+      to bless the incense, and he incenses the altar; then the deacon incenses him.
+    items:
+      - {t: line, who: D, voice: silent, la: "Benedícite, pater reverénde.", en: "Bless, reverend father!"}
+      - {t: line, who: P, voice: silent, la: "Ab illo bene ✠ dicáris, in cujus honóre cremáberis. Amen.", en: "Be blessed ✠ by Him in whose honor thou art burnt. Amen."}
+
+sections:
+  foot:
+    lines:
+      - when: {en_starts: At High Mass the priest says these prayers}
+        set: {en: "At Solemn High Mass the priest says these prayers in a low voice with the deacon on his right and the subdeacon on his left, who answer him, while the choir sings the Introit; the people follow them quietly."}
+
+  epistle:
+    lines:
+      - when: {en: The priest sings the Epistle.}
+        set: {en: "The subdeacon sings the Epistle, facing the altar; the priest reads it quietly at the Epistle side."}
+
+  gospel:
+    replace:
+      - when: {starts: Munda cor meum, who: P}
+        items:
+          - {t: rub, en: "The priest blesses the incense. The deacon lays the Book of the Gospels on the altar and, kneeling, says:"}
+          - {t: line, who: D, voice: silent, la: "Munda cor meum ac lábia mea, omnípotens Deus, qui lábia Isaíæ Prophétæ cálculo mundásti igníto: ita me tua grata miseratióne dignáre mundáre, ut sanctum Evangélium tuum digne váleam nuntiáre. Per Christum, Dóminum nostrum. Amen.", en: "Cleanse my heart and my lips, O almighty God, who didst cleanse the lips of the prophet Isaias with a burning coal, and vouchsafe, through Thy gracious mercy, so to purify me, that I may worthily announce Thy holy Gospel. Through Christ our Lord. Amen."}
+          - {t: rub, en: "Then he takes the book from the altar and, kneeling before the priest, asks his blessing:"}
+          - {t: line, who: D, voice: silent, la: "Jube, domne, benedícere.", en: "Sir, give me thy blessing."}
+      - when: {starts: "Jube, Dómine, benedícere", who: P}
+        items:
+          - {t: line, who: P, voice: silent, la: "Dóminus sit in corde tuo et in lábiis tuis: ut digne et competénter annúnties Evangélium suum: In nómine Patris, et Fílii, ✠ et Spíritus Sancti. Amen.", en: "The Lord be in thy heart and on thy lips, that thou mayest worthily and in a becoming manner, proclaim His holy Gospel. In the Name of the Father, and of the Son, ✠ and of the Holy Spirit. Amen."}
+          - {t: rub, en: "The deacon goes in procession with the subdeacon, the thurifer and the acolytes with candles to the Gospel side, where he sings the Gospel facing north. Stand."}
+    lines:
+      - when: {en: The priest sings the Gospel.}
+        set: {en: "The deacon sings the Gospel; the subdeacon holds the book. Afterward the subdeacon brings the book to the priest to kiss, and the deacon incenses the priest."}
+      - when: {starts: Dóminus vobíscum., who: P}
+        set: {who: D, pos: gospelSung}
+
+  offertory:
+    lines:
+      - when: {en_starts: "The choir sings the Offertory verse"}
+        set: {en: "The choir sings the Offertory verse (often followed by a motet or the organ). The deacon hands the priest the paten with the host and pours the wine; the subdeacon pours the water and then holds the paten, veiled, until the Pater noster."}
+    after:
+      - when: {starts: "Veni, sanctificátor"}
+        items:
+          - {t: rub, en: "The priest blesses the incense, saying:"}
+          - {t: line, who: P, voice: silent, la: "Per intercessiónem beáti Michaélis Archángeli, stantis a dextris altáris incénsi, et ómnium electórum suórum, incénsum istud dignétur Dóminus bene ✠ dícere, et in odórem suavitátis accípere. Per Christum, Dóminum nostrum. Amen.", en: "May the Lord, by the intercession of blessed Michael the Archangel, who standeth at the right side of the altar of incense, and of all His Elect, vouchsafe to bless ✠ this incense and receive it as an odor of sweetness: through Jesus Christ our Lord. Amen."}
+          - {t: rub, en: "He incenses the bread and the wine, saying:"}
+          - {t: line, who: P, voice: silent, la: "Incénsum istud a te benedíctum ascéndat ad te, Dómine: et descéndat super nos misericórdia tua.", en: "May this incense, which Thou hast blessed, O Lord, ascend to Thee, and may Thy mercy descend upon us."}
+          - {t: rub, en: "Then he incenses the altar, saying (Psalm 140:2-4):"}
+          - {t: line, who: P, voice: silent, la: "Dirigátur, Dómine, orátio mea, sicut incénsum, in conspéctu tuo: elevátio mánuum meárum sacrifícium vespertínum. Pone, Dómine, custódiam ori meo, et óstium circumstántiæ lábiis meis: ut non declínet cor meum in verba malítiæ, ad excusándas excusatiónes in peccátis.", en: "Let my prayer, O Lord, be directed as incense in Thy sight: the lifting up of my hands as an evening sacrifice. Set a watch, O Lord, before my mouth, and a door round about my lips. May my heart not incline to evil words, to make excuses for sins."}
+          - {t: rub, en: "Giving the thurible to the deacon, he says:"}
+          - {t: line, who: P, voice: silent, la: "Accéndat in nobis Dóminus ignem sui amóris, et flammam ætérnæ caritátis. Amen.", en: "May the Lord enkindle within us the fire of His love, and the flame of everlasting charity. Amen."}
+          - {t: rub, en: "The deacon incenses the priest, then the clergy and the subdeacon; the thurifer incenses the deacon and then the people. Stand to be incensed.", up: stand}
+          - {t: rub, en: "Sit again when the incensing is over.", up: sit}
+
+  dismissal:
+    lines:
+      - when: {starts: "Ite, Missa est", who: P}
+        set: {who: D}

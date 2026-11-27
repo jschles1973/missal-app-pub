@@ -1,0 +1,4 @@
+# Licensed modern Mass text (2011 Roman Missal English): encrypted with git-crypt; CI and the
+# Beelink unlock it with the key (see README "Licensed texts").
+content/missal_content/of_dec08.py filter=git-crypt diff=git-crypt
+content/tests/golden/dec08.json filter=git-crypt diff=git-crypt

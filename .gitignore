@@ -1,0 +1,5 @@
+# Local files of the AI coding tools on the Beelink.
+.aider*
+.aider-desk/
+.kilo/*
+!.kilo/kilo.jsonc

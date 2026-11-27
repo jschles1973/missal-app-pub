@@ -1,0 +1,249 @@
+# Missal App: Tasks (v1, Android)
+
+Status: **approved** by Jason · 2026-11-01 (PR #3)
+Implements: [requirements.md](requirements.md) · [design.md](design.md)
+
+This is the build plan. Each task is small enough to finish and check in one sitting, names the requirements it serves (R-numbers), and has a **Done when** line that can be checked. Tasks are grouped in milestones. Each milestone ends with something you can install on an Android phone and try.
+
+Work order: milestones run in sequence; tasks inside a milestone mostly run in order. Each milestone is one or more pull requests for your review.
+
+Legend: `[ ]` to do · `[x]` done.
+
+---
+
+## M0. Foundations
+
+Goal: an empty app that builds, tests and installs on your father's phone.
+
+- [x] **0.1 Create the Flutter project** in `app/` with the folder layout from design §2 (`ui`, `state`, `domain`, `data`, `platform`). Android only; iOS folder left out for now.
+  Done when: `flutter run` shows a blank Today screen on an Android emulator.
+- [x] **0.2 Theme tokens file** `lib/ui/theme/tokens.dart` with every token from the style guide, light and dark, plus a contrast unit test. (R10.1, R10.2, design §9)
+  Done when: changing one token changes it app-wide, and the contrast test passes for both themes.
+- [x] **0.3 Bundle fonts** EB Garamond and Source Sans 3 (SIL Open Font License), with license notices. (R11.1)
+  Done when: text renders in both fonts with the phone offline.
+- [x] **0.4 CI** on GitHub Actions: analyze, run tests, build an Android App Bundle on every push.
+  Done when: a pull request shows a green check and a downloadable build.
+- [ ] **0.5 Beta channel** *(deferred, Jason 2026-11-02: until then, testers install the APK that CI attaches to each run)*: Google Play Console account ($25, yours), app listing, internal testing track, your father added as a tester. CI uploads each build on `main`.
+  Done when: your father installs the app from his Play Store invite and gets an update automatically.
+  *Needs you:* create the Play Console account and tell me when it's ready; I'll walk you through the signing-key steps.
+
+## M1. Content pipeline and packs
+
+Goal: real Mass texts on the phone, stored by celebration.
+
+- [x] **1.1 Move the mock-up builders** (`tlm.py`, `tlm_build.py`, `of_build.py`, `voice.py`) into `content/`, with a single `make packs` command. (design §3.4)
+  Done when: the command rebuilds the Dec 8 Masses from source with the same output as the mock-up.
+- [x] **1.2 Content model in code**: Dart classes for Mass, Section, Line, Rubric, Cite, Bell, Source; SQLite schema written by the pipeline and read with `sqlite3` (packs are read-only, so `drift` isn't needed for them). Ordinary/Propers come with 1.4, Prayer with 1.7, LibraryEntry with M7. (R9.2, design §3.1)
+  Done when: a unit test writes and reads back a full Mass.
+- [x] **1.3 Stable line IDs** assigned by the pipeline, plus a check that fails the build if an existing ID changes meaning. (R4.7)
+  Done when: rebuilding twice gives identical IDs; editing a line's text keeps its ID.
+- [x] **1.4 1962 Ordinary and all Propers** imported from Divinum Officium: temporal cycle, sanctoral cycle, common Masses, prefaces. (R3.1, R9.3)
+  Done when: every 1962 celebration in the calendar tables has its Propers; the validator reports no empty slots.
+  Done 2026-11-02: 679 celebrations (sanctoral, temporal, multi-Mass days) in 825 seasonal variants, built by our own Python port of DO's rules. 145 texts are listed in `content/reports/propers.txt` for hand checking in 1.5.
+- [x] **1.5 Tagging rules and hand corrections** for speaker, voice, posture, diagram position and bells, kept in YAML next to the sources. (R3.6, R3.9, R5.3)
+  Done when: the Dec 8 Low Mass matches the mock-up's tags, and rule coverage is reported for the whole Ordinary.
+  Done 2026-11-02: rules in `content/rules/tlm.yaml` and `of.yaml`; coverage in `content/reports/tagging.txt`; a rule that matches nothing fails the build. Hand corrections to the 145 Propers listed in `reports/propers.txt` are made there as they are checked.
+- [x] **1.6 Modern Mass content**, in two steps:
+  a) public-domain stand-ins (Latin Ordinary, Douay-Rheims readings) so the app works end to end;
+  b) the licensed English Order of Mass, Propers and US Lectionary (all three Sunday cycles, both weekday cycles) loaded into separate packs for development use. (R3.1, R9.3, R11.2)
+  Done when: (a) any modern date assembles a full Mass; (b) the licensed packs build separately and the app runs with or without them.
+  (a) done 2026-11-02 for the readings: every modern date from 2000 to 2100 has its readings in the core pack, in Douay-Rheims English and Vulgate Latin. The citations are the US Lectionary's, taken from six USCCB Liturgical Calendars (2019, 2023, 2024, 2026–2028, uploaded by Jason) by `content/tools/usccb_readings.py` into `content/lectionary/of_us.yaml`. Ten rare Sundays are hand-typed in `of_us_extra.yaml`; six of them (Years B and C) still need checking. Memorials read the weekday's readings (`calendar.readings_id`, schema 7). The Responsorial Psalm (added later the same day, at Jason's request) is read from the Bible too: its citations come from a citation-only dataset of the USCCB daily readings (westhong/catholic-daily-readings), the Liturgical Calendar Project, and 26 typed by hand for days that feasts displaced (`psalm_typed` in `of_us.yaml`, and the `of_us_extra.yaml` Sundays; to check against a printed Lectionary). Esther C (Lent, Thursday of week 1) and Malachi 3:19-24 come from fallback public-domain Bibles. The Ordinary stays the development copy in `of-ordinary-en` until the assembler (3.1) splits Ordinary from Propers.
+  (b) progress 2026-11-02: the Propers from the Roman Missal (2011 US edition, the scan at archive.org, fetched by `make fetch`, never committed) are in `of-ordinary-en` for 606 of the 620 modern celebrations: Entrance and Communion Antiphons, Collect, Prayer over the Offerings, Preface, Prayer after Communion and the Lenten Prayer over the People (`content/missal_content/roman_missal/`). Memorials take the slots they don't print from the Common the Missal names. Missing: Holy Saturday (no Mass) and 13 saints added to the calendar after 2011 (listed in `content/reports/roman_missal.txt`). Still to do: the full Order of Mass and the Lectionary texts.
+  (b) progress 2026-11-03: the full Order of Mass from the Roman Missal (2011 US edition) is in `of_dec08.py`: the three greetings, both Creeds, all four Eucharistic Prayers (English; Saint Joseph named in II–IV as decreed in 2013), the three memorial acclamations, the four dismissals, and the priest's quiet prayers at the Gospel and at Communion. The Lectionary texts come from the USCCB readings file on the lectionary-texts release (PR #26). With this, 1.6 is done; the Rite of Sprinkling and the Solemn Blessings stay in the backlog.
+- [x] **1.7 Prayers pack**: the 23 prayers from the mock-up with sources. (R7.4, R7.5)
+  Done when: every prayer in R7.4 is present, each with its source recorded.
+  Done 2026-11-02: 23 prayers in `content/prayers/prayers.yaml`, stored in the core pack with stable line IDs (`prayer.<id>.NNN`). Each has `checked: false` until compared word for word with a printed edition.
+- [x] **1.8 Pack manifests and About screen data**: version, license, sources, checksum. (R9.4, R11.1)
+  Done when: the validator fails if any item lacks a source.
+- [x] **1.9 Size check** in CI. (R9.5)
+  Done when: CI fails if installed text content exceeds 30 MB.
+  Done 2026-11-02: `make packs` fails over 30 MB (now about 6 MB).
+
+## M2. Calendar engine
+
+Goal: the right celebration for any date, in both forms.
+
+- [x] **2.1 Calendar engine in the pipeline** (Python, precomputed per date 2000–2100 into the pack; decided 2026-11-02): computus, temporal cycles, sanctoral tables, precedence, transfers, cycles A/B/C and I/II. (R6.1, R6.7)
+  Done when: unit tests pass for the tricky cases already found (Annunciation 2027 transferred, All Souls on a Sunday in 1962, Holy Family dates, Epiphany and Baptism in the US).
+  Done 2026-11-02: the 1962 calendar (port of Divinum Officium's 1960 rules; every date has its Propers) and the modern US calendar (`calendar_of.py`, saints in `content/calendar/of_us.yaml`, with optional memorials and the cycles), both stored for 2000–2100.
+- [ ] **2.2 Golden files 2025–2030** for both forms, checked against the published USCCB Ordo and a 1962 Ordo. (R6.1)
+  Done when: every date in six years matches, with any deliberate differences listed.
+  *Needs you:* a 1962 Ordo for one year if you can get one (e.g. Romanitas Press), to spot-check against.
+  Progress 2026-11-02: 1962 fixed feasts done. The Missal's Calendarium (from Jason's screenshots) is in `content/tests/golden/calendarium_1962.yaml`; `test_calendarium.py` checks all 275 dates in every year 2000–2100. It found four errors in Divinum Officium's data, now corrected in `content/calendar/tlm_1962.yaml`. The 19 current US feasts (Jason's choice) are checked too: each is III class and the Missal's saint it displaces is commemorated. Modern US: every date from Nov 30, 2025 to Dec 31, 2028 is checked against the USCCB's Liturgical Calendar PDFs (uploaded by Jason; golden file made by `content/tools/usccb_golden.py`, test `test_usccb.py`): rank, color, title, optional memorials, holy days and both cycles. Still open: 2029–2030 when the USCCB publishes them, and a day-by-day 1962 Ordo.
+- [x] **2.3 Holy days and US specifics**: obligation flags and the Saturday/Monday abrogation. (R1.1)
+  Done when: tests cover Jan 1, Aug 15, Nov 1 falling on Saturday and Monday.
+  Done 2026-11-02: `content/missal_content/holydays.py` flags every date in both forms (`holy_day`: obligation or lifted), including the Immaculate Conception on a Sunday (modern Mass: moved to Monday, no obligation).
+
+## M3. Mass screen (first beta)
+
+Goal: follow today's Mass on the phone. **First build for your father.**
+
+Note (2026-11-02): a rough first test build came first, at Jason's request, so he can try the app before the polish: the Today screen shows today's celebration from the pack, and Begin Mass opens a plain scrolling modern Mass (`domain/todays_mass.dart`: the Dec 8 Ordinary with today's readings; the day's prayers and antiphons are notes until the Missal Propers are in a pack). 3.1 to 3.8 replace it step by step.
+
+- [x] **3.1 Mass assembler** (`domain/assembler`): date, form, kind to a flat list of items, with section, position and posture on each. (R3.1, R5.3, design §5)
+  Done when: tests confirm Dec 8 output equals the mock-up for the modern Mass and the Low Mass.
+  Done 2026-11-03: `app/lib/domain/assembler.dart`. `Assembler.mass(date, form:)` builds any date's Mass from the two packs, and `flatten()` gives each row its section, diagram position and posture, expanding choices to the remembered pick. The Order of Mass now has its own line IDs (`of.ord.*`, like `tlm.ord.*`); Dec 8's own texts keep IDs under the celebration and never reach another day (the sample intentions and the Gloria's "like today" rubric did before).
+- [x] **3.2 Text list with inline marks**: speaker letter and voice icon lead each line inline; bold for your words; italic English; silent color; rubrics; ✠; Consecration in capitals; bell lines with one or three bells and a short label. (R3.5–R3.9)
+  Done when: a screenshot test of the Dec 8 Low Mass matches the approved mock-up look.
+  Done 2026-11-02 during the mock-up catch-up (PRs #15–#24, #31): speaker letters, voice icons (a double icon for parts said or sung), bells, rubrics, the Consecration in capitals.
+- [x] **3.3 Latin display modes**: Latin only, English only, side by side, over and under; modern Mass always English. (R2.4)
+  Done when: all four modes render a full Mass without overlap at 15 pt and 31 pt.
+- [x] **3.4 Reading line and current line**: fixed line at 28%, binary search over row offsets, highlight, top and bottom padding; works with the line hidden. (R4.1–R4.3)
+  Done when: scrolling through a full Mass keeps the highlight under the line, on a mid-range phone, without dropped frames.
+- [x] **3.5 Rail**: part chips that follow the current part and jump on tap. (R4.4–R4.6)
+  Done when: tapping any chip puts that part's first line on the reading line.
+- [x] **3.6 Text size** A−/A+ in 2 pt steps, keeping the current line in place. (R3.10)
+  Done when: the same line stays on the reading line after each step.
+- [x] **3.6a Inline choices**: `Choice` item in content and assembler; chip row where the variation begins; pick remembered per group; current line kept in place. Covers Penitential Act forms, Eucharistic Prayers, memorial acclamations, long and short readings, optional texts. (R3.13)
+  Done when: switching Penitential Act A, B, C and a long or short Gospel swaps the text in place, the reading line stays on the same line, and the pick is still set at the next Mass.
+  Done 2026-11-02/03: readings (PR #22), Penitential Act (PR #30), and the full Order of Mass (1.6b): greetings, Creeds, the four Eucharistic Prayers (one pick covers the Consecration and the prayers after the acclamation), the three acclamations, the four dismissals.
+- [x] **3.7 Keep the screen on** while the Mass is open. (R10.5)
+  Done when: the screen stays on for 60 minutes with the setting on, and sleeps normally with it off.
+- [x] **3.8 Minimal Today screen** with Begin Mass (form picker comes in M4). (R1.1, R1.3)
+  Done when: Begin Mass opens today's modern Mass.
+  Done 2026-11-02 (PR #14, then the full home screen in PR #16).
+- [ ] **3.9 Beta 1 to your father** with a one-page "what to try" checklist and an in-app "Send feedback" email link.
+  Done when: he has used it at one Mass and sent feedback.
+  Progress 2026-11-03: Settings has Beta > Send feedback (email with the build, Mass and part filled in; copies the text when no email app). The "what to try" checklist is a shared doc: https://claude.ai/artifact/CzQoMJi1ZxuHpdfKtu4NSK. Left: your father uses it at Mass.
+
+## M4. Today, Settings and both forms
+
+- [ ] **4.1 Form picker**: Modern / Latin ▾ with Low, High, Solemn High. (R1.2)
+  Done when: the choice is remembered and Begin Mass opens the right Mass.
+  Progress 2026-11-03: Low, High and Solemn High are offered under Latin Mass and remembered; Begin Mass opens the kind picked.
+- [ ] **4.2 High Mass overlay**: sung parts, choir responses, Asperges on principal Sunday Masses, posture changes. (R3.11)
+  Done when: overlay tests pass and you've compared one High Mass against a hand missal.
+  Progress 2026-11-03: overlay in content/rules/tlm_high.yaml (Ordinary) and styleProper in latin_mass.dart (the day's Propers); Asperges on Sundays, Vidi aquam in Eastertide. Tests pass. Left: your check against a hand missal.
+- [ ] **4.3 Solemn High Mass overlay**: deacon and subdeacon parts (D, Sd). (R3.12)
+  Done when: overlay tests pass and you've compared one Solemn High Mass against a hand missal.
+  Progress 2026-11-03: overlay in content/rules/tlm_solemn.yaml on top of the High Mass: incensation of the altar and at the Offertory, the deacon's Munda cor and blessing, Gospel and Ite missa est by the deacon, Epistle by the subdeacon; the diagram draws D and Sd. Tests pass. Left: your check against a hand missal.
+- [ ] **4.4 Today screen in full**: date, title, season, rank, color, cycles, holy day, chosen date with Back to today. (R1.1, R1.4)
+  Done when: it matches the mock-up on ten sample dates across the year.
+  Progress 2026-11-02: date, title, season, rank, color, chosen date with Back to today are built. Still to do: the cycles and the holy day line.
+  Progress 2026-11-03: the cycle ("Year B" on Sundays and feasts, "Year II" on weekdays, modern Mass) and the holy day line (obligation, or lifted this year) are on Today and the Calendar's day sheet. Left: your check against the mock-up on ten dates.
+- [ ] **4.5 Settings screen**: text size with sample, diagram setting, Latin display, reading line, keep screen on, links. Saved between sessions. (R2.1–R2.6)
+  Done when: every setting survives closing and reopening the app.
+
+## M5. Diagram and your posture
+
+- [ ] **5.1 Sanctuary painter** for both forms and all kinds, from the position tables, with the missal position. (R5.1)
+  Done when: every position in the tables renders correctly in light and dark themes.
+  Progress 2026-11-02: Low Mass and modern Mass layouts (PRs #17, #35). Still to do: High and Solemn High (with 4.2, 4.3).
+- [x] **5.2 Posture figure**: stand, sit, kneel, walk, attached left of the diagram. (R5.2)
+  Done when: the figure changes at the right lines through a full Mass, including walking at Communion.
+- [x] **5.3 Floating diagram**: solid or see-through, draggable, minimize to a corner icon and restore; position and state remembered. (R5.4, R5.5)
+  Done when: it follows the current line and never covers the reading line's highlighted text when placed by default.
+  Done 2026-11-02 (PRs #17, #34): solid or see-through, dragged under the finger, minimized to a corner button.
+- [x] **5.4 In-text diagrams**: inserted only where position or posture changes; captions scale with text size. (R5.6, R5.8)
+  Done when: a full Mass shows no two consecutive identical diagrams.
+  Done 2026-11-03: Settings > Diagram > In text puts a small diagram (posture, sanctuary, caption sized from the text size) before each line or bell where the position or posture changes, with no box or corner icon; diagramPoints is tested on both forms and Solemn High Mass.
+- [ ] **5.5 Screen reader labels** for diagram, posture figure, voice and bell icons. (R10.4)
+  Done when: TalkBack reads "Priest, said silently" and the diagram caption.
+  Progress 2026-11-03: each line reads its speaker and voice first ("Priest, said silently."), bells read "Bell rings three times", both diagrams read the posture and caption. Left: try it with TalkBack on the phone.
+
+## M6. Calendar screens
+
+- [x] **6.1 Month view** with season tints, feast dots, and a key showing only the colors in that month, previous year through next year. (R6.2, R6.3)
+  Progress 2026-11-02: month view with season tints and feast dots (PR #17). Still to do: the key of colors shown in the month.
+  Done 2026-11-03: the key under the month lists only that month's seasons and feast colors (tested on December 2026); every day from 2025 to 2027 opens a Mass in both forms (assembler_test).
+- [x] **6.2 Day sheet** with celebration, rank, color and Open this Mass. (R6.4, R6.6)
+- [x] **6.3 Timeline view** grouped by season, starting at today. (R6.5)
+  Done when (6.1–6.3): every day from Jan 2025 to Dec 2027 opens a Mass in both forms.
+
+## M7. Library
+
+- [x] **7.1 Library hub** with shelves; later shelves shown as coming later. (R7.1, R7.2)
+- [x] **7.2 Parts of the Mass**: one entry per part with image placeholder, names, what it is, what you do, and the two forms compared. (R7.3)
+  *Needs you:* review the entry texts, and decide the image source (free library, our SVGs, or your generated PNGs).
+- [x] **7.3 Prayers**: list, detail in the chosen Latin display mode. (R7.4, R7.5)
+- [x] **7.4 Search** by English or Latin name across shelves. (R7.6)
+  Done when (7.1–7.4): every v1 prayer and part opens, and searching "Salve" or "Kyrie" finds them.
+  Done 2026-11-02 (PR #17): Library hub, Parts of the Mass, Prayers and search.
+
+## M8. Auto-silence (Android)
+
+- [ ] **8.1 Silence service** (Kotlin) behind a Dart interface: snapshot the sound settings to a file, mute everything (Do Not Disturb, ringer, every volume including alarms), restore the snapshot; permission check and request. (R8.3, R8.4, R8.12)
+- [ ] **8.2 Scheduler screen**: times with weekday chips, start and end; add, remove, and "Remove all times" (asks first). (R8.2, R8.10)
+- [ ] **8.3 Scheduled silence**: exact alarms for each start and end, re-armed after restart, time change and app update; a notification with the app's icon at each start and end; never silent past an end time. (R8.5, R8.6, R8.11, R8.13)
+- [ ] **8.4 Modes Off / On / Scheduled** in Settings, kept on the phone; changing the mode never clears the times. (R8.1, R8.5, R8.10)
+- [ ] **8.5 Mass screen sound button**, always shown left of A−, three icons (sound on, silenced, silenced by the schedule); toggles On and Off and overrides the schedule; "Turn on sound" / "Cancel" before turning the sound on. (R8.7–R8.9)
+- [ ] **8.6 Permission paths**: Do Not Disturb access and notifications explained, with links to the phone's settings. (R8.11, R8.12)
+  Done when (8.1–8.6): tested on a real phone through a restart, a time change, a denied permission, and a scheduled time that starts and ends with its notifications; the phone always ends with the sound settings it had before.
+  Change (2026-11-03): auto-silence redesigned with Jason (three lasting modes, the sound button as a toggle and panic button, snapshot of the sound settings, notifications). The first build (modes Off / schedule / while the Mass is open / manual) is reworked to match.
+  Progress (2026-11-03): 8.1–8.6 rebuilt to the new design and tested against a pretend phone (test/silence_test.dart); boxes stay open until the real-phone test above is done.
+
+## M9. Polish and release readiness
+
+- [x] **9.1 About screen**: app and pack versions, sources and licenses. (R9.4, R11.1)
+- [ ] **9.2 Accessibility pass**: touch targets, contrast, TalkBack across all screens. (R10.1–R10.4)
+  Progress (2026-11-03): test/accessibility_test.dart runs Flutter's tap-target, label and contrast checks on Today, Mass, Settings, Calendar and Library, both forms, light and dark; all pass. A TalkBack walk-through on a real phone is left for before release, ideally by someone who uses TalkBack every day (Jason, 2026-11-03).
+- [x] **9.3 Offline test**: airplane mode through every screen. (R9.1)
+- [x] **9.4 Performance pass**: start-up under 2 seconds, Mass opens under 1 second on a mid-range phone.
+  Done 2026-11-03 on Jason's phone (build 108): 9.3 every screen worked in airplane mode; 9.4 everything starts very quickly.
+- [ ] **9.5 Beta 2** to family testers with the full feature set.
+- [ ] **9.6 Release prerequisites** from the backlog: licenses (ICEL, USCCB), image licenses, text verification against the printed Missal, bell and posture customs confirmed with a priest or MC.
+  *Needs you:* the license requests and the priest or MC review.
+
+- [ ] **9.7 Splash with the tagline and maker's line** (R16, design §6.1; mock-up approved by Jason 2026-11-07/08: one-row maker's line).
+  - 9.7.1 Add the final sun mark (dark backgrounds, embedded metadata removed) as `assets/splash/quinidore-mark.svg`.
+  - 9.7.2 Tagline under MISSAL; maker's line (FROM, mark, QUINIDORE LABS) in one row that fades in 0.8–1.6 s, in `lib/ui/splash/maker_line.dart`; version smaller.
+  - 9.7.3 One screen reader label (R16.7); animations off shows everything at once (R16.6).
+  - 9.7.4 Tests: tagline and maker's line shown, maker's line hidden at the start and shown after 1.6 s, shown at once with animations off, the label. App icon and Android start-up screen unchanged (R16.8, R16.9).
+
+- [x] **9.8 Main menu** (R21, design §6.2; mock-up 3 approved by Jason 2026-11-22). Tasks approved by Jason 2026-11-22.
+  - 9.8.1 (Not needed: the file stays at 494 lines.) If adding a back arrow would take `today_screen.dart` past 500 lines, first move its date formatting into `features/today/date_format.dart` in its own refactor pull request, with no change in behaviour (covenant rules 1 and 8). **Done when** the tests pass unchanged.
+  - 9.8.2 `features/menu/main_menu_screen.dart`: chalice, MISSAL, today's date and title for the chosen form, the five buttons (Missal, Training, Library, Settings, About) and Exit; theme colors and text size from the tokens; packs opened once and shared. (R21.2, R21.10) **Done when** the menu shows all of these in order, in light and dark.
+  - 9.8.3 Buttons open their screens: Missal the Today screen, Library the Library unchanged, Settings, About; Exit closes the app. (R21.3, R21.6, R21.7) **Done when** a test taps each and finds its screen.
+  - 9.8.4 `features/menu/training_screen.dart`: four rows, "Hear the Mass spoken", "Responses", "Latin primer" and "Quizzes", each "Coming soon", greyed and not tappable. (R21.4, R21.5) **Done when** a test finds the four rows and tapping them opens nothing.
+  - 9.8.5 `app.dart` opens on the main menu after the splash; the Today screen gets a back arrow at the top left when there is a screen below it. (R21.1, R21.8, R21.9) **Done when** tests show Back from the Mass screen goes to Today, then to the menu.
+  - 9.8.6 Existing tests that started on the Today screen start there directly or tap Missal first; accessibility checks (tap targets, labels, contrast) run on the menu and Training screens; `features/menu/README.md` written. **Done when** the formatter, analyzer, all tests and the covenant check pass.
+- [x] **9.9 Tappable silence status** (R8.14, design §6.3).
+  - 9.9.1 Tapping `SilenceStatusLine` on the Today screen opens `ScheduleScreen`; at least 44 pt tall; TalkBack hint "Double-tap to open the silence schedule"; look unchanged; on the Mass screen it stays a plain label. **Done when** tests show the Today screen's status opens the scheduler and Back returns, and the Mass screen's status opens nothing.
+- [x] **9.11 Settings gear on every screen** (R21.11, design §6.2; requested by Jason 2026-11-27, first built on the Beelink).
+  - 9.11.1 `SettingsIconButton` shared widget; used on the menu, Training, Library, its Prayers and Parts pages, Calendar and Today. **Done when** tests tap the gear on the menu, Training, Library and Calendar and find Settings.
+- [ ] **9.10 Try it on the phone**: install the build from the latest-build release and walk the menu, Back, Exit and the status tap. *Needs you.*
+## M10. Theme materials and ornaments (R22)
+
+Goal: the five themes look like the approved mock-ups on every screen. Comes before the voice work (Jason, 2026-11-27). One pull request.
+
+- [x] **10.1 Season motif rule** `domain/season_motif.dart` and its README note. (R22.5) **Done when** unit tests give the right motif for an Advent weekday, Christmas, Lent, Laetare, Easter, Pentecost, a martyr, a Requiem and an Ordinary Time Sunday, in both forms.
+- [x] **10.2 Materials** `ui/theme/materials.dart`: the five materials and the liturgical palette; tokens and `seasonal()` pass them on. (R22.1, R22.3, R22.6) **Done when** the extended contrast test passes for every theme and day color.
+- [x] **10.3 Assets**: texture tiles from `tools/make_textures.py`, Jason's watermark pieces and season SVGs under `app/assets/themes/`, sources recorded. (R22.8, R22.12, R11.1) **Done when** the assets load offline and total under 400 KB.
+- [x] **10.4 Background layer** `ThemedBackground` with texture, watermark and corners. (R22.4, R22.8, R22.9, R22.11) **Done when** widget tests show corners and watermark on the Today screen, none on the Mass screen, and none read by TalkBack.
+- [x] **10.5 Surfaces** `RaisedSurface`, `ThemedSwitch`, `ThemedChip`, `ThemeMark`. (R22.2, R22.3, R22.7) **Done when** widget tests find the double border, the day's color on a selected segment in Season and Vespers, and each theme's mark.
+- [x] **10.6 Use them on every screen**: the menu, Today (feast card, switches, Begin Mass, the gold cross), Training, Library, Calendar, Settings, About and the scheduler; the Mass screen gets the background only. (R22.2, R22.11) **Done when** every screen shows its theme's surfaces, existing tests pass, and screenshots of each theme on Linux match the mock-ups.
+- [x] **10.7 Docs**: `ui/widgets/surface/README.md`, design §9.1 kept true. **Done when** the formatter, analyzer, all tests and the covenant check pass.
+- [x] **10.9 Jason's changes after the first look** (2026-11-27): the Calendar header lets the corners show; Season's top branches frame the feast card and the calendar; foot pictures for Linen, Season and Vespers; Season's top branches drape over the feast card; Season's Begin Mass pictures; the Calendar's weekday letters on their own band and the start screen's dividers in the month and timeline views. (R22.4, R22.8, R22.12) **Done when** widget tests find each foot picture and the branch position.
+- [x] **10.10 Timeline switches** (R6.8): key days or every day, English, both or Latin titles, remembered. **Done when** a widget test shows a weekday appearing with Every day, English and Latin side by side with Both, Latin titles with Latin, a row still opening its Mass card, and the choices kept in Settings.
+- [ ] **10.8 Try it on the phone**: each theme, and Season on a few days of different colors. *Needs you.*
+
+---
+
+## Traceability
+
+| Requirement | Tasks |
+| --- | --- |
+| R1 Today | 3.8, 4.1, 4.4, 2.3 |
+| R2 Settings | 3.3, 4.5 |
+| R3 Mass screen | 1.4–1.6, 3.1–3.3, 3.6, 3.6a, 4.2, 4.3 |
+| R4 Reading line and rail | 1.3, 3.4, 3.5 |
+| R5 Diagram and posture | 1.5, 5.1–5.5 |
+| R6 Calendar | 2.1–2.3, 6.1–6.3 |
+| R7 Library | 1.7, 7.1–7.4 |
+| R8 Auto-silence | 8.1–8.6, 9.9 |
+| R9 Offline content | 1.2, 1.4, 1.6, 1.8, 1.9, 9.1, 9.3 |
+| R10 Accessibility | 0.2, 3.7, 5.5, 9.2 |
+| R11 Licensing | 0.3, 1.6, 1.8, 9.1, 9.6 |
+| R16 Start-up splash | 9.7 |
+| R21 Main menu | 9.8, 9.10, 9.11 |
+| R22 Theme materials | 10.1–10.10 |
+
+## Things only you can do
+
+| When | What |
+| --- | --- |
+| M0 | Create the Google Play Console account ($25) and add your father as a tester. |
+| M2 | Get one year of a 1962 Ordo for spot-checking, if possible. |
+| M4 | Compare one High and one Solemn High Mass against a hand missal. |
+| M7 | Review Parts of the Mass texts; choose the image source. |
+| M9 | Request the ICEL and USCCB licenses; find a priest or MC to review bells and postures. |

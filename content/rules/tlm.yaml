@@ -1,0 +1,159 @@
+# Tagging rules for the 1962 Mass (task 1.5; R3.6, R3.9, R5.3).
+#
+# The builder reads Divinum Officium's Ordo and applies these rules to split it into
+# sections and tag each line. Edit here, run `make packs`, and check
+# reports/tagging.txt to see which lines each rule touched.
+#
+# Matching a line ("when"):
+#   starts:      the Latin begins with this (or any of a list)
+#   section:     the line is in this section (or any of a list)
+#   who:         the speaker letter (P priest, S server, ℟ all)
+#   text:        the whole Latin is exactly this
+#   en:          the whole English is exactly this
+#   not_starts:  the Latin does not begin with any of these
+#   not_text:    the whole Latin is not this
+# Postures are Kneel, Stand, Sit. Positions are the priest's place at the altar
+# (see design §5): foot, epistle, center, centerFacing, gospel, lavabo,
+# consecration, rail, footKneel.
+
+# Every section the Low Mass is divided into.
+sections:
+  foot:           {name: Prayers at the Foot of the Altar, la: Preces ad pedem altaris, rite: catechumens, posture: Kneel, pos: foot}
+  introit:        {name: Introit, la: Introitus, rite: catechumens, posture: Kneel, pos: epistle}
+  kyrie:          {name: Kyrie, la: Kyrie, rite: catechumens, posture: Kneel, pos: epistle}
+  gloria:         {name: Gloria, la: Gloria, rite: catechumens, posture: Kneel, pos: center}
+  collect:        {name: Collect, la: Oratio, rite: catechumens, posture: Kneel, pos: centerFacing}
+  epistle:        {name: Epistle, la: Epistola, rite: catechumens, posture: Sit, pos: epistle}
+  gradual:        {name: Gradual and Alleluia, la: Graduale, rite: catechumens, posture: Sit, pos: epistle}
+  gospel:         {name: Gospel, la: Evangelium, rite: catechumens, posture: Stand, pos: center}
+  sermon:         {name: Sermon, la: Sermo, rite: catechumens, posture: Sit, pos: center}
+  credo:          {name: Credo, la: Credo, rite: catechumens, posture: Stand, pos: center}
+  offertory:      {name: Offertory, la: Offertorium, rite: faithful, posture: Sit, pos: centerFacing}
+  secret:         {name: Secret, la: Secreta, rite: faithful, posture: Sit, pos: center}
+  preface:        {name: Preface, la: Præfatio, rite: faithful, posture: Kneel, pos: center}
+  sanctus:        {name: Sanctus, la: Sanctus, rite: faithful, posture: Kneel, pos: center}
+  canon:          {name: Canon, la: Canon Missæ, rite: faithful, posture: Kneel, pos: center}
+  consecration:   {name: Consecration, la: Consecratio, rite: faithful, posture: Kneel, pos: consecration}
+  after-consecration: {name: After the Consecration, la: Unde et memores, rite: faithful, posture: Kneel, pos: center}
+  pater:          {name: Pater Noster, la: Pater noster, rite: faithful, posture: Kneel, pos: center}
+  libera:         {name: Libera nos and Fraction, la: Libera nos, rite: faithful, posture: Kneel, pos: center}
+  agnus:          {name: Agnus Dei, la: Agnus Dei, rite: faithful, posture: Kneel, pos: center}
+  before-communion: {name: Prayers before Communion, la: Orationes ante Communionem, rite: faithful, posture: Kneel, pos: center}
+  priest-communion: {name: Priest's Communion, la: Communio sacerdotis, rite: faithful, posture: Kneel, pos: center}
+  faithful-communion: {name: Communion of the Faithful, la: Communio fidelium, rite: faithful, posture: Kneel, pos: rail}
+  ablutions:      {name: Ablutions, la: Ablutio, rite: faithful, posture: Kneel, pos: center}
+  communion-verse: {name: Communion Verse, la: Communio, rite: faithful, posture: Kneel, pos: epistle}
+  postcommunion:  {name: Postcommunion, la: Postcommunio, rite: faithful, posture: Kneel, pos: centerFacing}
+  dismissal:      {name: Dismissal, la: "Ite, missa est", rite: faithful, posture: Kneel, pos: centerFacing}
+  placeat:        {name: Placeat and Blessing, la: Placeat, rite: faithful, posture: Kneel, pos: center}
+  last-gospel:    {name: Last Gospel, la: Ultimum Evangelium, rite: faithful, posture: Stand, pos: gospel}
+  leonine:        {name: Prayers after Low Mass, la: Preces post Missam, rite: faithful, posture: Kneel, pos: footKneel}
+
+rites:
+  catechumens: Mass of the Catechumens
+  faithful: Mass of the Faithful
+
+# Divinum Officium's headings (#...) and the section each one starts.
+headings:
+  Incipit: foot
+  Introitus: introit
+  Kyrie: kyrie
+  Oratio: collect
+  Lectio: epistle
+  Graduale: gradual
+  Evangelium: gospel
+  Credo: credo
+  Offertorium: offertory
+  Præfatio: preface
+  Canon: canon
+  Preparatio Communionis: pater
+  Communio: communion-verse
+  Postcommunio: postcommunion
+  Conclusio: dismissal
+  Orationes Leonis XIII: leonine
+
+# DO's smaller headings inside a section (!!...), and the section each starts.
+marks:
+  Gloria: gloria
+  Secreta: secret
+  Secret: secret
+
+# A section inserted before a heading, with its opening rubric.
+before_headings:
+  Credo:
+    section: sermon
+    rubric: On Sundays and feasts the priest may now read the Epistle and Gospel in English from the pulpit and preach. Sit.
+
+# A section started by one of DO's references to another text.
+references:
+  Communio_Populi: faithful-communion
+
+# Lines that start a section, move the priest, or ring the bell. Checked in order;
+# the first that matches a line is used.
+#   section:     start this section with the line (unless already in it)
+#   in:          only in this section
+#   once:        only the first time
+#   then:        start this section with the line (after `in` matched)
+#   pos:         the priest moves here at this line
+#   bell_before / bell_after: {label, rings}
+triggers:
+  - {starts: Aufer a nobis, pos: center}
+  - {starts: Orémus., in: offertory, pos: center}
+  - {starts: Dóminus vobíscum., in: gospel, once: true, pos: gospel}
+  - {starts: Lavábo, pos: lavabo}
+  - {starts: "Súscipe, sancta Trínitas", pos: center}
+  - {starts: "Oráte, fratres", pos: centerFacing}
+  - {starts: "Sanctus, Sanctus", section: sanctus, bell_before: {label: Sanctus, rings: 3}}
+  - {starts: Hanc ígitur, bell_before: {label: Hands over the offerings (Hanc igitur), rings: 1}}
+  - {starts: Qui prídie, section: consecration}
+  - {starts: HOC EST ENIM, bell_after: {label: Genuflection and elevation of the Host, rings: 3}}
+  - {starts: HIC EST ENIM, bell_after: {label: Genuflection and elevation of the Chalice, rings: 3}}
+  - {starts: Unde et mémores, section: after-consecration}
+  - {starts: Líbera nos, section: libera}
+  - {starts: Agnus Dei, section: agnus}
+  - {starts: "Dómine Jesu Christe, qui dixísti", section: before-communion}
+  - {starts: Panem cæléstem, section: priest-communion}
+  - {starts: "Dómine, non sum dignus", bell_before: {label: "Domine, non sum dignus (once each time)", rings: 3}}
+  - {starts: Quod ore, section: ablutions}
+  - {starts: Pláceat tibi, section: placeat}
+  - {starts: Benedícat vos, pos: centerFacing}
+  - {starts: Dóminus vobíscum., in: placeat, then: last-gospel}
+
+# Aloud, silent (said secretly) or sung. Every line starts aloud; each rule that
+# matches sets its voice, so later rules win.
+#   after: the rule applies only to lines after the first line in the section
+#          that matches this (e.g. after the Offertory verse)
+voice:
+  - when: {section: [secret, canon, consecration, before-communion, ablutions], not_starts: Per ómnia sǽcula, not_text: Amen.}
+    set: silent
+  - when: {section: after-consecration, not_starts: [Per ómnia, Amen]}
+    set: silent
+  - when: {section: offertory, not_starts: [Per ómnia sǽcula, Amen, "Oráte, fratres", Suscípiat, Dóminus vobíscum, Et cum spíritu, Pax Dómini, "Dómine, non sum dignus", Benedícat, Orémus.]}
+    after: {who: P, not_starts: [Dóminus, Orémus]}
+    set: silent
+  - when:
+      who: P
+      starts: [Aufer a nobis, Orámus te, Munda cor, "Jube, Dómine", Líbera nos, Per eúndem Dóminum, Qui tecum vivit, Hæc commíxtio,
+               Panem cæléstem, Corpus Dómini nostri, Quid retríbuam, Sanguis Dómini, Pláceat tibi]
+    set: silent
+  - when: {section: faithful-communion}
+    set: aloud
+
+# Where the people genuflect during a text, and when they rise again.
+# (Jason's father's review, 2026-11-02: kneel at these words, then stand.)
+genuflections:
+  - section: credo
+    line: Credo in unum Deum
+    cuts:
+      - {la: Et incarnátus est, en: (Here kneel down.) And became incarnate, rubric: "Genuflect at these words, honoring the Incarnation.", up: kneel}
+      - {la: Crucifíxus, en: He was crucified, rubric: Rise and stand., up: stand}
+  - section: last-gospel
+    line: In princípio erat Verbum
+    cuts:
+      - {la: Et Verbum caro factum est, en: (Here all kneel.) And the Word was made flesh, rubric: "Genuflect at these words, honoring the Incarnation.", up: kneel}
+      - {la: et vídimus glóriam, en: and we saw His glory, rubric: Rise and stand., up: stand}
+
+# Hand corrections: fields set on one item, found by section and English text.
+corrections:
+  - when: {section: faithful-communion, en: "The priest says silently:"}
+    set: {up: kneel}

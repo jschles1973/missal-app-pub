@@ -1,0 +1,198 @@
+# Brief red text (Settings, Red text: Brief). Each rubric's short form: a phrase of at most
+# 60 characters and one sentence, or `hide` to leave it out in brief mode. A rubric not listed
+# here keeps its full text when that is already short; longer ones are listed in
+# reports/brief_rubrics.txt until they get an entry.
+#
+# lines: Order of Mass rubrics, by line id (ids.lock.json), so a corrected wording keeps its
+#   short form. texts: notes that repeat across the day's Propers, by their full wording.
+
+lines:
+  # Modern Mass
+  of.ord.entrance.001: Entrance hymn.
+  of.ord.entrance.002: Priest kisses the altar.
+  of.ord.greeting.001: Sign of the Cross.
+  of.ord.greeting.006: Sign of the Cross.
+  of.ord.greeting.011: Sign of the Cross.
+  of.ord.penitential-act.002: "Pause. All say:"
+  of.ord.penitential-act.004: Strike your breast three times.
+  of.ord.penitential-act.010: "Pause. Then:"
+  of.ord.penitential-act.018: "Pause. Then the invocations:"
+  of.ord.kyrie.001: Left out after “Lord, have mercy” above.
+  of.ord.gloria.001: Sundays outside Advent and Lent; feasts.
+  of.ord.collect.002: Pray in silence.
+  of.ord.first-reading.001: hide
+  of.ord.responsorial-psalm.001: All repeat the response.
+  of.ord.gospel-acclamation.001: Stand. Alleluia.
+  of.ord.gospel.001: "Priest, quietly:"
+  of.ord.gospel.006: Small cross on forehead, lips and heart.
+  of.ord.gospel.010: "Kissing the book, quietly:"
+  of.ord.homily.001: Sit.
+  of.ord.creed.005: Bow until “and became man.”
+  of.ord.creed.011: May replace the Nicene Creed.
+  of.ord.creed.013: Bow until “the Virgin Mary.”
+  of.ord.universal-prayer.001: "Respond: “Lord, hear our prayer.”"
+  of.sanct.12-08.universal-prayer.001: Sample intentions.
+  of.ord.offertory.004: "Wine and water into the chalice, quietly:"
+  of.ord.offertory.008: "Bowing, quietly:"
+  of.ord.offertory.010: Washing of hands.
+  of.ord.offertory.012: Stand.
+  of.ord.offertory.015: Gifts brought forward. Offertory hymn.
+  of.ord.offertory.016: "Without singing, aloud:"
+  of.sanct.12-08.preface.007: "Preface of the Immaculate Conception:"
+  of.ord.sanctus.002: Kneel.
+  of.ord.eucharistic-prayer.001: Eucharistic Prayer I.
+  of.ord.eucharistic-prayer.005: Silent prayer for the living.
+  of.ord.eucharistic-prayer.007: hide
+  of.ord.eucharistic-prayer.010: Hands over the offerings.
+  of.ord.eucharistic-prayer.013: hide
+  of.ord.eucharistic-prayer.015: Hands over the offerings.
+  of.ord.eucharistic-prayer.019: Hands over the offerings.
+  of.ord.eucharistic-prayer.022: hide
+  of.ord.eucharistic-prayer.026: Hands over the offerings.
+  of.ord.offering-and-intercessions.003: "Bowing:"
+  of.ord.offering-and-intercessions.006: Silent prayer for the dead.
+  of.ord.offering-and-intercessions.008: Priest strikes his breast.
+  of.ord.doxology-and-amen.001: Host and Chalice raised.
+  of.ord.sign-of-peace.006: Sign of peace.
+  of.ord.agnus-dei.001: "Breaking of the Host, quietly:"
+  of.ord.agnus-dei.003: "All:"
+  of.ord.agnus-dei.007: Kneel.
+  of.ord.communion.001: "Quietly:"
+  of.ord.communion.003: "Or:"
+  of.ord.communion.007: "Priest's Communion, quietly:"
+  of.ord.communion.010: Bow before receiving.
+  of.ord.communion.013: "Purifying the vessels, quietly:"
+  of.ord.dismissal.003: Recessional hymn.
+  of.ord.dismissal.006: Recessional hymn.
+  of.ord.dismissal.009: Recessional hymn.
+  of.ord.dismissal.012: Recessional hymn.
+
+  # Latin Mass (1962): Asperges, High and Solemn Mass
+  tlm.ord.asperges.001: Sundays. Stand; bless yourself with the water.
+  tlm.ord.vidi-aquam.001: Eastertide. Stand; bless yourself with the water.
+  tlm.ord.introit.001: Choir sings the Introit.
+  tlm.ord.kyrie.010: Choir sings the Kyrie.
+  tlm.ord.epistle.001: Priest sings the Epistle.
+  tlm.ord.epistle.002: Subdeacon sings the Epistle.
+  tlm.ord.gradual-and-alleluia.001: Choir sings the Gradual and Alleluia.
+  tlm.ord.sanctus.003: Kneel. Choir sings the Sanctus.
+  tlm.ord.communion-verse.001: Choir sings the Communion antiphon.
+  tlm.ord.incensation-of-the-altar.001: Incensing of the altar.
+  tlm.ord.gloria.004: Sit when the priest sits.
+  tlm.ord.credo.008: Sit when the priest sits.
+  tlm.ord.credo.010: Kneel at these words.
+  tlm.ord.gospel.006: Priest sings the Gospel.
+  tlm.ord.gospel.008: Deacon sings the Gospel.
+  tlm.ord.gospel.009: "Deacon, kneeling:"
+  tlm.ord.gospel.011: "Deacon asks the blessing:"
+  tlm.ord.gospel.014: Gospel procession. Stand.
+  tlm.ord.offertory.031: Choir sings the Offertory. Stand for incensing.
+  tlm.ord.offertory.032: Choir sings the Offertory.
+  tlm.ord.offertory.033: "Blessing of incense:"
+  tlm.ord.offertory.035: "Incensing the offerings:"
+  tlm.ord.offertory.037: "Incensing the altar:"
+  tlm.ord.offertory.039: "Handing over the thurible:"
+  tlm.ord.offertory.041: Stand to be incensed.
+  tlm.ord.offertory.042: Sit.
+  tlm.ord.agnus-dei.005: Choir sings the Agnus Dei.
+  tlm.ord.prayers-at-the-foot-of-the-altar.049: Said quietly during the Introit.
+  tlm.ord.prayers-at-the-foot-of-the-altar.050: Said quietly during the Introit.
+
+  # Latin Mass (1962): Low Mass
+  tlm.ord.prayers-at-the-foot-of-the-altar.001: Sign of the Cross.
+  tlm.ord.prayers-at-the-foot-of-the-altar.003: "Anthem:"
+  tlm.ord.prayers-at-the-foot-of-the-altar.006: Priest and server alternate.
+  tlm.ord.prayers-at-the-foot-of-the-altar.007: Psalm 42.
+  tlm.ord.prayers-at-the-foot-of-the-altar.016: "Anthem:"
+  tlm.ord.prayers-at-the-foot-of-the-altar.019: Sign of the Cross.
+  tlm.ord.prayers-at-the-foot-of-the-altar.022: "Bowing, the Confiteor:"
+  tlm.ord.prayers-at-the-foot-of-the-altar.025: "Priest:"
+  tlm.ord.prayers-at-the-foot-of-the-altar.027: Server says the Confiteor.
+  tlm.ord.prayers-at-the-foot-of-the-altar.029: "Priest:"
+  tlm.ord.prayers-at-the-foot-of-the-altar.032: Sign of the Cross.
+  tlm.ord.prayers-at-the-foot-of-the-altar.035: "Bowing:"
+  tlm.ord.prayers-at-the-foot-of-the-altar.044: "Going up to the altar, quietly:"
+  tlm.ord.prayers-at-the-foot-of-the-altar.047: "Bowing over the altar:"
+  tlm.ord.gloria.001: Gloria (not in Advent or Lent).
+  tlm.ord.collect.001: "Turning to the people:"
+  tlm.ord.collect.004: hide
+  tlm.ord.gospel.001: "Missal moved. Bowing:"
+  tlm.ord.sermon.001: Sermon. Sit.
+  tlm.ord.credo.001: "Creed: Sundays and feasts."
+  tlm.ord.credo.003: Genuflect.
+  tlm.ord.credo.005: Stand.
+  tlm.ord.offertory.001: "Turning to the people:"
+  tlm.ord.offertory.004: hide
+  tlm.ord.offertory.006: "Offering of the host:"
+  tlm.ord.offertory.008: Wine and water into the chalice.
+  tlm.ord.offertory.010: "Offering of the chalice:"
+  tlm.ord.offertory.012: "Bowing:"
+  tlm.ord.offertory.014: Blessing of the offerings.
+  tlm.ord.offertory.016: Washing of fingers.
+  tlm.ord.offertory.017: Psalm 25.
+  tlm.ord.offertory.021: "Bowing:"
+  tlm.ord.offertory.023: "Turning to the people:"
+  tlm.ord.offertory.025: "Server:"
+  tlm.ord.offertory.027: "Priest, quietly:"
+  tlm.ord.offertory.029: Secret prayers of the day.
+  tlm.ord.preface.001: "Preface:"
+  tlm.ord.canon.002: Commemoration of the Living.
+  tlm.ord.canon.005: "Hands over the offerings:"
+  tlm.ord.consecration.002: Consecration of the Host.
+  tlm.ord.consecration.005: "Look at the Host: “My Lord and my God.”"
+  tlm.ord.consecration.006: "Consecration of the Wine:"
+  tlm.ord.consecration.008: Consecration of the Chalice.
+  tlm.ord.consecration.011: "Quietly:"
+  tlm.ord.consecration.013: Elevation of the Chalice.
+  tlm.ord.consecration.014: hide
+  tlm.ord.after-the-consecration.002: hide
+  tlm.ord.after-the-consecration.004: "Bowing:"
+  tlm.ord.after-the-consecration.006: Commemoration of the Dead.
+  tlm.ord.after-the-consecration.008: Priest strikes his breast.
+  tlm.ord.after-the-consecration.011: "Three crosses over the Chalice:"
+  tlm.ord.after-the-consecration.013: "Aloud:"
+  tlm.ord.pater-noster.005: "Taking the paten:"
+  tlm.ord.libera-nos-and-fraction.002: "Breaking of the Host:"
+  tlm.ord.libera-nos-and-fraction.004: "Breaking a particle:"
+  tlm.ord.libera-nos-and-fraction.006: "Holding the particle:"
+  tlm.ord.libera-nos-and-fraction.009: "Cross with the particle:"
+  tlm.ord.libera-nos-and-fraction.012: "Particle into the Chalice:"
+  tlm.ord.libera-nos-and-fraction.014: "Striking his breast three times:"
+  tlm.ord.agnus-dei.004: "Bowing, three prayers:"
+  tlm.ord.prayers-before-communion.002: "Solemn Mass: kiss of peace."
+  tlm.ord.prayers-before-communion.007: "Genuflecting:"
+  tlm.ord.priests-communion.002: "Striking his breast, three times:"
+  tlm.ord.priests-communion.007: "Cross with the Host:"
+  tlm.ord.priests-communion.009: Priest receives the Host.
+  tlm.ord.priests-communion.010: "Gathering the fragments:"
+  tlm.ord.priests-communion.012: "Cross with the Chalice:"
+  tlm.ord.priests-communion.014: Priest receives the Precious Blood.
+  tlm.ord.communion-of-the-faithful.001: "Showing the Host:"
+  tlm.ord.communion-of-the-faithful.004: Kneel at the rail. Receive on the tongue.
+  tlm.ord.communion-of-the-faithful.006: "Priest, silently:"
+  tlm.ord.ablutions.002: "First ablution:"
+  tlm.ord.ablutions.004: Second ablution. Missal moved back.
+  tlm.ord.postcommunion.001: "Turning to the people:"
+  tlm.ord.dismissal.001: "Turning to the people:"
+  tlm.ord.placeat-and-blessing.002: "Bowing:"
+  tlm.ord.placeat-and-blessing.005: "Gospel side:"
+  tlm.ord.last-gospel.003: Small cross on forehead, lips and breast.
+  tlm.ord.last-gospel.008: Genuflect.
+  tlm.ord.last-gospel.010: Stand.
+  tlm.ord.prayers-after-low-mass.001: Kneel.
+
+texts:
+  "Bible text (New American Bible, revised edition): the Lectionary's wording may differ slightly, and verse parts are given whole.": hide
+  "The cantor sings the response; all repeat it.": All repeat the response.
+  "This reading is not in the app yet.": Not in the app yet.
+  "Any readings from no. 668 or from the Masses for the Dead (nos. 1011-1016) may be used. The readings for the Easter season (no. 1012) are not listed, since All Souls never falls then.": Other readings for the Dead may be used.
+  "From the Common of Holy Men and Women: For Holy Women or For Religious": "Common: Holy Women or Religious"
+  "From the Common of Holy Men and Women: For Those Who Practiced Works of Mercy": "Common: Works of Mercy"
+  "From the Common of Martyrs: For One Martyr (p. 1059 or, during Easter Time, p. 1065)": "Common of Martyrs: For One Martyr"
+  "From the Common of Martyrs: For One Martyr (p. 1059, or, during Easter Time, p. 1065)": "Common of Martyrs: For One Martyr"
+  "From the Common of Martyrs: For One Martyr (p. 1059 or, during Easter Time, p. 1065) or from the Common of Pastors: For Missionaries": "Common: One Martyr, or Missionaries"
+  "From the Common of Martyrs: For One Martyr during Easter Time": "Common of Martyrs: One Martyr, Easter Time"
+  "From the Common of Martyrs: For Several Martyrs (p. 1052 or, during Easter Time, p. 1062)": "Common of Martyrs: For Several Martyrs"
+  "From the Common of Pastors: For a Bishop or from the Common of Doctors of the Church": "Common: a Bishop, or Doctors of the Church"
+  "From the Masses and Prayers for Various Needs and Occasions: For Giving Thanks to God for the Gift of Human Life (no. 48/1), with white vestments; or For the Preservation of Peace and Justice (no. 30), with violet vestments": "Mass for Human Life (white) or for Peace (violet)"
+  "Preface: The mystery of the Church, the Bride of Christ and the Temple of": "Preface: The Church, Bride of Christ"

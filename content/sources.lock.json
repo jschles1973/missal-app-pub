@@ -1,0 +1,168 @@
+{
+  "sources": [
+    {
+      "name": "divinum-officium",
+      "repo": "DivinumOfficium/divinum-officium",
+      "commit": "4705518dd960678cc24b8c71696c2663c35a5344",
+      "license": "MIT (code); texts public domain",
+      "files": [
+        {
+          "path": "web/www/missa/English/Ordo/Ordo.txt",
+          "as": "English_Ordo_Ordo.txt",
+          "sha256": "282eae278aeb750cd391a96dcd15be2b8895511cefde00f8e0ebdfa580a47a55"
+        },
+        {
+          "path": "web/www/missa/English/Ordo/Prayers.txt",
+          "as": "English_Ordo_Prayers.txt",
+          "sha256": "fd2acd5a0276f483188aff9c80295500636fe63b2fd8456479c05d1915042d4a"
+        },
+        {
+          "path": "web/www/missa/English/Ordo/Prefationes.txt",
+          "as": "English_Ordo_Prefationes.txt",
+          "sha256": "ca13107d596569d777bb5a2e075779652d3b7f5a18419f4af5960cf28da304a3"
+        },
+        {
+          "path": "web/www/missa/English/Sancti/09-08.txt",
+          "as": "English_Sancti_09-08.txt",
+          "sha256": "81753c6fda263dcbb9e7c09d81aab88604a9735ae9b5a27d4dbf3d7a3c32de9c"
+        },
+        {
+          "path": "web/www/missa/English/Sancti/12-08.txt",
+          "as": "English_Sancti_12-08.txt",
+          "sha256": "5026a079bf03946a1fa00b493ef245cd972ad0091b75eb8220c55eee0cb286e1"
+        },
+        {
+          "path": "web/www/missa/Latin/Ordo/Ordo.txt",
+          "as": "Latin_Ordo_Ordo.txt",
+          "sha256": "9260da0d4017301f802d36d4185c1bef7b72c138ef5f2e05a4d6100c538bd15a"
+        },
+        {
+          "path": "web/www/missa/Latin/Ordo/Prayers.txt",
+          "as": "Latin_Ordo_Prayers.txt",
+          "sha256": "7bf86beb01c170212fa07438de45b16b321f117013321400d65c2229c6624d9b"
+        },
+        {
+          "path": "web/www/missa/Latin/Ordo/Prefationes.txt",
+          "as": "Latin_Ordo_Prefationes.txt",
+          "sha256": "cdcc5bb39df5043a85f17a6ebab0483bfad1a360fd31940878c09c67b5d22c80"
+        },
+        {
+          "path": "web/www/missa/Latin/Sancti/09-08.txt",
+          "as": "Latin_Sancti_09-08.txt",
+          "sha256": "0a8ed78856416b943492256fbd2e64421718323968cd70e050e13f6c41ce3fd8"
+        },
+        {
+          "path": "web/www/missa/Latin/Sancti/12-08.txt",
+          "as": "Latin_Sancti_12-08.txt",
+          "sha256": "d76ec2d2bb0d21552d56182815cf70b85d10f766e015d95436167c0ec655bfbc"
+        }
+      ]
+    },
+    {
+      "name": "douay-rheims",
+      "repo": "yoarikso/douayrheimsbible",
+      "commit": "4ea218d1ba0fc842f2a3cdf003ea49306c483f51",
+      "license": "MIT (JSON); Douay-Rheims 1899 text public domain",
+      "files": [
+        {
+          "path": "douayrheims-json/EntireBible-DOUAYRHEIMS.json",
+          "as": "douay-rheims.json",
+          "sha256": "bbbca8c33a69dd62c07b97c51a370952ac3fdd8a856c56342b5b2f3b8089a266"
+        }
+      ]
+    },
+    {
+      "name": "vulgate",
+      "repo": "yoarikso/latinvulgatebible",
+      "commit": "8688e261fc3bec625edd7a692b21704359d1da67",
+      "license": "MIT (JSON); Clementine Vulgate text public domain",
+      "files": [
+        {
+          "path": "vulgate-json/EntireBible-VULGATE.json",
+          "as": "vulgate.json",
+          "sha256": "5abe47a52b31b27fbc0e6162b0f97688c11a6dabf983a6d56301522f05d5b47a"
+        }
+      ]
+    },
+    {
+      "name": "douay-rheims-drbo",
+      "repo": "SuperNerdMedia/DouayRheimsBible",
+      "commit": "66b8fe0f7876bd1b47d1f16ea96ce02840e3af26",
+      "license": "MIT (JSON); Douay-Rheims text public domain",
+      "note": "Fallback for verses the main Douay-Rheims JSON lacks (Esther 11-16, Malachi 4).",
+      "files": [
+        {
+          "path": "DR-Drbo.json",
+          "as": "DR-Drbo.json",
+          "sha256": "914aa68612ec144a17aeaeb6e407bf92372ddbc91a84becebc64f233a83f71c9"
+        }
+      ]
+    },
+    {
+      "name": "clementine-vulgate",
+      "repo": "BibleGet-I-O/Clementine-Vulgate",
+      "commit": "d57e2cde0cceda0d073ea9efc1fee616bcfeb2c1",
+      "license": "Clementine Vulgate text public domain (Clementine Vulgate Project source files)",
+      "note": "Fallback for verses the main Vulgate JSON lacks (Esther 11-16, Malachi 4).",
+      "files": [
+        {
+          "path": "src/utf8/Est.lat",
+          "as": "Est.lat",
+          "sha256": "8d4837ecc29e2d55f8aa71a8e32d575627f73262b8d1d0c716feb203926e3fee"
+        },
+        {
+          "path": "src/utf8/Mal.lat",
+          "as": "Mal.lat",
+          "sha256": "2029b6f25087a247d3912580f34a00a9d4f2641977a774706686a86de5d1c6e8"
+        }
+      ]
+    },
+    {
+      "name": "divinum-officium-tree",
+      "repo": "DivinumOfficium/divinum-officium",
+      "commit": "4705518dd960678cc24b8c71696c2663c35a5344",
+      "license": "MIT (code); texts public domain",
+      "note": "All 1962 Propers (task 1.4): missal texts, Commune files and calendar tables. St Frances Cabrini (US calendar) has no missa file; DO reads her Office file, so we take that one file too.",
+      "sparse": [
+        "web/www/missa/Latin",
+        "web/www/missa/English",
+        "web/www/horas/Latin/Commune",
+        "web/www/horas/English/Commune",
+        "web/www/Tabulae",
+        "web/www/horas/Latin/Sancti/11-13n.txt",
+        "web/www/horas/English/Sancti/11-13n.txt"
+      ]
+    },
+    {
+      "name": "lectionary-psalms",
+      "repo": "magdalenesacredmusic/Lectionary-Psalm-Texts",
+      "commit": "a2d92ae0ee1fa3cfa28f7b54d282e6acc3890bd6",
+      "license": "Lectionary for Mass texts (USCCB/CCD copyright): development use only, license before release",
+      "note": "Responsorial Psalms with refrains for Sundays and major feasts; built into the of-ordinary-en pack only.",
+      "sparse": [
+        "Advent",
+        "Christmastide",
+        "Eastertide",
+        "Holy Week",
+        "Lent",
+        "Ordinary Time A",
+        "Ordinary Time B",
+        "Ordinary Time C",
+        "Sanctoral"
+      ]
+    },
+    {
+      "name": "roman-missal",
+      "optional": true,
+      "url": "https://archive.org/download/roman-missal-third-edition_202411/__%20The%20Roman%20Missal%20__%203rd%20Revision%202011_djvu.txt",
+      "license": "Roman Missal, English translation (ICEL 2010; US edition 2011): development and beta use only, license before release",
+      "note": "Text layer of the scan at archive.org/details/roman-missal-third-edition_202411. Modern Mass Propers and Prefaces, built into the of-ordinary-en pack only (missal_content/roman_missal.py).",
+      "files": [
+        {
+          "as": "roman-missal-2011.txt",
+          "sha256": "c393016c9c0b877cf49219d81d33cd277d0dca4eb2c0bce1f40a23c8f607f369"
+        }
+      ]
+    }
+  ]
+}

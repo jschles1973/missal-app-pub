@@ -1,0 +1,13 @@
+# Corrections to Divinum Officium's 1960 data, where the 1962 Missale Romanum's
+# Calendarium says otherwise (checked 2026-11-02 against pp. xliv-xlix; the
+# golden file is tests/golden/calendarium_1962.yaml). Read by calendar1962.py.
+#
+# rank:  DO's rank number for the file under the 1960 rubrics (1.1 a commemoration,
+#        3 a III class feast, 5 II class), and optionally its Latin title.
+# class: the class printed for the day, where DO's number gives the wrong label.
+rank:
+  Sancti/07-16: {n: 1.1, title: "Commemoratio B. Mariae Virg. de Monte Carmelo"}   # 1960: reduced to a commemoration
+  Sancti/09-24: {n: 1.1, title: "Commemoratio B. Mariae Virg. de Mercede"}         # 1960: reduced to a commemoration
+  Sancti/08-14: {n: 5}       # Vigil of the Assumption, II class (Rubricae generales no. 31b); DO has no 1960 rank
+class:
+  Sancti/01-01: I class      # Octave Day of the Nativity, I class (Tabella no. 5); DO ranks it 5.09

@@ -1,0 +1,24 @@
+# Readings the USCCB calendars do not spell out (task 1.6a), typed by hand. Used only where
+# lectionary/of_us.yaml has no entry.
+readings:
+  # All Souls: "Any readings from no. 668 or from the Masses for the Dead". These are the
+  # first choices of no. 668 (Wis 3, Rom 5, Jn 6).
+  of.sanct.11-02:
+    lect: 668
+    cites: ["Wis 3:1-9", "Rom 5:5-11", "Jn 6:37-40"]
+    psalm: "Ps 24:1-2, 3-4, 5-6"
+    from: "Lectionary for Mass no. 668 (first choices)"
+  # Sundays in Ordinary Time 7 to 11 that fell on none of the six USCCB calendars we have
+  # (they are often displaced by Lent, Pentecost or Trinity). Year A matches the Liturgical
+  # Calendar Project's lectionary data (the psalms are typed); Years B and C still need checking against a
+  # Lectionary or a USCCB calendar of a year that has them.
+  of.temp.ot7-0/A: {psalm: "Ps 103:1-2, 3-4, 8, 10, 12-13", lect: 79, cites: ["Lv 19:1-2, 17-18", "1 Cor 3:16-23", "Mt 5:38-48"], from: "typed; matches LitCal"}
+  of.temp.ot7-0/B: {psalm: "Ps 41:2-3, 4-5, 13-14", lect: 80, cites: ["Is 43:18-19, 21-22, 24b-25", "2 Cor 1:18-22", "Mk 2:1-12"], from: "typed; to check"}
+  of.temp.ot8-0/A: {psalm: "Ps 62:2-3, 6-7, 8-9", lect: 82, cites: ["Is 49:14-15", "1 Cor 4:1-5", "Mt 6:24-34"], from: "typed; matches LitCal"}
+  of.temp.ot8-0/B: {psalm: "Ps 103:1-2, 3-4, 8, 10, 12-13", lect: 83, cites: ["Hos 2:16b, 17b, 21-22", "2 Cor 3:1b-6", "Mk 2:18-22"], from: "typed; to check"}
+  of.temp.ot9-0/A: {psalm: "Ps 31:2-3, 3-4, 17, 25", lect: 85, cites: ["Dt 11:18, 26-28, 32", "Rom 3:21-25, 28", "Mt 7:21-27"], from: "typed; matches LitCal"}
+  of.temp.ot9-0/B: {psalm: "Ps 81:3-4, 5-6, 6-8, 10-11", lect: 86, cites: ["Dt 5:12-15", "2 Cor 4:6-11", "Mk 2:23—3:6"], from: "typed; to check"}
+  of.temp.ot9-0/C: {psalm: "Ps 117:1, 2", lect: 87, cites: ["1 Kgs 8:41-43", "Gal 1:1-2, 6-10", "Lk 7:1-10"], from: "typed; to check"}
+  of.temp.ot10-0/A: {psalm: "Ps 50:1, 8, 12-13, 14-15", lect: 88, cites: ["Hos 6:3-6", "Rom 4:18-25", "Mt 9:9-13"], from: "typed; matches LitCal"}
+  of.temp.ot10-0/C: {psalm: "Ps 30:2, 4, 5-6, 11, 12, 13", lect: 90, cites: ["1 Kgs 17:17-24", "Gal 1:11-19", "Lk 7:11-17"], from: "typed; to check"}
+  of.temp.ot11-0/C: {psalm: "Ps 32:1-2, 5, 7, 11", lect: 93, cites: ["2 Sm 12:7-10, 13", "Gal 2:16, 19-21", "Lk 7:36—8:3"], from: "typed; to check"}

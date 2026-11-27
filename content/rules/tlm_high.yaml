@@ -1,0 +1,159 @@
+# High Mass (Missa Cantata), 1962 rubrics: an overlay on the Low Mass (design §3.2,
+# task 4.2, R3.11). missal_content/tlm_kinds.py applies it to the Low Mass that
+# rules/tlm.yaml builds; reports/tagging.txt lists what each rule changed.
+#
+# Only the Ordinary is changed here. The day's Propers (Introit, Collect, Epistle,
+# Gradual, Gospel, Offertory, Secret, Preface, Communion, Postcommunion) are sung by
+# rule in the app (app/lib/domain/latin_mass.dart, styleProper), because they change
+# every day.
+#
+# Postures follow the common custom at a sung Mass (the mock-up Jason approved);
+# customs differ from parish to parish, so check them against a hand missal.
+#
+# Per section (by the ids in rules/tlm.yaml):
+#   posture, pos:  replace the section's
+#   rubric:        a rubric put first in the section
+#   sing:          {who: new who}: every line said aloud by that speaker is sung,
+#                  by the new speaker (Propers are left to the app)
+#   lines:         [{when, set}]: fields set on matching items (conditions as in
+#                  rules/tlm.yaml), after `sing`; later rules win
+#   split:         [{starts, la, en, first, rest}]: a line cut in two where the Latin
+#                  `la` and the English `en` begin, each part getting its own fields
+#   after:         [{when, items}]: items put after the first matching item
+# drop:   sections left out
+# add:    sections put before another, with their items (`text: asperges` reads
+#         the Asperges me or Vidi aquam from Divinum Officium's prayers)
+
+name: High Mass
+drop: [leonine]
+
+add:
+  - before: foot
+    section: {name: Asperges, la: Asperges me, rite: catechumens, posture: Stand, pos: foot}
+    text: Asperges me
+    rubric: >-
+      On Sundays, before the principal Mass, the priest sprinkles the altar, the
+      ministers and the people with holy water. He intones the antiphon and the choir
+      continues. Stand; bless yourself as the water reaches you. (In Passiontide the
+      Glory be is left out.)
+  - before: foot
+    section: {name: Vidi aquam, la: Vidi aquam, rite: catechumens, posture: Stand, pos: foot}
+    text: Vidi aquam
+    rubric: >-
+      On Sundays from Easter to Pentecost the Vidi aquam is sung in place of the
+      Asperges. The priest intones the antiphon and the choir continues. Stand; bless
+      yourself as the water reaches you.
+
+sections:
+  foot:
+    rubric: >-
+      At High Mass the priest says these prayers with the servers in a low voice while
+      the choir sings the Introit; the people follow them quietly.
+    lines:
+      - when: {section: foot}
+        set: {voice: silent}
+
+  introit:
+    posture: Stand
+    rubric: The choir sings the Introit; the priest reads it at the Epistle side.
+
+  kyrie:
+    posture: Stand
+    rubric: >-
+      The choir sings the Kyrie. The priest says it with the servers, and may sit
+      until the choir finishes.
+    sing: {P: Ch, S: Ch}
+
+  gloria:
+    posture: Stand
+    split:
+      - starts: Glória in excélsis Deo
+        la: Et in terra pax
+        en: and on earth peace
+        first: {voice: sung}
+        rest: {who: Ch, voice: sung}
+    after:
+      - when: {starts: Glória in excélsis Deo, who: P}
+        items:
+          - {t: rub, en: "The choir continues the Gloria. The priest says it quietly, then sits; sit when he sits, and stand when he rises."}
+
+  collect:
+    posture: Stand
+    sing: {P: P, S: ℟}
+
+  epistle:
+    rubric: The priest sings the Epistle.
+
+  gradual:
+    rubric: The choir sings the Gradual and the Alleluia (or the Tract); the priest reads them quietly.
+
+  gospel:
+    rubric: The priest sings the Gospel.
+    sing: {P: P, S: ℟}
+
+  credo:
+    lines:
+      - when: {section: credo, who: P}
+        set: {who: Ch, voice: sung}
+      - when: {section: credo, en: "Genuflect at these words, honoring the Incarnation."}
+        set: {en: "Kneel while the choir sings these words, honoring the Incarnation."}
+    split:
+      - starts: Credo in unum Deum
+        la: Patrem omnipoténtem
+        en: the Father almighty
+        first: {who: P, voice: sung}
+        rest: {who: Ch, voice: sung}
+    after:
+      - when: {starts: Credo in unum Deum, who: P}
+        items:
+          - {t: rub, en: "The choir continues the Creed. The priest says it quietly, then sits; sit when he sits, and stand when he rises."}
+
+  offertory:
+    sing: {P: P, S: ℟}
+    lines:
+      - when: {section: offertory, starts: ["Oráte, fratres", Amen.]}
+        set: {voice: aloud}
+      - when: {section: offertory, starts: Suscípiat}
+        set: {who: S, voice: aloud}
+    after:
+      - when: {starts: Orémus.}
+        items:
+          - {t: rub, en: "The choir sings the Offertory verse (often followed by a motet or the organ) while the priest offers the bread and wine quietly. Where incense is used, he blesses it and incenses the offerings and the altar; stand while the people are incensed."}
+
+  preface:
+    posture: Stand
+    sing: {P: P, S: ℟}
+
+  sanctus:
+    sing: {P: Ch}
+    rubric: >-
+      Kneel. The choir sings the Sanctus while the priest says it quietly and begins
+      the Canon. Where the Sanctus is sung to a longer setting, the Benedictus is
+      sung after the Consecration.
+
+  after-consecration:
+    sing: {P: P, S: ℟}
+
+  pater:
+    sing: {P: P, S: ℟}
+    lines:
+      - when: {section: pater, text: Amen., who: P}
+        set: {voice: silent}
+
+  libera:
+    sing: {P: P, S: ℟}
+
+  agnus:
+    rubric: The choir sings the Agnus Dei; the priest says it quietly.
+    sing: {P: Ch}
+
+  communion-verse:
+    rubric: The choir sings the Communion antiphon, often with verses of a psalm, during the Communion of the people.
+
+  postcommunion:
+    posture: Stand
+    sing: {P: P, S: ℟}
+
+  dismissal:
+    posture: Stand
+    sing: {P: P, S: ℟}

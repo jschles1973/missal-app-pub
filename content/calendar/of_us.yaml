@@ -1,0 +1,300 @@
+# The modern Roman calendar for the United States (task 2.1; R6.7).
+#
+# The pipeline (missal_content/calendar_of.py) reads this file, works out the
+# temporal cycle from Easter and Advent, applies the precedence and transfer rules
+# of the Universal Norms on the Liturgical Year (the Table of Liturgical Days), and
+# stores every date from 2000 to 2100 in the pack. Edit here and run `make packs`.
+#
+# Sources: the General Roman Calendar and the Proper Calendar for the Dioceses of
+# the United States, as printed in the USCCB's yearly Ordo. The current calendar is
+# used for every year (later additions, such as St Paul VI in 2019, are not dated).
+# The app shows last year to next year, so only those years are checked (task 2.2).
+#
+# rank:  S solemnity, L feast of the Lord, F feast, M memorial, O optional memorial
+# color: white, red, green, violet, rose, black
+# A date with several optional memorials lists each one; the priest chooses.
+#
+# Cross-checked 2026-11-02 against the Liturgical Calendar Project's data
+# (github.com/Liturgical-Calendar/LiturgicalCalendarAPI, general + US). Kept
+# on purpose where they differ: Our Lady of Guadalupe is a feast in the US;
+# Independence Day is an optional Mass; St Marianne Cope (Jan 23) and
+# Bl. Francis Xavier Seelos (Oct 5) are on the US calendar.
+
+# Days the norms rank, smaller wins (Table of Liturgical Days, nos. 3, 5, 7, 10, 12).
+ranks:
+  S: {n: 3, label: Solemnity}
+  L: {n: 5, label: Feast}
+  F: {n: 7, label: Feast}
+  M: {n: 10, label: Memorial}
+  O: {n: 12, label: Optional memorial}
+
+# Celebrations whose date depends on Easter or the weekday. `rule` is read by the code.
+movable:
+  mary-mother-church: {rule: easter+50, rank: M, title: "The Blessed Virgin Mary, Mother of the Church", color: white}
+  immaculate-heart: {rule: easter+69, rank: M, title: "The Immaculate Heart of the Blessed Virgin Mary", color: white}
+  thanksgiving: {rule: 4th thursday of november, rank: O, title: "Thanksgiving Day", color: white}
+
+# US: when January 22 is a Sunday, the Day of Prayer is kept on January 23.
+sunday_moves:
+  "01-22": "01-23"
+
+sanctoral:
+  "01-01": [{rank: S, title: "Mary, the Holy Mother of God", color: white}]
+  "01-02": [{rank: M, title: "Sts Basil the Great and Gregory Nazianzen", color: white}]
+  "01-03": [{rank: O, title: "The Most Holy Name of Jesus", color: white}]
+  "01-04": [{rank: M, title: "St Elizabeth Ann Seton", color: white}]
+  "01-05": [{rank: M, title: "St John Neumann", color: white}]
+  "01-06": [{rank: O, title: "St André Bessette", color: white}]
+  "01-07": [{rank: O, title: "St Raymond of Penyafort", color: white}]
+  "01-13": [{rank: O, title: "St Hilary", color: white}]
+  "01-17": [{rank: M, title: "St Anthony, Abbot", color: white}]
+  "01-20":
+    - {rank: O, title: "St Fabian, Pope and Martyr", color: red}
+    - {rank: O, title: "St Sebastian, Martyr", color: red}
+  "01-21": [{rank: M, title: "St Agnes", color: red}]
+  "01-22": [{rank: M, label: "Day of Prayer", title: "Day of Prayer for the Legal Protection of Unborn Children", color: violet}]  # GIRM 373 (US): kept in every diocese
+  "01-23":
+    - {rank: O, title: "St Vincent, Deacon and Martyr", color: red}
+    - {rank: O, title: "St Marianne Cope, Virgin", color: white}
+  "01-24": [{rank: M, title: "St Francis de Sales", color: white}]
+  "01-25": [{rank: F, title: "The Conversion of St Paul, Apostle", color: white}]
+  "01-26": [{rank: M, title: "Sts Timothy and Titus", color: white}]
+  "01-27": [{rank: O, title: "St Angela Merici", color: white}]
+  "01-28": [{rank: M, title: "St Thomas Aquinas", color: white}]
+  "01-31": [{rank: M, title: "St John Bosco", color: white}]
+  "02-02": [{rank: L, title: "The Presentation of the Lord", color: white}]
+  "02-03":
+    - {rank: O, title: "St Blaise, Bishop and Martyr", color: red}
+    - {rank: O, title: "St Ansgar, Bishop", color: white}
+  "02-05": [{rank: M, title: "St Agatha", color: red}]
+  "02-06": [{rank: M, title: "St Paul Miki and Companions", color: red}]
+  "02-08":
+    - {rank: O, title: "St Jerome Emiliani", color: white}
+    - {rank: O, title: "St Josephine Bakhita, Virgin", color: white}
+  "02-10": [{rank: M, title: "St Scholastica", color: white}]
+  "02-11": [{rank: O, title: "Our Lady of Lourdes", color: white}]
+  "02-14": [{rank: M, title: "Sts Cyril and Methodius", color: white}]
+  "02-17": [{rank: O, title: "Seven Holy Founders of the Servite Order", color: white}]
+  "02-21": [{rank: O, title: "St Peter Damian", color: white}]
+  "02-22": [{rank: F, title: "The Chair of St Peter, Apostle", color: white}]
+  "02-23": [{rank: M, title: "St Polycarp", color: red}]
+  "02-27": [{rank: O, title: "St Gregory of Narek, Abbot and Doctor of the Church", color: white}]
+  "03-03": [{rank: O, title: "St Katharine Drexel", color: white}]
+  "03-04": [{rank: O, title: "St Casimir", color: white}]
+  "03-07": [{rank: M, title: "Sts Perpetua and Felicity", color: red}]
+  "03-08": [{rank: O, title: "St John of God", color: white}]
+  "03-09": [{rank: O, title: "St Frances of Rome", color: white}]
+  "03-17": [{rank: O, title: "St Patrick", color: white}]
+  "03-18": [{rank: O, title: "St Cyril of Jerusalem", color: white}]
+  "03-19": [{rank: S, title: "St Joseph, Spouse of the Blessed Virgin Mary", color: white}]
+  "03-23": [{rank: O, title: "St Turibius of Mogrovejo", color: white}]
+  "03-25": [{rank: S, title: "The Annunciation of the Lord", color: white}]
+  "04-02": [{rank: O, title: "St Francis of Paola", color: white}]
+  "04-04": [{rank: O, title: "St Isidore", color: white}]
+  "04-05": [{rank: O, title: "St Vincent Ferrer", color: white}]
+  "04-07": [{rank: M, title: "St John Baptist de la Salle", color: white}]
+  "04-11": [{rank: M, title: "St Stanislaus", color: red}]
+  "04-13": [{rank: O, title: "St Martin I", color: red}]
+  "04-21": [{rank: O, title: "St Anselm", color: white}]
+  "04-23":
+    - {rank: O, title: "St George, Martyr", color: red}
+    - {rank: O, title: "St Adalbert, Bishop and Martyr", color: red}
+  "04-24": [{rank: O, title: "St Fidelis of Sigmaringen", color: red}]
+  "04-25": [{rank: F, title: "St Mark, Evangelist", color: red}]
+  "04-28":
+    - {rank: O, title: "St Peter Chanel, Priest and Martyr", color: red}
+    - {rank: O, title: "St Louis Grignion de Montfort, Priest", color: white}
+  "04-29": [{rank: M, title: "St Catherine of Siena", color: white}]
+  "04-30": [{rank: O, title: "St Pius V", color: white}]
+  "05-01": [{rank: O, title: "St Joseph the Worker", color: white}]
+  "05-02": [{rank: M, title: "St Athanasius", color: white}]
+  "05-03": [{rank: F, title: "Sts Philip and James, Apostles", color: red}]
+  "05-10":
+    - {rank: O, title: "St Damien de Veuster, Priest", color: white}
+    - {rank: O, title: "St John of Avila, Priest and Doctor of the Church", color: white}
+  "05-12":
+    - {rank: O, title: "Sts Nereus and Achilleus, Martyrs", color: red}
+    - {rank: O, title: "St Pancras, Martyr", color: red}
+  "05-13": [{rank: O, title: "Our Lady of Fatima", color: white}]
+  "05-14": [{rank: F, title: "St Matthias, Apostle", color: red}]
+  "05-15": [{rank: O, title: "St Isidore the Farmer", color: white}]
+  "05-18": [{rank: O, title: "St John I", color: red}]
+  "05-20": [{rank: O, title: "St Bernardine of Siena", color: white}]
+  "05-21": [{rank: O, title: "St Christopher Magallanes and Companions", color: red}]
+  "05-22": [{rank: O, title: "St Rita of Cascia", color: white}]
+  "05-25":
+    - {rank: O, title: "St Bede the Venerable, Priest and Doctor of the Church", color: white}
+    - {rank: O, title: "St Gregory VII, Pope", color: white}
+    - {rank: O, title: "St Mary Magdalene de' Pazzi, Virgin", color: white}
+  "05-26": [{rank: M, title: "St Philip Neri", color: white}]
+  "05-27": [{rank: O, title: "St Augustine of Canterbury", color: white}]
+  "05-29": [{rank: O, title: "St Paul VI", color: white}]
+  "05-31": [{rank: F, title: "The Visitation of the Blessed Virgin Mary", color: white}]
+  "06-01": [{rank: M, title: "St Justin", color: red}]
+  "06-02": [{rank: O, title: "Sts Marcellinus and Peter", color: red}]
+  "06-03": [{rank: M, title: "St Charles Lwanga and Companions", color: red}]
+  "06-05": [{rank: M, title: "St Boniface", color: red}]
+  "06-06": [{rank: O, title: "St Norbert", color: white}]
+  "06-09": [{rank: O, title: "St Ephrem", color: white}]
+  "06-11": [{rank: M, title: "St Barnabas, Apostle", color: red}]
+  "06-13": [{rank: M, title: "St Anthony of Padua", color: white}]
+  "06-19": [{rank: O, title: "St Romuald", color: white}]
+  "06-21": [{rank: M, title: "St Aloysius Gonzaga", color: white}]
+  "06-22":
+    - {rank: O, title: "St Paulinus of Nola, Bishop", color: white}
+    - {rank: O, title: "Sts John Fisher, Bishop, and Thomas More, Martyrs", color: red}
+  "06-24": [{rank: S, title: "The Nativity of St John the Baptist", color: white}]
+  "06-27": [{rank: O, title: "St Cyril of Alexandria", color: white}]
+  "06-28": [{rank: M, title: "St Irenaeus", color: red}]
+  "06-29": [{rank: S, title: "Sts Peter and Paul, Apostles", color: red}]
+  "06-30": [{rank: O, title: "The First Martyrs of the Holy Roman Church", color: red}]
+  "07-01": [{rank: O, title: "St Junípero Serra", color: white}]
+  "07-03": [{rank: F, title: "St Thomas, Apostle", color: red}]
+  "07-04": [{rank: O, title: "Independence Day", color: white}]
+  "07-05":
+    - {rank: O, title: "St Anthony Zaccaria, Priest", color: white}
+    - {rank: O, title: "St Elizabeth of Portugal", color: white}
+  "07-06": [{rank: O, title: "St Maria Goretti", color: red}]
+  "07-09": [{rank: O, title: "St Augustine Zhao Rong and Companions", color: red}]
+  "07-11": [{rank: M, title: "St Benedict", color: white}]
+  "07-13": [{rank: O, title: "St Henry", color: white}]
+  "07-14": [{rank: M, title: "St Kateri Tekakwitha", color: white}]
+  "07-15": [{rank: M, title: "St Bonaventure", color: white}]
+  "07-16": [{rank: O, title: "Our Lady of Mount Carmel", color: white}]
+  "07-18": [{rank: O, title: "St Camillus de Lellis", color: white}]
+  "07-20": [{rank: O, title: "St Apollinaris", color: red}]
+  "07-21": [{rank: O, title: "St Lawrence of Brindisi", color: white}]
+  "07-22": [{rank: F, title: "St Mary Magdalene", color: white}]
+  "07-23": [{rank: O, title: "St Bridget", color: white}]
+  "07-24": [{rank: O, title: "St Sharbel Makhlūf", color: white}]
+  "07-25": [{rank: F, title: "St James, Apostle", color: red}]
+  "07-26": [{rank: M, title: "Sts Joachim and Anne", color: white}]
+  "07-29": [{rank: M, title: "Sts Martha, Mary and Lazarus", color: white}]
+  "07-30": [{rank: O, title: "St Peter Chrysologus", color: white}]
+  "07-31": [{rank: M, title: "St Ignatius of Loyola", color: white}]
+  "08-01": [{rank: M, title: "St Alphonsus Liguori", color: white}]
+  "08-02":
+    - {rank: O, title: "St Eusebius of Vercelli, Bishop", color: white}
+    - {rank: O, title: "St Peter Julian Eymard, Priest", color: white}
+  "08-04": [{rank: M, title: "St John Vianney", color: white}]
+  "08-05": [{rank: O, title: "Dedication of the Basilica of St Mary Major", color: white}]
+  "08-06": [{rank: L, title: "The Transfiguration of the Lord", color: white}]
+  "08-07":
+    - {rank: O, title: "Sts Sixtus II, Pope, and Companions, Martyrs", color: red}
+    - {rank: O, title: "St Cajetan, Priest", color: white}
+  "08-08": [{rank: M, title: "St Dominic", color: white}]
+  "08-09": [{rank: O, title: "St Teresa Benedicta of the Cross", color: red}]
+  "08-10": [{rank: F, title: "St Lawrence, Deacon and Martyr", color: red}]
+  "08-11": [{rank: M, title: "St Clare", color: white}]
+  "08-12": [{rank: O, title: "St Jane Frances de Chantal", color: white}]
+  "08-13": [{rank: O, title: "Sts Pontian and Hippolytus", color: red}]
+  "08-14": [{rank: M, title: "St Maximilian Kolbe", color: red}]
+  "08-15": [{rank: S, title: "The Assumption of the Blessed Virgin Mary", color: white}]
+  "08-16": [{rank: O, title: "St Stephen of Hungary", color: white}]
+  "08-19": [{rank: O, title: "St John Eudes", color: white}]
+  "08-20": [{rank: M, title: "St Bernard", color: white}]
+  "08-21": [{rank: M, title: "St Pius X", color: white}]
+  "08-22": [{rank: M, title: "The Queenship of the Blessed Virgin Mary", color: white}]
+  "08-23": [{rank: O, title: "St Rose of Lima", color: white}]
+  "08-24": [{rank: F, title: "St Bartholomew, Apostle", color: red}]
+  "08-25":
+    - {rank: O, title: "St Louis", color: white}
+    - {rank: O, title: "St Joseph Calasanz, Priest", color: white}
+  "08-27": [{rank: M, title: "St Monica", color: white}]
+  "08-28": [{rank: M, title: "St Augustine", color: white}]
+  "08-29": [{rank: M, title: "The Passion of St John the Baptist", color: red}]
+  "09-03": [{rank: M, title: "St Gregory the Great", color: white}]
+  "09-05": [{rank: O, title: "St Teresa of Calcutta, Virgin", color: white}]
+  "09-08": [{rank: F, title: "The Nativity of the Blessed Virgin Mary", color: white}]
+  "09-09": [{rank: M, title: "St Peter Claver", color: white}]
+  "09-12": [{rank: O, title: "The Most Holy Name of Mary", color: white}]
+  "09-13": [{rank: M, title: "St John Chrysostom", color: white}]
+  "09-14": [{rank: L, title: "The Exaltation of the Holy Cross", color: red}]
+  "09-15": [{rank: M, title: "Our Lady of Sorrows", color: white}]
+  "09-16": [{rank: M, title: "Sts Cornelius and Cyprian", color: red}]
+  "09-17":
+    - {rank: O, title: "St Robert Bellarmine, Bishop and Doctor of the Church", color: white}
+    - {rank: O, title: "St Hildegard of Bingen, Virgin and Doctor of the Church", color: white}
+  "09-19": [{rank: O, title: "St Januarius", color: red}]
+  "09-20": [{rank: M, title: "Sts Andrew Kim Tae-gŏn, Paul Chŏng Ha-sang and Companions", color: red}]
+  "09-21": [{rank: F, title: "St Matthew, Apostle and Evangelist", color: red}]
+  "09-23": [{rank: M, title: "St Pius of Pietrelcina", color: white}]
+  "09-26": [{rank: O, title: "Sts Cosmas and Damian", color: red}]
+  "09-27": [{rank: M, title: "St Vincent de Paul", color: white}]
+  "09-28":
+    - {rank: O, title: "St Wenceslaus, Martyr", color: red}
+    - {rank: O, title: "Sts Lawrence Ruiz and Companions, Martyrs", color: red}
+  "09-29": [{rank: F, title: "Sts Michael, Gabriel and Raphael, Archangels", color: white}]
+  "09-30": [{rank: M, title: "St Jerome", color: white}]
+  "10-01": [{rank: M, title: "St Thérèse of the Child Jesus", color: white}]
+  "10-02": [{rank: M, title: "The Holy Guardian Angels", color: white}]
+  "10-04": [{rank: M, title: "St Francis of Assisi", color: white}]
+  "10-05":
+    - {rank: O, title: "St Faustina Kowalska, Virgin", color: white}
+    - {rank: O, title: "Bl. Francis Xavier Seelos, Priest", color: white}
+  "10-06":
+    - {rank: O, title: "St Bruno, Priest", color: white}
+    - {rank: O, title: "Bl. Marie Rose Durocher, Virgin", color: white}
+  "10-07": [{rank: M, title: "Our Lady of the Rosary", color: white}]
+  "10-09":
+    - {rank: O, title: "Sts Denis, Bishop, and Companions, Martyrs", color: red}
+    - {rank: O, title: "St John Leonardi, Priest", color: white}
+    - {rank: O, title: "St John Henry Newman, Priest and Doctor of the Church", color: white}
+  "10-11": [{rank: O, title: "St John XXIII", color: white}]
+  "10-14": [{rank: O, title: "St Callistus I", color: red}]
+  "10-15": [{rank: M, title: "St Teresa of Jesus", color: white}]
+  "10-16":
+    - {rank: O, title: "St Hedwig, Religious", color: white}
+    - {rank: O, title: "St Margaret Mary Alacoque, Virgin", color: white}
+  "10-17": [{rank: M, title: "St Ignatius of Antioch", color: red}]
+  "10-18": [{rank: F, title: "St Luke, Evangelist", color: red}]
+  "10-19": [{rank: M, title: "Sts John de Brébeuf, Isaac Jogues and Companions", color: red}]
+  "10-20": [{rank: O, title: "St Paul of the Cross", color: white}]
+  "10-22": [{rank: O, title: "St John Paul II", color: white}]
+  "10-23": [{rank: O, title: "St John of Capistrano", color: white}]
+  "10-24": [{rank: O, title: "St Anthony Mary Claret", color: white}]
+  "10-28": [{rank: F, title: "Sts Simon and Jude, Apostles", color: red}]
+  "11-01": [{rank: S, title: "All Saints", color: white}]
+  "11-02": [{rank: S, label: "Commemoration", title: "The Commemoration of All the Faithful Departed (All Souls)", color: violet}]
+  "11-03": [{rank: O, title: "St Martin de Porres", color: white}]
+  "11-04": [{rank: M, title: "St Charles Borromeo", color: white}]
+  "11-09": [{rank: L, title: "The Dedication of the Lateran Basilica", color: white}]
+  "11-10": [{rank: M, title: "St Leo the Great", color: white}]
+  "11-11": [{rank: M, title: "St Martin of Tours", color: white}]
+  "11-12": [{rank: M, title: "St Josaphat", color: red}]
+  "11-13": [{rank: M, title: "St Frances Xavier Cabrini", color: white}]
+  "11-15": [{rank: O, title: "St Albert the Great", color: white}]
+  "11-16":
+    - {rank: O, title: "St Margaret of Scotland", color: white}
+    - {rank: O, title: "St Gertrude, Virgin", color: white}
+  "11-17": [{rank: M, title: "St Elizabeth of Hungary", color: white}]
+  "11-18":
+    - {rank: O, title: "The Dedication of the Basilicas of Sts Peter and Paul, Apostles", color: white}
+    - {rank: O, title: "St Rose Philippine Duchesne, Virgin", color: white}
+  "11-21": [{rank: M, title: "The Presentation of the Blessed Virgin Mary", color: white}]
+  "11-22": [{rank: M, title: "St Cecilia", color: red}]
+  "11-23":
+    - {rank: O, title: "St Clement I, Pope and Martyr", color: red}
+    - {rank: O, title: "St Columban, Abbot", color: white}
+    - {rank: O, title: "Bl. Miguel Agustín Pro, Priest and Martyr", color: red}
+  "11-24": [{rank: M, title: "St Andrew Dũng-Lạc and Companions", color: red}]
+  "11-25": [{rank: O, title: "St Catherine of Alexandria", color: red}]
+  "11-30": [{rank: F, title: "St Andrew, Apostle", color: red}]
+  "12-03": [{rank: M, title: "St Francis Xavier", color: white}]
+  "12-04": [{rank: O, title: "St John Damascene", color: white}]
+  "12-06": [{rank: O, title: "St Nicholas", color: white}]
+  "12-07": [{rank: M, title: "St Ambrose", color: white}]
+  "12-08": [{rank: S, title: "The Immaculate Conception of the Blessed Virgin Mary", color: white}]
+  "12-09": [{rank: O, title: "St Juan Diego Cuauhtlatoatzin", color: white}]
+  "12-10": [{rank: O, title: "Our Lady of Loreto", color: white}]
+  "12-11": [{rank: O, title: "St Damasus I", color: white}]
+  "12-12": [{rank: F, title: "Our Lady of Guadalupe", color: white}]
+  "12-13": [{rank: M, title: "St Lucy", color: red}]
+  "12-14": [{rank: M, title: "St John of the Cross", color: white}]
+  "12-21": [{rank: O, title: "St Peter Canisius", color: white}]
+  "12-23": [{rank: O, title: "St John of Kanty", color: white}]
+  "12-26": [{rank: F, title: "St Stephen, the First Martyr", color: red}]
+  "12-27": [{rank: F, title: "St John, Apostle and Evangelist", color: white}]
+  "12-28": [{rank: F, title: "The Holy Innocents, Martyrs", color: red}]
+  "12-29": [{rank: O, title: "St Thomas Becket", color: red}]
+  "12-31": [{rank: O, title: "St Sylvester I", color: white}]

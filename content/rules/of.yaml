@@ -1,0 +1,18 @@
+# Tagging rules for the modern Mass (task 1.5). See tlm.yaml for how rules work.
+# The modern Mass's sections come from its builder for now (task 1.6 replaces it);
+# only voice is tagged here.
+
+sections: {}
+rites: {}
+
+# Every line starts aloud; each rule that matches sets its voice, so later rules win.
+voice:
+  - when: {who: Ch}
+    set: sung
+  - when: {starts: [Per huius aquæ, In spíritu humilitátis, Lava me]}
+    set: silent
+  # The priest's quiet prayers added from the Roman Missal (2011), English only.
+  - when: {en_starts: [Cleanse my heart, Through the words of the Gospel, May this mingling,
+                       "Lord Jesus Christ, Son of the living God", May the receiving of your Body,
+                       May the Body of Christ keep, May the Blood of Christ keep, What has passed our lips]}
+    set: silent

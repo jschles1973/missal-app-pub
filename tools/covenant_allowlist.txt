@@ -1,0 +1,3 @@
+# Files that still break a covenant rule. Remove a line once the file is fixed.
+app/test/today_screen_test.dart: size
+content/missal_content/pack.py: comment
