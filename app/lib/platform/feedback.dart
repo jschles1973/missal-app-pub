@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 
-/// Where the Send feedback button writes: the public developer address (task 3.9).
-const feedbackEmail = 'missal.primarily580@passmail.net';
+/// Where the Send feedback button writes (task 3.9).
+const feedbackEmail = 'jls73@outlook.com';
 
 const _channel = MethodChannel('missal/platform');
 
