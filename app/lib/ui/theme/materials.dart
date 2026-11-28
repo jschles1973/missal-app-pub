@@ -10,7 +10,13 @@ import '../../domain/season_motif.dart';
 enum ThemeMark { star, diamonds, sprig }
 
 /// The corner ornaments of a theme (R22.4).
-enum ThemeCorners { none, linenBrackets, parchmentCurls, seasonBranches }
+enum ThemeCorners {
+  none,
+  linenBrackets,
+  parchmentCurls,
+  seasonBranches,
+  vespersStitch,
+}
 
 /// One watermark picture; [alignment] pins it, a null [widthFactor] stretches it (R22.8).
 @immutable
@@ -195,6 +201,13 @@ class ThemeMaterial extends ThemeExtension<ThemeMaterial> {
       WatermarkPiece('$_wm/parchment-paper.webp', .center, null, .4),
     ],
     watermarkDuringMass: true,
+    // Jason's open Missal on its stand, in pencil and watercolor (2026-11-28).
+    footer: const WatermarkPiece(
+      '$_wm/parchment-bible.webp',
+      .bottomCenter,
+      0.92,
+      1,
+    ),
     ribbon: liturgicalPair(day).$1,
   );
 
@@ -267,6 +280,9 @@ class ThemeMaterial extends ThemeExtension<ThemeMaterial> {
     mark: ThemeMark.star,
     markColor: Color(0xFF301B10),
     ruleMarkColor: antiqueGold,
+    corners: ThemeCorners.vespersStitch,
+    // Gold running stitch around Begin Mass, as on Linen (Jason, 2026-11-28).
+    stitched: true,
     footer: WatermarkPiece(
       '$_wm/vespers-chalice.webp',
       .bottomCenter,
@@ -302,10 +318,28 @@ class ThemeMaterial extends ThemeExtension<ThemeMaterial> {
     mark: ThemeMark.star,
     markColor: Color(0xFF301B10),
     ruleMarkColor: Color(0xFFB88A50),
+    // Votive candles glowing out of the dark at the foot (Jason, 2026-11-28).
+    footer: WatermarkPiece(
+      '$_wm/night-votives.webp',
+      .bottomCenter,
+      0.58,
+      .9,
+      -17,
+    ),
     watermark: [
-      WatermarkPiece('$_wm/night-window.webp', Alignment(0.12, -1), 0.44, .6),
-      WatermarkPiece('$_wm/night-candle-left.webp', .bottomLeft, 0.24, .85),
-      WatermarkPiece('$_wm/night-candle-right.webp', .bottomRight, 0.24, .85),
+      WatermarkPiece('$_wm/night-window.webp', Alignment(0, .75), 0.4, .6),
+      WatermarkPiece(
+        '$_wm/night-candle-left.webp',
+        Alignment(-.85, .96),
+        0.192,
+        .85,
+      ),
+      WatermarkPiece(
+        '$_wm/night-candle-right.webp',
+        Alignment(.85, .96),
+        0.192,
+        .85,
+      ),
     ],
   );
 

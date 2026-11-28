@@ -172,13 +172,7 @@ extension _MassTitleCard on _MassScreenState {
     widget.settings.update((s) => s.textSize = next);
   }
 
-  /// The rank and color, without what the form line already says.
-  String get _rank => widget.mass.rankLine
-      .split(' · ')
-      .where((p) => p.isNotEmpty && !widget.subtitle.contains(p))
-      .join(' · ');
-
-  /// The header: the top bar, the title (it wraps), then form, date, rank and silence status.
+  /// The header: the top bar, the title (it wraps), then the docked diagram.
   Widget _header(MissalTokens t, double size) {
     final m = context.material;
     final small = TextStyle(
@@ -202,25 +196,31 @@ extension _MassTitleCard on _MassScreenState {
               // The title and details sit on the theme's feast card (Jason).
               Padding(
                 padding: const EdgeInsets.fromLTRB(10, 2, 10, 0),
-                child: RaisedSurface(
-                  key: const Key('mass-card'),
-                  padding: const EdgeInsets.fromLTRB(0, 10, 0, 8),
-                  child: _scaled(
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _title(t),
-                        AnimatedSize(
-                          duration: const Duration(milliseconds: 200),
-                          curve: Curves.easeOut,
-                          alignment: Alignment.topCenter,
-                          child: !_cardOpen
-                              ? const SizedBox(width: double.infinity)
-                              : _details(t, small),
+                // The same corner ornaments as the Missal screen's feast card (Jason).
+                child: Stack(
+                  children: [
+                    RaisedSurface(
+                      key: const Key('mass-card'),
+                      padding: const EdgeInsets.fromLTRB(0, 10, 0, 8),
+                      child: _scaled(
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _title(t),
+                            AnimatedSize(
+                              duration: const Duration(milliseconds: 200),
+                              curve: Curves.easeOut,
+                              alignment: Alignment.topCenter,
+                              child: !_cardOpen
+                                  ? const SizedBox(width: double.infinity)
+                                  : _details(t, small),
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
-                  ),
+                    const Positioned.fill(child: CornerOrnaments(card: true)),
+                  ],
                 ),
               ),
               _cardHandle(t),
@@ -231,60 +231,12 @@ extension _MassTitleCard on _MassScreenState {
     );
   }
 
-  // Form, date and rank | a line | the silence status; the docked diagram below both.
+  // The docked diagram under the title (Jason, 2026-11-28: no day details on the Mass card).
   Widget _details(MissalTokens t, TextStyle small) => Padding(
     padding: const EdgeInsets.fromLTRB(0, 4, 4, 0),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 16, top: 2),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(widget.subtitle, style: small),
-                      Text(
-                        widget.dateLine,
-                        key: const Key('mass-day-line'),
-                        style: small,
-                      ),
-                      if (_rank.isNotEmpty)
-                        Text(
-                          _rank,
-                          key: const Key('mass-rank-line'),
-                          style: small,
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-              VerticalDivider(
-                key: const Key('mass-header-divider'),
-                width: 17,
-                thickness: 1,
-                color: context.material.cardMuted,
-              ),
-              // A thin status line (Jason).
-              Padding(
-                padding: const EdgeInsets.only(right: 8, top: 2),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 200),
-                  child: SilenceStatusLine(
-                    settings: widget.settings,
-                    service: widget.silence,
-                    now: widget.now,
-                    color: context.material.cardInk,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
         // The diagram, centered below both sides (Jason).
         if (_diagMode == DiagramMode.top && _at >= 0)
           Center(

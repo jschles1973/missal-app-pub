@@ -10,13 +10,16 @@ date can be picked to read ahead or look back.
   Mass.
 - **Back to the menu.** The Today screen opens from the main menu's Missal button (R21.3), so it
   shows a back arrow at the left of its top row whenever there is a screen below it (R21.8).
-- **Silence status.** Here, and only here, tapping the status opens the silence schedule
-  (R8.14). On the Mass screen it stays a plain label, so nothing interrupts a Mass in progress.
+- **Day strip (`day_strip.dart`, R22.13).** A row of days under the top bar, 180 either side of
+  today, that swipes a day at a time; the picked day sits on the style's active face and today on
+  the same face at 40%. Its ends fade out.
+- **Card buttons.** Back to today, then the calendar, sit at the day card's top right as small
+  square `SquareIconButton`s; each keeps a 48-px tap area, with its face leaning toward the other.
+- **Silence status.** Under the card's chips, the status and its square schedule button open the
+  silence schedule (R8.14). The Mass screen shows no status, so nothing interrupts a Mass.
 - **Feast card and controls (R22).** The day sits on a raised card (`day_card.dart`) with the
   theme's corners. The vestment dot on its color chip stays bright, so it shows even on a card
-  already in the day's color. The form and kind pickers are two- and three-way switches; the
-  selected side looks pressed in. Begin Mass carries the theme's mark on both sides, and a small
-  small crucifix ends the screen (Jason's picture, `assets/themes/marks/`). Linen, Season and Vespers add a faint picture at the foot (R22.8). In Season the top corner branches drape over the card's top corners, drawn in front of it (Jason).
-- **Style buttons and Change date (Jason).** Change date sits on a beveled rectangle in the theme's control
-  material. On the same row, right-aligned, five small round buttons (`style_picker.dart`), one
-  per style, each half page color and half selected color, switch the style (light or dark) at once.
+  already in the day's color. One slider (`SlideSwitch`) picks the Mass: English, Low, High or Solemn. Begin Mass carries the theme's mark on both sides, and a small
+  small crucifix ends the screen (Jason's picture, `assets/themes/marks/`). Every style adds a picture at the foot, at most a quarter of the screen tall (R22.8). In Season the top corner branches drape over the card's top corners, drawn in front of it (Jason).
+- **No style buttons or Change date (Jason, 2026-11-28).** The style is chosen in Settings only, and
+  another day from the day strip or the calendar button.

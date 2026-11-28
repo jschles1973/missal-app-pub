@@ -26,12 +26,18 @@ class FooterWatermark extends StatelessWidget {
               child: FractionallySizedBox(
                 alignment: piece.alignment,
                 widthFactor: piece.widthFactor,
-                child: Image.asset(
-                  piece.asset,
-                  key: const Key('theme-footer'),
-                  fit: BoxFit.contain,
-                  excludeFromSemantics: true,
-                  gaplessPlayback: true,
+                // It stays in the bottom quarter of the screen (Jason, 2026-11-28).
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: MediaQuery.sizeOf(context).height * .25,
+                  ),
+                  child: Image.asset(
+                    piece.asset,
+                    key: const Key('theme-footer'),
+                    fit: BoxFit.contain,
+                    excludeFromSemantics: true,
+                    gaplessPlayback: true,
+                  ),
                 ),
               ),
             ),

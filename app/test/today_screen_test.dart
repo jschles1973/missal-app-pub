@@ -171,19 +171,20 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(find.byKey(const Key('kind-picker')), findsNothing);
-    await tester.tap(find.text('Latin Mass (1962)'));
+    // One slider: English, then the Latin Mass's Low, High and Solemn (Jason, 2026-11-28).
+    await tester.tap(find.text('Solemn'));
     await tester.pump();
-    expect(find.byKey(const Key('kind-picker')), findsOneWidget);
-    await tester.tap(find.text('Solemn High'));
+    expect((settings.form, settings.kind), ('TLM', 'solemn'));
+    await tester.tap(find.text('High'));
     await tester.pump();
-    expect(settings.kind, 'solemn');
-    await tester.tap(find.text('High Mass'));
+    expect((settings.form, settings.kind), ('TLM', 'high'));
+    await tester.tap(find.text('English'));
     await tester.pump();
-    expect(settings.kind, 'high');
+    expect(settings.form, 'OF');
+    await tester.tap(find.text('High'));
+    await tester.pump();
     await tapBegin(tester);
     await tester.pumpAndSettle();
-    expect(find.textContaining('Latin Mass (1962)\nHigh Mass'), findsWidgets);
     // An Advent Sunday: the Asperges comes first.
     expect(
       find.descendant(
@@ -221,6 +222,11 @@ void main() {
     await tester.pumpAndSettle();
     // December 2026: Advent and Christmas only; no green, violet or black dots.
     expect(find.text('December 2026'), findsOneWidget);
+    // The key is hidden until asked for (Jason, 2026-11-28).
+    expect(find.textContaining('White or gold'), findsNothing);
+    await tester.ensureVisible(find.byKey(const Key('color-key')));
+    await tester.tap(find.byKey(const Key('color-key')));
+    await tester.pumpAndSettle();
     expect(find.text('Advent'), findsWidgets);
     expect(find.text('Christmas Time'), findsWidgets);
     expect(find.text('Ordinary Time'), findsNothing);
@@ -242,7 +248,7 @@ void main() {
       ),
     );
     await tester.pump();
-    await tester.tap(find.text('Latin Mass (1962)'));
+    await tester.tap(find.text('Low'));
     await tester.pump();
     expect(find.textContaining('Adventus'), findsWidgets);
     await tapBegin(tester);
@@ -286,8 +292,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Friday, December 25, 2026'), findsOneWidget);
     expect(find.byKey(const Key('back-to-today')), findsOneWidget);
-    // "Change date" opens the same Calendar; the timeline lists Sundays and feasts.
-    await tester.tap(find.byKey(const Key('change-date')));
+    // The card's calendar button opens the same Calendar; the timeline lists Sundays and feasts.
+    await tester.tap(find.byKey(const Key('open-calendar')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Timeline'));
     await tester.pumpAndSettle();
@@ -297,7 +303,7 @@ void main() {
   testWidgets('Library: a prayer and a part of the Mass', (tester) async {
     await pumpToday(tester, MissalApp(now: () => fixed, packs: packs));
     await tester.pump();
-    await tester.tap(find.byKey(const Key('open-library')));
+    await openLibrary(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('shelf-prayers')));
     await tester.pumpAndSettle();
@@ -460,7 +466,9 @@ void main() {
       await tapBegin(tester);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('mass-title')), findsOneWidget);
-      expect(find.byKey(const Key('mass-header-divider')), findsOneWidget);
+      // The card holds only the title (and the docked diagram): no day details (Jason, 2026-11-28).
+      expect(find.byKey(const Key('mass-day-line')), findsNothing);
+      expect(find.byKey(const Key('silence-status')), findsNothing);
       await tester.fling(
         find.byKey(const Key('card-handle')),
         const Offset(0, -120),
@@ -478,7 +486,7 @@ void main() {
       expect(find.byKey(const Key('mass-title')), findsOneWidget);
       await tester.tap(find.byKey(const Key('card-handle')));
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('mass-day-line')), findsNothing);
+      expect(find.byKey(const Key('mass-title')), findsOneWidget);
     },
   );
 
@@ -512,7 +520,9 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('the header shows the whole title and the day', (tester) async {
+  testWidgets('the header shows the whole title and nothing else', (
+    tester,
+  ) async {
     await pumpToday(
       tester,
       MissalApp(now: () => DateTime(2026, 11, 2), packs: packs),
@@ -529,12 +539,9 @@ void main() {
     expect(tester.widget<Text>(title).overflow, isNot(TextOverflow.ellipsis));
     expect(
       find.descendant(of: header, matching: find.text('Modern Mass')),
-      findsOneWidget,
+      findsNothing,
     );
-    final day = tester.widget<Text>(find.byKey(const Key('mass-day-line')));
-    expect(day.data, contains('Nov 2'));
-    final rank = tester.widget<Text>(find.byKey(const Key('mass-rank-line')));
-    expect(rank.data, 'Commemoration · violet');
+    expect(find.byKey(const Key('mass-rank-line')), findsNothing);
   });
 
   testWidgets('the diagram follows the finger exactly when dragged', (
@@ -611,7 +618,7 @@ void main() {
       ),
     );
     await tester.pump();
-    await tester.tap(find.text('Latin Mass (1962)'));
+    await tester.tap(find.text('High'));
     await tester.pump();
     await tapBegin(tester);
     await tester.pumpAndSettle();

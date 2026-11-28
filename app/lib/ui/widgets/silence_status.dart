@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'square_icon_button.dart';
+
 import '../../platform/silence.dart';
 import '../../state/settings.dart';
 import '../../features/silence/schedule_screen.dart';
@@ -155,37 +157,50 @@ class _SilenceStatusLineState extends State<SilenceStatusLine>
   Widget build(BuildContext context) {
     final t = context.tokens;
     final silenced = _sound?.silenced ?? false;
+    final onCard = widget.opensSchedule;
     final label = Text(
       _text,
       key: const Key('silence-status'),
-      textAlign: TextAlign.end,
+      textAlign: onCard ? TextAlign.start : TextAlign.end,
+      // On the Missal card it matches the date line above it (Jason, 2026-11-28).
       style: TextStyle(
-        fontFamily: t.uiFont,
-        fontSize: 11,
+        fontFamily: onCard ? t.textFont : t.uiFont,
+        fontSize: onCard ? 14 : 11,
         height: 1.2,
         fontWeight: silenced ? FontWeight.w700 : FontWeight.w400,
         color: widget.color ?? (silenced ? t.accent : t.muted),
       ),
     );
-    if (!widget.opensSchedule) return label;
-    return Semantics(
-      onTapHint: 'open the silence schedule',
-      child: InkWell(
-        key: const Key('silence-status-tap'),
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => ScheduleScreen(settings: widget.settings),
-          ),
-        ),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48),
-          child: Align(
-            alignment: Alignment.centerRight,
-            widthFactor: 1,
-            child: label,
-          ),
-        ),
+    if (!onCard) return label;
+    void open() => Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ScheduleScreen(settings: widget.settings),
       ),
+    );
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(
+          child: GestureDetector(
+            key: const Key('silence-status-tap'),
+            behavior: HitTestBehavior.opaque,
+            onTap: open,
+            // The text's tap area is 48 tall, like the button beside it (R10.1).
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Align(alignment: Alignment.centerLeft, child: label),
+            ),
+          ),
+        ),
+        const SizedBox(width: 2),
+        SquareIconButton(
+          key: const Key('silence-schedule'),
+          icon: Icons.edit_calendar_outlined,
+          tooltip: 'Change the silence schedule',
+          onTap: open,
+          size: 30,
+        ),
+      ],
     );
   }
 }

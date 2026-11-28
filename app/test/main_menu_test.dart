@@ -199,17 +199,22 @@ void main() {
     expect(find.byType(TodayScreen), findsOneWidget);
   });
 
-  testWidgets('during Mass the silence status is a plain label', (
+  testWidgets('the schedule button on the Missal card opens the schedule', (
+    tester,
+  ) async {
+    await pumpToday(tester, MissalApp(now: () => fixed, packs: packs));
+    await tester.tap(find.byKey(const Key('silence-schedule')));
+    await tester.pumpAndSettle();
+    expect(find.byType(ScheduleScreen), findsOneWidget);
+  });
+
+  testWidgets('the Mass screen shows no silence status (Jason, 2026-11-28)', (
     tester,
   ) async {
     await pumpToday(tester, MissalApp(now: () => fixed, packs: packs));
     await tester.tap(find.byKey(const Key('begin-mass')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('silence-status')), findsOneWidget);
-    expect(find.byKey(const Key('silence-status-tap')), findsNothing);
-    await tester.tap(find.byKey(const Key('silence-status')));
-    await tester.pumpAndSettle();
-    expect(find.byType(ScheduleScreen), findsNothing);
+    expect(find.byKey(const Key('silence-status')), findsNothing);
   });
 
   for (final dark in [false, true]) {

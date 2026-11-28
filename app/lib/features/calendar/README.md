@@ -15,7 +15,7 @@ may not call `setState`, so they call `_update` instead.
 - **Theme touches (R22, Jason 2026-11-27).** The weekday letters sit on their own band in the
   switches' style, so Season's corner branches never hide them. The start screen's decorative
   dividers separate the header from the month or timeline and the calendar from the day's card;
-  in the timeline the year and its divider stay put while the list scrolls inside a tan card with a scroll bar, from the same height as the start screen's card to well over the foot picture. In the month view the picked day's card comes right under the month, then a divider, then the color key. Season's top branches drape in front of both views, and in the timeline the bottom two also come to the front and hug the card's foot.
+  in the timeline the year and its divider stay put while the list scrolls inside a tan card with a scroll bar, from the same height as the start screen's card to well over the foot picture. In the month view the picked day's card (a `RaisedSurface` with the style's card corners and an Open button in the active color) comes right under the month; the color key stays hidden until the "Color key" button is tapped (Jason, 2026-11-28). The timeline's box is a `RaisedSurface` in the control material. Season's top branches drape in front of both views, and in the timeline the bottom two also come to the front and hug the card's foot.
 - **Month English | Latin (R6.8).** For the Latin Mass, a slider where the timeline's title
   slider sits switches the picked day's title; there is no Both here (Jason).
 - **Timeline switches (R6.8).** "Key days | Every day" and, for the Latin Mass, "English |

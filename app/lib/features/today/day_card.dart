@@ -16,11 +16,19 @@ class DayCard extends StatelessWidget {
     required this.dateLine,
     required this.day,
     this.status,
+    this.trailing,
+    this.actions = const [],
   });
 
   final String dateLine;
   final CalendarDay? day;
   final String? status;
+
+  /// Shown under the chips (the silence status).
+  final Widget? trailing;
+
+  /// Small square buttons at the card's top right (calendar, back to today).
+  final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
@@ -46,16 +54,23 @@ class DayCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  dateLine,
-                  key: const Key('today-date'),
-                  style: TextStyle(
-                    fontFamily: t.textFont,
-                    fontSize: 14,
-                    color: m.cardInk,
-                  ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        dateLine,
+                        key: const Key('today-date'),
+                        style: TextStyle(
+                          fontFamily: t.textFont,
+                          fontSize: 14,
+                          color: m.cardInk,
+                        ),
+                      ),
+                    ),
+                    ...actions,
+                  ],
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 4),
                 Text(
                   status ?? d!.titleEn,
                   key: const Key('today-title'),
@@ -91,6 +106,10 @@ class DayCard extends StatelessWidget {
                         ),
                     ],
                   ),
+                ],
+                if (trailing != null) ...[
+                  const SizedBox(height: 6),
+                  Align(alignment: Alignment.centerLeft, child: trailing),
                 ],
               ],
             ),

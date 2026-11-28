@@ -138,11 +138,14 @@ List<Item>? _section(
           s.items;
     case 'Preface':
       final dialogue = s.items.takeWhile((i) => i is! Rubric).toList();
-      return own('preface', (p) => [...dialogue, ...p]) ??
-          [
-            ...dialogue,
-            _note('preface', 'The priest says the Preface of the day.'),
-          ];
+      // The fixed dialogue comes before the choice, so the chips sit by the text that varies (Jason).
+      final preface = own('preface', (p) => p);
+      return preface != null
+          ? [...dialogue, ...preface]
+          : [
+              ...dialogue,
+              _note('preface', 'The priest says the Preface of the day.'),
+            ];
     case 'Gospel Acclamation':
       if (r['acclamation'] != null) {
         return [

@@ -7,6 +7,7 @@ import '../../ui/theme/materials.dart';
 import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/surface/footer.dart';
 import '../../ui/widgets/surface/ornaments.dart';
+import '../../ui/widgets/surface/raised.dart';
 import '../../ui/widgets/surface/slide_switch.dart';
 import '../../ui/widgets/settings_button.dart';
 import '../today/today_screen.dart';
@@ -84,6 +85,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
   late DateTime _month = DateTime(_sel.year, _sel.month);
   _View _view = _View.month;
+  // The color key stays hidden until asked for, so the foot picture shows (Jason).
+  bool _showKey = false;
   final _cache = <DateTime, CalendarDay?>{};
 
   CalendarDay? _day(DateTime d) =>

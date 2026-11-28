@@ -318,8 +318,12 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  String statusText(WidgetTester tester) =>
-      tester.widget<Text>(find.byKey(const Key('silence-status'))).data!;
+  // The status line is on the Missal card under the Mass (Jason, 2026-11-28).
+  String statusText(WidgetTester tester) => tester
+      .widget<Text>(
+        find.byKey(const Key('silence-status'), skipOffstage: false),
+      )
+      .data!;
 
   IconData soundIcon(WidgetTester tester) => tester
       .widget<Icon>(

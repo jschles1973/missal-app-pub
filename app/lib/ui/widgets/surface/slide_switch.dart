@@ -4,6 +4,8 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/materials.dart';
+import '../../theme/tokens.dart';
+import 'raised.dart';
 
 /// Tap a label, or drag the thumb, to move it there.
 class SlideSwitch<T> extends StatelessWidget {
@@ -32,24 +34,22 @@ class SlideSwitch<T> extends StatelessWidget {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              Container(
+              // The standard control face for the track and the active face for the thumb (Jason).
+              SizedBox(
                 height: 40,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: m.edge, width: 1.5),
-                  color: m.controlHi,
-                ),
-                child: AnimatedAlign(
-                  duration: const Duration(milliseconds: 180),
-                  curve: Curves.easeOut,
-                  alignment: Alignment(n == 1 ? 0 : -1 + 2 * at / (n - 1), 0),
-                  child: FractionallySizedBox(
-                    widthFactor: 1 / n,
-                    heightFactor: 1,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(999),
-                        color: m.activeHi,
+                child: ControlFace(
+                  radius: 999,
+                  child: AnimatedAlign(
+                    duration: const Duration(milliseconds: 180),
+                    curve: Curves.easeOut,
+                    alignment: Alignment(n == 1 ? 0 : -1 + 2 * at / (n - 1), 0),
+                    child: FractionallySizedBox(
+                      widthFactor: 1 / n,
+                      heightFactor: 1,
+                      child: ControlFace(
+                        radius: 999,
+                        colors: [m.activeHi, m.activeLo],
+                        child: const SizedBox.expand(),
                       ),
                     ),
                   ),
@@ -90,8 +90,12 @@ class SlideSwitch<T> extends StatelessWidget {
         child: Center(
           child: Text(
             label,
-            style: Theme.of(context).textTheme.labelLarge
-                ?.copyWith(color: on ? m.activeInk : m.controlInk),
+            maxLines: 1,
+            style: TextStyle(
+              fontFamily: context.tokens.textFont,
+              fontSize: 16,
+              color: on ? m.activeInk : m.controlInk,
+            ),
           ),
         ),
       ),

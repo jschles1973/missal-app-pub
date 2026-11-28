@@ -10,9 +10,12 @@ const double _leftStart = 64;
 
 /// [text] in the screen-title style, placed by a parent that centers it, then moved halfway left.
 class ScreenTitle extends StatelessWidget {
-  const ScreenTitle(this.text, {super.key});
+  const ScreenTitle(this.text, {super.key, this.centered = false});
 
   final String text;
+
+  /// True keeps it in the middle (the Missal screen, with only back and gear; Jason 2026-11-28).
+  final bool centered;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +30,7 @@ class ScreenTitle extends StatelessWidget {
     final gap = width / 2 - _leftStart - painter.width / 2;
     painter.dispose();
     return Transform.translate(
-      offset: Offset(gap > 0 ? -gap / 2 : 0, 0),
+      offset: Offset(!centered && gap > 0 ? -gap / 2 : 0, 0),
       child: Text(
         text,
         style: style,
