@@ -38,13 +38,14 @@ extension may not call `setState`, so they call `_update` instead.
   lifts, so it starts there next time. When the screen closes, the floating spot is saved as it is
   then, since the text area may have changed size after the drop.
 - **Top bar and title card (Jason).** The top bar (back arrow, the screen name "Mass" centered, sound, A−, A+,
-  Settings, plain icons laid out like the Missal screen's top row, gear in the same place) always shows. Below it the title and details sit on the theme's feast card
-  (`RaisedSurface`), which never scrolls with the Mass. Its pull handle hides the details (push
-  up) and brings them back (pull down or tap); the title stays. The buttons, the lower-right ones
+  Settings, plain icons laid out like the Missal screen's top row, gear in the same place) always shows. Below it the day's title sits alone on the theme's feast card
+  (`RaisedSurface`, with the style's card corners), which never scrolls with the Mass; the form,
+  date, rank and silence status are left out (Jason, 2026-11-28). Its pull handle hides the docked
+  diagram (push up) and brings it back (pull down or tap); the title stays. The buttons, the lower-right ones
   and every choice's options wear the theme's material (`ControlFace`, `OptionChip`), as does
   the floating diagram when solid.
 - **Text size (Jason).** A−/A+ also scale the labels around the text: the rail, the choice
-  options, the title card's details, the day card, the key sheet (`_scaled`, a text scaler of the
+  options, the title card, the day card, the key sheet (`_scaled`, a text scaler of the
   chosen size over the theme's), and the diagram at 60% of that step (`_diagScale`). Rail and
   option chips keep a fixed height and only widen.
 - **Text size buttons.** TalkBack reads them by what they do ("Decrease font size").

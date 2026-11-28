@@ -68,10 +68,11 @@ void main() {
       expect(s.seasonMotif, SeasonMotif.evergreen);
       // Four screen corners, and the top two again in front of the feast card.
       expect(svg('evergreen'), findsNWidgets(6));
-      expect(find.byType(Crucifix), findsNothing);
+      // Every style shows the crucifix under Begin Mass, Season too (Jason, 2026-11-28).
+      expect(find.byType(Crucifix), findsOneWidget);
       // Jason's Advent picture on each side of Begin Mass.
       expect(buttonMark('evergreen'), findsNWidgets(2));
-      final m = materialAt(tester, find.byKey(const Key('form-picker')));
+      final m = materialAt(tester, find.byKey(const Key('mass-picker')));
       expect(m.activeHi, const Color(0xFF50335E));
       expect(m.mark, ThemeMark.sprig);
     },
@@ -88,10 +89,13 @@ void main() {
         ..darkStyle = DarkStyle.vespers
         ..form = 'TLM',
     );
-    final m = materialAt(tester, find.byKey(const Key('form-picker')));
+    final m = materialAt(tester, find.byKey(const Key('mass-picker')));
     expect(m.activeHi, const Color(0xFF70242B));
     expect(m.cardLo, const Color(0xFF350B12));
     expect(m.mark, ThemeMark.star);
+    // Gold stitching: corners on the card, a running stitch round Begin Mass (Jason, 2026-11-28).
+    expect(m.corners, ThemeCorners.vespersStitch);
+    expect(m.stitched, isTrue);
   });
 
   testWidgets('Night Chapel: watermark on Today, none on the Mass screen', (
@@ -140,7 +144,7 @@ void main() {
         ..theme = ThemeChoice.light
         ..lightStyle = LightStyle.parchment,
     );
-    final m = materialAt(tester, find.byKey(const Key('form-picker')));
+    final m = materialAt(tester, find.byKey(const Key('mass-picker')));
     expect(m.mark, ThemeMark.star);
     expect(m.markColor, const Color(0xFFA3271F));
     expect(find.byKey(const Key('feast-ribbon')), findsOneWidget);
@@ -199,11 +203,10 @@ void main() {
         ..lightStyle = LightStyle.season,
     );
     expect(footer('season-watermarks/evergreen.webp'), findsOneWidget);
-    // The top branches frame the feast card rather than the screen's corners.
+    // The branches sit in the screen's own corners (Jason, 2026-11-28).
     final branch = find.byType(SvgPicture).first;
     final a = tester.getTopLeft(branch), b = tester.getBottomRight(branch);
     expect(a.dy < b.dy ? a.dy : b.dy, seasonTopInset);
-    // The bottom pair rises clear of Android's buttons, to the foot picture's edge.
     final low = find.byType(SvgPicture).at(2);
     final c = tester.getTopLeft(low), d = tester.getBottomRight(low);
     final screen =
@@ -212,7 +215,6 @@ void main() {
     // The card keeps its place; the top branches drape over it, drawn in front (Jason).
     final card = tester.getRect(find.byKey(const Key('day-card')));
     expect(card.left, 16);
-    expect(card.top, lessThan(seasonTopInset + 40));
     final front = find.byWidgetPredicate(
       (w) => w is CornerOrnaments && w.overCard,
     );
@@ -235,6 +237,18 @@ void main() {
       ThemeMaterial.vespers.footer!.asset,
       endsWith('vespers-chalice.webp'),
     );
-    expect(ThemeMaterial.nightChapel.footer, isNull);
+    expect(
+      ThemeMaterial.nightChapel.footer!.asset,
+      endsWith('night-votives.webp'),
+    );
+    // The window sits low, a little above the side candles (Jason, 2026-11-28).
+    final night = ThemeMaterial.nightChapel.watermark;
+    expect(night, hasLength(3));
+    expect(night.first.asset, endsWith('night-window.webp'));
+    expect(night.first.alignment.y, lessThan(night[1].alignment.y));
+    expect(
+      ThemeMaterial.parchment('').footer!.asset,
+      endsWith('parchment-bible.webp'),
+    );
   });
 }

@@ -55,14 +55,6 @@ void main() {
     }
     final big = tester.getSize(find.byKey(const Key('diagram')));
     expect(_scale(tester, railChip), closeTo(31 / 19, .01));
-    expect(
-      _scale(tester, find.byKey(const Key('mass-day-line'))),
-      greaterThan(1.5),
-    );
-    expect(
-      _scale(tester, find.byKey(const Key('silence-status'))),
-      greaterThan(1.5),
-    );
     // The rail keeps its height; the chips only widen.
     expect(tester.getSize(find.byKey(const Key('rail'))).height, lessThan(48));
     expect(tester.getSize(railChip).height, greaterThan(chipH));

@@ -71,6 +71,11 @@ void main() {
 
   testWidgets('Swatches carry each style\'s letter', (tester) async {
     await _open(tester);
+    // The style swatches live only in Settings now (Jason, 2026-11-28).
+    expect(find.byType(StyleSwatch), findsNothing);
+    await tester.tap(find.byTooltip('Settings').first);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.byKey(const Key('theme-picker')), 200);
     expect(find.byType(StyleSwatch), findsNWidgets(5));
     for (final l in ['L', 'P', 'S', 'V', 'N']) {
       expect(
@@ -106,8 +111,7 @@ void main() {
 
   testWidgets('Library: prayers sit on the textured panel', (tester) async {
     await _open(tester);
-    await tester.tap(find.byKey(const Key('open-library')));
-    await tester.pumpAndSettle();
+    await openLibrary(tester);
     await tester.tap(find.text('Prayers').first);
     await tester.pumpAndSettle();
     expect(
@@ -123,8 +127,7 @@ void main() {
     tester,
   ) async {
     await _open(tester);
-    await tester.tap(find.byKey(const Key('open-library')));
-    await tester.pumpAndSettle();
+    await openLibrary(tester);
     await tester.tap(find.text('Prayers').first);
     await tester.pumpAndSettle();
     final panel = find.byType(ThemedPanel).first;

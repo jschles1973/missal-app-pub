@@ -150,60 +150,70 @@ extension _CalendarMonth on _CalendarScreenState {
         _sheet(t, _sel),
         const SizedBox(height: 14),
         const MarkedDivider(),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 16,
-          runSpacing: 8,
-          children: [
-            for (final e in seasons.entries)
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 20,
-                    height: 20,
-                    decoration: BoxDecoration(
-                      color: _colors(t, e.value).$2,
-                      border: Border.all(
-                        color: _colors(t, e.value).$1,
-                        width: 2,
-                      ),
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                  ),
-                  const SizedBox(width: 7),
-                  Flexible(
-                    child: Text(
-                      e.key,
-                      style: TextStyle(fontSize: 14, color: t.ink),
-                    ),
-                  ),
-                ],
-              ),
-          ],
+        Center(
+          child: TextButton.icon(
+            key: const Key('color-key'),
+            style: TextButton.styleFrom(foregroundColor: t.ink),
+            onPressed: () => _update(() => _showKey = !_showKey),
+            icon: Icon(_showKey ? Icons.expand_less : Icons.palette_outlined),
+            label: Text(_showKey ? 'Hide color key' : 'Color key'),
+          ),
         ),
-        if (dots.isNotEmpty) ...[
-          const SizedBox(height: 8),
+        if (_showKey) ...[
           Wrap(
             spacing: 16,
-            runSpacing: 6,
+            runSpacing: 8,
             children: [
-              for (final c in dots)
+              for (final e in seasons.entries)
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    _circle(11, _colors(t, c).$1),
+                    Container(
+                      width: 20,
+                      height: 20,
+                      decoration: BoxDecoration(
+                        color: _colors(t, e.value).$2,
+                        border: Border.all(
+                          color: _colors(t, e.value).$1,
+                          width: 2,
+                        ),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                    ),
                     const SizedBox(width: 7),
                     Flexible(
                       child: Text(
-                        _dotMeaning[c] ?? c,
-                        style: TextStyle(fontSize: 13, color: t.ink),
+                        e.key,
+                        style: TextStyle(fontSize: 14, color: t.ink),
                       ),
                     ),
                   ],
                 ),
             ],
           ),
+          if (dots.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 16,
+              runSpacing: 6,
+              children: [
+                for (final c in dots)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _circle(11, _colors(t, c).$1),
+                      const SizedBox(width: 7),
+                      Flexible(
+                        child: Text(
+                          _dotMeaning[c] ?? c,
+                          style: TextStyle(fontSize: 13, color: t.ink),
+                        ),
+                      ),
+                    ],
+                  ),
+              ],
+            ),
+          ],
         ],
       ],
     );
@@ -230,63 +240,64 @@ extension _CalendarMonth on _CalendarScreenState {
 
   Widget _sheet(MissalTokens t, DateTime date) {
     final d = _day(date);
-    final (c, _) = _colors(t, d?.color ?? 'green');
-    return Container(
+    final m = context.material;
+    // The Missal screen's feast card: texture, rims and corner ornaments (Jason, 2026-11-28).
+    return Stack(
       key: const Key('day-sheet'),
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      decoration: BoxDecoration(
-        color: t.chrome,
-        borderRadius: BorderRadius.circular(14),
-        border: Border(left: BorderSide(color: c, width: 6)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            '${TodayScreen.formatDate(date)}${d == null ? '' : ' · ${d.season}'}',
-            style: TextStyle(fontSize: 13, color: t.muted),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            d == null
-                ? 'Not in the calendar.'
-                : widget.form == 'TLM' &&
-                      widget.settings.monthLatin &&
-                      d.titleLa.isNotEmpty
-                ? d.titleLa
-                : d.titleEn,
-            style: TextStyle(
-              fontFamily: t.textFont,
-              fontSize: 20,
-              height: 1.15,
-              color: t.ink,
-            ),
-          ),
-          if (d != null) ...[
-            const SizedBox(height: 4),
-            Text(
-              [
-                if (d.rank.isNotEmpty) d.rank,
-                '${d.color} vestments',
-                ?d.cycleLine,
-                ?d.holyDayLine,
-              ].join(' · '),
-              style: TextStyle(fontSize: 13, color: t.muted),
-            ),
-            const SizedBox(height: 10),
-            FilledButton(
-              key: const Key('open-day'),
-              onPressed: () => Navigator.of(context).pop(date),
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(44),
-                backgroundColor: t.ink,
-                foregroundColor: t.paper,
+      children: [
+        RaisedSurface(
+          padding: const EdgeInsets.fromLTRB(18, 16, 16, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                '${TodayScreen.formatDate(date)}${d == null ? '' : ' · ${d.season}'}',
+                style: TextStyle(fontSize: 13, color: m.cardMuted),
               ),
-              child: const Text('Open this Mass'),
-            ),
-          ],
-        ],
-      ),
+              const SizedBox(height: 4),
+              Text(
+                d == null
+                    ? 'Not in the calendar.'
+                    : widget.form == 'TLM' &&
+                          widget.settings.monthLatin &&
+                          d.titleLa.isNotEmpty
+                    ? d.titleLa
+                    : d.titleEn,
+                style: TextStyle(
+                  fontFamily: t.textFont,
+                  fontSize: 20,
+                  height: 1.15,
+                  color: m.cardInk,
+                ),
+              ),
+              if (d != null) ...[
+                const SizedBox(height: 4),
+                Text(
+                  [
+                    if (d.rank.isNotEmpty) d.rank,
+                    '${d.color} vestments',
+                    ?d.cycleLine,
+                    ?d.holyDayLine,
+                  ].join(' · '),
+                  style: TextStyle(fontSize: 13, color: m.cardMuted),
+                ),
+                const SizedBox(height: 10),
+                FilledButton(
+                  key: const Key('open-day'),
+                  onPressed: () => Navigator.of(context).pop(date),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(44),
+                    backgroundColor: m.activeHi,
+                    foregroundColor: m.activeInk,
+                  ),
+                  child: const Text('Open this Mass'),
+                ),
+              ],
+            ],
+          ),
+        ),
+        const Positioned.fill(child: CornerOrnaments(card: true)),
+      ],
     );
   }
 

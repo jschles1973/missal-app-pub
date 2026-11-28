@@ -13,11 +13,13 @@ import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/surface/footer.dart';
 import '../../ui/widgets/surface/ornaments.dart';
 import '../../ui/widgets/surface/raised.dart';
+import '../../ui/widgets/surface/slide_switch.dart';
 import '../calendar/calendar_screen.dart';
 import '../library/library_screen.dart';
 import '../mass/mass_screen.dart';
 import 'day_card.dart';
-import 'style_picker.dart';
+import 'day_strip.dart';
+import '../../ui/widgets/square_icon_button.dart';
 import '../../ui/widgets/settings_button.dart';
 import '../../ui/widgets/silence_status.dart';
 import '../../ui/widgets/screen_title.dart';
@@ -215,24 +217,10 @@ class _TodayScreenState extends State<TodayScreen> {
                       child: Column(
                         children: [
                           TopBar(
-                            title: const ScreenTitle('Missal'),
+                            title: const ScreenTitle('Missal', centered: true),
                             // Back to the main menu (R21.8).
                             back: Navigator.of(context).canPop(),
                             actions: [
-                              IconButton(
-                                key: const Key('open-calendar'),
-                                tooltip: 'Calendar',
-                                icon: const Icon(Icons.calendar_month_outlined),
-                                onPressed: _packs == null
-                                    ? null
-                                    : _openCalendar,
-                              ),
-                              IconButton(
-                                key: const Key('open-library'),
-                                tooltip: 'Library',
-                                icon: const Icon(Icons.menu_book_outlined),
-                                onPressed: _packs == null ? null : _openLibrary,
-                              ),
                               SettingsIconButton(
                                 settings: _s,
                                 packs: _packs,
@@ -262,110 +250,90 @@ class _TodayScreenState extends State<TodayScreen> {
     BuildContext context,
     MissalTokens t,
     CalendarDay? day,
-  ) => ListView(
-    padding: const EdgeInsets.fromLTRB(16, 6, 16, 16),
-    children: [
-      // The auto-silence status, as on the Mass screen.
-      Align(
-        alignment: Alignment.centerRight,
-        child: Padding(
-          padding: const EdgeInsets.only(right: 8),
-          child: SilenceStatusLine(
-            opensSchedule: true,
-            settings: _s,
-            service: widget.silence,
-            now: widget.now,
-          ),
-        ),
-      ),
-      const SizedBox(height: 4),
-      const MarkedDivider(),
-      const SizedBox(height: 14),
-      DayCard(
-        dateLine:
-            (_picked == null ? 'Today · ' : '') + TodayScreen.formatDate(_date),
-        day: day,
-        status: _status(day),
-      ),
-      const SizedBox(height: 10),
-      Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          // A beveled button in the theme's control material (Jason).
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            child: ControlFace(
-              radius: 10,
-              child: TextButton.icon(
-                key: const Key('change-date'),
-                onPressed: _packs == null ? null : _openCalendar,
-                style: TextButton.styleFrom(
-                  foregroundColor: context.material.controlInk,
-                  minimumSize: const Size(48, 40),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                ),
-                icon: const Icon(Icons.calendar_month_outlined, size: 20),
-                label: const Text('Change date'),
+  ) => CustomScrollView(
+    slivers: [
+      SliverPadding(
+        padding: const EdgeInsets.fromLTRB(16, 6, 16, 16),
+        // The page fills the screen, so Begin Mass sits at its foot (Jason, 2026-11-28).
+        sliver: SliverFillRemaining(
+          hasScrollBody: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              DayStrip(
+                today: _today,
+                selected: _date,
+                dayFor: (d) => _packs?.core.day(d, form: _s.form),
+                onPick: (d) => setState(() => _picked = d == _today ? null : d),
               ),
-            ),
+              const SizedBox(height: 4),
+              const MarkedDivider(),
+              const SizedBox(height: 14),
+              DayCard(
+                dateLine:
+                    (_picked == null ? 'Today · ' : '') +
+                    TodayScreen.formatDate(_date),
+                day: day,
+                status: _status(day),
+                actions: [
+                  SquareIconButton(
+                    key: const Key('back-to-today'),
+                    icon: Icons.today_outlined,
+                    tooltip: 'Back to today',
+                    size: 30,
+                    align: const Alignment(.4, 0),
+                    onTap: _picked == null
+                        ? null
+                        : () => setState(() => _picked = null),
+                  ),
+                  SquareIconButton(
+                    key: const Key('open-calendar'),
+                    icon: Icons.calendar_month_outlined,
+                    tooltip: 'Calendar',
+                    size: 30,
+                    align: const Alignment(-.4, 0),
+                    onTap: _packs == null ? null : _openCalendar,
+                  ),
+                ],
+                // The auto-silence status under the chips (Jason, 2026-11-28).
+                trailing: SilenceStatusLine(
+                  opensSchedule: true,
+                  settings: _s,
+                  service: widget.silence,
+                  now: widget.now,
+                  color: context.material.cardMuted,
+                ),
+              ),
+              const SizedBox(height: 16),
+              const MarkedDivider(),
+              const SizedBox(height: 14),
+              // One slider picks the Mass: the modern Mass, or the 1962 Low, High or Solemn High (Jason).
+              SlideSwitch<String>(
+                key: const Key('mass-picker'),
+                choices: const [
+                  ('OF', 'English'),
+                  ('low', 'Low'),
+                  ('high', 'High'),
+                  ('solemn', 'Solemn'),
+                ],
+                selected: _s.form == 'OF' ? 'OF' : _kind,
+                onChanged: (v) => _s.update((s) {
+                  s.form = v == 'OF' ? 'OF' : 'TLM';
+                  if (v != 'OF') s.kind = v;
+                }),
+              ),
+              const SizedBox(height: 24),
+              _beginButton(t, day),
+              // Every style shows the crucifix, Season too (Jason, 2026-11-28).
+              const SizedBox(height: 20),
+              const Center(child: Crucifix()),
+              // The foot picture keeps the bottom quarter (Jason, 2026-11-28).
+              SizedBox(height: MediaQuery.sizeOf(context).height * .2),
+            ],
           ),
-          StylePicker(settings: _s),
-          if (_picked != null)
-            TextButton(
-              key: const Key('back-to-today'),
-              style: TextButton.styleFrom(foregroundColor: t.ink),
-              onPressed: () => setState(() => _picked = null),
-              child: const Text('Back to today'),
-            ),
-        ],
-      ),
-      const SizedBox(height: 6),
-      const MarkedDivider(),
-      const SizedBox(height: 14),
-      _label(t, 'Which Mass'),
-      const SizedBox(height: 8),
-      ThemedSwitch<String>(
-        key: const Key('form-picker'),
-        choices: const [('OF', 'Modern Mass'), ('TLM', 'Latin Mass (1962)')],
-        selected: _s.form,
-        onChanged: (v) => _s.update((s) => s.form = v),
-      ),
-      if (_s.form == 'TLM') ...[
-        const SizedBox(height: 10),
-        ThemedSwitch<String>(
-          key: const Key('kind-picker'),
-          choices: const [
-            ('low', 'Low Mass'),
-            ('high', 'High Mass'),
-            ('solemn', 'Solemn High'),
-          ],
-          selected: _kind,
-          onChanged: (v) => _s.update((s) => s.kind = v),
         ),
-      ],
-      const SizedBox(height: 24),
-      _beginButton(t, day),
-      // Season leaves the cross out; its foot picture fills that room (Jason).
-      if (context.material.corners != ThemeCorners.seasonBranches) ...[
-        const SizedBox(height: 28),
-        const Center(child: Crucifix()),
-      ],
+      ),
     ],
-  );
-
-  Widget _label(MissalTokens t, String s) => Text(
-    s.toUpperCase(),
-    style: TextStyle(
-      fontFamily: t.uiFont,
-      fontSize: 12,
-      fontWeight: FontWeight.w700,
-      letterSpacing: 0.7,
-      color: t.muted,
-    ),
   );
 
   String? _status(CalendarDay? day) => _error != null

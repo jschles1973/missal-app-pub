@@ -165,4 +165,17 @@ void main() {
     final xmas = part(on(DateTime(2026, 12, 25)), 'Collect');
     expect(xmas.items.whereType<Choice>().single.options.length, 4);
   });
+
+  test('the Preface dialogue comes before its choices (Jason, 2026-11-28)', () {
+    if (ord.propers('of.missal.sanct.11-02').isEmpty) {
+      return; // a pack built without the Roman Missal
+    }
+    final items = part(on(DateTime(2026, 11, 2)), 'Preface').items;
+    final choice = items.indexWhere((i) => i is Choice);
+    final dialogue = items.indexWhere(
+      (i) => i is Line && i.en == 'The Lord be with you.',
+    );
+    expect(dialogue, greaterThanOrEqualTo(0));
+    expect(dialogue, lessThan(choice));
+  });
 }

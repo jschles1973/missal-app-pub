@@ -159,25 +159,11 @@ extension _CalendarTimeline on _CalendarScreenState {
         16,
         m.footer == null ? 16 : seasonBottomInset + 12,
       ),
-      child: Container(
+      // The Missal screen's card finish: texture and rims (Jason, 2026-11-28).
+      child: RaisedSurface(
         key: const Key('timeline-card'),
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(13),
-          border: Border.all(color: m.edge),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [m.controlHi, m.controlLo],
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: m.shadow,
-              blurRadius: 6,
-              offset: const Offset(0, 3),
-            ),
-          ],
-        ),
+        role: SurfaceRole.control,
+        padding: EdgeInsets.zero,
         // A new list when the switch changes, so it opens at the picked day again.
         child: Scrollbar(
           key: ValueKey(widget.settings.timelineAll),

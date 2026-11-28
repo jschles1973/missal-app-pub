@@ -153,13 +153,13 @@ class Crucifix extends StatelessWidget {
 }
 
 /// Season's top screen branches drape over the feast card's top corners and the calendar's (Jason).
-const seasonTopInset = 125.0;
+const seasonTopInset = 0.0;
 
 /// How far a screen with a lower box (the timeline) moves the top pair down; 0 elsewhere.
 final seasonTopLower = ValueNotifier<double>(0);
 
 /// Season's bottom branches rise to the foot picture's lower edge, clear of Android's buttons (Jason).
-const seasonBottomInset = 36.0;
+const seasonBottomInset = 0.0;
 
 /// The theme's corner ornaments over a screen ([card] false) or the feast card (R22.4).
 class CornerOrnaments extends StatelessWidget {
@@ -199,12 +199,16 @@ class CornerOrnaments extends StatelessWidget {
       (ThemeCorners.seasonBranches, false) => [
         for (final c in _Corner.values)
           if (c.top || !overCard || bottomToo)
-            _branch(m, c, 100, 90, 4, c.top ? top : seasonBottomInset),
+            _branch(m, c, 78, 70, 4, c.top ? top : seasonBottomInset),
       ],
       _ when overCard => const <Widget>[],
       (ThemeCorners.parchmentCurls, false) => [
         _painted(_Corner.topLeft, 78, 6, _CurlPainter()),
         _painted(_Corner.topRight, 78, 6, _CurlPainter()),
+      ],
+      (ThemeCorners.vespersStitch, true) => [
+        for (final c in _Corner.values)
+          _painted(c, 56, 6, _StitchPainter(m.edge)),
       ],
       (ThemeCorners.linenBrackets, true) => [
         for (final c in _Corner.values)
@@ -368,4 +372,62 @@ class _CurlPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_CurlPainter old) => false;
+}
+
+// Vespers: a gold-thread quatrefoil and cross, with running stitch trailing along the edges.
+class _StitchPainter extends CustomPainter {
+  _StitchPainter(this.gold);
+  final Color gold;
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    canvas.scale(s.width / 40);
+    const c = Offset(9, 9);
+    final shade = Paint()
+      ..color = const Color(0x66000000)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6
+      ..strokeCap = StrokeCap.round;
+    final thread = Paint()
+      ..color = gold
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.0
+      ..strokeCap = StrokeCap.round;
+    void sew(Path p) {
+      canvas.drawPath(p.shift(const Offset(.5, .7)), shade);
+      canvas.drawPath(p, thread);
+    }
+
+    // Four lobes, each a small circle around the centre.
+    final lobes = Path();
+    for (final d in const [
+      Offset(0, -3.4),
+      Offset(3.4, 0),
+      Offset(0, 3.4),
+      Offset(-3.4, 0),
+    ]) {
+      lobes.addOval(Rect.fromCircle(center: c + d, radius: 2.7));
+    }
+    sew(lobes);
+    sew(
+      Path()
+        ..moveTo(c.dx, c.dy - 2.4)
+        ..lineTo(c.dx, c.dy + 2.4)
+        ..moveTo(c.dx - 2.4, c.dy)
+        ..lineTo(c.dx + 2.4, c.dy),
+    );
+    // Running stitch: short dashes with gaps, as hand-sewn trim.
+    final run = Path();
+    for (var x = 18.0; x < 40; x += 5) {
+      run
+        ..moveTo(x, 2.5)
+        ..lineTo(x + 2.8, 2.5)
+        ..moveTo(2.5, x)
+        ..lineTo(2.5, x + 2.8);
+    }
+    sew(run);
+  }
+
+  @override
+  bool shouldRepaint(_StitchPainter old) => old.gold != gold;
 }

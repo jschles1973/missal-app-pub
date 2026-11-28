@@ -44,7 +44,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.text(form));
+        await tester.tap(find.text(form == 'Modern Mass' ? 'English' : 'High'));
         await tester.pumpAndSettle();
         await check(tester, 'Today');
         await tapBegin(tester);
@@ -58,15 +58,19 @@ void main() {
         await tester.pageBack();
         await tester.pumpAndSettle();
         // Back at the top of the Today screen, where its buttons are.
-        await tester.drag(find.byType(ListView).first, const Offset(0, 800));
+        await tester.drag(
+          find.byType(CustomScrollView).first,
+          const Offset(0, 800),
+        );
         await tester.pumpAndSettle();
-        for (final screen in ['Calendar', 'Library']) {
-          await tester.tap(find.byTooltip(screen).first);
-          await tester.pumpAndSettle();
-          await check(tester, screen);
-          await tester.pageBack();
-          await tester.pumpAndSettle();
-        }
+        await tester.tap(find.byTooltip('Calendar').first);
+        await tester.pumpAndSettle();
+        await check(tester, 'Calendar');
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        // The Library opens from the main menu now (R21).
+        await openLibrary(tester);
+        await check(tester, 'Library');
         handle.dispose();
       });
     }

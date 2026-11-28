@@ -215,11 +215,11 @@ Approved look: Jason's mock-up 3, the centered list (2026-11-22). Mock-ups: http
 
 ### 6.3 Tappable silence status (R8.14)
 
-- The status line is one shared widget, `SilenceStatusLine` in `app/lib/ui/widgets/silence_status.dart`. It gets an optional tap action; only the Today screen passes one, so on the Mass screen it stays a plain label (Jason, 2026-11-22: nothing interrupts a Mass in progress).
-- On the Today screen the whole status is one tap target (at least 44 pt tall) that pushes `ScheduleScreen`, the same scheduler screen Settings opens. Back pops it, returning to the Today screen.
+- The status line is one shared widget, `SilenceStatusLine` in `app/lib/ui/widgets/silence_status.dart`. Only the Today screen shows it, on the day card under the chips (`opensSchedule`); the Mass screen shows none (Jason, 2026-11-28: nothing interrupts a Mass in progress).
+- On the Today screen the status text (48 px tall) and a small square schedule button (`SquareIconButton`) beside it both push `ScheduleScreen`, the same scheduler screen Settings opens. Back pops it, returning to the Today screen.
 - TalkBack reads the status as now, then, on the Today screen only, "Double-tap to open the silence schedule".
 - The look does not change: no underline or arrow, so the header stays calm.
-- **Tests.** Tapping the status on the Today screen opens the scheduler and Back returns; tapping it on the Mass screen opens nothing.
+- **Tests.** Tapping the status or its button on the Today screen opens the scheduler and Back returns; the Mass screen has no status.
 
 **Feasibility:** 5, a tap handler on one widget.
 
@@ -313,9 +313,9 @@ Each theme gains a **material**: the look of its surfaces, kept beside the token
 | control, action, active (high, low each) | switch segments, the Begin Mass button, a selected segment |
 | card ink, chip background and ink | text on cards and chips |
 | mark | star, four diamonds, or Season's small picture for the day (`assets/themes/season-buttons/`, flipped on the right), with its color |
-| corners | none, Linen card brackets, Parchment berry curls (top only), or Season branches (all four screen corners) |
-| watermark | none, or a list of pictures each pinned to an edge (Night Chapel: window at the top, a candle in each bottom corner; Parchment: the paper sheet, stretched) |
-| footer | none, or one picture along the foot of the Missal start and Calendar screens (Vespers: the gold chalice and host; Linen: the IHS altar cloth, 1.6 times the screen's width so the emblem reads large; Season: the season's picture), drawn by `FooterWatermark` at once (no fade) at about half opacity |
+| corners | none, Linen card brackets, Vespers gold stitch corners on its cards (`vespersStitch`), Parchment berry curls (top only), or Season branches (all four screen corners) |
+| watermark | none, or a list of pictures each pinned to an edge (Night Chapel: window low in the middle, a candle near each bottom corner; Parchment: the paper sheet, stretched) |
+| footer | one picture along the foot of the Missal start and Calendar screens (Vespers: the gold chalice and host; Linen: the IHS altar cloth, 1.6 times the screen's width so the emblem reads large; Season: the season's picture; Parchment: the open Missal in pencil and watercolor; Night Chapel: the votive candles), drawn by `FooterWatermark` at once (no fade), never taller than a quarter of the screen |
 
 - **Day's color (R22.6).** `LiturgicalPalette` in `materials.dart` holds the six main and deep-shadow pairs. Season takes card and selected-segment colors from it, while Vespers is a fixed navy and red palette (Jason); the Parchment ribbon and every color dot do too. The existing `seasonal()` wrapper passes the day's color in.
 - **Season branch (R22.5).** `domain/season_motif.dart` (plain Dart) picks the motif from the `CalendarDay`: Requiem, then Pentecost, then rose Sundays, then the season (Advent, Christmas, Lent with Septuagesima and Passiontide, Easter), then red feasts (palm), else olive. The rule and its sources are in `domain/README.md`.
@@ -324,7 +324,7 @@ Each theme gains a **material**: the look of its surfaces, kept beside the token
   - `RaisedSurface`: cards and the Begin Mass button. Two nested borders draw the gold double line; a light top gradient and a dark bottom gradient stand in for inner shadows, which Flutter lacks.
   - `ThemedSwitch` and `ThemedChip`: the two- and three-way switches and the chips, drawn the same way.
   - `FooterWatermark`: the foot picture; the Missal start and Calendar screens place it under their content.
-  - `ThemeMark` and `CornerOrnaments`: Season's top screen branches sit `seasonTopInset` (125) below the safe area, which drapes over the feast card's top corners (the Missal start screen repeats them in front of the card) and the calendar's top edge; stars and diamonds by `CustomPainter`; season branches and sprigs from Jason's SVGs through `flutter_svg` (already in the app). The SVGs face bottom-left and are flipped for the other corners.
+  - `ThemeMark` and `CornerOrnaments`: Season's branches sit in the screen's own corners (`seasonTopInset` and `seasonBottomInset` are 0, Jason 2026-11-28), about 78 by 70 pixels, and the Missal start screen draws the top pair in front of the card; Vespers' stitch corners (gold quatrefoil and cross, running-stitch trails) by `_StitchPainter`; stars and diamonds by `CustomPainter`; season branches and sprigs from Jason's SVGs through `flutter_svg` (already in the app). The SVGs face bottom-left and are flipped for the other corners.
 - **Assets** in `app/assets/themes/`: five texture tiles (about 20 KB each, made once by `tools/make_textures.py` so they can be remade), three Night Chapel pieces and the Parchment sheet (about 180 KB), nine season SVGs (about 110 KB), the Linen cloth and nine season foot pictures (about 350 KB, WebP). Their source is recorded per R11.1.
 - **Fonts** do not change (R22.10).
 - **Tests.** The contrast test also checks card ink on all six day colors and switch text on control and active colors in every theme; widget tests check that corners and watermark are off on the Mass screen and hidden from TalkBack; a unit test covers the motif rule.

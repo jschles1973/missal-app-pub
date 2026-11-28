@@ -1,7 +1,7 @@
 // Starts the app and opens the Today screen from the main menu, for tests written before the menu.
 // Requirement R21.3, task 9.8.6.
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Pumps [app], waits for the packs, then taps Missal on the main menu.
@@ -25,4 +25,12 @@ Future<void> tapBegin(WidgetTester tester) async {
   );
   await tester.pumpAndSettle();
   await tester.tap(find.text('Begin Mass'));
+}
+
+/// Goes back to the main menu and opens the Library: Missal has no Library button (Jason, 2026-11-28).
+Future<void> openLibrary(WidgetTester tester) async {
+  await tester.tap(find.byType(BackButton).first);
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const Key('menu-library')));
+  await tester.pumpAndSettle();
 }
