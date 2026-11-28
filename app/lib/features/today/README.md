@@ -19,7 +19,6 @@ date can be picked to read ahead or look back.
   silence schedule (R8.14). The Mass screen shows no status, so nothing interrupts a Mass.
 - **Feast card and controls (R22).** The day sits on a raised card (`day_card.dart`) with the
   theme's corners. The vestment dot on its color chip stays bright, so it shows even on a card
-  already in the day's color. One slider (`SlideSwitch`) picks the Mass: English, Low, High or Solemn. Begin Mass carries the theme's mark on both sides, and a small
-  small crucifix ends the screen (Jason's picture, `assets/themes/marks/`). Every style adds a picture at the foot, at most a quarter of the screen tall (R22.8). In Season the top corner branches drape over the card's top corners, drawn in front of it (Jason).
+  already in the day's color. One slider (`SlideSwitch`) picks the Mass: English, Low, High or Solemn. Begin Mass carries the theme's mark on both sides; no crucifix (Jason, 2026-11-28). Every style adds a picture at the foot, at most a quarter of the screen tall (R22.8). In Season the top corner branches drape over the card's top corners, drawn in front of it (Jason).
 - **No style buttons or Change date (Jason, 2026-11-28).** The style is chosen in Settings only, and
   another day from the day strip or the calendar button.

@@ -68,8 +68,8 @@ void main() {
       expect(s.seasonMotif, SeasonMotif.evergreen);
       // Four screen corners, and the top two again in front of the feast card.
       expect(svg('evergreen'), findsNWidgets(6));
-      // Every style shows the crucifix under Begin Mass, Season too (Jason, 2026-11-28).
-      expect(find.byType(Crucifix), findsOneWidget);
+      // No crucifix on the Missal screen in any style (Jason, 2026-11-28 evening).
+      expect(find.byKey(const Key('crucifix')), findsNothing);
       // Jason's Advent picture on each side of Begin Mass.
       expect(buttonMark('evergreen'), findsNWidgets(2));
       final m = materialAt(tester, find.byKey(const Key('mass-picker')));

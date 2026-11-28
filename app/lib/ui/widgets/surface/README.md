@@ -22,7 +22,7 @@ the full description; this note covers why they are built as they are.
   and the thumb one in the active colors, so it matches every other control (Jason, 2026-11-28). Each label is a button for TalkBack.
 - **`footer.dart`, `FooterWatermark`.** Each style's picture along the foot of the Missal start and Calendar screens only (Jason). It shows at once (no fade, Jason) and never takes more than the bottom quarter of the screen.
 - **`ornaments.dart`.** The marks (star, four diamonds, or Season's small picture for the day from `season-buttons/`) beside Begin Mass and in the
-  dividers, the crucifix (`Crucifix`, a small picture), and the corners: Season's branch for the day (Jason's drawings face
+  dividers, and the corners: Season's branch for the day (Jason's drawings face
   the bottom-left corner and are flipped for the others), Parchment's curls at the top only, and
   Linen's small brackets and Vespers' gold stitching inside the cards. Season's branches sit in the screen's own corners (Jason, 2026-11-28); the Missal start screen draws the top two in front of the card (`overCard`).
 
