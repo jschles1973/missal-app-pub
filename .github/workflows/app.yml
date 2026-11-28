@@ -84,7 +84,10 @@ jobs:
             echo "$BETA_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/beta.keystore"
             echo "BETA_KEYSTORE_PATH=$RUNNER_TEMP/beta.keystore" >> "$GITHUB_ENV"
           fi
-      - run: flutter build apk --release --build-number=${{ github.run_number }}
+      # Numbers continue after the old private repo's last build (203), so phones accept the update.
+      - name: Build number
+        run: echo "BUILD=$(( ${{ github.run_number }} + 300 ))" >> "$GITHUB_ENV"
+      - run: flutter build apk --release --build-number=$BUILD
         env:
           BETA_KEYSTORE_PASSWORD: ${{ secrets.BETA_KEYSTORE_PASSWORD }}
       # On main (a push, or Run workflow), publish the APK as the private storage repo's "Latest build"
@@ -95,9 +98,9 @@ jobs:
           GH_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
           GH_REPO: ${{ vars.PRIVATE_REPO }}
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk missal-build-${{ github.run_number }}.apk
+          cp build/app/outputs/flutter-apk/app-release.apk missal-build-$BUILD.apk
           gh release delete latest-build --cleanup-tag --yes || true
-          gh release create latest-build missal-build-${{ github.run_number }}.apk \
+          gh release create latest-build missal-build-$BUILD.apk \
             --prerelease \
-            --title "Latest build (#${{ github.run_number }})" \
+            --title "Latest build (#$BUILD)" \
             --notes "Built from ${{ github.sha }}. Download the .apk on an Android phone and tap it to install."
