@@ -16,4 +16,3 @@ Sources and licenses of every picture here (R11.1). Total about 1.0 MB, under 1.
 | `season/*.svg` | The Season theme's nine branches, drawn facing the bottom-left corner | Vector drawings supplied by Jason, 2026-11-27; ours. |
 
 The originals, at full size, are in the project files under `theme-redo/`.
-- `marks/crucifix.webp`: the crucifix under Begin Mass (Jason, 2026-11-27), about 9 KB.

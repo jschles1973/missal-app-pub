@@ -324,9 +324,6 @@ class _TodayScreenState extends State<TodayScreen> {
               ),
               const SizedBox(height: 24),
               _beginButton(t, day),
-              // Every style shows the crucifix, Season too (Jason, 2026-11-28).
-              const SizedBox(height: 20),
-              const Center(child: Crucifix()),
               // The foot picture keeps the bottom quarter (Jason, 2026-11-28).
               SizedBox(height: MediaQuery.sizeOf(context).height * .2),
             ],

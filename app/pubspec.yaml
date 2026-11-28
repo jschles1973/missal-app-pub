@@ -70,7 +70,6 @@ flutter:
     - assets/themes/season/
     - assets/themes/season-watermarks/
     - assets/themes/season-buttons/
-    - assets/themes/marks/
     - assets/fonts/OFL-EBGaramond.txt
     - assets/fonts/OFL-SourceSans3.txt
 

@@ -136,22 +136,6 @@ class MarkedDivider extends StatelessWidget {
   }
 }
 
-/// The simple gold cross at the foot of the Missal start screen (R22.7).
-class Crucifix extends StatelessWidget {
-  const Crucifix({super.key});
-
-  // Jason's crucifix, kept small (2026-11-27).
-  @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: Image.asset(
-      'assets/themes/marks/crucifix.webp',
-      key: const Key('crucifix'),
-      height: 58,
-      filterQuality: FilterQuality.medium,
-    ),
-  );
-}
-
 /// Season's top screen branches drape over the feast card's top corners and the calendar's (Jason).
 const seasonTopInset = 0.0;
 
