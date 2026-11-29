@@ -252,6 +252,56 @@ The Mass has about 300 to 600 rows, so the list can lay out everything once and 
 - **In the text:** a small diagram with posture figure and caption is inserted before a line only when position or posture changes.
 - **Off:** nothing is drawn (R5.7).
 
+### 7.4 Speaker mode, Phase A (R18, R20)
+
+Speaker mode reads the Mass aloud with the phone's own voices and highlights each word (R18). Phase A speaks the Latin Mass (Low and High, sung parts spoken) and the modern Mass in English. Approved by Jason 2026-11-29.
+
+**How a sentence becomes sound**
+
+```
+Line text ─▶ sentences ─▶ respelling ─▶ phone voice ─▶ voice shaper ─▶ player ─▶ speaker
+ (domain)    (domain)     (domain)     (Kotlin)       (Kotlin)        (Kotlin, reverb)
+                                          │ word positions
+                                          └────────────▶ highlight (Mass screen)
+```
+
+| Piece | Where | What it does |
+| --- | --- | --- |
+| Sentences | `domain/speech_plan.dart` | Turns the assembled Mass into a list of sentences: who speaks, the text, and each word's place in the line, so a highlight can find it. Skips rubrics, silent prayers when R18.7 is off, and marks the people's lines as "wait" when R18.8 is off. Splits at full stops, colons, semicolons, question marks; a comma makes a pause, not a new sentence (R18.17). |
+| Respelling | `domain/latin_respelling.dart` + `content/rules/latin_respelling.yaml` | Writes a Latin sentence the way each voice language (Catalan, Spanish, Romanian) would read it as Church Latin (R18.12): rules per language in the YAML file (for example *c* before e and i to that language's "ch" spelling, such as Catalan *tx*; æ and œ to *e*; *j* to *i*), our accent marks moved to the stressed vowel in that language's spelling. Each respelled word keeps its link to the Latin word for the highlight. |
+| Phone speech | `platform/speech.dart` + Android `Speech.kt` | A method channel to Android's built-in speech (`TextToSpeech`): lists the voices for the five languages and English; makes one sentence into sound in memory (`synthesizeToFile`), returning the sound and the start of each word from `onRangeStart`, which gives the sound frame of each word. Where a voice gives no word positions, word starts come from the gaps of silence in the sound. On Linux, a stand-in voice returns silence at a speaking pace, so the screen and all logic run on the Beelink. |
+| Male or female | `Speech.kt` | Each voice is measured once, on first use, by the pitch of a test sentence: above 165 Hz is a woman. The result is saved, so it is measured only once per phone. |
+| Voice shaper | Android `VoiceShaper.kt` | Lowers a woman's voice to a man by R20.5: the WORLD method (free, open-source C++ code built for Android), which rebuilds the voice from its pitch, throat shape and breath; each of the six voices rebuilt at its own pitch, throat and speed from the table in R20.5 (the men also get extra breath above 1.5 kHz and a tiny seeded pitch wobble). Chosen over Praat-style overlap-add and Rubber Band by Jason's ear (2026-11-29); the tuning page's JavaScript version of the rebuild is the reference for the Kotlin port. Also fits each word to a shared length for All voices, from the word starts the phone reports (R18.15). Fixed settings, no randomness, so a line sounds the same every time (R18.13). |
+| Player and reverb | Android `SpeechPlayer.kt` | Plays the sound with `AudioTrack` and reports the playing frame to Dart about 30 times a second. Reverb uses Android's built-in `EnvironmentalReverb` on the player, from none to a large hall (R18.16); built in, so no echo file ships. All voices: the shaped voices are mixed into one sound before playing. |
+| Speaker controller | `state/speaker.dart` | The queue: makes the next sentence while the current one plays (R18.19); Play, Pause, Back, Forward and press-and-hold (0.6 s wait, then one sentence every 0.25 s, R18.22); start from a tapped line (R18.23); stops when the Mass screen closes (R18.11). Plain Dart over the platform piece, so it is tested with the stand-in voice. |
+| Mass screen | `features/mass/speaker_bar.dart`, `features/mass/mass_rows.dart` | Bottom row: Back, Play/Pause, Forward beside the existing buttons (R18.3). The spoken word is drawn in the highlight color; the list keeps the spoken line on the reading line and ignores the user's scrolling while speaking; while paused, scrolling is free and Play scrolls back (R18.21). |
+| Start | `features/menu/training_screen.dart` | "Hear the Mass spoken" becomes tappable; it shows the warning (R18.2), then opens today's Mass in the chosen form, in Speaker mode. |
+| Voices page | `features/settings/latin_voices_screen.dart` | Priest (men only), Server, People (one voice or All voices), each with a Play button; reverb slider; a note and a button to the phone's speech settings when a language's voice data is missing (R18.14, R20.3). Choices saved in `state/settings.dart`. The page also has the two switches of R18.7 and R18.8. |
+
+**Choosing voices.** The voices page lists, for each voice language, the phone's real voices and each female voice's lowered man, named plainly, for example "Catalan, man (lowered)". Default Priest: the first male voice in the order Catalan, Romanian, Spanish, a real man before a lowered one; Server: the next one; People: All voices. English (modern Mass) uses the phone's English voices, one per speaker, by the same rule.
+
+**Pronunciation fixes.** Words a voice still says wrong go in the YAML file as per-language word fixes, as `pronunciations.json` did for the samples. Each fix is checked by ear by Jason.
+
+**Tests.** Respelling: each language's rules on the ten sample lines give the expected spellings. Speech plan: rubrics and silent prayers skipped as set, people's lines marked, sentences split right. Controller: with the stand-in voice, play, pause, back (two taps), forward, hold timing with a fake clock, start from a tapped line, stop on leaving. Mass screen: highlight moves word by word, scroll ignored while speaking and free while paused. The Kotlin pieces are checked on the phone by Jason against the lowered samples, since Android's voices do not run on the build machine.
+
+**Feasibility (5 = no problem):** speech plan and respelling 5; phone speech with word positions 4 (`onRangeStart` is standard but some voices skip it, hence the silence fallback); voice shaper 3 (our own code, must match the samples by ear); built-in reverb 4 (supported on most phones; if a phone lacks it, the slider is hidden); controller and screen 5.
+
+### 7.5 Prayers read aloud (R7.7, R7.8)
+
+The first speech in the app (Jason, 2026-11-29): Play in English and Play in Latin on each Library prayer. It reuses the pieces of §7.4 that make one sentence into sound, without the Mass screen parts.
+
+| Piece | Where | What it does |
+| --- | --- | --- |
+| Respelling | `domain/latin_respelling.dart` + `content/rules/latin_respelling.yaml` | As §7.4, with the Catalan, Spanish and Romanian rules Jason set by ear on the test page (2026-11-29). |
+| Phone speech, voice shaper, player | `Speech.kt`, `VoiceShaper.kt`, `SpeechPlayer.kt` | As §7.4: the six voices of R20.5, 3% reverb. No word positions are needed yet. |
+| Prayer reader | `state/prayer_reader.dart` | Splits the prayer into sentences, makes the next while one plays, and stops on a second tap or when the prayer closes. |
+| Buttons | `features/library/prayer_play_buttons.dart` | Play in English and Play in Latin under the prayer title, in the standard button style; the playing one shows Stop. Play in Latin is hidden when the prayer has no Latin text. |
+| Voice choice | `features/settings/latin_prayer_voice.dart` | The six voices by name (Cecilia, Gregory, Agnes, Ambrose, Clare, Jerome) with a sample button; saved in `state/settings.dart`. |
+
+**Tests.** Respelling on the ten sample lines per language; the reader with the stand-in voice (play, stop on second tap, stop on close, sentence order); the buttons (Latin hidden without a Latin text). The six voices are checked by Jason on the phone against the tuning page.
+
+**Feasibility (5 = no problem):** buttons and reader 5; respelling 5; phone speech 4; voice shaper 4 (already working in the tuning page); reverb 4.
+
 ## 8. Platform services (R8, R10.5)
 
 ### 8.1 Auto-silence
@@ -372,6 +422,7 @@ Each theme gains a **material**: the look of its surfaces, kept beside the token
 | R16 Start-up splash | §6.1 |
 | R21 Main menu | §6, §6.2 |
 | R22 Theme materials | §9.1 |
+| R18 Speaker mode, R20 Speech size | §7.4 |
 
 ## 14. Decisions for you
 
