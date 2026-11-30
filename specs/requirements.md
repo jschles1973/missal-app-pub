@@ -117,6 +117,8 @@ Requirement format: EARS. "The app shall" applies always; "When" applies to an e
 4. Prayers shall include at least: Sign of the Cross, Our Father, Hail Mary, Glory Be, Apostles' Creed, Act of Contrition, Hail Holy Queen, Prayer to St Michael, the Fatima Prayer ("O my Jesus"), the Rosary closing prayer ("O God, whose only-begotten Son"), the Memorare, the Angelus, the Regina Caeli, the Guardian Angel Prayer, the Anima Christi, Grace before and after meals, Eternal Rest, Come Holy Spirit, the Morning Offering, and the Acts of Faith, Hope and Love.
 5. The app shall show each prayer in English, Latin (where a traditional Latin text exists), or both, using the Latin display modes.
 6. The app shall let the user search the Library by English or Latin name.
+7. Each prayer shall have a **Play in English** button and, where it has a Latin text, a **Play in Latin** button (Jason, 2026-11-29). English uses the phone's English voice; Latin uses the Latin voice chosen in Settings (R7.8), with the respelling of R18.12 and the voice settings of R20.5. Tapping the playing button again stops it, and leaving the prayer stops it. There is no word highlight in this first release. This is the first speech in the app, before Speaker mode (R18).
+8. Settings shall have a "Latin prayer voice" choice among the six voices of R20.5, listed by name, each with a sample to hear, Gregory by default. If the phone lacks a language's voice data, the choice says so and opens the phone's speech settings (R20.3).
 
 ## R8. Auto-silence (Mute Phone)
 
@@ -203,6 +205,109 @@ Numbered after the P2 items so their numbers stay. Approved by Jason 2026-11-07.
 7. A screen reader shall read the splash as "Missal. Two Forms. One Mass. One App. From Quinidore Labs."
 8. The app icon on the home screen shall stay the chalice. The Quinidore Labs sun mark is the maker's mark, not the app's icon.
 9. On Android 12 and later, the phone's own brief start-up screen shall keep showing the app icon (the chalice) on the splash navy.
+
+## R17. Listen mode
+
+Numbered after R16. Drafted 2026-11-15 from Jason's Q&A answers; approved by Jason 2026-11-22.
+
+**User story:** As someone following Mass, I want the phone to listen and keep my place for me, word by word, so I never have to hunt for where we are.
+
+1. The Mass screen shall show an ear button in the title card's button row. Tapping it shall turn listen mode on or off, as simply as the sound button (R8.7), so the user can start Mass as usual and switch listening on or off at any time without leaving their place (Jason, 2026-11-17; approved).
+2. The ear button shall show what the listener hears, apart from where it is: the ear pulses whenever it detects any sound; a red question mark joins the pulsing ear while it hears sound it cannot understand; and a still ear with three small horizontal dots beside it means it hears nothing right now (Jason, 2026-11-15). While the phone's "remove animations" setting is on, the ear shall not pulse; it shows a small sound mark instead.
+3. The first time listen mode is turned on, the app shall ask for the microphone. If the user refuses, the app shall explain how to allow it and shall turn listen mode off, never failing silently.
+4. The app shall do all listening on the phone, with no network. It shall never record, keep or send the sound it hears.
+5. The listener shall listen only for the Mass on the screen (that day, form and kind, with the parish choices made in R3.13). For the Latin Mass it shall also follow the readings when they are read again in English before the sermon.
+6. **Following** (the default when listen mode turns on): as each word is heard, the app shall highlight it, and shall scroll so the line being heard sits at the reading line (R4.1). The highlight shall follow the words as they are heard, not run ahead of them.
+7. **Free scrolling:** when the user scrolls the text by hand while following, the app shall stop moving the text and keep listening. Scrolling never tells the listener where the Mass is.
+8. While free scrolling, the app shall show a Confirm button at the far right of the line the listener thinks is current. Tapping Confirm shall return to Following.
+9. While free scrolling and the listener's current line is off screen, the app shall show an arrow at the top edge (when that line is above) or the bottom edge (when it is below). Tapping the arrow shall scroll to that line, so two taps (arrow, then Confirm) always return to Following.
+10. If the listener cannot choose between two or more places, the app shall show an arrow to each in a second color, and Confirm on one shall settle it.
+11. The content build shall mark every line whose words occur more than once in that Mass (for example "Dóminus vobíscum", "Et cum spíritu tuo", "Amen", "Orémus") and shall list them in a build report. The listener shall never move to a marked line on its words alone; it needs the words around it to point to one place.
+12. The listener shall search forward from where it is first. It shall move back to an earlier place only on a longer run of words found nowhere else.
+13. While nothing is heard, or only silent prayers are being said, the listener shall stay on the last line it heard and pick up at the next part said aloud. In the Latin Mass the bells (R3.9) may serve as a cue.
+14. If the listener is in the wrong place, it shall correct itself within about 10 seconds of clear speech from a line found only once in that Mass. There is no manual override; a listener that stays wrong is a fault to fix.
+15. The listener shall use the priest's sung lines (such as "Dóminus vobíscum" or the start of the Gloria) where it can. Following the choir's chant is not required in v1.
+16. Listen mode shall never change the phone's sound or the auto-silence mode (R8).
+
+## R18. Speaker mode (practice)
+
+Drafted 2026-11-15; approved by Jason 2026-11-22. Revised 2026-11-27 for the phone's built-in voices (R18.6, R18.12–R18.15, R18.18); revision approved 2026-11-29.
+
+**User story:** As someone learning the Mass, I want the phone to read the Mass aloud with each word highlighted as it is spoken, so I can practice the responses and learn Church Latin.
+
+1. Speaker mode shall be started from the Training section of the app's main menu (Missal, Training, Prayer Library), as an entry such as "Hear the Mass spoken", never from the Mass followed in church, so it cannot start by accident during a live Mass (Jason, 2026-11-17). The main menu is built first, before Speaker mode. Approved by Jason, 2026-11-17.
+2. (Approved by Jason, 2026-11-17.) When the user starts Speaker mode, the app shall first warn: "You are in Speaker mode. The app will speak aloud and act out a Mass. Use it for practice only, never during a live Mass." with **Start practice** and **Cancel**.
+3. While Speaker mode is on, the Mass screen's bottom row shall keep its buttons (the formatting key, the diagram and the reading line) and add one button in a single spot that shows Pause while the app is speaking and Play while it is paused (Jason, 2026-11-17). Play starts reading at the line at the reading line.
+4. The app shall read the Mass aloud in order, and shall highlight and scroll word by word exactly as Following does (R17.6).
+5. The app shall read every spoken line, including the silent prayers unless R18.7 turns them off, and never a rubric. Sung lines are spoken, not sung, in v1.
+6. Each speaker shall have its own voice: Priest, Deacon, Subdeacon, Reader, Server and People. The Latin voices are the phone's own built-in voices in Catalan, Spanish and Romanian (Jason, 2026-11-27; Italian and Indonesian dropped 2026-11-29), which read Church Latin well from a respelling (R18.12): the phone's real male voices in those languages, its female voices, and each female voice lowered to a man by the presets in R20.5.
+7. Settings shall have a switch "Read the silent prayers", on by default; when it is off, the app shall skip the lines said silently (Jason, 2026-11-15).
+8. Settings shall have a switch "Read the people's parts", on by default. When it is off, the app shall pause for the people's lines, highlighting their words at a speaking pace, so the user can say them.
+9. The Latin Mass shall be read in Latin, in the Church Latin pronunciation, slowly and with every vowel sounded, never rolling the R, keeping each word distinct and pausing only at punctuation. The modern Mass shall be read in English.
+10. Speaker mode shall work with no network.
+11. Leaving the Mass screen shall stop the reading.
+12. The Latin speech shall be made on the phone from the text, so any Latin text in the app can be read aloud, the Propers included, not only lines recorded in advance (Jason, 2026-11-17). The app shall give the phone's voice a respelling of the Latin in that voice's own language, made by our Church Latin rules, so it sounds Church Latin; for example, a language that reads every C as "ch" gets "cum" and "Kyrie" spelled with a K (Jason, 2026-11-27).
+13. The Latin speech shall be repeatable: the same line in the same voice shall sound the same every time on a phone, with the accents and pronunciation of our Church Latin rules and a pause at each comma and full stop. The phone's voice sets its own word lengths; a phone update may change a voice slightly.
+14. Settings shall have a Latin Mass voices page (Jason, 2026-11-17) where the user chooses: a voice for the Priest, from the male voices only (real or lowered); a voice for the respondent (the Server); and a voice for the People: any one voice, or All voices, a group voice made of every listed voice speaking together in step (Jason, 2026-11-17). The page lists only the voices this phone has in those languages. By default the Priest takes the first male voice in the order Catalan, Romanian, Spanish, preferring a real male voice to a lowered one, and the Server the next one. A reverb slider sets the echo. Deacon, Subdeacon and Reader take default voices unlike the Priest's. Each choice can be heard from the page before it is kept.
+15. The All voices group shall keep its voices in step: every voice starts each sentence together, and each word is fitted to one shared length using the word positions the phone reports, so the people speak in unison (Jason, 2026-11-27). The group sounds set back from the listener, with more reverb than a single voice. Its voices are the Catalan and Romanian men and the Catalan and Romanian women (Jason, 2026-11-28, sample version 4b, less the Italian man dropped 2026-11-29); more low men made it sound heavy and robotic.
+16. The reverb slider on the Latin Mass voices page shall run from none, for plain language practice, to a large church; it shall apply to every voice (Jason, 2026-11-17).
+17. The speech shall be made one sentence at a time, never a word at a time and never a whole text block at a time; how text is split into blocks on screen is a display choice and shall not change how it is spoken (Jason, 2026-11-17).
+18. Each word shall be highlighted as it is spoken, timed from the word positions the phone's voice reports, or, where it reports none, from the pauses between words in the sound it made; the highlight shall start afresh at each sentence, so it can never drift further than one sentence (Jason, 2026-11-17).
+19. The next sentence shall be made while the current one plays, so there is no gap between sentences beyond the pause the rules call for.
+20. Speaker mode for the Latin Mass shall be built in two phases (Jason, 2026-11-17). Phase A: spoken Latin for Low Mass and High Mass (the High Mass's sung parts spoken, as R18.5 says), with the Latin Mass voices page (R18.14) and its reverb, then tested until the voices and settings work. Phase B: singing for High Mass and Solemn High Mass, starting with finding the Gregorian chant scores; its requirements are written after Phase A is tested. In Phase B, a Proper without a usable score may fall back to a simple psalm tone fitted to its text; the Propers need not be note-perfect at first (Jason, 2026-11-17).
+21. While the app is speaking, the user shall not be able to scroll: the app knows where the Mass is and keeps the spoken word in view. Pause is the only way to stop it (Jason, 2026-11-17). Unlike Listen mode (R17), there is no free scrolling while it runs. While paused, the user may scroll freely; Play snaps the screen back to the spoken place and carries on from there (Jason, 2026-11-17).
+22. The bottom row shall also have Back and Forward buttons beside Play/Pause (Jason, 2026-11-17). A tap on Back restarts the current sentence, and a second quick tap goes back one more; a tap on Forward skips to the next sentence. Pressing and holding either one shall wait about 0.6 seconds, so a tap is never mistaken for a hold, and then move one sentence every quarter second, back or forward, until it is released; the highlight follows each jump, and speech carries on from the sentence reached on release.
+23. While paused, the user may tap any line and press Play to start speaking from that line, so a single prayer can be practiced without stepping through what comes before it (Jason, 2026-11-17).
+
+## R20. Speech files and size
+
+Drafted 2026-11-15; approved by Jason 2026-11-23. Revised 2026-11-27 for the phone's built-in voices; revision approved 2026-11-29.
+
+1. English listening and speaking shall use the phone's own built-in speech, adding almost nothing to the app's size.
+2. Latin speaking shall also use the phone's own built-in voices (Jason, 2026-11-27, after testing them by ear on his phone), so the app carries no Latin voice files. This replaces the plan of 2026-11-17 to ship our own engine and eight voices (about 227 MB).
+3. If the phone lacks the voice data for one of the Latin voice languages, the voices page shall say so and open the phone's own speech settings to download it.
+4. Latin listening (R17) keeps the size agreed on 2026-11-15: a Latin download of roughly 60–150 MB.
+5. The app shall make six Latin voices on the phone from the phone's Catalan, Spanish and Romanian female voices, rebuilt with the WORLD method at these settings, set by Jason's ear on the tuning page (2026-11-29). Each man also gets a tiny fixed pitch wobble and a little breath in the upper tones. Every voice gets 3% reverb, which only smooths the voice and is not meant to sound like a church. Pitch is the voice's target pitch, not a fixed drop, so it suits the same language's voice on another phone. Throat below 1.00 is fuller, above 1.00 thinner. Speed is relative to the phone's normal pace. The app shows each voice only by its saint's name (Jason, 2026-11-29). Tuning page: https://claude.ai/artifact/GLNEDUHJMzqtHU8LMFFRK4.
+
+   | Name | Voice | Pitch | Throat | Speed |
+   | --- | --- | --- | --- | --- |
+   | Cecilia | Catalan female | 200 Hz | 1.02 | 1.00 |
+   | Gregory | Catalan male | 135 Hz | 0.86 | 1.10 |
+   | Agnes | Spanish female | 202 Hz | 1.03 | 1.06 |
+   | Ambrose | Spanish male | 106 Hz | 0.81 | 1.20 |
+   | Clare | Romanian female | 181 Hz | 0.98 | 1.17 |
+   | Jerome | Romanian male | 145 Hz | 0.83 | 1.23 |
+
+## R19. Testing with recordings
+
+Drafted 2026-11-15; approved by Jason 2026-11-22.
+
+1. The listener shall be testable on the Linux build with a recording file in place of the microphone, so a YouTube Mass saved on the Beelink can be played through it.
+2. A test tool shall run a recording through the listener and report, minute by minute, the line it followed; it shall score how much of the Mass it followed in order, how often it jumped back, and how long it could not match.
+3. A recording may come with a few checkpoints (the time a part begins, such as "Gloria at 12:34"); the tool shall then also report how far off the listener was at each one.
+4. The pool shall start with four recordings (a modern Mass in English, a Low Mass, a High Mass and a Solemn High Mass) and grow toward about forty. The repository keeps only the list of links and checkpoints; the recordings stay on the Beelink.
+
+### Feasibility (5 = no problem, 0 = impossible)
+
+| Capability | Score | Why |
+| --- | --- | --- |
+| Word-by-word highlight and scrolling (shared by R17 and R18) | 5 | Every line already has a stable ID (R4.7). |
+| Two modes, Confirm and arrows, repeated lines marked by the build | 5 | Screen work plus a build step. |
+| Listening to spoken English | 4 | The phone's own recognizer, matched against known text. |
+| Listening to spoken Latin | 3 | A Latin speech model exists; untested in a church. |
+| Keeping place through a silent Low Mass Canon | 2 | Nothing to hear; it holds its place and picks up at the bells. |
+| A noisy, echoing church | 3 | The recording tests will measure it. |
+| Speaking English, a voice per speaker | 4 | Free voices on the phone; word timing needs care. |
+| Speaking Church Latin | 4 | The phone's own voices with our respelling; Jason passed five languages by ear (2026-11-27). |
+| Making Latin speech on the phone | 4 | Android's built-in speech; our Church Latin rules move into the app as respelling tables. |
+| Latin Mass voices page (Priest, Server, People) | 5 | A Settings page with a Play button for each choice. |
+| People as a group voice, in step, with reverb | 3 | Each phone voice is fitted to a shared sentence length; looser than round 23's word-by-word sync. |
+| Lowered voices on the phone (R20.5) | 4 | Our own pitch and throat changer in the app; the tuning page already runs it live in a browser, so it moves to the phone as is. |
+| Play buttons for the Library prayers (R7.7, R7.8) | 4 | Phone speech plus the respelling and voice changer; no highlight. |
+| Same sound every time | 4 | Repeatable on one phone; a phone update or another phone can change a voice. |
+| Which voices a phone has | 3 | Varies by phone maker; the five languages give fallbacks. |
+| Chant, both modes (later) | 1 | Research territory. |
+| Recording test tool on the Linux build | 4 | |
 
 ---
 
@@ -327,11 +432,12 @@ Added and approved by Jason 2026-11-02, from ideas Jason saw in another missal a
 
 ## Not in v1 (kept in view)
 
-- **v2:** the iPhone version (and beta builds for iPhone); content-pack update checks; listening mode (follow the Mass by sound); hymn identification; Hymnal; Saints and feast days; Rosary and similar devotions (including Psalms); training mode; tithing to the user's parish.
+- **v2:** the iPhone version (and beta builds for iPhone); content-pack update checks; hymn identification; following chant in listen and speaker modes; Hymnal; Saints and feast days; Rosary and similar devotions (including Psalms); training mode; a main menu (Missal, Training, Prayer Library); tithing to the user's parish.
 - **Later:** Catechism; other languages; accounts.
 
 Design implication to protect now: every line carries a stable ID, speaker, voice (aloud, silent, sung), diagram position and your posture. Listening mode and training mode will build on those.
 
 ## Open questions
 
-None at the moment.
+- Default voices for the Server and the People (one voice or All voices).
+- Earlier note: the Latin voice started from sample take B2 (Jason, 2026-11-15: "much improved"): Church Latin rules, short vowels held, a light tapped R (never rolled), each line spoken in one breath, gaps inside a phrase cut to a very short pause, and pauses of 0.35 s at commas and 0.5 s at periods. Fine tuning continues during the build.
