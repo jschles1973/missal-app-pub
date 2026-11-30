@@ -39,7 +39,10 @@ Each idea is placed in a release: **v1** (first release), **P2** (next phase), o
 | Modern Masses on the map | Later | Agreed 2026-11-02 |
 | Private prayer intentions list (no social media) | Later | Agreed 2026-11-02 |
 | Personal calendar: day, month and timeline views (reusing the Mass calendar's month and timeline look) with your own items (readings or prayers to do, family and friends' special days, daily intentions), with the auto-silence times managed there too (idea from Jason's sister) | Later | Proposed 2026-11-04 |
-| Listening mode (follows the Mass by sound) | P2 | Agreed |
+| Listen mode: follows the Mass by sound, word by word (R17) | v1 | Moved from P2 by Jason 2026-11-14 |
+| Speaker mode: reads the Mass aloud for practice, word by word (R18) | v1 | Jason 2026-11-14 |
+| Following chant in listen and speaker modes | P2 | Jason 2026-11-15 |
+| Main menu: Missal, Training, Prayer Library, and so on | P2 | Proposed by Jason 2026-11-15 |
 | Hymn identification by listening | P2 | Agreed |
 | Training mode (learn the Latin or modern Mass) | P2 | Proposed 2026-11-01 |
 | Training: Responses (Latin Mass). Pick a part to play, Server or People; the app speaks the priest's line and you say the response; a small button plays the response in the Server or People voice; each response shown in Latin with an English phonetic spelling (how to say it, not what it means) | P2 | Proposed 2026-11-22 (Jason); listed on the Training screen as "coming soon" in v1 |
@@ -113,3 +116,4 @@ Each idea is placed in a release: **v1** (first release), **P2** (next phase), o
 | 2026-11-07 | Splash Q&A: one splash with chalice, beams, MISSAL, tagline, maker's line (sun mark) and version; app icon stays the chalice; a company splash first is wanted later. R16 drafted. |
 | 2026-11-07 | R16 approved (all nine). Splash design drafted (design §6.1). |
 | 2026-11-07 | Splash design (§6.1) approved; mock-up made for review. |
+| 2026-11-15 | Listen mode (R17), Speaker mode (R18) and recording tests (R19) drafted from Jason's Q&A; listening moved from P2 into v1. |

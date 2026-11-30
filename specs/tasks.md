@@ -217,6 +217,47 @@ Goal: the five themes look like the approved mock-ups on every screen. Comes bef
 - [x] **10.10 Timeline switches** (R6.8): key days or every day, English, both or Latin titles, remembered. **Done when** a widget test shows a weekday appearing with Every day, English and Latin side by side with Both, Latin titles with Latin, a row still opening its Mass card, and the choices kept in Settings.
 - [ ] **10.8 Try it on the phone**: each theme, and Season on a few days of different colors. *Needs you.*
 
+## M11. Speaker mode, Phase A (R18, R20; design §7.4)
+
+Approved by Jason 2026-11-29. One pull request per task, in this order; each passes the formatter, analyzer, all tests and the covenant check before Jason merges it.
+
+- [ ] **11.1 Respelling** for Catalan, Spanish and Romanian: `content/rules/latin_respelling.yaml` and `domain/latin_respelling.dart`, each respelled word linked to its Latin word. (R18.12) **Done when** tests give the expected spelling of the ten sample lines in each language.
+- [ ] **11.2 Speech plan**: `domain/speech_plan.dart` turns a Mass into sentences with speaker and word places; skips rubrics, silent prayers when off; marks the people's lines as wait when off. (R18.5, R18.7, R18.8, R18.17) **Done when** tests on a Low Mass, a High Mass and a modern Mass pass.
+- [ ] **11.3 Phone speech**: `Speech.kt` and `platform/speech.dart`: list voices, measure male or female once, make a sentence into sound with word starts; a stand-in voice for Linux and tests. (R18.6, R18.18, R20.1–R20.3) **Done when** tests pass with the stand-in, and on the phone a debug button in Settings speaks line 1 in each of the five languages with its word starts. *Needs you:* that phone check.
+- [ ] **11.4 Voice shaper**: `VoiceShaper.kt`, the lowering of R20.5 and word-length fitting. (R18.13, R18.15, R20.5) **Done when** on the phone the lowered Catalan, Romanian and Spanish men match the winning samples of 2026-11-29 by your ear. *Needs you:* the ear check.
+- [ ] **11.5 Player and reverb**: `SpeechPlayer.kt` with the playing frame reported to Dart, All voices mixed, Android's built-in reverb. (R18.15, R18.16) **Done when** reverb from none to large hall and All voices work on the phone. *Needs you.*
+- [ ] **11.6 Speaker controller**: `state/speaker.dart`: next sentence made while one plays, Play/Pause, Back (two quick taps), Forward, hold (0.6 s, then every 0.25 s), start from a tapped line, stop on leaving. (R18.11, R18.19, R18.22, R18.23) **Done when** tests with the stand-in voice and a fake clock pass.
+- [ ] **11.7 Mass screen in Speaker mode**: bottom-row buttons, word highlight, scrolling locked while speaking and free while paused, Play scrolls back. (R18.3, R18.4, R18.21) **Done when** widget tests pass and a Low Mass plays through on the phone. *Needs you:* the phone run.
+- [ ] **11.8 Start and voices page**: Training's "Hear the Mass spoken" opens the warning, then today's Mass speaking; `latin_voices_screen.dart` with Priest, Server, People, Play buttons, reverb, the two switches and the missing-voice note. (R18.1, R18.2, R18.7, R18.8, R18.14, R18.16) **Done when** tests pass and the README files and specs match.
+- [ ] **11.9 Try it on the phone**: a Low Mass and a High Mass, each voice choice, reverb, Back, Forward, hold, tap a line. (R18.20, Phase A test) *Needs you.*
+
+## M12. Prayers read aloud, first speech release (R7.7, R7.8, R20.5; design §7.5)
+
+Approved by Jason 2026-11-29. It takes tasks 11.1, 11.3, 11.4 and the reverb part of 11.5 first, then adds:
+
+- [ ] **12.1 Prayer reader**: `state/prayer_reader.dart`. (R7.7) **Done when** tests with the stand-in voice pass.
+- [ ] **12.2 Play buttons and voice choice**: `prayer_play_buttons.dart` on each Library prayer; `latin_prayer_voice.dart` in Settings. (R7.7, R7.8) **Done when** widget tests pass and the README files and specs match.
+- [ ] **12.3 Try it on the phone**: each of the six voices on a few prayers, in English and Latin. *Needs you.*
+
+ ---
+ 
+ ## Traceability
+@@ -212,13 +234,14 @@ Note (2026-11-02): a rough first test build came first, at Jason's request, so h
+ | R4 Reading line and rail | 1.3, 3.4, 3.5 |
+ | R5 Diagram and posture | 1.5, 5.1–5.5 |
+ | R6 Calendar | 2.1–2.3, 6.1–6.3 |
+-| R7 Library | 1.7, 7.1–7.4, 12.1–12.3 |
+| R7 Library | 1.7, 7.1–7.4, 12.1–12.3 |
+ | R8 Auto-silence | 8.1–8.6, 9.9 |
+ | R9 Offline content | 1.2, 1.4, 1.6, 1.8, 1.9, 9.1, 9.3 |
+ | R10 Accessibility | 0.2, 3.7, 5.5, 9.2 |
+ | R11 Licensing | 0.3, 1.6, 1.8, 9.1, 9.6 |
+ | R16 Start-up splash | 9.7 |
+ | R21 Main menu | 9.8, 9.10 |
+| R18 Speaker mode, R20 Speech size | 11.1–11.9 |
+ 
+ ## Things only you can do
+
 ---
 
 ## Traceability
@@ -229,13 +270,14 @@ Goal: the five themes look like the approved mock-ups on every screen. Comes bef
 | R4 Reading line and rail | 1.3, 3.4, 3.5 |
 | R5 Diagram and posture | 1.5, 5.1–5.5 |
 | R6 Calendar | 2.1–2.3, 6.1–6.3 |
-| R7 Library | 1.7, 7.1–7.4 |
+| R7 Library | 1.7, 7.1–7.4, 12.1–12.3 |
 | R8 Auto-silence | 8.1–8.6, 9.9 |
 | R9 Offline content | 1.2, 1.4, 1.6, 1.8, 1.9, 9.1, 9.3 |
 | R10 Accessibility | 0.2, 3.7, 5.5, 9.2 |
 | R11 Licensing | 0.3, 1.6, 1.8, 9.1, 9.6 |
 | R16 Start-up splash | 9.7 |
 | R21 Main menu | 9.8, 9.10, 9.11 |
+| R18 Speaker mode, R20 Speech size | 11.1–11.9 |
 | R22 Theme materials | 10.1–10.10 |
 
 ## Things only you can do
