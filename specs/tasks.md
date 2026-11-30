@@ -175,7 +175,7 @@ Note (2026-11-02): a rough first test build came first, at Jason's request, so h
 - [ ] **8.7 Mute Phone check** (R8.15–R8.21, design §8.4).
   - 8.7.1 `domain/mute_check.dart`: `decideMute` for every row of R8.19, plus forced off and unmute-only-what-we-muted. **Done when** a test covers each row.
   - 8.7.2 Silence.kt: no permission at an alarm forces Off and posts "Mute forced off"; restore only from our own snapshot. **Done when** the pretend-phone tests pass.
-  - 8.7.3 Missal card: the message (two lines at most), its tone colors (new `warning` and `caution` tokens), the button (schedule, Turn on schedule, Allow mute), the pop-up; rename to Mute Phone in Settings and the scheduler, with the mode shown at the scheduler's top. **Done when** widget tests show each message and button, and Jason checks it on his phone, including taking permission away.
+  - 8.7.3 Missal card: the message (two lines at most), its tone colors (new `warning` and `caution` tokens), the button (schedule icon, or the word buttons "Turn on" and "Allow"), the pop-up; rename to Mute Phone in Settings and the scheduler, with the mode shown at the scheduler's top. **Done when** widget tests show each message and button, and Jason checks it on his phone, including taking permission away.
 
 ## M9. Polish and release readiness
 

@@ -295,7 +295,7 @@ The check follows Jason's flowchart (2026-11-30): permission first, then the mod
 | C | Run Dart in the background from the alarm | About 2–3x; a new package, more battery and upkeep | Not chosen |
 
 - **Input:** permission (from `SilenceService.status()`), mode, the times, now, whether the app muted the phone (the snapshot exists), and the remembered "forced off from" (`on`, `scheduled` or none; saved in Settings).
-- **Output:** the action (mute, unmute if the app muted, or none), whether to force the mode to Off, the pop-up (if any), the message's two lines, its tone (plain, caution, warning) and the button (schedule, turn on schedule, allow mute). Every row of R8.19 is one test.
+- **Output:** the action (mute, unmute if the app muted, or none), whether to force the mode to Off, the pop-up (if any), the message's two lines, its tone (plain, caution, warning) and the button (the schedule icon, or the word button "Turn on" or "Allow"). Every row of R8.19 is one test.
 - **Events (R8.16):** `AutoSilence` runs the check at launch, on every Settings change and when the app resumes; Silence.kt runs its half at each alarm and after a restart, a time change or an app update. Permission taken away with the app closed is found at the next alarm; the notification then says "Mute forced off".
 - **Forced off:** set when the check forces Off; cleared when permission returns or the user picks a mode.
 - **Colors:** two new tokens in `tokens.dart`, `warning` and `caution`, in each of the five styles.

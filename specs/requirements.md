@@ -149,16 +149,16 @@ Requirement format: EARS. "The app shall" applies always; "When" applies to an e
     | Yes | Scheduled | one running now | muted | "Mute is scheduled" / "Phone is muted now" | schedule |
     | Yes | Scheduled | next one later | unmuted (if the app muted it) | "Mute is scheduled" / "Next: Sunday 6:00 AM–1:00 PM" ("today" for today) | schedule |
     | Yes | Scheduled | none | unmuted (if the app muted it) | "No scheduled mute times" | schedule |
-    | Yes | Off | one running now | unmuted (if the app muted it) | "⚠ Scheduled mute ignored" (caution color) | Turn on schedule |
-    | Yes | Off | next one later | unmuted (if the app muted it) | "Mute schedule ignored" | Turn on schedule |
+    | Yes | Off | one running now | unmuted (if the app muted it) | "⚠ Scheduled mute ignored" (caution color) | "Turn on" |
+    | Yes | Off | next one later | unmuted (if the app muted it) | "Mute schedule ignored" | "Turn on" |
     | Yes | Off | none | unmuted (if the app muted it) | "Mute is Off" | schedule |
     | No | Off (user's choice), or On forced off | any | unchanged | "Mute is Off" | schedule |
-    | No | Scheduled forced off, a time running now | | unchanged | "⚠ Scheduled mute failed" (warning color) | Allow mute |
-    | No | Scheduled forced off, next time later | | unchanged | "⚠ Future mute schedule off" (caution color) | Allow mute |
+    | No | Scheduled forced off, a time running now | | unchanged | "⚠ Scheduled mute failed" (warning color) | "Allow" |
+    | No | Scheduled forced off, next time later | | unchanged | "⚠ Future mute schedule off" (caution color) | "Allow" |
     | No | Scheduled forced off, no times | | unchanged | "Mute is Off" | schedule |
 
     "Forced off" is remembered until permission returns or the user picks a mode, so the warning stays after the pop-up. The two colors come from the style's tokens: warning (red family) and caution (olive gold).
-20. **The button beside the message** is the existing small square button, with an icon and a spoken label, never extra text on the card: **schedule** (open the scheduler, as R8.14); **Turn on schedule** (spoken "Turn on the mute schedule"; sets the mode to Scheduled at once, then the check reruns); **Allow mute** (spoken "Allow Missal to mute the phone"; opens the phone's Do Not Disturb access page; the check reruns when the user comes back). Tapping the message text does what its button does.
+20. **The button beside the message** is a small button in the style's control face (Jason chose a word over an icon, 2026-11-30): **schedule** (the existing square icon button; opens the scheduler, as R8.14); **"Turn on"** (spoken "Turn on the mute schedule"; sets the mode to Scheduled at once, then the check reruns); **"Allow"** (spoken "Allow Missal to mute the phone"; opens the phone's Do Not Disturb access page; the check reruns when the user comes back). The message beside it says what is wrong, so the word says what the tap fixes. Tapping the message text does what its button does. The message keeps its two lines with the slightly narrower room.
 21. **The scheduler screen** shall show the mode at its top (On, Off, Scheduled), so the times are never edited without seeing whether they are in use.
 
 Note (v2, iPhone): iOS does not let apps change the sound mode. On iPhone, R8 will be met by a one-time guided setup of a Focus schedule and Shortcuts automations (see design §8.1).
