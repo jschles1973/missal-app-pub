@@ -172,6 +172,11 @@ Note (2026-11-02): a rough first test build came first, at Jason's request, so h
   Change (2026-11-03): auto-silence redesigned with Jason (three lasting modes, the sound button as a toggle and panic button, snapshot of the sound settings, notifications). The first build (modes Off / schedule / while the Mass is open / manual) is reworked to match.
   Progress (2026-11-03): 8.1–8.6 rebuilt to the new design and tested against a pretend phone (test/silence_test.dart); boxes stay open until the real-phone test above is done.
 
+- [ ] **8.7 Mute Phone check** (R8.15–R8.21, design §8.4).
+  - 8.7.1 `domain/mute_check.dart`: `decideMute` for every row of R8.19, plus forced off and unmute-only-what-we-muted. **Done when** a test covers each row.
+  - 8.7.2 Silence.kt: no permission at an alarm forces Off and posts "Mute forced off"; restore only from our own snapshot. **Done when** the pretend-phone tests pass.
+  - 8.7.3 Missal card: the message (two lines at most), its tone colors (new `warning` and `caution` tokens), the button (schedule, Turn on schedule, Allow mute), the pop-up; rename to Mute Phone in Settings and the scheduler, with the mode shown at the scheduler's top. **Done when** widget tests show each message and button, and Jason checks it on his phone, including taking permission away.
+
 ## M9. Polish and release readiness
 
 - [x] **9.1 About screen**: app and pack versions, sources and licenses. (R9.4, R11.1)
@@ -230,7 +235,7 @@ Goal: the five themes look like the approved mock-ups on every screen. Comes bef
 | R5 Diagram and posture | 1.5, 5.1–5.5 |
 | R6 Calendar | 2.1–2.3, 6.1–6.3 |
 | R7 Library | 1.7, 7.1–7.4 |
-| R8 Auto-silence | 8.1–8.6, 9.9 |
+| R8 Auto-silence (Mute Phone) | 8.1–8.7, 9.9 |
 | R9 Offline content | 1.2, 1.4, 1.6, 1.8, 1.9, 9.1, 9.3 |
 | R10 Accessibility | 0.2, 3.7, 5.5, 9.2 |
 | R11 Licensing | 0.3, 1.6, 1.8, 9.1, 9.6 |

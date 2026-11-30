@@ -265,7 +265,7 @@ Three modes, kept on the phone (R8.1): **Off**, **On**, **Scheduled**. The sound
 | Scheduled | One exact alarm at a time (`AlarmManager`) for the next start or end of any time; when it fires, the phone is silenced if a time is running and restored if not, then the next alarm is armed. Re-armed after a restart, a time change or an app update; any other broadcast to the receiver is ignored. A notification with the app's icon at each start and end (R8.11); Android 13 and later ask once for permission to show notifications. | Same limit. |
 | On | Silenced once when the mode becomes On; no background service. | Same limit. |
 
-If permission is missing, the app explains how to grant it and links to the settings page (R8.12).
+If permission is missing, the app forces the mode to Off and shows how to allow it (R8.12, R8.17; §8.4).
 
 **The iPhone limit (v2).** iOS doesn't let apps switch Focus or silent mode themselves. The user can set up iOS to do it automatically, and the app walks them through it once:
 
@@ -283,6 +283,25 @@ Use `wakelock_plus` while the Mass screen is open, when the setting is on (R10.5
 ### 8.3 Settings store
 
 All settings and scheduler rules are saved in `shared_preferences` as one versioned JSON object. No account is needed (R2.6).
+
+### 8.4 Mute Phone check (R8.15–R8.21)
+
+The check follows Jason's flowchart (2026-11-30): permission first, then the mode, then the scheduled times. Options weighed:
+
+| Option | Where the check lives | Cost | Verdict |
+| --- | --- | --- | --- |
+| A | One plain-Dart function, `decideMute(...)` in `app/lib/domain/mute_check.dart`, for the screen; Silence.kt gets only the background half (no permission: force Off and notify; otherwise mute or unmute as now) | Smallest: about 1 day of work, most of it tests; no new packages | **Chosen**: the flowchart's table becomes one tested function |
+| B | All of it in Kotlin; Dart asks the phone for the message | About 1.5x the work; Kotlin is harder to test here | Not chosen |
+| C | Run Dart in the background from the alarm | About 2–3x; a new package, more battery and upkeep | Not chosen |
+
+- **Input:** permission (from `SilenceService.status()`), mode, the times, now, whether the app muted the phone (the snapshot exists), and the remembered "forced off from" (`on`, `scheduled` or none; saved in Settings).
+- **Output:** the action (mute, unmute if the app muted, or none), whether to force the mode to Off, the pop-up (if any), the message's two lines, its tone (plain, caution, warning) and the button (schedule, turn on schedule, allow mute). Every row of R8.19 is one test.
+- **Events (R8.16):** `AutoSilence` runs the check at launch, on every Settings change and when the app resumes; Silence.kt runs its half at each alarm and after a restart, a time change or an app update. Permission taken away with the app closed is found at the next alarm; the notification then says "Mute forced off".
+- **Forced off:** set when the check forces Off; cleared when permission returns or the user picks a mode.
+- **Colors:** two new tokens in `tokens.dart`, `warning` and `caution`, in each of the five styles.
+- **Size:** `silence_status.dart` keeps the drawing; the wording moves into `mute_check.dart`, so neither nears 500 lines.
+
+**Feasibility:** 5. Everything uses what the app and Android already have.
 
 ## 9. Theme: one file for look and feel (R10, style guide)
 
@@ -365,7 +384,7 @@ Each theme gains a **material**: the look of its surfaces, kept beside the token
 | R5 Diagram and your posture | §3.2, §7.3 |
 | R6 Calendar | §4, §6 |
 | R7 Library | §3.1, §6 |
-| R8 Auto-silence | §6.3, §8.1 |
+| R8 Auto-silence (Mute Phone) | §6.3, §8.1, §8.4 |
 | R9 Offline content | §3.3, §3.4 |
 | R10 Accessibility and comfort | §8.2, §9, §10 |
 | R11 Licensing | §3.3 |
