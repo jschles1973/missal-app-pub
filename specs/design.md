@@ -336,7 +336,7 @@ All settings and scheduler rules are saved in `shared_preferences` as one versio
 
 ### 8.4 Mute Phone check (R8.15–R8.21)
 
-The check follows Jason's flowchart (2026-11-30): permission first, then the mode, then the scheduled times. Options weighed:
+The check follows Jason's flowchart ([mute-phone-logic.png](mute-phone-logic.png), final, 2026-11-30): permission first, then the mode, then the scheduled times. Options weighed:
 
 | Option | Where the check lives | Cost | Verdict |
 | --- | --- | --- | --- |
