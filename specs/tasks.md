@@ -266,6 +266,21 @@ Approved by Jason 2026-11-29. It takes tasks 11.1, 11.3, 11.4 and the reverb par
 
 ---
 
+## M13. Mass screen and Calendar fixes (Jason, 2026-12-04)
+
+Goal: the nine changes from Jason's build 307 phone test. One pull request, after the Mute Phone build merges.
+
+- [ ] **13.1 Thickened highlight** (R3.18). **Done when** a test with the real fonts steps Next through a whole Mass with no block skipped (it fails on today's bold), and the current block's height equals its regular height.
+- [ ] **13.2 Bigger up and down buttons** (R3.19). **Done when** a test finds them the size and spacing of the lower-right buttons.
+- [ ] **13.3 Collapse silent prayers** (R2.7, R3.17). **Done when** tests show each silent run as one line with bells kept, Next stepping over it as one block, and the switch remembered.
+- [ ] **13.4 Key panel** (R3.20). **Done when** tests open the key, find the key button unmoved with a close icon, and close it with the button and with the drag bar.
+- [ ] **13.5 Remove the floating and in-the-text diagrams; diagram switch** (R2.5, R5.4 to R5.9). **Done when** the code, its settings keys and tests are gone, the switch hides and shows the title card's diagram, and an old saved mode reads as on.
+- [ ] **13.6 Date and kind row on the title card** (R3.2). **Done when** a test finds "Tuesday, Jan 19, 2027 · Modern Mass" in regular weight on one line.
+- [ ] **13.7 Calendar swipe and year grid** (R6.9). **Done when** tests swipe to the next month, use the arrows, and pick a year from the grid.
+- [ ] **13.8 Month and year above the day strip** (R1.5). **Done when** a test scrolls the strip across a month end and the label changes.
+- [ ] **13.9 Docs**: the mass, calendar, today and settings READMEs kept true. **Done when** the formatter, analyzer, all tests and the covenant check pass.
+- [ ] **13.10 Try it on the phone.** *Needs you.*
+
 ## Traceability
 
 | Requirement | Tasks |

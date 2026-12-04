@@ -248,9 +248,8 @@ The Mass has about 300 to 600 rows, so the list can lay out everything once and 
 
 - The sanctuary diagram (`app/lib/ui/widgets/sanctuary/`) draws one fixed plan (Jason, 2026-11-05): the back wall, high altar with tabernacle and cross, sanctuary lamp and altar rail never move. The middle differs by form: three deep altar steps and altar cards for the Latin Mass; the forward altar, ambo and chair for the modern Mass; a credence table in both for the washing of hands. No zooming. Every person is a lettered circle with a white arrow inside for the way they face. Positions live in `positions.dart`; the Latin Mass Missal moves to the Gospel side from the Gospel to the Communion verse. The posture figure uses the people's color.
 - `PostureFigure` draws stand, sit, kneel, and walk, attached to the left of the diagram.
-- **Floating:** a draggable overlay in solid or see-through style, with a minimize button. Minimized, it becomes a corner icon at the upper right. Its position and minimized state are saved.
-- **In the text:** a small diagram with posture figure and caption is inserted before a line only when position or posture changes.
-- **Off:** nothing is drawn (R5.7).
+- **On / off** (Jason, 2026-12-04): the diagram lives only in the Mass screen's title card; the switch in Settings hides it (R2.5, R5.7). The floating, see-through and in-the-text modes, dragging and minimizing were removed with their code; a saved old mode reads as on.
+- **Mass screen fixes (2026-12-04):** the current block is thickened with two 0.45 px side shadows in its own ink at regular weight, so layout is identical to the other blocks (R3.18; EB Garamond has a weight axis only, no grade axis). Silent runs collapse to one row when the rows are built (R3.17). The key is an in-screen panel under the lower-right buttons, not a modal sheet (R3.20). The Calendar month view is a `PageView`; the year grid is Flutter's `YearPicker` themed through `DatePickerThemeData` (R6.9). The day strip's label follows the middle day (R1.5).
 
 ### 7.4 Speaker mode, Phase A (R18, R20)
 
