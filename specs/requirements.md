@@ -120,7 +120,7 @@ Requirement format: EARS. "The app shall" applies always; "When" applies to an e
 7. Each prayer shall have a **Play in English** button and, where it has a Latin text, a **Play in Latin** button (Jason, 2026-11-29). English uses the phone's English voice; Latin uses the Latin voice chosen in Settings (R7.8), with the respelling of R18.12 and the voice settings of R20.5. Tapping the playing button again stops it, and leaving the prayer stops it. There is no word highlight in this first release. This is the first speech in the app, before Speaker mode (R18).
 8. Settings shall have a "Latin prayer voice" choice among the six voices of R20.5, listed by name, each with a sample to hear, Gregory by default. If the phone lacks a language's voice data, the choice says so and opens the phone's speech settings (R20.3).
 
-## R8. Auto-silence
+## R8. Auto-silence (Mute Phone)
 
 **User story:** As a churchgoer, I want my phone to go silent during Mass without my remembering, so it never rings in church.
 
@@ -138,6 +138,30 @@ Requirement format: EARS. "The app shall" applies always; "When" applies to an e
 12. If the operating system denies permission to change the sound settings, then the app shall explain how to grant it and shall not fail silently.
 13. Where the mode is Scheduled, the app shall never leave the phone silenced after a scheduled end time.
 14. When the user taps the thin status (R8.7) on the Today screen, the app shall open the scheduler screen that lists every scheduled time (R8.2); Back returns to the Today screen. The status sits on the Missal card under the day's details, with a small square schedule button beside it that opens the same list. The Mass screen shows no status line, so nothing interrupts a Mass in progress; the sound button still shows whether the phone is silenced (Jason; approved 2026-11-22, PR #66; moved 2026-11-28).
+
+15. **Mute Phone (Jason, 2026-11-30).** The feature is named **Mute Phone** wherever the user sees it (the Settings panel, the scheduler screen's title, the Missal card), with the same three modes **On**, **Off** and **Scheduled**. "Mute" replaces "silence" in the wording below; the notifications (R8.11) keep their text. Where R8.15–R8.21 differ from R8.5, R8.7 (the status wording) or R8.12, these win.
+16. **One check, rerun from the start on every event.** The app shall decide the phone's mute and the Missal card's message with one check (Jason's flowchart, design §8.4), run again from the start whenever: the app starts or comes back to the front; a scheduled time starts or ends; the user changes the mode or any time; or permission is granted or taken away (noticed when the app opens or comes back, or at the next scheduled start or end).
+17. **Permission missing forces Off.** If the phone has not given the app permission to change its sound (Do Not Disturb access), the app cannot mute or unmute the phone. Then, if the mode is On or Scheduled, the app shall set it to Off and keep it Off; it shall never erase the saved times. While the app is in front it shows a pop-up, **"Mute forced off"**, when the mode was On, or Scheduled during a scheduled time; with the app closed, the same news goes in a notification.
+18. **The app unmutes only what it muted.** Whenever the check says the phone should have its sound, the app restores the sound settings it saved (R8.4) only if the app itself muted the phone; a phone muted by the user is left alone. This holds in every mode, Off included.
+19. **The Missal card's message** (replaces R8.7's three wordings on the Missal card), at most two lines (a time range always on its own line, never broken):
+
+    | Permission | Mode | Scheduled times | The phone | Message | Button beside it |
+    | --- | --- | --- | --- | --- | --- |
+    | Yes | On | any | muted | "Mute is On" | schedule |
+    | Yes | Scheduled | one running now | muted | "Mute is scheduled" / "Phone is muted now" | schedule |
+    | Yes | Scheduled | next one later | unmuted (if the app muted it) | "Mute is scheduled" / "Next: Sunday 6:00 AM–1:00 PM" ("today" for today) | schedule |
+    | Yes | Scheduled | none | unmuted (if the app muted it) | "No scheduled mute times" | schedule |
+    | Yes | Off | one running now | unmuted (if the app muted it) | "⚠ Scheduled mute ignored" (caution color) | "Turn on" |
+    | Yes | Off | next one later | unmuted (if the app muted it) | "Mute schedule ignored" | "Turn on" |
+    | Yes | Off | none | unmuted (if the app muted it) | "Mute is Off" | schedule |
+    | No | Off (user's choice), or On forced off | any | unchanged | "Mute is Off" | schedule |
+    | No | Scheduled forced off, a time running now | | unchanged | "⚠ Scheduled mute failed" (warning color) | "Allow" |
+    | No | Scheduled forced off, next time later | | unchanged | "⚠ Future mute schedule off" (caution color) | "Allow" |
+    | No | Scheduled forced off, no times | | unchanged | "Mute is Off" | schedule |
+
+    "Forced off" is remembered until permission returns or the user picks a mode, so the warning stays after the pop-up. The two colors come from the style's tokens: warning (red family) and caution (olive gold).
+20. **The button beside the message** is a small button in the style's control face (Jason chose a word over an icon, 2026-11-30): **schedule** (the existing square icon button; opens the scheduler, as R8.14); **"Turn on"** (spoken "Turn on the mute schedule"; sets the mode to Scheduled at once, then the check reruns); **"Allow"** (spoken "Allow Missal to mute the phone"; opens the phone's Do Not Disturb access page; the check reruns when the user comes back). The message beside it says what is wrong, so the word says what the tap fixes. Tapping the message text does what its button does. The message keeps its two lines with the slightly narrower room.
+21. **The scheduler screen** shall show the mode at its top (On, Off, Scheduled), so the times are never edited without seeing whether they are in use.
 
 Note (v2, iPhone): iOS does not let apps change the sound mode. On iPhone, R8 will be met by a one-time guided setup of a Focus schedule and Shortcuts automations (see design §8.1).
 
