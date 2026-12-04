@@ -278,6 +278,8 @@ Goal: the nine changes from Jason's build 307 phone test. One pull request, afte
 - [ ] **13.6 Date and kind row on the title card** (R3.2). **Done when** a test finds "Tuesday, Jan 19, 2027 · Modern Mass" in regular weight on one line.
 - [ ] **13.7 Calendar swipe and year grid** (R6.9). **Done when** tests swipe to the next month, use the arrows, and pick a year from the grid.
 - [ ] **13.8 Month and year above the day strip** (R1.5). **Done when** a test scrolls the strip across a month end and the label changes.
+- [ ] **13.11 Settings info pop-up and Diagram key** (R2.5, R2.8). **Done when** tests find the rows' words wrapping at the middle, the (i) button centered on the switch's line, and the key opening centered and closing with its X, in all five styles.
+- [ ] **13.12 Preparation of the Gifts** (R3.21). **Done when** the modern Mass's rail and the Library show the new name and the Latin Mass still says Offertory.
 - [ ] **13.9 Docs**: the mass, calendar, today and settings READMEs kept true. **Done when** the formatter, analyzer, all tests and the covenant check pass.
 - [ ] **13.10 Try it on the phone.** *Needs you.*
 
