@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'square_icon_button.dart';
+import 'surface/raised.dart';
+import '../theme/materials.dart';
+import '../../domain/mute_check.dart';
 
 import '../../platform/silence.dart';
 import '../../state/settings.dart';
@@ -73,6 +76,7 @@ class _SilenceStatusLineState extends State<SilenceStatusLine>
   void _onSettings() {
     if (!mounted) return;
     setState(() {});
+    _forcedNotice();
     _soon?.cancel();
     _soon = Timer(const Duration(milliseconds: 50), _refresh);
   }
@@ -82,6 +86,7 @@ class _SilenceStatusLineState extends State<SilenceStatusLine>
     if (!mounted) return;
     final was = _sound;
     setState(() => _sound = st);
+    _forcedNotice();
     // Only a scheduled change seen in the app gets a pop-up, from the first line to see it.
     final life = WidgetsBinding.instance.lifecycleState;
     final inFront = life == null || life == AppLifecycleState.resumed;
@@ -98,10 +103,28 @@ class _SilenceStatusLineState extends State<SilenceStatusLine>
     }
   }
 
+  /// "Mute forced off" when the app turned the mode Off for want of permission (R8.17).
+  void _forcedNotice() {
+    if (!widget.settings.forcedNotice) return;
+    widget.settings.forcedNotice = false;
+    _show(
+      'Mute forced off',
+      'Missal no longer has permission to mute your phone, so Mute Phone is '
+          'now Off. Your times are kept.',
+    );
+  }
+
   /// The pop-up showing now; a new one replaces it, so they never pile up (Jason).
   static BuildContext? _open;
 
-  void _announce(bool silenced) {
+  void _announce(bool silenced) => _show(
+    silenced ? 'Scheduled silence started' : 'Scheduled silence ended',
+    silenced
+        ? 'Your phone is silenced until the scheduled time ends.'
+        : 'Your phone\u2019s sound settings are back to how they were.',
+  );
+
+  void _show(String title, String body) {
     final old = _open;
     if (old != null && old.mounted) Navigator.of(old).pop();
     showDialog<void>(
@@ -110,14 +133,8 @@ class _SilenceStatusLineState extends State<SilenceStatusLine>
         _open = context;
         return AlertDialog(
           key: const Key('schedule-news'),
-          title: Text(
-            silenced ? 'Scheduled silence started' : 'Scheduled silence ended',
-          ),
-          content: Text(
-            silenced
-                ? 'Your phone is silenced until the scheduled time ends.'
-                : 'Your phone’s sound settings are back to how they were.',
-          ),
+          title: Text(title),
+          content: Text(body),
           actions: [
             FilledButton(
               key: const Key('schedule-news-ok'),
@@ -132,25 +149,47 @@ class _SilenceStatusLineState extends State<SilenceStatusLine>
     });
   }
 
-  String get _text {
+  MuteView get _view {
     final s = widget.settings;
     final now = widget.now();
-    final scheduled =
-        s.silenceMode == SilenceMode.scheduled && s.silenceRules.isNotEmpty;
-    if (_sound?.silenced ?? false) {
-      final span = scheduled ? scheduledNow(s.silenceRules, now) : null;
-      return span == null
-          ? 'Phone currently silenced'
-          : 'Phone currently silenced\n${_range(span)}';
+    return decideMute(
+      access: _sound?.access ?? true,
+      mode: MuteMode.values.byName(s.silenceMode.name),
+      runningNow: scheduledNow(s.silenceRules, now) != null,
+      hasNext: nextScheduledSpan(s.silenceRules, now) != null,
+      forcedFrom: s.muteForcedFrom == null
+          ? null
+          : MuteMode.values.byName(s.muteForcedFrom!.name),
+    );
+  }
+
+  /// The words for each message of R8.19, two lines at most.
+  String _words(MuteMessage m) {
+    final now = widget.now();
+    switch (m) {
+      case MuteMessage.muteOn:
+        return 'Mute is On';
+      case MuteMessage.mutedNow:
+        return 'Mute is scheduled\nPhone is muted now';
+      case MuteMessage.scheduledNext:
+        final next = nextScheduledSpan(widget.settings.silenceRules, now)!;
+        final day = DateUtils.isSameDay(next.$1, now)
+            ? 'today'
+            : _days[next.$1.weekday % 7];
+        return 'Mute is scheduled\nNext: $day ${_range(next)}';
+      case MuteMessage.noTimes:
+        return 'No scheduled mute times';
+      case MuteMessage.ignoredNow:
+        return '\u26a0 Scheduled mute ignored';
+      case MuteMessage.ignoredNext:
+        return 'Mute schedule ignored';
+      case MuteMessage.muteOff:
+        return 'Mute is Off';
+      case MuteMessage.failedNow:
+        return '\u26a0 Scheduled mute failed';
+      case MuteMessage.futureOff:
+        return '\u26a0 Future mute schedule off';
     }
-    if (!scheduled) return 'No scheduled silence';
-    final next = nextScheduledSpan(s.silenceRules, now);
-    if (next == null) return 'No scheduled silence';
-    final start = next.$1;
-    final day = DateUtils.isSameDay(start, now)
-        ? 'today'
-        : _days[start.weekday % 7];
-    return 'Next scheduled silence $day,\n${_range(next)}';
   }
 
   @override
@@ -158,8 +197,9 @@ class _SilenceStatusLineState extends State<SilenceStatusLine>
     final t = context.tokens;
     final silenced = _sound?.silenced ?? false;
     final onCard = widget.opensSchedule;
+    final view = _view;
     final label = Text(
-      _text,
+      _words(view.message),
       key: const Key('silence-status'),
       textAlign: onCard ? TextAlign.start : TextAlign.end,
       // On the Missal card it matches the date line above it (Jason, 2026-11-28).
@@ -168,15 +208,25 @@ class _SilenceStatusLineState extends State<SilenceStatusLine>
         fontSize: onCard ? 14 : 11,
         height: 1.2,
         fontWeight: silenced ? FontWeight.w700 : FontWeight.w400,
-        color: widget.color ?? (silenced ? t.accent : t.muted),
+        color: switch (view.tone) {
+          MuteTone.warning => t.warning,
+          MuteTone.caution => t.caution,
+          MuteTone.plain => widget.color ?? (silenced ? t.accent : t.muted),
+        },
       ),
     );
     if (!onCard) return label;
-    void open() => Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => ScheduleScreen(settings: widget.settings),
+    final VoidCallback act = switch (view.button) {
+      MuteButton.schedule => () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ScheduleScreen(settings: widget.settings),
+        ),
       ),
-    );
+      MuteButton.turnOn => () => widget.settings.update(
+        (x) => x.silenceMode = SilenceMode.scheduled,
+      ),
+      MuteButton.allow => widget.service.openAccess,
+    };
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -184,7 +234,7 @@ class _SilenceStatusLineState extends State<SilenceStatusLine>
           child: GestureDetector(
             key: const Key('silence-status-tap'),
             behavior: HitTestBehavior.opaque,
-            onTap: open,
+            onTap: act,
             // The text's tap area is 48 tall, like the button beside it (R10.1).
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 48),
@@ -193,16 +243,74 @@ class _SilenceStatusLineState extends State<SilenceStatusLine>
           ),
         ),
         const SizedBox(width: 2),
-        SquareIconButton(
-          key: const Key('silence-schedule'),
-          icon: Icons.edit_calendar_outlined,
-          tooltip: 'Change the silence schedule',
-          onTap: open,
-          size: 30,
-        ),
+        switch (view.button) {
+          MuteButton.schedule => SquareIconButton(
+            key: const Key('silence-schedule'),
+            icon: Icons.edit_calendar_outlined,
+            tooltip: 'Change the mute schedule',
+            onTap: act,
+            size: 30,
+          ),
+          MuteButton.turnOn => _WordButton(
+            key: const Key('mute-turn-on'),
+            word: 'Turn on',
+            spoken: 'Turn on the mute schedule',
+            onTap: act,
+          ),
+          MuteButton.allow => _WordButton(
+            key: const Key('mute-allow'),
+            word: 'Allow',
+            spoken: 'Allow Missal to mute the phone',
+            onTap: act,
+          ),
+        },
       ],
     );
   }
+}
+
+/// A short word on the style's control face (R8.20; Jason chose words over icons).
+class _WordButton extends StatelessWidget {
+  const _WordButton({
+    super.key,
+    required this.word,
+    required this.spoken,
+    required this.onTap,
+  });
+
+  final String word;
+  final String spoken;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: spoken,
+    excludeSemantics: true,
+    child: InkResponse(
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+        child: Center(
+          child: ControlFace(
+            radius: 8,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              child: Text(
+                word,
+                style: TextStyle(
+                  fontFamily: context.tokens.uiFont,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: context.material.controlInk,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 const _days = [

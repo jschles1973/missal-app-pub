@@ -77,6 +77,12 @@ class Settings extends ChangeNotifier {
   SilenceMode silenceMode = SilenceMode.off;
   List<SilenceRule> silenceRules = [SilenceRule.sunday];
 
+  /// The mode the app forced to Off for want of permission (R8.17); null if none.
+  SilenceMode? muteForcedFrom;
+
+  /// A "Mute forced off" pop-up waiting for the Missal card to show it; not saved.
+  bool forcedNotice = false;
+
   /// The Season theme's color, set by the home screen or Calendar; not saved.
   String seasonColor = 'green';
 
@@ -131,6 +137,7 @@ class Settings extends ChangeNotifier {
       'scheduled' || 'schedule' => SilenceMode.scheduled,
       _ => SilenceMode.off,
     };
+    muteForcedFrom = SilenceMode.values.asNameMap()[p.getString('muteForced')];
     try {
       final rules = p.getString('silenceRules');
       if (rules != null) {
@@ -179,6 +186,11 @@ class Settings extends ChangeNotifier {
       'silenceRules',
       jsonEncode([for (final r in silenceRules) r.toJson()]),
     );
+    if (muteForcedFrom == null) {
+      p.remove('muteForced');
+    } else {
+      p.setString('muteForced', muteForcedFrom!.name);
+    }
     if (textSize == null) {
       p.remove('textSize');
     } else {

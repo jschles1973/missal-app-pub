@@ -1,4 +1,4 @@
-// Settings > Auto-silence: the three modes and the Do Not Disturb warning (R8.1, R8.12).
+// Settings > Mute Phone: the three modes and the Do Not Disturb warning (R8.1, R8.12).
 
 import 'package:flutter/material.dart';
 

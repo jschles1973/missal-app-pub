@@ -7,6 +7,7 @@ import '../../state/settings.dart';
 import '../../ui/theme/materials.dart';
 import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/surface/raised.dart';
+import '../../ui/widgets/surface/slide_switch.dart';
 
 import 'silence_text.dart';
 import '../../ui/widgets/screen_title.dart';
@@ -182,7 +183,7 @@ class ScheduleScreen extends StatelessWidget {
       builder: (context, _) {
         final rules = settings.silenceRules;
         return Scaffold(
-          appBar: AppBar(title: const ScreenTitle('Auto-silence times')),
+          appBar: AppBar(title: const ScreenTitle('Mute Phone times')),
           body: ListView(
             padding: EdgeInsets.fromLTRB(
               12,
@@ -191,6 +192,20 @@ class ScheduleScreen extends StatelessWidget {
               12 + MediaQuery.viewPaddingOf(context).bottom,
             ),
             children: [
+              // The mode on top, so times are never edited unseen (R8.21).
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
+                child: SlideSwitch<SilenceMode>(
+                  key: const Key('schedule-mode'),
+                  choices: const [
+                    (SilenceMode.on, 'On'),
+                    (SilenceMode.off, 'Off'),
+                    (SilenceMode.scheduled, 'Scheduled'),
+                  ],
+                  selected: settings.silenceMode,
+                  onChanged: (v) => settings.update((s) => s.silenceMode = v),
+                ),
+              ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
                 child: Text(

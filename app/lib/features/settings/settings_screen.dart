@@ -229,7 +229,7 @@ class SettingsScreen extends StatelessWidget {
                   subtitle: const Text('While a Mass is open.'),
                 ),
               ]),
-              _head(t, 'Auto-silence'),
+              _head(t, 'Mute Phone'),
               _card(t, [SilenceSettings(settings: s)]),
               _head(t, 'Beta'),
               _card(t, [
