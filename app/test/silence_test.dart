@@ -348,7 +348,7 @@ void main() {
     expect(phone.silenced, isTrue);
     expect(s.silenceMode, SilenceMode.on);
     expect(soundIcon(tester), Icons.volume_off_outlined);
-    expect(statusText(tester), 'Phone currently silenced');
+    expect(statusText(tester), 'Mute is On');
     // On: asks first; Cancel leaves it silent.
     await tester.tap(find.byKey(const Key('sound-button')));
     await tester.pumpAndSettle();
@@ -362,7 +362,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(phone.silenced, isFalse);
     expect(s.silenceMode, SilenceMode.off);
-    expect(statusText(tester), 'No scheduled silence');
+    expect(statusText(tester), 'Mute schedule ignored');
     // Leaving the Mass doesn't change the sound (R8.6).
     await tester.tap(find.byKey(const Key('sound-button')));
     await tester.pumpAndSettle();
@@ -382,7 +382,7 @@ void main() {
     await openMass(tester, s);
     expect(soundIcon(tester), Icons.volume_off_outlined);
     expect(find.byKey(const Key('sound-schedule-badge')), findsOneWidget);
-    expect(statusText(tester), startsWith('Phone currently silenced'));
+    expect(statusText(tester), startsWith('Mute is scheduled'));
     await tester.tap(find.byKey(const Key('sound-button')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('sound-on')));
@@ -415,10 +415,7 @@ void main() {
     await tester.pumpAndSettle();
     // The sound button belongs to the Mass screen only.
     expect(find.byKey(const Key('sound-button')), findsNothing);
-    expect(
-      statusText(tester),
-      'Phone currently silenced\n6:00\u00a0AM\u2060\u2013\u20601:00\u00a0PM',
-    );
+    expect(statusText(tester), 'Mute is scheduled\nPhone is muted now');
     // After the time: the next one.
     now = DateTime(2026, 11, 1, 14);
     phone
@@ -428,11 +425,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       statusText(tester),
-      'Next scheduled silence Sunday,\n6:00\u00a0AM\u2060\u2013\u20601:00\u00a0PM',
+      'Mute is scheduled\nNext: Sunday 6:00\u00a0AM\u2060\u2013\u20601:00\u00a0PM',
     );
     s.update((x) => x.silenceMode = SilenceMode.off);
     await tester.pumpAndSettle();
-    expect(statusText(tester), 'No scheduled silence');
+    expect(statusText(tester), 'Mute schedule ignored');
+    // Turn on sets Scheduled at once (R8.20).
+    await tester.tap(find.byKey(const Key('schedule-news-ok')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('mute-turn-on')));
+    await tester.tap(find.byKey(const Key('mute-turn-on')));
+    await tester.pumpAndSettle();
+    expect(s.silenceMode, SilenceMode.scheduled);
+    s.update(
+      (x) => x
+        ..silenceMode = SilenceMode.off
+        ..silenceRules = [],
+    );
+    await tester.pumpAndSettle();
+    expect(statusText(tester), 'Mute is Off');
   });
 
   testWidgets('a pop-up when a scheduled time starts and ends in the app', (

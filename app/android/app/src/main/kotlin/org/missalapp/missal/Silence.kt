@@ -102,8 +102,10 @@ object Silence {
     fun restore(ctx: Context): Boolean {
         val p = prefs(ctx)
         val json = p.getString(KEY_SNAPSHOT, null) ?: return true
+        // Without permission nothing can be put back, so keep the snapshot for later (R8.17, R8.18).
+        if (!hasAccess(ctx)) return false
         val snap = try { JSONObject(json) } catch (e: Exception) { null }
-        if (snap != null && hasAccess(ctx)) {
+        if (snap != null) {
             val a = am(ctx)
             // Do Not Disturb first: while it is on, Android refuses some volume changes.
             safely { nm(ctx).setInterruptionFilter(snap.getInt("filter")) }
@@ -143,12 +145,18 @@ object Silence {
             return
         }
         val rules = rules(ctx)
+        // No permission: force Off and say so; the app shows why when opened (R8.17).
+        if (!hasAccess(ctx)) {
+            prefs(ctx).edit().putString(KEY_MODE, "off").apply()
+            arm(ctx, emptyList(), now)
+            if (notify) post(ctx, "Mute forced off", "Missal can no longer mute your phone. Open Missal to allow it.")
+            return
+        }
         val win = windows(rules, now).firstOrNull { (s, e) -> now.timeInMillis >= s && now.timeInMillis < e }
         if (win != null && !isSilenced(ctx)) {
             if (silence(ctx) && notify) notifyStart(ctx, win.second)
         } else if (win == null && isSilenced(ctx)) {
-            restore(ctx)
-            if (notify) notifyEnd(ctx)
+            if (restore(ctx) && notify) notifyEnd(ctx)
         }
         arm(ctx, rules, now)
     }

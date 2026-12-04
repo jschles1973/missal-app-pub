@@ -190,7 +190,12 @@ void main() {
   });
 
   testWidgets('the silence status opens the schedule on Today', (tester) async {
-    await pumpToday(tester, MissalApp(now: () => fixed, packs: packs));
+    // Scheduled, so the button beside the line is the schedule's (R8.20).
+    final s = Settings.memory()..silenceMode = SilenceMode.scheduled;
+    await pumpToday(
+      tester,
+      MissalApp(now: () => fixed, packs: packs, settings: s),
+    );
     await tester.tap(find.byKey(const Key('silence-status-tap')));
     await tester.pumpAndSettle();
     expect(find.byType(ScheduleScreen), findsOneWidget);
@@ -202,7 +207,12 @@ void main() {
   testWidgets('the schedule button on the Missal card opens the schedule', (
     tester,
   ) async {
-    await pumpToday(tester, MissalApp(now: () => fixed, packs: packs));
+    // Scheduled, so the button beside the line is the schedule's (R8.20).
+    final s = Settings.memory()..silenceMode = SilenceMode.scheduled;
+    await pumpToday(
+      tester,
+      MissalApp(now: () => fixed, packs: packs, settings: s),
+    );
     await tester.tap(find.byKey(const Key('silence-schedule')));
     await tester.pumpAndSettle();
     expect(find.byType(ScheduleScreen), findsOneWidget);

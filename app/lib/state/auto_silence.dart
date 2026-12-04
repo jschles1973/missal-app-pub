@@ -1,22 +1,35 @@
+// Keeps the phone in step with Settings and runs the Mute Phone check (R8.5, R8.15–R8.17).
+
+import 'package:flutter/widgets.dart';
+
+import '../domain/mute_check.dart';
 import '../platform/silence.dart';
 import 'settings.dart';
 
-/// Sends the auto-silence mode and times to the phone whenever they change (R8.5).
-class AutoSilence {
+/// Sends the mode and times to the phone, and forces Off when permission is missing.
+class AutoSilence with WidgetsBindingObserver {
   AutoSilence(this.settings, [this.service = const SilenceService()]);
 
   final Settings settings;
   final SilenceService service;
+  final DateTime Function() now = DateTime.now;
   SilenceMode? _mode;
   String? _rules;
 
-  /// Syncs now (at launch) and after every change to Settings.
+  /// Checks now (at launch), after every change to Settings, and on return to the app (R8.16).
   Future<void> start() async {
     settings.addListener(_sync);
+    WidgetsBinding.instance.addObserver(this);
     await _sync();
   }
 
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _sync();
+  }
+
   Future<void> _sync() async {
+    if (await _check()) return; // the forced change runs _sync again
     final mode = settings.silenceMode;
     final rules = [for (final r in settings.silenceRules) r.toJson()]
         .toString();
@@ -28,5 +41,31 @@ class AutoSilence {
       _mode = mode;
       await service.setMode(mode.name);
     }
+  }
+
+  /// Forces Off without permission; true if it changed Settings (R8.17).
+  Future<bool> _check() async {
+    final st = await service.status();
+    final s = settings;
+    if (st.access || s.silenceMode == SilenceMode.off) {
+      if (st.access && s.muteForcedFrom != null) {
+        s.update((x) => x.muteForcedFrom = null);
+        return true;
+      }
+      return false;
+    }
+    // Off Android nothing can be muted, so nothing is forced (desktop, tests).
+    if (identical(st, SilenceStatus.unsupported)) return false;
+    final from = s.silenceMode;
+    final running = scheduledNow(s.silenceRules, now()) != null;
+    s.update((x) {
+      x.silenceMode = SilenceMode.off;
+      x.muteForcedFrom = from;
+      x.forcedNotice = forcedPopup(
+        MuteMode.values.byName(from.name),
+        runningNow: running,
+      );
+    });
+    return true;
   }
 }

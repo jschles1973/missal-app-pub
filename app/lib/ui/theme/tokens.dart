@@ -116,6 +116,10 @@ class MissalTokens extends ThemeExtension<MissalTokens> {
   /// Secondary labels and diagram outlines.
   final Color muted;
 
+  /// Mute Phone's warning (red family) and caution (gold) messages (R8.19).
+  Color get warning => rubric;
+  Color get caution => accent;
+
   /// Dividers and hairlines.
   final Color line;
 
