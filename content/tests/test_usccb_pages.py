@@ -126,3 +126,38 @@ class Pages(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Announcements(unittest.TestCase):
+    """R3.23: the reader's "A reading from ..." before a First or Second Reading."""
+
+    def said(self, cite, slot="first_reading"):
+        line = lectionary_usccb.announcement(slot, cite)
+        return line and line["en"]
+
+    def test_books(self):
+        cases = {"Is 2:1-5": "the Book of the Prophet Isaiah", "Isaiah 2:1-5": "the Book of the Prophet Isaiah",
+                 "1 Cor 1:3-9": "the first Letter of Saint Paul to the Corinthians",
+                 "Acts of the Apostles 2:1-11": "the Acts of the Apostles", "Heb 4:12": "the Letter to the Hebrews",
+                 "2 Sm 7:1-5": "the second Book of Samuel", "Rv 21:1": "the Book of Revelation",
+                 "Esther C:12, 14-16": "the Book of Esther", "Phmn 7-20": "the Letter of Saint Paul to Philemon",
+                 "Sgs 3:1-4b": "the Song of Songs", "Sirarch 5:1-8": "the Book of Sirach",
+                 "Jas 1:1": "the Letter of Saint James", "Rom 6:3": "the Letter of Saint Paul to the Romans"}
+        for cite, book in cases.items():
+            self.assertEqual(self.said(cite), f"A reading from {book}.", cite)
+        self.assertEqual(self.said("1 Jn 3:1", "second_reading"), "A reading from the first Letter of Saint John.")
+
+    def test_only_readings_one_and_two(self):
+        self.assertIsNone(self.said("Mt 5:1", "gospel"))
+        self.assertIsNone(self.said("Ps 23:1", "psalm"))
+        self.assertIsNone(self.said("Book 2:5"))
+
+    def test_every_book_has_one(self):
+        self.assertEqual(set(lectionary_usccb._announcements()), set(lectionary_usccb.lectionary.BOOKS))
+
+    def test_reader_says_it_after_the_citation(self):
+        page = PAGE.replace("Book 2:5-11", "Isaiah 2:5-11")
+        items = lectionary_usccb.slots_of(usccb_pages.parse(page), {})[0]["items"]
+        self.assertEqual([it["t"] for it in items], ["cite", "line", "line"])
+        self.assertEqual((items[1]["who"], items[1]["en"]), ("L", "A reading from the Book of the Prophet Isaiah."))
+        self.assertEqual(items[2]["en"], "Line one,\nline two.")

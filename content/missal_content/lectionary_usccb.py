@@ -2,6 +2,7 @@
 
 Licensed, development and beta only, of-ordinary-en pack only; see README.md."""
 import datetime as dt
+import functools
 import json
 import os
 import re
@@ -15,6 +16,9 @@ BIBLE_SLOTS = ("first_reading", "second_reading", "gospel")
 BIBLE_NOTE = ("Bible text (New American Bible, revised edition): the Lectionary's wording may differ "
               "slightly, and verse parts are given whole.")
 OPTIONS = os.path.join(lectionary.HERE, "lectionary", "of_us_options.yaml")
+ANNOUNCEMENTS = os.path.join(lectionary.HERE, "lectionary", "announcements.yaml")
+ANNOUNCED = ("first_reading", "second_reading")
+_PAGE_TYPOS = {"sgs": "Sg", "sirarch": "Sir", "phmn": "Phlm"}  # spellings seen on the daily pages
 
 # Book spellings of the pages and Felix Just's tables -> lectionary.BOOKS abbreviations.
 _SPELLINGS = {"matt": "Mt", "matthew": "Mt", "mark": "Mk", "luke": "Lk", "john": "Jn", "isa": "Is",
@@ -50,6 +54,31 @@ def cite_key(cite):
     rest = re.sub(r"\s*\+\s*", " and ", rest)
     rest = re.sub(r"\s+", " ", rest).strip()
     return f"{book} {rest}"
+
+def book_of(cite):
+    """The book abbreviation a citation starts with, e.g. "Esther C:12" -> "Est"; None if unknown."""
+    c = re.sub(r"^(see|cf\.)\s+", "", (cite or "").strip(), flags=re.I)
+    m = re.match(r"((?:[123]\s*)?[A-Za-z][A-Za-z .]*?)\s*(?:[A-F]:)?\d", c)
+    if not m:
+        return None
+    name = re.sub(r"\s+", " ", m.group(1).replace(".", "")).strip().lower()
+    return _SPELLINGS.get(name) or _PAGE_TYPOS.get(name)
+
+
+@functools.lru_cache(maxsize=None)
+def _announcements():
+    with open(ANNOUNCEMENTS, encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def announcement(name, cite):
+    """The reader's opening line of a First or Second Reading (R3.23); None for other slots."""
+    book = book_of(cite) if name in ANNOUNCED else None
+    if not book:
+        return None
+    text = f"A reading from {_announcements()[book]}."
+    return {"t": "line", "who": "L", "voice": "aloud", "la": text, "en": text}
+
 
 ORDER = ["first_reading", "psalm", "second_reading", "sequence", "acclamation", "gospel"]
 
@@ -154,6 +183,7 @@ def _items(name, sec, latin):
     """One section of a page -> the items of our slot `name`."""
     cite = sec["cite"]
     items = [{"t": "cite", "en": cite, "la": cite}]
+    items += [a for a in [announcement(name, cite)] if a]
     if name in ("psalm", "acclamation"):
         response, stanzas = _response(_lines(sec))
         if not response:
@@ -259,6 +289,7 @@ def add_options(slots, opts, found, latin, bible=None):
             elif text:
                 items = [{"t": "cite", "en": cite, "la": cite},
                          {"t": "rub", "en": BIBLE_NOTE, "la": "", "source": "missal-app"},
+                         *[a for a in [announcement(name, cite)] if a],
                          {"t": "line", "who": "P" if name == "gospel" else "L", "voice": "aloud",
                           "la": text, "en": text}]
                 for it in items:
