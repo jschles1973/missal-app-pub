@@ -261,7 +261,7 @@ The Mass has about 300 to 600 rows, so the list can lay out everything once and 
 
 ### 7.4 Speaker mode, Phase A (R18, R20)
 
-Speaker mode reads the Mass aloud with the phone's own voices and highlights each word (R18). Phase A speaks the Latin Mass (Low and High, sung parts spoken) and the modern Mass in English. Approved by Jason 2026-11-29.
+Speaker mode reads the Mass aloud with the phone's own voices and highlights each word (R18). Phase A speaks the Latin Mass (Low and High, sung parts spoken) and the modern Mass in English. Approved by Jason 2026-11-29. **Note 2026-12-05:** Speaker mode will use the app's own engine and voices of §7.5 instead of the phone's voices, respelling and voice shaper below; this section is rewritten for them before Speaker mode is built.
 
 **How a sentence becomes sound**
 
@@ -293,23 +293,37 @@ Line text ─▶ sentences ─▶ respelling ─▶ phone voice ─▶ voice sha
 
 **Feasibility (5 = no problem):** speech plan and respelling 5; phone speech with word positions 4 (`onRangeStart` is standard but some voices skip it, hence the silence fallback); voice shaper 3 (our own code, must match the samples by ear); built-in reverb 4 (supported on most phones; if a phone lacks it, the slider is hidden); controller and screen 5.
 
-### 7.5 Prayers read aloud (R7.7, R7.8, R7.10)
+### 7.5 Prayers read aloud (R7.7–R7.10, R20)
 
-The first speech in the app (Jason, 2026-11-29): Play in English and Play in Latin on each Library prayer. It reuses the pieces of §7.4 that make one sentence into sound, without the Mass screen parts.
+Rewritten 2026-12-05 for the app's own voices (R20). The first-release pieces of 2026-11-29 that used Android's voices (`flutter_tts`, `platform/speech.dart`, `domain/latin_voices.dart`, `domain/latin_respelling.dart`, `data/respelling_rules.dart`, the respelling YAML and its JSON) are removed.
+
+**How a sentence becomes sound**
+
+```
+prayer line ─▶ sentences ─▶ word sounds ─▶ sherpa-onnx ─▶ voice effects ─▶ player
+ (state)       (state)      (data: word     (platform,     (domain: pitch,    (platform)
+                             lists)          own isolate)   shelves, reverb)
+```
 
 | Piece | Where | What it does |
 | --- | --- | --- |
-| Respelling | `domain/latin_respelling.dart` + `content/rules/latin_respelling.yaml` | As §7.4, with the Catalan, Spanish and Romanian rules Jason set by ear on the test page (2026-11-29). |
+| Voice files | `content/voices/make_voices.py` → `app/assets/voices/` (git-ignored) | Downloads the official Kokoro (multi-language v1.0, int8) and Piper files from the sherpa-onnx releases, checks each by its pinned SHA-256, keeps only the chosen Kokoro voices in `voices.bin` (output unchanged), sets the model's speaker count to match, and makes Serena's int8 copy with onnxruntime's standard quantizer. Run by `make packs` and by CI (cached). |
+| Word lists | `make packs` → `app/assets/voices/latin_words.txt`, `english_words.txt` | The Latin list gives the sounds of every Latin word in the packs, made by our Church Latin rules (`church_latin.py` from the Beelink tests, moved into `content/`: æ as closed e, *tuum* = "t ˈu w u m", the caelis and caelo fixes). The English list is the standard US-English Kokoro list plus `content/rules/english_extra_words.txt` for words it lacks (biblical names); a pack check fails the build if any word of a prayer or reading is missing from its list, because the engine skips unknown words without a word. No Dart port of the Latin rules is needed: every Latin word the app can show is in the packs. |
+| Engine | `platform/voice_engine.dart` | The `sherpa_onnx` plugin, pinned to 2.0.3, in its own isolate so the screen never stalls. Kokoro voices read through the word list (Latin list last, Latin only); Piper voices get the same sounds as phoneme codes. Piper's timing randomness is set to 0 (R20.4). On first use it copies the voice files from the APK to the app's storage, since the engine reads files by path. The same Dart code runs on Linux, so the Beelink and tests make exactly the app's sound. |
+| Voice effects | `domain/voice_effects.dart` | Plain Dart: George's pitch (play-rate change, R20.2) and his two shelf filters (RBJ biquads, as `fuller.py`); reverb from none to a large church, a fixed algorithm with no randomness, so the result is the same every time. Speed goes to the engine. |
+| Player | `platform/sound_player.dart` | Plays the finished sound from memory; the cheapest maintained plugin that does so is picked at build. |
+| Prayer reader | `state/prayer_reader.dart` | Splits the prayer into sentences, gives ℟ lines to the response voice when Two voices is on (R7.9), makes the next sentence while one plays, and answers the six deck buttons: Back to start, Rewind and Fast forward (one sentence), Play, Stop, To end (R7.7). Stops when the prayer closes. |
+| Reading controls | `features/library/prayer_reading_controls.dart`, `prayer_deck.dart` | Read in and Voices sliders side by side (`SlideSwitch` gains a track height, 36 here, so they match the option chips), the Readers row of option chips, and the floating row of six round buttons (the Mass screen's round button, moved to `ui/widgets/round_button.dart` to be shared). Mock-ups: project Files, voices-ship folder, v3. |
+| Voice list | `ui/widgets/voice_list.dart` | Used by the prayer screen and Settings: the voices for the language, theme text colors (not the list tile's defaults, which turned red in Vespers), a speaker button for the sample; the chosen row shows Speed and Reverb, their tracks level with the row's centre. The level slider is a new shared part, `ui/widgets/surface/level_slider.dart`, built from `ControlFace`. Choices and per-voice settings saved in `state/settings.dart`. |
+| Response marks | `content/prayers/prayers.yaml` | Hail Mary and Glory Be split into a line and a ℟ line; a pack check makes sure each prayer's Latin and English have the same lines. |
 | Phone speech | `platform/speech.dart` (the `flutter_tts` plugin over Android's `TextToSpeech`) | Speaks one sentence at a time in a locale with a pitch and pace; says whether the phone has a language's voice data, and opens the phone's speech settings through `missal/platform` (R20.3). Linux and tests get a stand-in that waits as long as speaking would. |
-| Six voices | `domain/latin_voices.dart` | **First release (Jason's go, 2026-12-05): pitch and speed only.** Each voice is the phone's default voice for its language with Android's own pitch setting, target pitch ÷ that voice's measured pitch (Catalan 207 Hz, Spanish 221, Romanian 244), and Jason's speed. Throat fullness, breath, wobble and the 3% reverb wait for the WORLD voice shaper (task 11.4), if the men need it by ear. |
-| Prayer reader | `state/prayer_reader.dart` | Latin: splits the prayer into sentences (full stops, colons, semicolons, question marks) and speaks them in turn, respelled for the voice's language. English: speaks the pieces of `domain/english_speech.dart` with the chosen voice and waits each piece's pause. Stops on a second tap, on the other button, or when the prayer closes. |
 | English speech | `domain/english_speech.dart` + `content/rules/english_speech.yaml` (shipped as `english_speech.json`) | The two named offline Google voices (Man, Woman), the app's pauses (700 ms after a sentence, 500 ms between lines, nothing after the last), and respelled words. Cuts at full stops, question and exclamation marks only, because a cut at a comma or semicolon makes the voice fall early; a lone "Amen" joins the sentence before, which is said too high on its own. `platform/speech.dart` sets Google's engine (`com.google.android.tts`) on every phone, picks the voice by name, and checks it is installed and needs no network. |
-| Buttons | `features/library/prayer_play_buttons.dart` | Play in English and Play in Latin under the prayer title, as the theme's option chips; the playing one shows Stop. Play in Latin is hidden when the prayer has no Latin text; if the phone lacks the voice's language, a note offers the phone's speech settings. |
-| Voice choice | `features/settings/latin_prayer_voice.dart` | The six voices by name (Cecilia, Gregory, Agnes, Ambrose, Clare, Jerome), Gregory by default, each with a speaker button that plays "Dóminus vobíscum. Et cum spíritu tuo."; a voice whose language is missing says so and its button opens the phone's speech settings. Saved in `state/settings.dart`. |
 
-**Tests.** Respelling on the ten sample lines per language; the reader with the stand-in voice (play, stop on second tap, stop on close, sentence order); the buttons (Latin hidden without a Latin text). The six voices are checked by Jason on the phone against the tuning page.
+**Tests.** The pack checks above (every word in its list; Latin and English split alike). The reader with a stand-in engine: sentence order, two voices by ℟, each deck button, stop on close. Widget tests: Read in hidden without Latin; all controls the same height; slider track centred on the row; voice names in theme colors in all five styles. Effects: a fixed input gives a fixed output. A Linux check makes the ten sample lines with each voice and compares them with Jason's approved Beelink files; they must match before he hears it on the phone.
 
-**Feasibility (5 = no problem):** buttons and reader 5; respelling 5; phone speech 4; voice shaper 4 (already working in the tuning page); reverb 4.
+**Size.** About 168 MB of voices, 15–20 MB of engine and about 6 MB of English words inside the APK. Because the engine reads files by path, the first run also copies the voices to the phone's storage, so the app takes about twice that on the phone.
+
+**Feasibility (5 = no problem):** voice files script 5; word lists 5; engine on the phone 4 (official plugin; speed on a real phone not yet measured, so it is the first thing tried); effects 5; controls and list 5; reader 5.
 
 ## 8. Platform services (R8, R10.5)
 
