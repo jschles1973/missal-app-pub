@@ -15,7 +15,7 @@ typedef Spoke = (double, double, double, double, String);
 class DiagramKey extends StatelessWidget {
   const DiagramKey({super.key});
 
-  static const _w = 270.0, _h = 126.0, _top = 40.0;
+  static const _w = 270.0, _h = 126.0, _top = 40.0, _canvas = 362.0;
 
   // Places measured on the drawn diagrams; labels placed so no spokes cross (Jason).
   static const latin = <Spoke>[
@@ -57,6 +57,9 @@ class DiagramKey extends StatelessWidget {
           fontSize: size,
           fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
           decoration: line ? TextDecoration.underline : null,
+          // A clear underline in the title's own color, in every style (Jason).
+          decorationColor: ink,
+          decorationThickness: line ? 2 : null,
           color: ink,
         );
     Widget one(
@@ -74,9 +77,11 @@ class DiagramKey extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(title, style: style(15, bold: true, line: true)),
-          Center(
+          // Shrinks to the pop-up's width, so the right-hand labels never cut off (Jason).
+          FittedBox(
+            fit: BoxFit.scaleDown,
             child: SizedBox(
-              width: 350,
+              width: _canvas,
               height: 206,
               child: Stack(
                 clipBehavior: Clip.none,
@@ -97,9 +102,7 @@ class DiagramKey extends StatelessWidget {
                     ),
                   ),
                   Positioned.fill(
-                    child: CustomPaint(
-                      painter: _Spokes(ink.withValues(alpha: .7), spokes),
-                    ),
+                    child: CustomPaint(painter: _Spokes(ink, spokes)),
                   ),
                   for (final (_, _, x, y, word) in labels)
                     Positioned(
@@ -126,7 +129,8 @@ class DiagramKey extends StatelessWidget {
           modern,
           'Modern Mass, at the first reading',
         ),
-        const SizedBox(height: 14),
+        // A blank line between the two diagrams (Jason).
+        const SizedBox(height: 32),
         one(
           'TLM',
           'center',
@@ -152,10 +156,18 @@ class _Spokes extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // A contrasting edge under each spoke, so it reads on the pale panel and the card (Jason).
+    final light = color.computeLuminance() > .5;
+    final edge = (light ? Colors.black : Colors.white).withValues(alpha: .6);
+    final under = Paint()
+      ..color = edge
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round;
     final line = Paint()
       ..color = color
-      ..strokeWidth = 1;
+      ..strokeWidth = 1.2;
     final dot = Paint()..color = color;
+    final ring = Paint()..color = edge;
     for (final (fx, fy, x, y, word) in spokes) {
       final from = Offset(
         fx * DiagramKey._w,
@@ -166,7 +178,9 @@ class _Spokes extends CustomPainter {
         x + (x >= 280 && y < 150 ? -2 : word.length * 3.5),
         y < 20 ? y + 17 : (y > 150 ? y - 1 : y + 9),
       );
+      canvas.drawLine(from, to, under);
       canvas.drawLine(from, to, line);
+      canvas.drawCircle(from, 3, ring);
       canvas.drawCircle(from, 2, dot);
     }
   }
