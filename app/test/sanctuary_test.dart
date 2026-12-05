@@ -154,8 +154,6 @@ void main() {
                     pos: pos,
                     up: up,
                     gospelSide: false,
-                    seeThrough: false,
-                    onMinimize: () {},
                   ),
                 ),
               ),
@@ -167,8 +165,6 @@ void main() {
             const Size(sanctuaryBoxWidth, sanctuaryBoxHeight),
           );
           expect(find.byKey(const Key('diagram-rule')), findsOneWidget);
-          // Solid: the theme's textured face (Jason).
-          expect(find.byKey(const Key('diagram-face')), findsOneWidget);
         }
       }
     }

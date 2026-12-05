@@ -14,13 +14,16 @@ and can be reused later by a listening mode or a web version.
 3. The day's Propers and readings fill their places (`todays_mass.dart`, `latin_mass.dart`); none
    of Dec 8's own texts reach another day.
 4. `flatten` expands each Choice to the remembered pick and gives every row its section, diagram
-   position and posture (R5.3). Diagrams in the text (R5.6) go before each line or bell whose
-   position or posture differs from the last diagram shown, and nowhere else.
+   position and posture (R5.3). With Collapse silent prayers on, `collapseSilent`
+   (`silent_runs.dart`) folds each run of silent lines into one `SilentRun` line (R3.17).
 
 ## Latin Mass rules (`latin_mass.dart`)
 
 - **Gloria (1960 rubrics, simplified):** not in Requiems, not on the Sundays and ferias of the
   penitential seasons, not on ordinary ferias.
+- **Gradual's name (R3.22):** "Gradual and Tract" from Septuagesima to Holy Week, when the Tract
+  replaces the Alleluia; "Alleluia" in Eastertide, when the Gradual gives way to a double
+  Alleluia; "Gradual and Alleluia" otherwise. The pipeline already puts in the season's text.
 - **Asperges (R3.11):** before the principal Mass on Sundays, at a sung Mass: the Vidi aquam from
   Easter to Pentecost, the Asperges me otherwise.
 - **How Propers are said (tasks 4.2, 4.3):** they are stored as at Low Mass. At a sung Mass the

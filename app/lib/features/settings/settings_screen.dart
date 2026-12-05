@@ -12,6 +12,8 @@ import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/surface/raised.dart';
 import '../about/about_screen.dart';
 import '../silence/silence_settings.dart';
+import 'diagram_key.dart';
+import 'switch_row.dart';
 import '../../ui/widgets/screen_title.dart';
 
 /// Every choice in one place (style guide §8.3).
@@ -179,54 +181,53 @@ class SettingsScreen extends StatelessWidget {
               ),
               _head(t, 'During Mass'),
               _card(t, [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
-                  child: Text(
-                    'Diagram of the sanctuary',
-                    style: TextStyle(fontSize: 15, color: t.ink),
-                  ),
-                ),
-                RadioGroup<DiagramMode>(
-                  groupValue: s.diagram,
-                  onChanged: (v) {
-                    if (v != null) s.update((x) => x.diagram = v);
-                  },
-                  child: Column(
-                    key: const Key('diagram-picker'),
-                    children: [
-                      for (final (mode, name) in const [
-                        (DiagramMode.off, 'Off'),
-                        (DiagramMode.float, 'Floating, solid'),
-                        (DiagramMode.see, 'Floating, see-through'),
-                        (DiagramMode.inText, 'In the text'),
-                        (DiagramMode.top, 'At the top'),
-                      ])
-                        RadioListTile<DiagramMode>(
-                          key: Key('diagram-${mode.name}'),
-                          value: mode,
-                          dense: true,
-                          title: Text(name),
-                        ),
-                    ],
+                SettingsSwitchRow(
+                  key: const Key('diagram-switch'),
+                  title: 'Diagram of the sanctuary',
+                  subtitle: 'Who stands where, at the top of the Mass.',
+                  value: s.diagram,
+                  onChanged: (v) => s.update((x) => x.diagram = v),
+                  infoKey: const Key('diagram-key'),
+                  infoTip: 'Diagram key',
+                  onInfo: () => showInfoDialog(
+                    context,
+                    title: 'Diagram key',
+                    child: const DiagramKey(),
                   ),
                 ),
                 const Divider(height: 1),
-                SwitchListTile(
+                SettingsSwitchRow(
                   key: const Key('reading-line'),
+                  title: 'Reading line',
+                  subtitle:
+                      'A gold line marks where you are. The current line is '
+                      'highlighted either way.',
                   value: s.readingLine,
                   onChanged: (v) => s.update((x) => x.readingLine = v),
-                  title: const Text('Reading line'),
-                  subtitle: const Text(
-                    'A gold line marks where you are. The current line is '
-                    'highlighted either way.',
-                  ),
                 ),
                 const Divider(height: 1),
-                SwitchListTile(
+                SettingsSwitchRow(
+                  key: const Key('glow-switch'),
+                  title: 'Glow',
+                  subtitle: 'A soft halo around the block you are on.',
+                  value: s.glow,
+                  onChanged: (v) => s.update((x) => x.glow = v),
+                ),
+                const Divider(height: 1),
+                SettingsSwitchRow(
+                  key: const Key('keep-screen-on'),
+                  title: 'Keep the screen on',
+                  subtitle: 'While a Mass is open.',
                   value: s.keepScreenOn,
                   onChanged: (v) => s.update((x) => x.keepScreenOn = v),
-                  title: const Text('Keep the screen on'),
-                  subtitle: const Text('While a Mass is open.'),
+                ),
+                const Divider(height: 1),
+                SettingsSwitchRow(
+                  key: const Key('collapse-silent'),
+                  title: 'Collapse silent prayers',
+                  subtitle: 'Each run of silent prayers shown as one line.',
+                  value: s.collapseSilent,
+                  onChanged: (v) => s.update((x) => x.collapseSilent = v),
                 ),
               ]),
               _head(t, 'Mute Phone'),

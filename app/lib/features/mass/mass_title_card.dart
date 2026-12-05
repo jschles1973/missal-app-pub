@@ -3,24 +3,9 @@
 part of 'mass_screen.dart';
 
 extension _MassTitleCard on _MassScreenState {
-  /// Lower-right buttons: reading line, key to the marks, diagram.
+  /// Lower-right buttons: reading line and key to the marks.
   Widget _buttons(MissalTokens t) {
-    Widget button(Key key, String tip, IconData icon, VoidCallback onTap) =>
-        Padding(
-          padding: const EdgeInsets.only(left: 8),
-          child: ControlFace(
-            radius: 999,
-            child: Material(
-              type: MaterialType.transparency,
-              child: IconButton(
-                key: key,
-                tooltip: tip,
-                icon: Icon(icon, color: context.material.controlInk),
-                onPressed: onTap,
-              ),
-            ),
-          ),
-        );
+    final button = _roundButton;
     final s = widget.settings;
     // Above Android's navigation bar, when the phone shows one (Jason).
     return Positioned(
@@ -36,108 +21,129 @@ extension _MassTitleCard on _MassScreenState {
           ),
           button(
             const Key('legend'),
-            'Key to the marks',
-            Icons.info_outline,
-            () => showModalBottomSheet<void>(
-              context: context,
-              backgroundColor: t.chrome,
-              showDragHandle: true,
-              builder: (_) => _scaled(_Legend(t: t)),
-            ),
+            _keyOpen ? 'Close the key' : 'Key to the marks',
+            _keyOpen ? Icons.close : Icons.info_outline,
+            () => _update(() => _keyOpen = !_keyOpen),
           ),
-          if (_diagMode == DiagramMode.float || _diagMode == DiagramMode.see)
-            _diagMin
-                ? button(
-                    const Key('diagram-show'),
-                    'Show diagram',
-                    Icons.map_outlined,
-                    () => _update(() => _diagMin = false),
-                  )
-                : button(
-                    const Key('diagram-hide'),
-                    'Hide diagram',
-                    Icons.map,
-                    () => _update(() => _diagMin = true),
-                  ),
         ],
       ),
     );
   }
 
-  /// Up and down: the previous or next part, at the top right above the shortened scroll bars (Jason).
-  Widget _sectionJumps() {
-    // A 28-pixel face covers little text; the tap area stays 48 (TalkBack).
-    Widget jump(Key key, String tip, IconData icon, int step) {
-      final to = _nextBlock(step);
-      return Tooltip(
-        message: tip,
-        child: Semantics(
-          button: true,
-          enabled: to != null,
-          label: tip,
-          excludeSemantics: true,
-          child: InkResponse(
-            key: key,
-            radius: 20,
-            onTap: to == null ? null : () => _goToRow(to),
-            child: SizedBox.square(
-              dimension: 48,
-              // The face sits at the right of its tap area, so the pair hugs the edge (Jason).
-              child: Align(
-                alignment: Alignment.centerRight,
-                child: Opacity(
-                  opacity: to == null ? .45 : 1,
-                  child: ControlFace(
-                    radius: 999,
-                    child: SizedBox.square(
-                      dimension: 28,
-                      child: Icon(
-                        icon,
-                        size: 20,
-                        color: context.material.controlInk,
+  /// The key to the marks, sliding up under the lower-right buttons, which stay on top (R3.20).
+  Widget _keyPanel(MissalTokens t, double h) {
+    void close() => _update(() => _keyOpen = false);
+    return Positioned(
+      left: 0,
+      right: 0,
+      bottom: 0,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 1, end: 0),
+        duration: const Duration(milliseconds: 200),
+        builder: (_, y, child) =>
+            FractionalTranslation(translation: Offset(0, y), child: child),
+        child: Material(
+          key: const Key('legend-panel'),
+          color: t.chrome,
+          elevation: 3,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: h * 0.75),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                GestureDetector(
+                  key: const Key('legend-drag'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: close,
+                  onVerticalDragEnd: (_) => close(),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    child: Center(
+                      child: Container(
+                        width: 32,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: t.muted,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
+                // Room under the list for the buttons that float over the panel.
+                Flexible(
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 64),
+                    child: _scaled(_Legend(t: t)),
+                  ),
+                ),
+              ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  /// Up and down a block, top right, sized and spaced as the lower-right buttons (Jason, R3.19).
+  Widget _sectionJumps() {
+    Widget jump(Key key, String tip, IconData icon, int step) {
+      final to = _nextBlock(step);
+      return Opacity(
+        opacity: to == null ? .45 : 1,
+        child: _roundButton(
+          key,
+          tip,
+          icon,
+          to == null ? null : () => _goToRow(to),
         ),
       );
     }
 
-    // Down 4 px from the edge, up 4 px left of it; their tap areas overlap a little.
     return Positioned(
-      right: 0,
-      top: 0,
-      width: 84,
-      height: 48,
-      child: Stack(
+      right: 10,
+      top: 4,
+      child: Row(
         children: [
-          Positioned(
-            right: 36,
-            top: 0,
-            child: jump(
-              const Key('section-up'),
-              'Previous prayer',
-              Icons.keyboard_arrow_up,
-              -1,
-            ),
+          jump(
+            const Key('section-up'),
+            'Previous prayer',
+            Icons.keyboard_arrow_up,
+            -1,
           ),
-          Positioned(
-            right: 4,
-            top: 0,
-            child: jump(
-              const Key('section-down'),
-              'Next prayer',
-              Icons.keyboard_arrow_down,
-              1,
-            ),
+          jump(
+            const Key('section-down'),
+            'Next prayer',
+            Icons.keyboard_arrow_down,
+            1,
           ),
         ],
       ),
     );
   }
+
+  /// A round button of the Mass screen, 8 px from the one on its left.
+  Widget _roundButton(
+    Key key,
+    String tip,
+    IconData icon,
+    VoidCallback? onTap,
+  ) => Padding(
+    padding: const EdgeInsets.only(left: 8),
+    child: ControlFace(
+      radius: 999,
+      child: Material(
+        type: MaterialType.transparency,
+        child: IconButton(
+          key: key,
+          tooltip: tip,
+          icon: Icon(icon, color: context.material.controlInk),
+          onPressed: onTap,
+        ),
+      ),
+    ),
+  );
 
   /// The row of the text block (spoken, sung or silent) [step] away; null at either end (Jason).
   int? _nextBlock(int step) {
@@ -207,6 +213,7 @@ extension _MassTitleCard on _MassScreenState {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             _title(t),
+                            _dateRow(t),
                             AnimatedSize(
                               duration: const Duration(milliseconds: 200),
                               curve: Curves.easeOut,
@@ -238,7 +245,7 @@ extension _MassTitleCard on _MassScreenState {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // The diagram, centered below both sides (Jason).
-        if (_diagMode == DiagramMode.top && _at >= 0)
+        if (widget.settings.diagram && _at >= 0)
           Center(
             child: Padding(
               padding: const EdgeInsets.only(top: 8),
@@ -292,6 +299,22 @@ extension _MassTitleCard on _MassScreenState {
         fontSize: 16,
         height: 1.25,
         fontWeight: FontWeight.w700,
+        color: context.material.cardInk,
+      ),
+    ),
+  );
+
+  /// One narrow row: the date and the kind of Mass, e.g. "Tuesday, Jan 19, 2027 · Modern Mass" (R3.2).
+  Widget _dateRow(MissalTokens t) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 2, 12, 0),
+    child: Text(
+      '${widget.dateLine} · ${widget.subtitle.split('\n').last}',
+      key: const Key('mass-date-row'),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        fontFamily: t.uiFont,
+        fontSize: 13,
         color: context.material.cardInk,
       ),
     ),

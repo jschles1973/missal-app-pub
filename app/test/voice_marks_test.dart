@@ -27,7 +27,7 @@ void main() {
       'Gospel',
       'Creed',
       'Universal Prayer',
-      'Offertory',
+      'Preparation of the Gifts',
       'Prayer over the Offerings',
       'Preface',
       'Sanctus',
@@ -47,13 +47,13 @@ void main() {
       expect(any(name), isTrue, reason: name);
     }
     final offertory = mass.sections
-        .firstWhere((s) => s.name == 'Offertory')
+        .firstWhere((s) => s.name == 'Preparation of the Gifts')
         .items
         .whereType<Line>();
     expect(
       offertory
           .where((l) => l.en.startsWith('Blessed are you'))
-          .any((l) => saidOrSung('Offertory', l)),
+          .any((l) => saidOrSung('Preparation of the Gifts', l)),
       isFalse,
     );
     final silent = mass.sections
@@ -61,7 +61,10 @@ void main() {
         .whereType<Line>()
         .where((l) => l.voice == Voice.silent);
     expect(silent, isNotEmpty);
-    expect(silent.any((l) => saidOrSung('Offertory', l)), isFalse);
+    expect(
+      silent.any((l) => saidOrSung('Preparation of the Gifts', l)),
+      isFalse,
+    );
     pack.close();
   });
 

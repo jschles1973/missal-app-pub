@@ -55,4 +55,14 @@ void main() {
       expect(notes, isEmpty, reason: '$d');
     }
   });
+
+  test('the Gradual\'s part is named for the season (R3.22)', () {
+    List<String> names(DateTime d) =>
+        massOn(d).sections.map((s) => s.name).toList();
+    // Second Sunday of Lent 2027, Second Sunday after Easter, a Sunday after Pentecost.
+    expect(names(DateTime(2027, 2, 21)), contains('Gradual and Tract'));
+    expect(names(DateTime(2027, 4, 11)), contains('Alleluia'));
+    expect(names(DateTime(2027, 7, 4)), contains('Gradual and Alleluia'));
+    expect(gradualName('Offertory', 'Lent'), 'Offertory');
+  });
 }

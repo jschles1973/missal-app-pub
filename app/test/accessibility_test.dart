@@ -33,8 +33,7 @@ void main() {
             ? Brightness.dark
             : Brightness.light;
         addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-        // Diagram in the title card: a floating box would hide text from the contrast check.
-        final s = Settings.memory()..diagram = DiagramMode.top;
+        final s = Settings.memory();
         await pumpToday(
           tester,
           MissalApp(

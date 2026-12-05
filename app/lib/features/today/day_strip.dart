@@ -1,4 +1,5 @@
-// A row of days under the Missal top bar; swipe to move a day at a time, tap to pick one (R22.13).
+// A row of days under the Missal top bar; swipe to move a day at a time, tap to pick one
+// (R22.13), under the month and year of its middle day (R1.5).
 
 import 'package:flutter/material.dart';
 
@@ -28,7 +29,25 @@ class DayStrip extends StatefulWidget {
 
 class _DayStripState extends State<DayStrip> {
   static const _span = 180, _w = 50.0;
-  late final _scroll = ScrollController();
+  late final _scroll = ScrollController()..addListener(_onScroll);
+  late final _middle = ValueNotifier<DateTime>(widget.selected);
+
+  static const _months = [
+    'January', 'February', 'March', 'April', 'May', 'June', 'July', //
+    'August', 'September', 'October', 'November', 'December',
+  ];
+
+  void _onScroll() {
+    final view = _scroll.position.viewportDimension;
+    _middle.value = _at(((_scroll.offset + view / 2) / _w).floor());
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    _middle.dispose();
+    super.dispose();
+  }
 
   DateTime _at(int i) => DateTime(
     widget.today.year,
@@ -64,7 +83,26 @@ class _DayStripState extends State<DayStrip> {
   }
 
   @override
-  Widget build(BuildContext context) => SizedBox(
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      ValueListenableBuilder(
+        valueListenable: _middle,
+        builder: (context, d, _) => Text(
+          '${_months[d.month - 1]} ${d.year}',
+          key: const Key('day-strip-month'),
+          style: TextStyle(
+            fontFamily: context.tokens.uiFont,
+            fontSize: 12,
+            color: context.tokens.muted,
+          ),
+        ),
+      ),
+      _strip(),
+    ],
+  );
+
+  Widget _strip() => SizedBox(
     height: 62,
     child: Stack(
       children: [

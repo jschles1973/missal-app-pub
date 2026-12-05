@@ -66,6 +66,9 @@ PACKS = {
 }
 
 
+ID_NAMES = {"Preparation of the Gifts": "Offertory"}
+
+
 def masses(src_dir, report=None):
     """Builds the Masses, tagged with their sources; `report` gets the coverage (reports/tagging.txt)."""
     tlm_rules, of_rules = rules.Rules("tlm"), rules.Rules("of")
@@ -95,6 +98,8 @@ def masses(src_dir, report=None):
             it.setdefault("source", "icel" if it["t"] == "line" else "missal-app")
             # Order of Mass IDs are of.ord.<part>; Dec 8's own texts sit under it (task 3.1).
             base = sec["name"].split("~")[0]
+            # Renamed parts keep their old ID name, so locked IDs and rules still match (R3.21).
+            base = ID_NAMES.get(base, base)
             if it.pop("proper", False):
                 it["src"] = base
             else:

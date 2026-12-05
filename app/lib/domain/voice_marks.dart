@@ -7,7 +7,9 @@ import 'model.dart';
 bool saidOrSung(String section, Line l) {
   if (l.voice == Voice.silent) return false;
   if (section == 'Homily') return false;
-  if (section == 'Offertory') return l.en.startsWith('Pray, brethren');
+  if (section == 'Preparation of the Gifts') {
+    return l.en.startsWith('Pray, brethren');
+  }
   return true;
 }
 

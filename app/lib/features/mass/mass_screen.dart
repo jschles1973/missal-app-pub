@@ -7,6 +7,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../domain/assembler.dart';
 import '../../domain/model.dart';
+import '../../domain/silent_runs.dart';
 import '../../domain/voice_marks.dart';
 import '../../platform/silence.dart';
 import '../../state/settings.dart';
@@ -77,25 +78,9 @@ class _MassScreenState extends State<MassScreen> {
   var _skipped = <int>{}; // parts a pick leaves out (no rail chip)
   var _postureAt = <int>{}; // heads whose posture tag shows: where it changes
   int _current = -1;
-  bool _inText = false; // the rows hold diagrams in the text
-  Offset? _diagAt; // where the floating diagram was dragged to
-  // A diagram drag docks or floats it live; see README.md (Jason).
-  int? _dragPointer;
-  Offset _grab = Offset.zero; // where the finger holds the box
-  bool? _liveDocked; // during a drag: in the card, or floating
+  bool _keyOpen = false; // the key panel (R3.20)
+  bool _collapsed = false; // silent runs shown as one line (R3.17)
   final _headerKey = GlobalKey();
-
-  /// Where the diagram is now: the setting, or where a drag has it.
-  DiagramMode get _diagMode {
-    final set = widget.settings.diagram;
-    final live = _liveDocked;
-    if (live == null) return set;
-    if (live) return DiagramMode.top;
-    return widget.settings.diagramSee ? DiagramMode.see : DiagramMode.float;
-  }
-
-  final _textArea = GlobalKey();
-  bool _diagMin = false;
   bool _cardOpen = true; // the title card, shown or pushed up (Jason)
 
   /// Where the reading line is (Settings keeps it between Masses).
@@ -122,11 +107,11 @@ class _MassScreenState extends State<MassScreen> {
     _pos = [''];
     _up = [Posture.stand];
     _icon = {};
-    _inText = widget.settings.diagram == DiagramMode.inText;
     String? saved(String g) => widget.settings.picks[g];
     _skipped = skippedParts(widget.mass, saved);
-    final flat = flatten(widget.mass, saved);
-    final diagrams = _inText ? diagramPoints(flat) : const <int>{};
+    _collapsed = widget.settings.collapseSilent;
+    final all = flatten(widget.mass, saved);
+    final flat = _collapsed ? collapseSilent(all) : all;
     for (var k = 0; k < flat.length; k++) {
       final r = flat[k];
       switch (r) {
@@ -141,11 +126,6 @@ class _MassScreenState extends State<MassScreen> {
         case ChoiceRow():
           _rows.add(_ChoiceRow(r.section, r.choice, r.picked));
         case ItemRow():
-          if (diagrams.contains(k)) {
-            _rows.add(_Diagram(r.section, r.pos, r.up));
-            _pos.add(r.pos);
-            _up.add(r.up);
-          }
           _rows.add(_ItemRow(r.section, r.item));
       }
       _pos.add(r.pos);
@@ -222,10 +202,6 @@ class _MassScreenState extends State<MassScreen> {
 
   @override
   void dispose() {
-    // Save the floating diagram's spot as it is now, for next time.
-    if (_diagMode == DiagramMode.float || _diagMode == DiagramMode.see) {
-      _saveDiagramAt();
-    }
     _positions.itemPositions.removeListener(_onScroll);
     widget.settings.removeListener(_onSettings);
     if (_wake) WakelockPlus.disable().catchError((_) {});
@@ -245,15 +221,24 @@ class _MassScreenState extends State<MassScreen> {
       );
     }
     var keep = _current;
-    if ((widget.settings.diagram == DiagramMode.inText) != _inText) {
-      // Diagrams join or leave the text: keep the same line on the line.
-      final item = keep >= 0 && _rows[keep] is _ItemRow
+    if (widget.settings.collapseSilent != _collapsed) {
+      // Silent runs fold or unfold: keep the same line on the line.
+      var item = keep >= 0 && _rows[keep] is _ItemRow
           ? (_rows[keep] as _ItemRow).item
           : null;
+      if (item is SilentRun) item = item.items.first;
       _build();
+      // The same line, or the collapsed run that now holds it.
       keep = item == null
           ? keep.clamp(-1, _rows.length - 1)
-          : _rows.indexWhere((r) => r is _ItemRow && r.item == item);
+          : _rows.indexWhere(
+              (r) =>
+                  r is _ItemRow &&
+                  (r.item == item ||
+                      (r.item is SilentRun &&
+                          (r.item as SilentRun).items.contains(item))),
+            );
+      if (keep < 0) keep = 0;
       _current = keep;
       _at = keep;
     }
@@ -317,10 +302,8 @@ class _MassScreenState extends State<MassScreen> {
     }
   }
 
-  Size? _room;
-
   /// Room at the top right for the up and down buttons.
-  static const _jumpsHeight = 40.0;
+  static const _jumpsHeight = 56.0;
 
   // setState for the extensions in the part files, which may not call it.
   void _update(VoidCallback f) => setState(f);
@@ -356,83 +339,75 @@ class _MassScreenState extends State<MassScreen> {
 
   Widget _scaffold(MissalTokens t, double size) {
     return Scaffold(
-      // Follows a diagram drag across the title card and the text.
       body: MouseDragScroll(
-        child: Listener(
-          onPointerMove: _dragMove,
-          onPointerUp: _dragEnd,
-          onPointerCancel: _dragEnd,
-          child: Column(
-            children: [
-              _header(t, size),
-              _rail(t),
-              Expanded(
-                child: LayoutBuilder(
-                  builder: (context, box) {
-                    final h = box.maxHeight;
-                    return Stack(
-                      key: _textArea,
-                      children: [
-                        GrabRegion(
-                          // The scroll bars start below the up and down buttons.
-                          child: MediaQuery(
-                            data: MediaQuery.of(context).copyWith(
-                              padding: MediaQuery.paddingOf(context)
-                                  .copyWith(top: _jumpsHeight),
+        child: Column(
+          children: [
+            _header(t, size),
+            _rail(t),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  final h = box.maxHeight;
+                  return Stack(
+                    children: [
+                      GrabRegion(
+                        // The scroll bars start below the up and down buttons.
+                        child: MediaQuery(
+                          data: MediaQuery.of(context).copyWith(
+                            padding: MediaQuery.paddingOf(context)
+                                .copyWith(top: _jumpsHeight),
+                          ),
+                          child: ScrollablePositionedList.builder(
+                            key: const Key('mass-list'),
+                            itemScrollController: _list,
+                            itemPositionsListener: _positions,
+                            // The end of the Mass clears the navigation bar.
+                            padding: EdgeInsets.only(
+                              bottom: MediaQuery.viewPaddingOf(context).bottom,
                             ),
-                            child: ScrollablePositionedList.builder(
-                              key: const Key('mass-list'),
-                              itemScrollController: _list,
-                              itemPositionsListener: _positions,
-                              // The end of the Mass clears the navigation bar.
-                              padding: EdgeInsets.only(
-                                bottom: MediaQuery.viewPaddingOf(context)
-                                    .bottom,
-                              ),
-                              itemCount: _rows.length,
-                              itemBuilder: (context, i) =>
-                                  _row(t, size, i, _rows[i], h),
-                            ),
+                            itemCount: _rows.length,
+                            itemBuilder: (context, i) =>
+                                _row(t, size, i, _rows[i], h),
                           ),
                         ),
-                        // The scroll bar keeps the arrow (Jason).
-                        const Positioned(
-                          top: _jumpsHeight,
-                          bottom: 0,
+                      ),
+                      // The scroll bar keeps the arrow (Jason).
+                      const Positioned(
+                        top: _jumpsHeight,
+                        bottom: 0,
+                        right: 0,
+                        width: 16,
+                        child: ArrowStrip(),
+                      ),
+                      if (widget.settings.readingLine)
+                        Positioned(
+                          left: 0,
                           right: 0,
-                          width: 16,
-                          child: ArrowStrip(),
-                        ),
-                        if (widget.settings.readingLine)
-                          Positioned(
-                            left: 0,
-                            right: 0,
-                            top: h * _line - 14,
-                            height: 28,
-                            child: Row(
-                              children: [
-                                _handle(t, h, const Key('line-handle-left')),
-                                Expanded(
-                                  child: IgnorePointer(
-                                    child: Center(
-                                      child: _ReadingLine(color: t.accent),
-                                    ),
+                          top: h * _line - 14,
+                          height: 28,
+                          child: Row(
+                            children: [
+                              _handle(t, h, const Key('line-handle-left')),
+                              Expanded(
+                                child: IgnorePointer(
+                                  child: Center(
+                                    child: _ReadingLine(color: t.accent),
                                   ),
                                 ),
-                                _handle(t, h, const Key('line-handle-right')),
-                              ],
-                            ),
+                              ),
+                              _handle(t, h, const Key('line-handle-right')),
+                            ],
                           ),
-                        _sectionJumps(),
-                        _diagram(t, box),
-                        _buttons(t),
-                      ],
-                    );
-                  },
-                ),
+                        ),
+                      _sectionJumps(),
+                      if (_keyOpen) _keyPanel(t, h),
+                      _buttons(t),
+                    ],
+                  );
+                },
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

@@ -11,6 +11,7 @@ import '../../ui/widgets/surface/raised.dart';
 import '../../ui/widgets/surface/slide_switch.dart';
 import '../../ui/widgets/settings_button.dart';
 import '../today/today_screen.dart';
+import 'year_picker.dart';
 
 part 'calendar_month.dart';
 part 'calendar_timeline.dart';
@@ -70,8 +71,15 @@ class _CalendarScreenState extends State<CalendarScreen> {
   final _anchorKey = GlobalKey();
   Object? _jumpedFor;
 
+  // The month view's pages: one per month from January 2000 to December 2100 (R6.9).
+  late var _pages = PageController(initialPage: _pageOf(_month));
+  static int _pageOf(DateTime m) => (m.year - 2000) * 12 + m.month - 1;
+  static DateTime _monthOf(int page) =>
+      DateTime(2000 + page ~/ 12, page % 12 + 1);
+
   @override
   void dispose() {
+    _pages.dispose();
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => seasonTopLower.value = 0,
     );
@@ -170,6 +178,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 ],
                 selected: _view,
                 onChanged: (v) => setState(() {
+                  // A new month view opens at the month it shows.
+                  if (v == _View.month && _view != v) {
+                    _pages.dispose();
+                    _pages = PageController(initialPage: _pageOf(_month));
+                  }
                   _view = v;
                   _jumpedFor = null;
                   if (_view == _View.month) seasonTopLower.value = 0;
