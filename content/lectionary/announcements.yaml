@@ -1,0 +1,76 @@
+# What the reader says before a First or Second Reading, by book (R3.23).
+# Wording: the Lectionary for Mass (2002 US edition) introductions, "A reading from ...".
+# Keys are the book abbreviations of missal_content/lectionary.BOOKS.
+Gn: the Book of Genesis
+Ex: the Book of Exodus
+Lv: the Book of Leviticus
+Nm: the Book of Numbers
+Dt: the Book of Deuteronomy
+Jos: the Book of Joshua
+Jgs: the Book of Judges
+Ru: the Book of Ruth
+1 Sm: the first Book of Samuel
+2 Sm: the second Book of Samuel
+1 Kgs: the first Book of Kings
+2 Kgs: the second Book of Kings
+1 Chr: the first Book of Chronicles
+2 Chr: the second Book of Chronicles
+Ezr: the Book of Ezra
+Neh: the Book of Nehemiah
+Tb: the Book of Tobit
+Jdt: the Book of Judith
+Est: the Book of Esther
+1 Mc: the first Book of Maccabees
+2 Mc: the second Book of Maccabees
+Jb: the Book of Job
+Ps: the Book of Psalms
+Prv: the Book of Proverbs
+Eccl: the Book of Ecclesiastes
+Sg: the Song of Songs
+Wis: the Book of Wisdom
+Sir: the Book of Sirach
+Is: the Book of the Prophet Isaiah
+Jer: the Book of the Prophet Jeremiah
+Lam: the Book of Lamentations
+Bar: the Book of the Prophet Baruch
+Ez: the Book of the Prophet Ezekiel
+Dn: the Book of the Prophet Daniel
+Hos: the Book of the Prophet Hosea
+Jl: the Book of the Prophet Joel
+Am: the Book of the Prophet Amos
+Ob: the Book of the Prophet Obadiah
+Jon: the Book of the Prophet Jonah
+Mi: the Book of the Prophet Micah
+Na: the Book of the Prophet Nahum
+Hb: the Book of the Prophet Habakkuk
+Zep: the Book of the Prophet Zephaniah
+Hg: the Book of the Prophet Haggai
+Zec: the Book of the Prophet Zechariah
+Mal: the Book of the Prophet Malachi
+Mt: the holy Gospel according to Matthew
+Mk: the holy Gospel according to Mark
+Lk: the holy Gospel according to Luke
+Jn: the holy Gospel according to John
+Acts: the Acts of the Apostles
+Rom: the Letter of Saint Paul to the Romans
+1 Cor: the first Letter of Saint Paul to the Corinthians
+2 Cor: the second Letter of Saint Paul to the Corinthians
+Gal: the Letter of Saint Paul to the Galatians
+Eph: the Letter of Saint Paul to the Ephesians
+Phil: the Letter of Saint Paul to the Philippians
+Col: the Letter of Saint Paul to the Colossians
+1 Thes: the first Letter of Saint Paul to the Thessalonians
+2 Thes: the second Letter of Saint Paul to the Thessalonians
+1 Tm: the first Letter of Saint Paul to Timothy
+2 Tm: the second Letter of Saint Paul to Timothy
+Ti: the Letter of Saint Paul to Titus
+Phlm: the Letter of Saint Paul to Philemon
+Heb: the Letter to the Hebrews
+Jas: the Letter of Saint James
+1 Pt: the first Letter of Saint Peter
+2 Pt: the second Letter of Saint Peter
+1 Jn: the first Letter of Saint John
+2 Jn: the second Letter of Saint John
+3 Jn: the third Letter of Saint John
+Jude: the Letter of Saint Jude
+Rv: the Book of Revelation

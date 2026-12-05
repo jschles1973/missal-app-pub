@@ -129,6 +129,8 @@ The Python scripts from the mock-up (`tlm.py`, `of_build.py`, `voice.py`) move t
 4. **Validate**: every Latin line has its English partner; no orphan slots; every item has a source.
 5. **Build** the SQLite packs and manifests.
 
+The modern Mass's reading announcements (R3.23) come from `content/lectionary/announcements.yaml`, one line per book. When the US Lectionary texts go into the of-ordinary-en pack, the pipeline adds the reader's line "A reading from ..." right after each First and Second Reading's citation, so the app shows and speaks it like any other line. The Gospel's announcement is still made by the app (`todays_mass.dart`).
+
 ## 4. Calendar engine (R1, R6)
 
 Decided 2026-11-02 (Jason): the calendar rules are written once, in Python, in the content pipeline. The pipeline works out every date from 2000 through 2100 for each form and stores the result in the `core` pack (`calendar` and `calendar_title` tables, about 5 MB for both forms). The app only looks dates up, with `ContentPack.day(date, form:)`.

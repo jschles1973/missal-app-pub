@@ -327,3 +327,8 @@ Goal: the nine changes from Jason's build 307 phone test. One pull request, afte
 - [ ] **15.1 Beads in the text** (R3.6, R5.11). Each speaker letter in the Mass text becomes the diagram's bead with its letter, in the diagram's color; the ALL label stays. **Done when** a test shows each speaker's bead in the text takes the same color as in the diagram in all five styles, and the screen reader still says the speaker.
 - [ ] **15.2 ALL over the posture figure** (R5.2). The shared ALL label sits above the figure, the posture's name below; the group is centered top to bottom. **Done when** a test shows the space above and below the group is equal.
 - [ ] **15.3 Try it on the phone**: beads in the text match the diagram in your style. *Needs you.*
+
+## M16. Reading announcements (Jason, 2026-12-05)
+
+- [x] **16.1 Announcement table and pipeline** (R3.23). `content/lectionary/announcements.yaml` gives every book's wording; the pipeline puts the reader's line before each First and Second Reading. **Done when** tests show the line for each kind of book (prophets, Paul's letters, Acts, Hebrews, the Catholic letters, the daily pages' misspellings), none for the psalm or Gospel, and every First and Second Reading in the pack has one.
+- [ ] **16.2 Try it on the phone**: a Sunday and a weekday Mass open both readings with "A reading from ...". *Needs you.*

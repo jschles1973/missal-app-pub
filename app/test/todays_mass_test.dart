@@ -28,6 +28,21 @@ void main() {
     expect(on(DateTime(2026, 12, 8)), same(ordinary));
   });
 
+  test('the reader announces each reading by its book (R3.23)', () {
+    // First Sunday of Advent, Year B: Isaiah, then 1 Corinthians.
+    final m = on(DateTime(2026, 11, 29));
+    List<String> said(String name) =>
+        part(m, name).items.whereType<Line>().map((l) => l.en).toList();
+    expect(
+      said('First Reading').first,
+      'A reading from the Book of the Prophet Isaiah.',
+    );
+    expect(
+      said('Second Reading').first,
+      'A reading from the first Letter of Saint Paul to the Corinthians.',
+    );
+  });
+
   test('a Sunday: today\'s readings, Gloria and Creed', () {
     // First Sunday of Advent, Year B: no Gloria in Advent; the Creed.
     final m = on(DateTime(2026, 11, 29));

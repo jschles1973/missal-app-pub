@@ -75,6 +75,7 @@ Requirement format: EARS. "The app shall" applies always; "When" applies to an e
 20. The key to the marks shall open as a panel that slides up inside the Mass screen, under the lower-right buttons; the buttons stay where they are, above it. While the panel is open, the key button shows a close mark, and tapping it closes the panel; the drag bar also closes it (Jason, 2026-12-04).
 21. In the modern Mass, the part called Offertory shall be named "Preparation of the Gifts", as in the 2011 Roman Missal, on the rail and in the Library's Parts of the Mass (Jason, 2026-12-04).
 22. In the Latin Mass, the part "Gradual and Alleluia" shall be named for what is said that day: "Gradual and Tract" in Lent (from Septuagesima), "Alleluia" in Eastertide, and "Gradual and Alleluia" otherwise (Jason, 2026-12-04).
+23. In the modern Mass, the reader shall open the First and Second Reading, and each of their choices, with the Lectionary's announcement for the book cited, for example "A reading from the Book of the Prophet Isaiah.", "A reading from the first Letter of Saint Paul to the Corinthians." or "A reading from the Acts of the Apostles."; the wording for each book comes from a data file (Jason, 2026-12-05).
 
 ## R4. Reading line and rail
 
