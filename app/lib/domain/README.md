@@ -66,3 +66,11 @@ first match wins: a Requiem or All Souls (black, or the All Souls celebration), 
 day named for Pentecost, flames; a rose Sunday (Gaudete, Laetare), rose; any other red day
 (martyrs, apostles, Palm Sunday, Good Friday), palm; then by season, Advent evergreen,
 Christmas holly, Lent with Septuagesima and Passiontide thorns, Easter lily; else olive.
+
+## Latin respelling (`latin_respelling.dart`)
+
+The phone's Catalan, Spanish and Romanian voices read Church Latin from a respelling in their
+own language (R18.12). The rules are data in `content/rules/latin_respelling.yaml`, shipped as
+`assets/packs/latin_respelling.json`; the steps and where each rule came from are in
+`content/README.md`, "Latin respelling". Each Latin word is respelled on its own and keeps its
+link to the Latin word, so Speaker mode can highlight it.

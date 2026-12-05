@@ -1,0 +1,61 @@
+# Church Latin respelled for the phone's own voices (R18.12, task 11.1; design §7.4).
+# How the steps run and where each rule came from: content/README.md, "Latin respelling".
+# Every pattern is a regular expression applied to one word at a time, in the order listed.
+
+# Step 1, every language: Latin written the way an Italian reader says Church Latin.
+church_latin:
+  - [ch, c]                                     # Christe -> Criste
+  - [th, t]                                     # Sábaoth -> Sàbaot
+  - ["(?<=[aeiouáéíóú])h(?=[aeiouáéíóú])", k]   # mihi -> michi, nihil -> nichil
+  - [h, ""]                                     # Hosánna, homínibus, hanc
+  - ["k(?=[eiyèìéíý])", ch]                     # Kyrie -> Chìrie
+  - [k, c]
+  - [ǽ, è]
+  - [æ, e]
+  - [œ, e]
+  - [x, cs]                                     # excélsis -> ecscèlsis, pax -> pacs
+  - [j, i]                                      # juventútem -> iuventùtem
+  - ["(?<![stx])ti(?=[aeiouáéíóú])", zi]        # grátias -> gràzias
+  - [ý, ì]
+  - [y, i]
+  - [á, à]
+  - [é, è]
+  - [í, ì]
+  - [ó, ò]
+  - [ú, ù]
+
+# Step 2, per voice language: Jason's locks by ear on the phone voice test page (2026-11-29).
+# endings: [Latin word ending, pattern in the respelled word, replacement].
+# words: whole-word fixes, keyed on the step 1 word without accents, in lower case.
+# letters: patterns applied last, per word.
+languages:
+  ca:
+    name: Catalan
+    endings:
+      - [æ, "e$", ay]       # bonæ -> bonay
+      - [er, "r$", rr]      # Pater, noster -> Paterr, nosterr
+    words:
+      qui: qwi
+      eleison: eelèison
+    letters: []
+  es:
+    name: Spanish
+    endings: []
+    words:
+      qui: quwi
+      chirie: Kýrieh
+      anc: anck
+    letters:
+      - ["(^|[^s])c(?=[eièé])", "$1ch"]          # cæli -> cheli
+      - [z, tz]                                  # gràzias -> gràtzias
+      - ["^sanctifichètur$", sanctifi-chètur]    # without the hyphen the voice says S
+  ro:
+    name: Romanian
+    endings: []
+    words:
+      tuum: tuoum
+      sum: suum
+    letters:
+      - [gn, ny]                     # Agnus -> Anyus
+      - ["(?<!c)sc(?=[eièé])", sh]   # Súscipe -> Sùshipe
+      - [z, tz]                      # gràzias -> gràtzias
