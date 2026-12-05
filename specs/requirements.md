@@ -74,6 +74,7 @@ Requirement format: EARS. "The app shall" applies always; "When" applies to an e
 19. The up and down buttons at the top right of the text shall be the same size as the lower-right round buttons and spaced as far apart as they are (Jason, 2026-12-04).
 20. The key to the marks shall open as a panel that slides up inside the Mass screen, under the lower-right buttons; the buttons stay where they are, above it. While the panel is open, the key button shows a close mark, and tapping it closes the panel; the drag bar also closes it (Jason, 2026-12-04).
 21. In the modern Mass, the part called Offertory shall be named "Preparation of the Gifts", as in the 2011 Roman Missal, on the rail and in the Library's Parts of the Mass (Jason, 2026-12-04).
+22. In the Latin Mass, the part "Gradual and Alleluia" shall be named for what is said that day: "Gradual and Tract" in Lent (from Septuagesima), "Alleluia" in Eastertide, and "Gradual and Alleluia" otherwise (Jason, 2026-12-04).
 
 ## R4. Reading line and rail
 
