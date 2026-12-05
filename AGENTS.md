@@ -45,6 +45,13 @@ so leave it in a state the next one can pick up.
 - Files copied out of /mnt/project-files gain extra picture metadata (C2PA); copy theme
   pictures from the original upload or zip instead.
 
+## Voice engines (Jason, 2026-12-05)
+- Kokoro is unfit for singing or chant. It takes no per-syllable durations, so putting it on
+  notes means overriding its pitch and loudness, which erases each voice's character (Nicola,
+  Alex and Santa ended up sounding alike); it also needed heavy leveling (loud S sounds) and
+  forced held final consonants (clicks). Piper (Riccardo) takes durations directly and sang
+  cleanly with per-note pitch, so chant and singing use Piper only. Kokoro is for speech.
+
 ## Evidence before claims
 - Any claim about a build, run, PR, version, file or setting must quote the command output it
   comes from. Never state these from memory.

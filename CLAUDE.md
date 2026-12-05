@@ -73,3 +73,11 @@ covenant are listed in `tools/covenant_allowlist.txt`; that list may only shrink
 - No keys, passwords or keystores in the repository; they live in GitHub's repo secrets.
 - Licensed texts (the modern Mass translations and the Lectionary) live only in their own
   content pack, never in app code.
+
+## 10. Voices
+
+- Kokoro is unfit for singing or chant. It takes no per-syllable durations, so putting it on
+  notes means overriding its pitch and loudness, which erases each voice's character (Nicola,
+  Alex and Santa ended up sounding alike); it also needed heavy leveling (loud S sounds) and
+  forced held final consonants (clicks). Piper (Riccardo) takes durations directly and sang
+  cleanly with per-note pitch, so chant and singing use Piper only. Kokoro is for speech.
