@@ -102,6 +102,11 @@ void main() {
         tester.getCenter(find.byType(Dialog)).dx,
         closeTo(tester.view.physicalSize.width / 2.625 / 2, 1),
       );
+      // Season's black lines follow any day's color (Jason, 2026-12-05).
+      expect(
+        tester.widget<DiagramKey>(find.byType(DiagramKey)).blackLines,
+        style == 'Season',
+      );
       await tester.tap(find.byKey(const Key('info-close')));
       await tester.pumpAndSettle();
       expect(find.byType(DiagramKey), findsNothing);

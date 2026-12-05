@@ -192,7 +192,11 @@ class SettingsScreen extends StatelessWidget {
                   onInfo: () => showInfoDialog(
                     context,
                     title: 'Diagram key',
-                    child: const DiagramKey(),
+                    child: DiagramKey(
+                      blackLines:
+                          s.lightStyle == LightStyle.season &&
+                          Theme.of(context).brightness == Brightness.light,
+                    ),
                   ),
                 ),
                 const Divider(height: 1),

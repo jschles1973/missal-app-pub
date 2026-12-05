@@ -13,7 +13,10 @@ typedef Spoke = (double, double, double, double, String);
 
 /// The key's contents, shown in the standard info pop-up.
 class DiagramKey extends StatelessWidget {
-  const DiagramKey({super.key});
+  const DiagramKey({super.key, this.blackLines = false});
+
+  /// Season: black spokes with a light edge, whatever the day's color (Jason, 2026-12-05).
+  final bool blackLines;
 
   static const _w = 270.0, _h = 126.0, _top = 40.0, _canvas = 362.0;
 
@@ -102,7 +105,15 @@ class DiagramKey extends StatelessWidget {
                     ),
                   ),
                   Positioned.fill(
-                    child: CustomPaint(painter: _Spokes(ink, spokes)),
+                    child: CustomPaint(
+                      painter: blackLines
+                          ? _Spokes(
+                              Colors.black,
+                              spokes,
+                              edge: Colors.white.withValues(alpha: .6),
+                            )
+                          : _Spokes(ink, spokes),
+                    ),
                   ),
                   for (final (_, _, x, y, word) in labels)
                     Positioned(
@@ -150,15 +161,20 @@ class DiagramKey extends StatelessWidget {
 }
 
 class _Spokes extends CustomPainter {
-  _Spokes(this.color, this.spokes);
+  _Spokes(this.color, this.spokes, {this.edge});
   final Color color;
+
+  /// The edge under each spoke; null picks one that contrasts with [color].
+  final Color? edge;
   final List<Spoke> spokes;
 
   @override
   void paint(Canvas canvas, Size size) {
     // A contrasting edge under each spoke, so it reads on the pale panel and the card (Jason).
     final light = color.computeLuminance() > .5;
-    final edge = (light ? Colors.black : Colors.white).withValues(alpha: .6);
+    final edge =
+        this.edge ??
+        (light ? Colors.black : Colors.white).withValues(alpha: .6);
     final under = Paint()
       ..color = edge
       ..strokeWidth = 3
