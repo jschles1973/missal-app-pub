@@ -651,7 +651,12 @@ void main() {
     expect(find.byKey(const Key('all-label')), findsWidgets);
     // The ALL label shares the people's color with their words (Jason).
     final label = tester.widget<Container>(
-      find.byKey(const Key('all-label')).first,
+      find
+          .descendant(
+            of: find.byKey(const Key('all-label')).first,
+            matching: find.byType(Container),
+          )
+          .first,
     );
     final tokens = Theme.of(
       tester.element(find.byKey(const Key('all-label')).first),

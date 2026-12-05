@@ -321,3 +321,9 @@ Goal: the nine changes from Jason's build 307 phone test. One pull request, afte
 - [x] **14.1 Build number file** (R16.3). `BUILD_NUMBER` holds 1; `make packs` copies it into the app's assets; the splash, Settings and About read it there. **Done when** tests show About's two lines ("Build number: 1", then "Android version code: V" or "Local Linux version") and the splash's one line, for a phone build and a computer build.
 - [x] **14.2 CI** (R16.3). The APK is named `missal-build-N.apk` from the file; Android's install number stays as it is and is never shown; a check fails any pull request that does not raise `BUILD_NUMBER` above main's. **Done when** the check fails on a branch without the bump and passes with it.
 - [ ] **14.3 Try it on the phone**: About and the splash show Build number 1 and the version code; the Beelink shows Build number 1, Local Linux version. *Needs you.*
+
+## M15. Speaker beads (Jason, 2026-12-05)
+
+- [ ] **15.1 Beads in the text** (R3.6, R5.11). Each speaker letter in the Mass text becomes the diagram's bead with its letter, in the diagram's color; the ALL label stays. **Done when** a test shows each speaker's bead in the text takes the same color as in the diagram in all five styles, and the screen reader still says the speaker.
+- [ ] **15.2 ALL over the posture figure** (R5.2). The shared ALL label sits above the figure, the posture's name below; the group is centered top to bottom. **Done when** a test shows the space above and below the group is equal.
+- [ ] **15.3 Try it on the phone**: beads in the text match the diagram in your style. *Needs you.*
