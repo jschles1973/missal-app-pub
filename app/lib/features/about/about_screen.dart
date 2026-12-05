@@ -12,8 +12,8 @@ class AboutScreen extends StatelessWidget {
 
   final Packs packs;
 
-  /// The build number; null asks the phone.
-  final Future<String>? buildNo;
+  /// About's two build lines (R16.3); null reads them from the app.
+  final Future<List<String>>? buildNo;
 
   static const _packNames = {
     'core': 'Latin Mass, calendar and prayers',
@@ -57,14 +57,21 @@ class AboutScreen extends StatelessWidget {
               color: t.ink,
             ),
           ),
-          FutureBuilder<String>(
-            future: buildNo ?? appBuild(),
-            builder: (context, snap) => Text(
-              snap.data == 'local'
-                  ? 'Beta, local build'
-                  : 'Beta, build ${snap.data ?? '…'}',
+          Text(
+            'Beta',
+            key: const Key('about-beta'),
+            style: TextStyle(color: t.muted),
+          ),
+          // Our build number, then Android's version code, under Beta and above Content (Jason).
+          FutureBuilder<List<String>>(
+            future: buildNo ?? appBuildLines(),
+            builder: (context, snap) => Column(
               key: const Key('about-build'),
-              style: TextStyle(color: t.muted),
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final line in snap.data ?? const <String>[])
+                  Text(line, style: TextStyle(color: t.muted)),
+              ],
             ),
           ),
           const SizedBox(height: 16),

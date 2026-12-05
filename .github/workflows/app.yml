@@ -3,9 +3,9 @@ name: App
 on:
   push:
     branches: [main]
-    paths: ['app/**', 'content/**', 'tools/**', 'CLAUDE.md', '.github/workflows/app.yml']
+    paths: ['app/**', 'content/**', 'tools/**', 'CLAUDE.md', 'BUILD_NUMBER', '.github/workflows/app.yml']
   pull_request:
-    paths: ['app/**', 'content/**', 'tools/**', 'CLAUDE.md', '.github/workflows/app.yml']
+    paths: ['app/**', 'content/**', 'tools/**', 'CLAUDE.md', 'BUILD_NUMBER', '.github/workflows/app.yml']
   workflow_dispatch:
 
 concurrency:
@@ -25,6 +25,19 @@ jobs:
         working-directory: app
     steps:
       - uses: actions/checkout@v4
+      # Our build number (R16.3): every pull request raises BUILD_NUMBER above main's.
+      - name: Build number raised
+        if: github.event_name == 'pull_request'
+        working-directory: .
+        run: |
+          git fetch --depth=1 origin "${{ github.base_ref }}"
+          old=$(git show FETCH_HEAD:BUILD_NUMBER 2>/dev/null || echo 0)
+          new=$(cat BUILD_NUMBER)
+          echo "main has build $old, this pull request has build $new"
+          if [ "$new" -le "$old" ]; then
+            echo "::error file=BUILD_NUMBER::Raise BUILD_NUMBER to $((old + 1)) (it is $new)."
+            exit 1
+          fi
       # Licensed modern Mass text is encrypted in the repo; pull requests from forks have no key.
       - name: Unlock licensed files
         working-directory: .
@@ -84,9 +97,12 @@ jobs:
             echo "$BETA_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/beta.keystore"
             echo "BETA_KEYSTORE_PATH=$RUNNER_TEMP/beta.keystore" >> "$GITHUB_ENV"
           fi
-      # Numbers continue after the old private repo's last build (203), so phones accept the update.
+      # Android's version code continues after the old private repo's (203), so phones accept the
+      # update; the app shows it only as "Android version code". OUR number names the APK (R16.3).
       - name: Build number
-        run: echo "BUILD=$(( ${{ github.run_number }} + 300 ))" >> "$GITHUB_ENV"
+        run: |
+          echo "BUILD=$(( ${{ github.run_number }} + 300 ))" >> "$GITHUB_ENV"
+          echo "OUR_BUILD=$(cat ../BUILD_NUMBER)" >> "$GITHUB_ENV"
       - run: flutter build apk --release --build-number=$BUILD
         env:
           BETA_KEYSTORE_PASSWORD: ${{ secrets.BETA_KEYSTORE_PASSWORD }}
@@ -98,9 +114,9 @@ jobs:
           GH_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
           GH_REPO: ${{ vars.PRIVATE_REPO }}
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk missal-build-$BUILD.apk
+          cp build/app/outputs/flutter-apk/app-release.apk missal-build-$OUR_BUILD.apk
           gh release delete latest-build --cleanup-tag --yes || true
-          gh release create latest-build missal-build-$BUILD.apk \
+          gh release create latest-build missal-build-$OUR_BUILD.apk \
             --prerelease \
-            --title "Latest build (#$BUILD)" \
+            --title "Latest build (Build $OUR_BUILD)" \
             --notes "Built from ${{ github.sha }}. Download the .apk on an Android phone and tap it to install."

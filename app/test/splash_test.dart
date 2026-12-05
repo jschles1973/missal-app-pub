@@ -1,4 +1,6 @@
 // The start-up splash, and the version shown on it and in Settings.
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -12,16 +14,21 @@ import 'package:missal/ui/theme/materials.dart';
 import 'package:missal/ui/theme/tokens.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+// Our build number, from the repo's BUILD_NUMBER file via make packs.
+final _line =
+    'Build ${File('../BUILD_NUMBER').readAsStringSync().trim()}, Android version code 98';
+
 Widget _host(Widget child) => MaterialApp(home: child);
 
 // The version arrives from the platform asynchronously.
 Future<void> _settleVersion(WidgetTester tester) async {
-  await tester.runAsync(appVersion);
+  await tester.runAsync(appBuildLine);
   await tester.pumpAndSettle();
 }
 
 void main() {
   setUpAll(() {
+    debugOnAndroid = true;
     PackageInfo.setMockInitialValues(
       appName: 'Missal',
       packageName: 'org.missalapp.missal',
@@ -31,15 +38,18 @@ void main() {
     );
   });
 
-  test('the version reads as version and build', () async {
-    expect(await appVersion(), 'Version 1.0.0 (build 98)');
-  });
+  test(
+    'the line reads our build number and the version code (R16.3)',
+    () async {
+      expect(await appBuildLine(), _line);
+    },
+  );
 
   testWidgets('the splash shows MISSAL and the version', (tester) async {
     await tester.pumpWidget(_host(const Splash(at: Duration(seconds: 1))));
     await _settleVersion(tester);
     expect(find.text('MISSAL'), findsOneWidget);
-    expect(find.text('Version 1.0.0 (build 98)'), findsOneWidget);
+    expect(find.text(_line), findsOneWidget);
   });
 
   testWidgets('the splash fades into the app on its own', (tester) async {
@@ -90,7 +100,7 @@ void main() {
           .first,
     );
     await _settleVersion(tester);
-    expect(find.text('Missal · Version 1.0.0 (build 98)'), findsOneWidget);
+    expect(find.text('Missal · $_line'), findsOneWidget);
   });
 
   testWidgets('splash text has no underline over the app', (tester) async {
@@ -100,14 +110,14 @@ void main() {
         home: const Text('home'),
       ),
     );
-    await tester.runAsync(appVersion);
+    await tester.runAsync(appBuildLine);
     await tester.pump();
     await tester.pump();
     for (final t in [
       'MISSAL',
       'Two Forms. One Mass. One App.',
       'QUINIDORE LABS',
-      'Version 1.0.0 (build 98)',
+      _line,
     ]) {
       final rich = tester.widget<RichText>(
         find.byWidgetPredicate(

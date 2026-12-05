@@ -1,35 +1,62 @@
-// The app's version and build number, as shown on the splash, in About and in Settings.
+// Our build number and, on a phone, Android's version code, for the splash,
+// About and Settings (R16.3, task 14.1).
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-Future<String?>? _version;
-Future<String>? _build;
+/// Our build number (the BUILD_NUMBER file) and Android's version code, null off a phone.
+typedef AppBuild = ({String number, String? androidCode});
 
-/// GitHub's build run number, or "local" on a computer's own build, which has none (Jason).
-Future<String> appBuild() => _build ??= _readBuild();
+Future<AppBuild>? _build;
 
-/// "Version 1.0.0 (build 97)", "Version 1.0.0 (local build)", or null where the platform cannot say.
-Future<String?> appVersion() => _version ??= _read();
+/// Which build this is; read once.
+Future<AppBuild> appBuild() => _build ??= _read();
 
-// GitHub stamps its run number (over 100); a local build keeps pubspec's 1, or none.
-bool _local(String b) => b.isEmpty || b == '0' || b == '1';
+/// Tests: pretend to run on Android (true) or a computer (false); null asks the platform.
+@visibleForTesting
+bool? debugOnAndroid;
 
-Future<String> _readBuild() async {
-  try {
-    final b = (await PackageInfo.fromPlatform()).buildNumber;
-    return _local(b) ? 'local' : b;
-  } catch (_) {
-    return 'local';
-  }
+/// Forgets the build read, so a test can read another.
+@visibleForTesting
+void forgetAppBuild() => _build = null;
+
+/// The splash's line: "Build 1, Android version code 312" or "Build 1, Local Linux version".
+Future<String> appBuildLine() async {
+  final b = await appBuild();
+  final code = b.androidCode;
+  return code == null
+      ? 'Build ${b.number}, Local Linux version'
+      : 'Build ${b.number}, Android version code $code';
 }
 
-Future<String?> _read() async {
+/// About's two lines, in a fixed format (Jason, 2026-12-05).
+Future<List<String>> appBuildLines() async {
+  final b = await appBuild();
+  final code = b.androidCode;
+  return [
+    'Build number: ${b.number}',
+    code == null ? 'Local Linux version' : 'Android version code: $code',
+  ];
+}
+
+Future<AppBuild> _read() async {
+  var number = '?';
   try {
-    final p = await PackageInfo.fromPlatform();
-    final build = _local(p.buildNumber)
-        ? ' (local build)'
-        : ' (build ${p.buildNumber})';
-    return 'Version ${p.version}$build';
-  } catch (_) {
-    return null;
+    final j = jsonDecode(
+      await rootBundle.loadString('assets/packs/build.json'),
+    );
+    number = '${j['build']}';
+  } catch (_) {}
+  String? code;
+  if (debugOnAndroid ?? Platform.isAndroid) {
+    try {
+      code = (await PackageInfo.fromPlatform()).buildNumber;
+    } catch (_) {
+      code = '?';
+    }
   }
+  return (number: number, androidCode: code);
 }

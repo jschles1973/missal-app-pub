@@ -8,6 +8,9 @@ import 'package:missal/features/settings/diagram_key.dart';
 import 'package:missal/features/settings/settings_screen.dart';
 import 'package:missal/state/settings.dart';
 import 'package:missal/ui/theme/theme.dart';
+import 'package:missal/ui/widgets/surface/raised.dart';
+
+import 'support/real_fonts.dart';
 
 final _styles = <String, Settings Function()>{
   'Linen': () => Settings.memory()..lightStyle = LightStyle.linen,
@@ -46,6 +49,9 @@ Future<Settings> _open(WidgetTester tester, String style) async {
 }
 
 void main() {
+  // Real fonts: label widths decide whether the right-hand words fit.
+  setUpAll(loadRealFonts);
+
   for (final style in _styles.keys) {
     testWidgets('$style: rows, (i) button and the Diagram key', (tester) async {
       final s = await _open(tester, style);
@@ -68,9 +74,38 @@ void main() {
       expect(find.byType(DiagramKey), findsOneWidget);
       expect(find.text('Modern Mass, at the first reading'), findsOneWidget);
       expect(find.text('Latin Mass, Solemn High Mass'), findsOneWidget);
+      // Every label inside the pop-up, at a phone's width (Jason, 2026-12-05).
+      final card = tester.getRect(
+        find.descendant(
+          of: find.byType(Dialog),
+          matching: find.byType(RaisedSurface),
+        ),
+      );
+      for (final w in ['Subdeacon', 'Credence', 'Chair', 'Deacon']) {
+        for (final e in find.text(w).evaluate()) {
+          final r = tester.getRect(find.byWidget(e.widget));
+          expect(r.right, lessThanOrEqualTo(card.right), reason: w);
+        }
+      }
+      // A clear gap between the two diagrams, and underlined titles in the ink color.
+      final second = tester
+          .getTopLeft(find.text('Latin Mass, Solemn High Mass'))
+          .dy;
+      final reader = tester.getBottomLeft(find.text('Reader')).dy;
+      expect(second - reader, greaterThanOrEqualTo(30));
+      final title = tester.widget<Text>(
+        find.text('Modern Mass, at the first reading'),
+      );
+      expect(title.style!.decoration, TextDecoration.underline);
+      expect(title.style!.decorationColor, title.style!.color);
       expect(
         tester.getCenter(find.byType(Dialog)).dx,
         closeTo(tester.view.physicalSize.width / 2.625 / 2, 1),
+      );
+      // Season's black lines follow any day's color (Jason, 2026-12-05).
+      expect(
+        tester.widget<DiagramKey>(find.byType(DiagramKey)).blackLines,
+        style == 'Season',
       );
       await tester.tap(find.byKey(const Key('info-close')));
       await tester.pumpAndSettle();
