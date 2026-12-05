@@ -411,12 +411,12 @@ class _Version extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    return FutureBuilder<String?>(
-      future: appVersion(),
+    return FutureBuilder<String>(
+      future: appBuildLine(),
       builder: (context, snap) => Padding(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 28),
         child: Text(
-          'Missal \u00b7 ${snap.data ?? 'Version unknown'}',
+          'Missal \u00b7 ${snap.data ?? ''}',
           key: const Key('app-version'),
           textAlign: TextAlign.center,
           style: TextStyle(fontFamily: t.uiFont, fontSize: 13, color: t.muted),

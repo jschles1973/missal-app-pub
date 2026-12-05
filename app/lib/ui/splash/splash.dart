@@ -81,7 +81,7 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
     super.initState();
     _version = widget.version;
     if (_version == null) {
-      appVersion().then((v) => mounted ? setState(() => _version = v) : null);
+      appBuildLine().then((v) => mounted ? setState(() => _version = v) : null);
     }
     if (widget.at == null) {
       _clock.forward();
