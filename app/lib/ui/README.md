@@ -11,7 +11,7 @@ more features (CLAUDE.md rule 3); each screen lives in `lib/features/`.
   details. Its words and the button beside it (the schedule icon, or "Turn on" or "Allow") come
   from `domain/mute_check.dart`, one row of R8.19's table each, two lines at most. Warnings use
   the `warning` and `caution` token colors. When a scheduled time starts or ends while the app is
-  open, or the app forces Mute Phone off for want of permission, it also says so in a pop-up.
+  open, or the app forces Mute Phone off for want of permission, it also says so in a pop-up (`mute_news.dart`); the forced-off one has an Allow button.
 - **Settings gear (R21.11, `settings_button.dart`).** The top-right gear that opens Settings on the
   menu, Training, Library, Calendar and Today.
 - **Sound button (R8.7–R8.9, `sound_button.dart`).** A toggle between On and Off that always

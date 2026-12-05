@@ -48,8 +48,13 @@ class AutoSilence with WidgetsBindingObserver {
     final st = await service.status();
     final s = settings;
     if (st.access || s.silenceMode == SilenceMode.off) {
-      if (st.access && s.muteForcedFrom != null) {
-        s.update((x) => x.muteForcedFrom = null);
+      // Permission back: the mode the user chose returns (R8.17, Jason 2026-12-05).
+      final back = s.muteForcedFrom;
+      if (st.access && back != null) {
+        s.update((x) {
+          if (x.silenceMode == SilenceMode.off) x.silenceMode = back;
+          x.muteForcedFrom = null;
+        });
         return true;
       }
       return false;

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'mute_news.dart';
 import 'square_icon_button.dart';
 import 'surface/raised.dart';
 import '../theme/materials.dart';
@@ -104,50 +105,16 @@ class _SilenceStatusLineState extends State<SilenceStatusLine>
   }
 
   /// "Mute forced off" when the app turned the mode Off for want of permission (R8.17).
-  void _forcedNotice() {
-    if (!widget.settings.forcedNotice) return;
-    widget.settings.forcedNotice = false;
-    _show(
-      'Mute forced off',
-      'Missal no longer has permission to mute your phone, so Mute Phone is '
-          'now Off. Your times are kept.',
-    );
-  }
+  void _forcedNotice() =>
+      showForcedNotice(context, widget.settings, widget.service);
 
-  /// The pop-up showing now; a new one replaces it, so they never pile up (Jason).
-  static BuildContext? _open;
-
-  void _announce(bool silenced) => _show(
+  void _announce(bool silenced) => showMuteNews(
+    context,
     silenced ? 'Scheduled silence started' : 'Scheduled silence ended',
     silenced
         ? 'Your phone is silenced until the scheduled time ends.'
         : 'Your phone\u2019s sound settings are back to how they were.',
   );
-
-  void _show(String title, String body) {
-    final old = _open;
-    if (old != null && old.mounted) Navigator.of(old).pop();
-    showDialog<void>(
-      context: context,
-      builder: (context) {
-        _open = context;
-        return AlertDialog(
-          key: const Key('schedule-news'),
-          title: Text(title),
-          content: Text(body),
-          actions: [
-            FilledButton(
-              key: const Key('schedule-news-ok'),
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('OK'),
-            ),
-          ],
-        );
-      },
-    ).whenComplete(() {
-      if (_open != null && !_open!.mounted) _open = null;
-    });
-  }
 
   MuteView get _view {
     final s = widget.settings;

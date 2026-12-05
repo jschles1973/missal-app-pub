@@ -348,7 +348,7 @@ The check follows Jason's flowchart ([mute-phone-logic.png](mute-phone-logic.png
 - **Input:** permission (from `SilenceService.status()`), mode, the times, now, whether the app muted the phone (the snapshot exists), and the remembered "forced off from" (`on`, `scheduled` or none; saved in Settings).
 - **Output:** the action (mute, unmute if the app muted, or none), whether to force the mode to Off, the pop-up (if any), the message's two lines, its tone (plain, caution, warning) and the button (the schedule icon, or the word button "Turn on" or "Allow"). Every row of R8.19 is one test.
 - **Events (R8.16):** `AutoSilence` runs the check at launch, on every Settings change and when the app resumes; Silence.kt runs its half at each alarm and after a restart, a time change or an app update. Permission taken away with the app closed is found at the next alarm; the notification then says "Mute forced off".
-- **Forced off:** set when the check forces Off; cleared when permission returns or the user picks a mode.
+- **Forced off:** set when the check forces Off; when permission returns the mode goes back to it and the mark is cleared (R8.17). The pop-up lives in `ui/widgets/mute_news.dart`, shown by the Missal card or the Settings panel, whichever sees it first.
 - **Colors:** two new tokens in `tokens.dart`, `warning` and `caution`, in each of the five styles.
 - **Size:** `silence_status.dart` keeps the drawing; the wording moves into `mute_check.dart`, so neither nears 500 lines.
 
