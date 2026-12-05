@@ -29,6 +29,12 @@ void main() {
     await tester.tap(find.byKey(const Key('about')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('about-build')), findsOneWidget);
+    // Two lines under Beta and above Content (Jason, 2026-12-05).
+    final beta = tester.getRect(find.byKey(const Key('about-beta')));
+    final build = tester.getRect(find.byKey(const Key('about-build')));
+    expect(build.top, greaterThanOrEqualTo(beta.bottom));
+    expect(build.bottom, lessThan(tester.getTopLeft(find.text('CONTENT')).dy));
+    expect(find.textContaining('Build number: '), findsOneWidget);
     expect(find.byKey(const Key('pack-core')), findsOneWidget);
     expect(find.byKey(const Key('pack-of-ordinary-en')), findsOneWidget);
     final p = await packs();

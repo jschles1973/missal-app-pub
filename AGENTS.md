@@ -6,7 +6,7 @@ so leave it in a state the next one can pick up.
 
 ## Where things are
 - GitHub: `jschles1973/Missal_App`. `main` is the released app; CI builds the APK on every push to
-  `main` and publishes it to the `latest-build` release as `missal-build-<run number>.apk`.
+  `main` and publishes it to the `latest-build` release as `missal-build-<our build number>.apk`.
 - Jason's Beelink clone: `~/AI/Missal_App` (Pop!_OS, Python 3.10, so content code stays
   3.10-compatible).
 - Specs: `specs/requirements.md` (R numbers), `specs/design.md`, `specs/tasks.md`, `specs/backlog.md`.
@@ -20,6 +20,8 @@ so leave it in a state the next one can pick up.
 3. Start from an up-to-date `main`: `git fetch origin && git checkout main && git pull`. Never base
    work on an old `claude/project-thread-*` branch; those are finished history.
 4. Work on a new branch, never on `main`. One pull request at a time; Jason merges after green CI.
+   Every pull request raises `BUILD_NUMBER` (our build number, R16.3) by 1; CI fails one that
+   doesn't. Name a build to Jason only by this number, never by a run number or version code.
 5. Commit under Jason's name, not "Your Name": `git config user.name` / `user.email` must be set.
 6. Before saying a change is done, run all four checks the CI runs, and quote their output:
    ```

@@ -53,6 +53,8 @@ covenant are listed in `tools/covenant_allowlist.txt`; that list may only shrink
   without the fix.
 - The build runs the formatter, the analyzer, every test and the covenant check. Nothing
   merges unless all of them pass.
+- Every pull request raises `BUILD_NUMBER`, our build number, by 1 (R16.3); CI checks it. A build
+  is named only by this number, in the app, the APK's file name and every message.
 
 ## 7. Specs stay true
 
