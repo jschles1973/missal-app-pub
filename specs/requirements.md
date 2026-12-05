@@ -292,7 +292,7 @@ Drafted 2026-11-15; approved by Jason 2026-11-23. Revised 2026-11-27 for the pho
 
 3. Latin shall be read in Church Latin from our own Church Latin rules: each Latin word becomes its sounds through a Latin word list built from those rules (for example *tuum* = "t ˈu w u m"), and the engine reads the sounds. English shall be read from an English word list; words it lacks, such as biblical names, are added to it, because the engine skips an unknown word silently.
 4. The same line in the same voice at the same settings shall sound the same every time, on every phone (R18.13). Piper's small built-in timing randomness is turned off, after Jason hears Ona, Serena and Riccardo that way.
-5. The voices ship inside the APK, about 190 MB more (Jason, 2026-12-05: "I want all shipped with the App"). A Google Play asset pack may replace this at Play Store time.
+5. The voices ship inside the APK, about 190 MB more, and are read from there, so the phone keeps one copy (Jason, 2026-12-05). A Google Play asset pack may replace this at Play Store time.
 6. The voice files shall be made by one script from the official downloads, pinned by checksum, so they can be rebuilt exactly; no large voice file is kept in git. The build runs the script.
 7. Latin listening (R17) keeps the size agreed on 2026-11-15: a Latin download of roughly 60–150 MB.
 
