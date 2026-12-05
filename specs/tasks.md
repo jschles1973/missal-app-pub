@@ -245,7 +245,7 @@ Jason's go of 2026-12-05: the first release uses the phone's own pitch setting i
 
 - [x] **12.1 Prayer reader**: `state/prayer_reader.dart`. (R7.7) **Done when** tests with the stand-in voice pass.
 - [x] **12.2 Play buttons and voice choice**: `prayer_play_buttons.dart` on each Library prayer; `latin_prayer_voice.dart` in Settings. (R7.7, R7.8) **Done when** widget tests pass and the README files and specs match.
-- [ ] **12.3 Try it on the phone**: each of the six voices on a few prayers, in English and Latin. *Needs you.*
+- [ ] ~~**12.3 Try it on the phone**: each of the six voices on a few prayers, in English and Latin.~~ Replaced by M16 (2026-12-05).
 
  ---
  
@@ -296,14 +296,14 @@ Goal: the nine changes from Jason's build 307 phone test. One pull request, afte
 | R4 Reading line and rail | 1.3, 3.4, 3.5 |
 | R5 Diagram and posture | 1.5, 5.1–5.5 |
 | R6 Calendar | 2.1–2.3, 6.1–6.3 |
-| R7 Library | 1.7, 7.1–7.4, 12.1–12.3 |
+| R7 Library | 1.7, 7.1–7.4, 12.1–12.2, 16.4–16.6 |
 | R8 Auto-silence (Mute Phone) | 8.1–8.7, 9.9 |
 | R9 Offline content | 1.2, 1.4, 1.6, 1.8, 1.9, 9.1, 9.3 |
 | R10 Accessibility | 0.2, 3.7, 5.5, 9.2 |
 | R11 Licensing | 0.3, 1.6, 1.8, 9.1, 9.6 |
 | R16 Start-up splash | 9.7 |
 | R21 Main menu | 9.8, 9.10, 9.11 |
-| R18 Speaker mode, R20 Speech size | 11.1–11.9 |
+| R18 Speaker mode, R20 Speech size | 11.1–11.9, 16.1–16.3 |
 | R22 Theme materials | 10.1–10.10 |
 
 ## Things only you can do
@@ -327,3 +327,14 @@ Goal: the nine changes from Jason's build 307 phone test. One pull request, afte
 - [ ] **15.1 Beads in the text** (R3.6, R5.11). Each speaker letter in the Mass text becomes the diagram's bead with its letter, in the diagram's color; the ALL label stays. **Done when** a test shows each speaker's bead in the text takes the same color as in the diagram in all five styles, and the screen reader still says the speaker.
 - [ ] **15.2 ALL over the posture figure** (R5.2). The shared ALL label sits above the figure, the posture's name below; the group is centered top to bottom. **Done when** a test shows the space above and below the group is equal.
 - [ ] **15.3 Try it on the phone**: beads in the text match the diagram in your style. *Needs you.*
+
+## M16. The app's own voices for the prayers (R7.7–R7.9, R20; design §7.5)
+
+Jason's go, 2026-12-05. Estimates are hours of Claude's work and tokens.
+
+- [ ] **16.1 Voice files script** (R20.5, R20.6). `content/voices/make_voices.py` downloads, checks and trims the files; CI runs and caches it. **Done when** it rebuilds the eight voices from a clean folder and the trimmed Kokoro speaks exactly as the full one. *About 1 h, 200K tokens.*
+- [ ] **16.2 Word lists** (R20.3). Latin list from our Church Latin rules, English list plus extra words; pack checks for missing words. **Done when** every word of every prayer and reading is in its list. *About 1.5 h, 250K tokens.*
+- [ ] **16.3 Engine, effects and player** (R20.1, R20.2, R20.4). `voice_engine.dart`, `voice_effects.dart`, `sound_player.dart`; remove `flutter_tts` and the old speech, voices and respelling code. **Done when** the Linux check matches Jason's Beelink samples and a speed check runs on the emulator. *About 2 h, 350K tokens.*
+- [ ] **16.4 Reader, controls, deck and voice list** (R7.7–R7.9). Two voices by ℟, the six round buttons, the shared level slider and voice list, Settings. **Done when** the widget and reader tests pass in all five styles. *About 2 h, 350K tokens.*
+- [ ] **16.5 Response marks** (R7.9). Hail Mary and Glory Be split; same-split check. **Done when** the pack check passes. *About 0.5 h, 80K tokens.*
+- [ ] **16.6 Try it on the phone**: each voice reads a few prayers in Latin, George in English, one and two voices, speed and reverb, the deck buttons, and how fast it starts. *Needs you.*
