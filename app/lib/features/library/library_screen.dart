@@ -8,6 +8,7 @@ import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/surface/raised.dart';
 import '../../ui/widgets/settings_button.dart';
 import '../../ui/widgets/screen_title.dart';
+import 'prayer_play_buttons.dart';
 
 /// The Library (R7): shelves for reading outside of Mass.
 class LibraryScreen extends StatelessWidget {
@@ -334,6 +335,7 @@ class _PrayerScreen extends StatelessWidget {
                 color: t.muted,
               ),
             ),
+          PrayerPlayButtons(prayer: p, settings: settings),
           const SizedBox(height: 16),
           for (final l in p.lines) line(l),
           if (p.note != null) ...[

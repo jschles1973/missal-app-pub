@@ -36,6 +36,13 @@ class MainActivity : FlutterActivity() {
                                    else @Suppress("DEPRECATION") info.versionCode.toLong()
                         result.success(code.toString())
                     }
+                    // The phone's text-to-speech settings, to download a voice language (R20.3).
+                    "openSpeechSettings" -> try {
+                        startActivity(Intent("com.android.settings.TTS_SETTINGS"))
+                        result.success(true)
+                    } catch (e: ActivityNotFoundException) {
+                        result.success(false)
+                    }
                     else -> result.notImplemented()
                 }
             }

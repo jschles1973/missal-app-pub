@@ -25,3 +25,13 @@ closed and after a restart (R8, design §8.1).
   start's comes only after everything is muted, and its channel has no sound (R8.11).
 - **Permissions:** exact alarms (Android 12 and later) or the schedule may run a few minutes
   late; notifications (Android 13 and later) for the start and end notices.
+
+## Speech (`speech.dart`)
+
+The phone's own text-to-speech for the prayers' Play buttons (R7.7, R20.1, R20.2), through the
+`flutter_tts` plugin: one sentence at a time, in a locale, with a pitch and pace; whether a
+language's voice data is on the phone; and `openSpeechSettings` on `missal/platform` to download
+one (R20.3). The manifest's TTS_SERVICE query lets Android 11 and later find the speech engine.
+Linux and tests have no phone voices, so `StandInSpeech` records each sentence and waits about as
+long as speaking it would.
+
