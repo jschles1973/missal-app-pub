@@ -241,8 +241,10 @@ Approved by Jason 2026-11-29. One pull request per task, in this order; each pas
 
 Approved by Jason 2026-11-29. It takes tasks 11.1, 11.3, 11.4 and the reverb part of 11.5 first, then adds:
 
-- [ ] **12.1 Prayer reader**: `state/prayer_reader.dart`. (R7.7) **Done when** tests with the stand-in voice pass.
-- [ ] **12.2 Play buttons and voice choice**: `prayer_play_buttons.dart` on each Library prayer; `latin_prayer_voice.dart` in Settings. (R7.7, R7.8) **Done when** widget tests pass and the README files and specs match.
+Jason's go of 2026-12-05: the first release uses the phone's own pitch setting instead of the voice shaper, so 11.3 is reduced to `platform/speech.dart` (no word positions) and 11.4 and 11.5 wait until he has heard the men (design §7.5).
+
+- [x] **12.1 Prayer reader**: `state/prayer_reader.dart`. (R7.7) **Done when** tests with the stand-in voice pass.
+- [x] **12.2 Play buttons and voice choice**: `prayer_play_buttons.dart` on each Library prayer; `latin_prayer_voice.dart` in Settings. (R7.7, R7.8) **Done when** widget tests pass and the README files and specs match.
 - [ ] **12.3 Try it on the phone**: each of the six voices on a few prayers, in English and Latin. *Needs you.*
 
  ---

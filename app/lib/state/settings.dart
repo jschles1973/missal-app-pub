@@ -88,6 +88,9 @@ class Settings extends ChangeNotifier {
   /// The Season theme's branch for the same day (R22.5); not saved.
   SeasonMotif seasonMotif = SeasonMotif.olive;
 
+  /// The Latin voice for the prayers' Play in Latin button, by id (R7.8).
+  String latinPrayerVoice = 'gregory';
+
   /// Prayer text size in points; null means the theme's default.
   double? textSize;
 
@@ -124,6 +127,7 @@ class Settings extends ChangeNotifier {
         timelineTitles;
     form = p.getString('form') ?? form;
     kind = p.getString('kind') ?? kind;
+    latinPrayerVoice = p.getString('latinPrayerVoice') ?? latinPrayerVoice;
     silenceMode = switch (p.getString('silenceMode')) {
       'on' => SilenceMode.on,
       'scheduled' || 'schedule' => SilenceMode.scheduled,
@@ -173,6 +177,7 @@ class Settings extends ChangeNotifier {
     p.setString('timelineTitles', timelineTitles.name);
     p.setString('form', form);
     p.setString('kind', kind);
+    p.setString('latinPrayerVoice', latinPrayerVoice);
     p.setString('silenceMode', silenceMode.name);
     p.setString(
       'silenceRules',

@@ -13,3 +13,8 @@ The packs are built by `content/` (`make packs`) into `assets/packs/`.
   such part shows the chips, later ones follow it (the Eucharistic Prayer chosen once covers the
   Consecration and what follows the acclamation). A label starting with `*` is the form shown
   before any pick.
+
+## Latin respelling rules (`respelling_rules.dart`)
+
+Reads `assets/packs/latin_respelling.json`, which `make packs` writes from
+`content/rules/latin_respelling.yaml`, once per run (R18.12).

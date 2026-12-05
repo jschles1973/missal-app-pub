@@ -293,10 +293,11 @@ The first speech in the app (Jason, 2026-11-29): Play in English and Play in Lat
 | Piece | Where | What it does |
 | --- | --- | --- |
 | Respelling | `domain/latin_respelling.dart` + `content/rules/latin_respelling.yaml` | As §7.4, with the Catalan, Spanish and Romanian rules Jason set by ear on the test page (2026-11-29). |
-| Phone speech, voice shaper, player | `Speech.kt`, `VoiceShaper.kt`, `SpeechPlayer.kt` | As §7.4: the six voices of R20.5, 3% reverb. No word positions are needed yet. |
-| Prayer reader | `state/prayer_reader.dart` | Splits the prayer into sentences, makes the next while one plays, and stops on a second tap or when the prayer closes. |
-| Buttons | `features/library/prayer_play_buttons.dart` | Play in English and Play in Latin under the prayer title, in the standard button style; the playing one shows Stop. Play in Latin is hidden when the prayer has no Latin text. |
-| Voice choice | `features/settings/latin_prayer_voice.dart` | The six voices by name (Cecilia, Gregory, Agnes, Ambrose, Clare, Jerome) with a sample button; saved in `state/settings.dart`. |
+| Phone speech | `platform/speech.dart` (the `flutter_tts` plugin over Android's `TextToSpeech`) | Speaks one sentence at a time in a locale with a pitch and pace; says whether the phone has a language's voice data, and opens the phone's speech settings through `missal/platform` (R20.3). Linux and tests get a stand-in that waits as long as speaking would. |
+| Six voices | `domain/latin_voices.dart` | **First release (Jason's go, 2026-12-05): pitch and speed only.** Each voice is the phone's default voice for its language with Android's own pitch setting, target pitch ÷ that voice's measured pitch (Catalan 207 Hz, Spanish 221, Romanian 244), and Jason's speed. Throat fullness, breath, wobble and the 3% reverb wait for the WORLD voice shaper (task 11.4), if the men need it by ear. |
+| Prayer reader | `state/prayer_reader.dart` | Splits the prayer into sentences (full stops, colons, semicolons, question marks), speaks them in turn, Latin respelled for the voice's language, and stops on a second tap, on the other button, or when the prayer closes. |
+| Buttons | `features/library/prayer_play_buttons.dart` | Play in English and Play in Latin under the prayer title, as the theme's option chips; the playing one shows Stop. Play in Latin is hidden when the prayer has no Latin text; if the phone lacks the voice's language, a note offers the phone's speech settings. |
+| Voice choice | `features/settings/latin_prayer_voice.dart` | The six voices by name (Cecilia, Gregory, Agnes, Ambrose, Clare, Jerome), Gregory by default, each with a speaker button that plays "Dóminus vobíscum. Et cum spíritu tuo."; a voice whose language is missing says so and its button opens the phone's speech settings. Saved in `state/settings.dart`. |
 
 **Tests.** Respelling on the ten sample lines per language; the reader with the stand-in voice (play, stop on second tap, stop on close, sentence order); the buttons (Latin hidden without a Latin text). The six voices are checked by Jason on the phone against the tuning page.
 
