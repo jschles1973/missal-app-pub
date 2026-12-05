@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../platform/silence.dart';
 import '../../state/settings.dart';
 import '../../ui/theme/tokens.dart';
+import '../../ui/widgets/mute_news.dart';
 
 import 'schedule_screen.dart';
 import 'silence_text.dart';
@@ -31,13 +32,20 @@ class _SilenceSettingsState extends State<SilenceSettings>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    widget.settings.addListener(_onSettings);
     _refresh();
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    widget.settings.removeListener(_onSettings);
     super.dispose();
+  }
+
+  // Settings opened from the main menu has no Missal card beneath, so it shows the news itself.
+  void _onSettings() {
+    if (mounted) showForcedNotice(context, widget.settings, widget.service);
   }
 
   /// Back from the phone's settings page: access may have been granted.
@@ -69,7 +77,13 @@ class _SilenceSettingsState extends State<SilenceSettings>
     final t = context.tokens;
     final s = widget.settings;
     final st = _status;
-    final denied = s.silenceMode != SilenceMode.off && st != null && !st.access;
+    // The Linux test build has no phone to mute, so it says so instead of asking for access.
+    final desktop = identical(st, SilenceStatus.unsupported);
+    final denied =
+        s.silenceMode != SilenceMode.off &&
+        st != null &&
+        !st.access &&
+        !desktop;
     final scheduled = s.silenceMode == SilenceMode.scheduled;
     final quiet = scheduled && st != null && st.access && !st.notifications;
     final late = scheduled && st != null && st.access && !st.exactAlarms;
@@ -108,6 +122,15 @@ class _SilenceSettingsState extends State<SilenceSettings>
             ),
           ),
         ],
+        if (desktop && s.silenceMode != SilenceMode.off)
+          Padding(
+            key: const Key('silence-desktop'),
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+            child: Text(
+              'Mute Phone works on Android phones; this computer is not muted.',
+              style: TextStyle(color: t.muted, fontSize: 14),
+            ),
+          ),
         if (denied)
           _warn(
             t,
