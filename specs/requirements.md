@@ -57,13 +57,13 @@ Requirement format: EARS. "The app shall" applies always; "When" applies to an e
 3. The page shall not scroll. Only the text area shall scroll.
 4. No element inside the text area shall open another screen.
 5. The app shall show each part's English name, Latin name and posture.
-6. The app shall start each line with its speaker letter and voice icon (aloud, silent or sung), inline at the start of the text, with no column reserved for them.
+6. The app shall start each line with its speaker and voice icon (aloud, silent or sung), inline at the start of the text, with no column reserved for them. The speaker is the diagram's raised bead with its letter (P, S, Ch, L, D, Sd) in the diagram's color for that person; the people's lines keep the ALL label (Jason, 2026-12-05).
 7. The app shall render text by the conventions in the style guide: bold for the user's words, italic for English, the silent color for silent lines, and red for rubrics.
 8. The app shall show a one-line key to the conventions at the top of the Mass.
 9. The app shall show a bell line wherever a bell customarily rings, with one or three bell icons leading a short inline label (for example "Elevation of the Host").
 10. When the user taps A− or A+, the app shall change the text size in 2 pt steps between 15 and 31 pt, and shall keep the current line in place.
 11. Where the kind is High Mass or Solemn High Mass, the app shall mark the parts sung by the priest, ministers or choir as sung, and shall show the Asperges before the principal Sunday Mass.
-12. Where the kind is Solemn High Mass, the app shall show the deacon's and subdeacon's parts, with speaker letters D and Sd.
+12. Where the kind is Solemn High Mass, the app shall show the deacon's and subdeacon's parts, with speaker beads D and Sd.
 13. Where the Mass offers a choice the parish makes (for example the form of the Penitential Act, the Eucharistic Prayer, the memorial acclamation, the long or short form of a reading, or optional texts), the app shall show a choice control inline, where the choice begins, with one labeled option per alternative; when the user picks an option, the app shall show that alternative in place, keep the current line in place, and remember the pick for the next Mass with that choice.
 
 14. Where the user picks Red text: Brief in Settings, the app shall show each rubric as a short phrase of at most 60 characters with no paragraphs, and shall leave out rubrics that only give background or sources; Verbose (the default) shows the full text (Jason, 2026-11-05).
@@ -93,7 +93,7 @@ Requirement format: EARS. "The app shall" applies always; "When" applies to an e
 **User story:** As a learner, I want to see where the priest and servers are, where the missal is, and what I should be doing.
 
 1. The diagram shall show the altar, the priest (with the direction he faces), the servers, and the missal's position. For the Latin Mass it shall also show the steps, credence table and altar rail, and for Solemn High Mass the deacon and subdeacon. For the modern Mass it shall show the chair, ambo, credence table and reader.
-2. Attached to the left of the diagram, the app shall show a small side-view figure of your posture: standing, sitting, kneeling, or walking (kneeling with an arrow to walking, for going to Communion).
+2. Attached to the left of the diagram, the app shall show a small side-view figure of your posture: standing, sitting, kneeling, or walking (kneeling with an arrow to walking, for going to Communion). The Mass text's ALL label sits above the figure and the posture's name below it; the three are centered top to bottom as one group, with equal space above and below (Jason, 2026-12-05).
 3. Each line shall carry a diagram position and your posture, inherited from its part unless the line changes them.
 4. (Removed 2026-12-04, Jason: the floating diagram.)
 5. (Removed 2026-12-04, Jason: minimizing the floating diagram.)
@@ -103,6 +103,7 @@ Requirement format: EARS. "The app shall" applies always; "When" applies to an e
 9. (Removed 2026-12-04, Jason: dragging the diagram between the title card and the Mass.)
 10. The diagram and posture figure sit on their own light tint of the theme's accent color, in the title card, so they stand apart from what is around them.
 8. Diagram captions shall scale with the text size.
+11. The speaker beads and ALL label in the Mass text shall look the same as the diagram's and take the same colors in every style (Jason, 2026-12-05).
 
 ## R6. Liturgical calendar
 

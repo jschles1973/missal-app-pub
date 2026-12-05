@@ -16,6 +16,17 @@ String _hex(Color c) =>
 
 String _n(double v) => v == v.roundToDouble() ? '${v.toInt()}' : '$v';
 
+/// Each speaker's bead color, one source for the diagram and the Mass text (R5.11).
+Color speakerColor(String who, MissalTokens t) => switch (who) {
+  'S' => t.server,
+  'D' || 'Sd' => t.accent,
+  'L' || 'Ch' => t.liturgical.green,
+  _ => t.rubric,
+};
+
+/// The bead's frame for the text: the bead, its ring and its shadow.
+const double speakerBeadWidth = 34, speakerBeadHeight = 35;
+
 /// One person: a satin bead with its letter centred and a white arrow for the way they face (Jason).
 String _pip(Pip at, String label, Color fill, Color ring) {
   final (x, y, face) = at;
@@ -132,19 +143,31 @@ String sanctuarySvg(
     ..write(tlm ? _latinMiddle(t) : _modernMiddle(t));
   if (book != null) out.write(_book(t, book));
   for (final s in m?.s ?? p.s) {
-    out.write(_pip(s, 'S', t.server, t.chrome));
+    out.write(_pip(s, 'S', speakerColor('S', t), t.chrome));
   }
   if (m != null) {
-    out.write(_pip(m.sd, 'Sd', t.accent, t.chrome));
-    out.write(_pip(m.d, 'D', t.accent, t.chrome));
+    out.write(_pip(m.sd, 'Sd', speakerColor('Sd', t), t.chrome));
+    out.write(_pip(m.d, 'D', speakerColor('D', t), t.chrome));
   }
   if (p.l case final l?) {
     out.write(
-      _pip(l, pos == 'ambo-psalm' ? 'Ch' : 'L', t.liturgical.green, t.chrome),
+      _pip(l, pos == 'ambo-psalm' ? 'Ch' : 'L', speakerColor('L', t), t.chrome),
     );
   }
   final priest = m != null && pos == 'gospelSung' ? solemnGospelPriest : p.p;
-  out.write(_pip(priest, 'P', t.rubric, t.chrome));
+  out.write(_pip(priest, 'P', speakerColor('P', t), t.chrome));
   return '<svg xmlns="http://www.w3.org/2000/svg" '
       'viewBox="0 0 ${_n(mapWidth)} ${_n(mapHeight)}">$out</svg>';
+}
+
+/// A speaker's bead for the text: the diagram's bead and letter, without the facing arrow.
+String speakerBeadSvg(String who, MissalTokens t) {
+  final size = who.length > 1 ? 10.5 : 13.0;
+  const c = 16.5;
+  return '<svg xmlns="http://www.w3.org/2000/svg" '
+      'viewBox="0 0 ${_n(speakerBeadWidth)} ${_n(speakerBeadHeight)}">'
+      '${_bead('speaker$who', c, c, _r, speakerColor(who, t), t.chrome)}'
+      '<text x="$c" y="${_n(c + size * 0.36)}" text-anchor="middle" '
+      'font-size="${_n(size)}" font-weight="700" fill="#ffffff" '
+      'font-family="Source Sans 3">$who</text></svg>';
 }

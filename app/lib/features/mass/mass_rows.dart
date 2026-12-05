@@ -286,39 +286,29 @@ extension _MassRows on _MassScreenState {
               else if (people)
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
-                  child: Container(
-                    key: const Key('all-label'),
-                    margin: const EdgeInsets.only(right: 6),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 1,
-                    ),
-                    decoration: BoxDecoration(
-                      color: t.people,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Text(
-                      'ALL',
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: 6),
+                    child: AllLabel(
+                      key: const Key('all-label'),
+                      fontSize: size * 0.55,
                       semanticsLabel: heard,
-                      style: TextStyle(
-                        fontFamily: t.uiFont,
-                        fontSize: size * 0.55,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.4,
-                        color: t.paper,
-                      ),
                     ),
                   ),
                 )
               else
-                TextSpan(
-                  text: '${i.who} ',
-                  semanticsLabel: '$heard ',
-                  style: TextStyle(
-                    fontFamily: t.uiFont,
-                    fontSize: size * 0.62,
-                    fontWeight: FontWeight.w700,
-                    color: t.rubric,
+                // The diagram's own bead, so the text and the diagram match (Jason, 2026-12-05).
+                WidgetSpan(
+                  alignment: PlaceholderAlignment.middle,
+                  child: Semantics(
+                    label: heard,
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: SpeakerBead(
+                        i.who,
+                        key: const Key('speaker-bead'),
+                        height: size * 1.4,
+                      ),
+                    ),
                   ),
                 ),
               if (icon != null || row < 0)

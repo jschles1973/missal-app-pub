@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../domain/model.dart';
 import '../../theme/tokens.dart';
+import '../all_label.dart';
 import 'drawing.dart';
 import 'positions.dart';
 import 'posture.dart';
@@ -34,6 +35,9 @@ class SanctuaryBox extends StatelessWidget {
   /// The map's height on screen; its width follows from the shared frame.
   static const double _mapH = 78;
 
+  /// Half the space under the posture word's baseline, measured with Source Sans 3 at 11.
+  static const double _descentShift = 2.25;
+
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
@@ -53,30 +57,38 @@ class SanctuaryBox extends StatelessWidget {
           children: [
             SizedBox(
               width: 58,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  SvgPicture.string(
-                    postureSvg(up, t.people),
-                    key: const Key('diagram-posture'),
-                    width: 30,
-                    height: 30,
-                  ),
-                  const SizedBox(height: 2),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      postureName(up),
-                      maxLines: 1,
-                      style: TextStyle(
-                        fontFamily: t.uiFont,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: t.people,
+              // Down by half the word's empty descent, so the inked group sits centered (Jason, 2026-12-05).
+              child: Transform.translate(
+                offset: const Offset(0, _descentShift),
+                child: Column(
+                  key: const Key('diagram-posture-group'),
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // The text's ALL label names who takes this posture (Jason, 2026-12-05).
+                    const AllLabel(key: Key('diagram-all'), fontSize: 9),
+                    const SizedBox(height: 3),
+                    SvgPicture.string(
+                      postureSvg(up, t.people),
+                      key: const Key('diagram-posture'),
+                      width: 30,
+                      height: 30,
+                    ),
+                    const SizedBox(height: 2),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        postureName(up),
+                        maxLines: 1,
+                        style: TextStyle(
+                          fontFamily: t.uiFont,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: t.people,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
             Container(
