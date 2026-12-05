@@ -249,30 +249,6 @@ void main() {
     );
   });
 
-  test('diagrams in the text: only where something changes (R5.6)', () {
-    for (final (form, kind) in [
-      ('OF', 'low'),
-      ('TLM', 'low'),
-      ('TLM', 'solemn'),
-    ]) {
-      final m = a.mass(DateTime(2027, 7, 4), form: form, kind: kind)!;
-      final rows = flatten(m, (_) => null);
-      final at = diagramPoints(rows).toList()..sort();
-      expect(at, isNotEmpty);
-      // The first line gets one; no two in a row are the same.
-      final first = rows.indexWhere((r) => r is ItemRow && r.item is Line);
-      expect(at.first, lessThanOrEqualTo(first));
-      for (var k = 1; k < at.length; k++) {
-        final a0 = rows[at[k - 1]], a1 = rows[at[k]];
-        expect(
-          (a0.pos, a0.up) == (a1.pos, a1.up),
-          isFalse,
-          reason: '$form $kind row ${at[k]}',
-        );
-      }
-    }
-  });
-
   test('the cycle and holy day lines (task 4.4)', () {
     CalendarDay of(int y, int m, int d) =>
         core.day(DateTime(y, m, d), form: 'OF')!;

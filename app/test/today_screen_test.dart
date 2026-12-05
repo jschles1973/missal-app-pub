@@ -324,136 +324,6 @@ void main() {
     expect(find.text('WHAT YOU DO'), findsOneWidget);
   });
 
-  testWidgets('the diagram follows the Mass and can be minimized', (
-    tester,
-  ) async {
-    await pumpToday(tester, MissalApp(now: () => fixed, packs: packs));
-    await tester.pump();
-    await tapBegin(tester);
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('diagram')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('diagram-min')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('diagram')), findsNothing);
-    await tester.tap(find.byKey(const Key('diagram-show')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('diagram')), findsOneWidget);
-  });
-
-  testWidgets('diagrams in the text: no box, no corner icon (R5.6)', (
-    tester,
-  ) async {
-    final settings = Settings.memory()..diagram = DiagramMode.inText;
-    await pumpToday(
-      tester,
-      MissalApp(now: () => fixed, packs: packs, settings: settings),
-    );
-    await tester.pump();
-    await tapBegin(tester);
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('diagram')), findsNothing);
-    expect(find.byKey(const Key('diagram-hide')), findsNothing);
-    expect(find.byKey(const Key('diagram-show')), findsNothing);
-    expect(find.byType(SanctuaryInline), findsWidgets);
-    // Back to the floating box: the diagrams leave the text.
-    settings.update((s) => s.diagram = DiagramMode.float);
-    await tester.pumpAndSettle();
-    expect(find.byType(SanctuaryInline), findsNothing);
-    expect(find.byKey(const Key('diagram')), findsOneWidget);
-  });
-
-  testWidgets('diagram at the top: under the buttons, no box (R5.6)', (
-    tester,
-  ) async {
-    final settings = Settings.memory()..diagram = DiagramMode.top;
-    await pumpToday(
-      tester,
-      MissalApp(now: () => fixed, packs: packs, settings: settings),
-    );
-    await tester.pump();
-    await tapBegin(tester);
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('diagram-top')), findsOneWidget);
-    expect(find.byKey(const Key('diagram')), findsNothing);
-    expect(find.byKey(const Key('diagram-hide')), findsNothing);
-    expect(find.byKey(const Key('diagram-show')), findsNothing);
-    expect(find.byType(SanctuaryInline), findsNothing);
-    // It sits below the row of buttons.
-    expect(
-      tester.getTopLeft(find.byKey(const Key('diagram-top'))).dy,
-      greaterThanOrEqualTo(
-        tester.getBottomLeft(find.byKey(const Key('sound-button'))).dy,
-      ),
-    );
-  });
-
-  testWidgets('drag the diagram into the title card and back out (R5.9)', (
-    tester,
-  ) async {
-    final settings = Settings.memory()..diagram = DiagramMode.see;
-    await pumpToday(
-      tester,
-      MissalApp(now: () => fixed, packs: packs, settings: settings),
-    );
-    await tester.pump();
-    await tapBegin(tester);
-    await tester.pumpAndSettle();
-    final header = find.byKey(const Key('mass-header'));
-    double cardEdge() => tester.getBottomLeft(header).dy;
-    // Up over the title card: it docks there at once, with no prompt.
-    final start = tester.getCenter(find.byKey(const Key('diagram')));
-    final g = await tester.startGesture(start);
-    var y = start.dy;
-    while (y > cardEdge() - 10) {
-      await g.moveBy(const Offset(0, -20));
-      y -= 20;
-      await tester.pump();
-    }
-    expect(find.byKey(const Key('diagram-top')), findsOneWidget);
-    expect(find.byKey(const Key('diagram')), findsNothing);
-    expect(find.byKey(const Key('dock-hint')), findsNothing);
-    // Back below the card's edge: it floats again, still under the finger.
-    while (y < cardEdge() + 40) {
-      await g.moveBy(const Offset(0, 20));
-      y += 20;
-      await tester.pump();
-    }
-    expect(find.byKey(const Key('diagram')), findsOneWidget);
-    expect(find.byKey(const Key('diagram-top')), findsNothing);
-    // And up again; letting go keeps it there, and the setting follows.
-    while (y > cardEdge() - 10) {
-      await g.moveBy(const Offset(0, -20));
-      y -= 20;
-      await tester.pump();
-    }
-    expect(settings.diagram, DiagramMode.see); // not until the finger lifts
-    await g.up();
-    await tester.pumpAndSettle();
-    expect(settings.diagram, DiagramMode.top);
-    expect(find.byKey(const Key('diagram')), findsNothing);
-    expect(find.byKey(const Key('diagram-top')), findsOneWidget);
-    // Down into the Mass: it floats again, see-through as before.
-    final from = tester.getCenter(find.byKey(const Key('diagram-top')));
-    final g2 = await tester.startGesture(from);
-    for (var i = 0; i < 10; i++) {
-      await g2.moveBy(const Offset(0, 30));
-      await tester.pump();
-    }
-    await g2.up();
-    await tester.pumpAndSettle();
-    expect(settings.diagram, DiagramMode.see);
-    expect(find.byKey(const Key('diagram')), findsOneWidget);
-    expect(find.byKey(const Key('diagram-top')), findsNothing);
-    // It comes back where it was left, next time too.
-    final left = tester.getTopLeft(find.byKey(const Key('diagram')));
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-    await tapBegin(tester);
-    await tester.pumpAndSettle();
-    final again = tester.getTopLeft(find.byKey(const Key('diagram')));
-    expect((again - left).distance, lessThan(1));
-  });
-
   testWidgets(
     'the title card stays put and its handle hides all but the title',
     (tester) async {
@@ -544,28 +414,6 @@ void main() {
     expect(find.byKey(const Key('mass-rank-line')), findsNothing);
   });
 
-  testWidgets('the diagram follows the finger exactly when dragged', (
-    tester,
-  ) async {
-    await pumpToday(tester, MissalApp(now: () => fixed, packs: packs));
-    await tester.pump();
-    await tapBegin(tester);
-    await tester.pumpAndSettle();
-    final diagram = find.byKey(const Key('diagram'));
-    final start = tester.getTopLeft(diagram);
-    // Many small moves, several between frames, as a real finger sends them.
-    final g = await tester.startGesture(tester.getCenter(diagram));
-    for (var k = 0; k < 30; k++) {
-      await g.moveBy(const Offset(-5, -4));
-      if (k.isOdd) await tester.pump();
-    }
-    await g.up();
-    await tester.pump();
-    final end = tester.getTopLeft(diagram);
-    expect(end.dx - start.dx, closeTo(-150, 0.5));
-    expect(end.dy - start.dy, closeTo(-120, 0.5));
-  });
-
   testWidgets('the reading line slides by its handles, hides, and has a key', (
     tester,
   ) async {
@@ -595,16 +443,12 @@ void main() {
     await tester.tap(find.byKey(const Key('legend')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('legend-sheet')), findsOneWidget);
+    await tester.dragUntilVisible(
+      find.text('Said or sung: either is right.'),
+      find.byKey(const Key('legend-sheet')),
+      const Offset(0, -60),
+    );
     expect(find.text('Said or sung: either is right.'), findsOneWidget);
-    // The diagram button hides and shows the diagram.
-    await tester.tapAt(const Offset(10, 10));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('diagram-hide')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('diagram')), findsNothing);
-    await tester.tap(find.byKey(const Key('diagram-show')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('diagram')), findsOneWidget);
   });
 
   testWidgets('Settings open from the Mass and apply at once', (tester) async {
@@ -706,6 +550,10 @@ void main() {
   testWidgets('one Eucharistic Prayer pick covers the parts that follow', (
     tester,
   ) async {
+    // A phone's height: the title card's diagram fills a short test screen.
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
     await pumpToday(tester, MissalApp(now: () => fixed, packs: packs));
     await tester.pump();
     await tapBegin(tester);

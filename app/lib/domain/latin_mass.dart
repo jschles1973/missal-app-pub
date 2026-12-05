@@ -21,6 +21,16 @@ const _doSeasons = {
   'Time after Pentecost': ['post Pentecosten'],
 };
 
+/// The Gradual's part named for what is said: a Tract from Septuagesima to Easter, Alleluias only in Eastertide (R3.22).
+String gradualName(String name, String season) {
+  if (name != 'Gradual and Alleluia') return name;
+  if (_lenten.contains(season)) return 'Gradual and Tract';
+  if (season == 'Eastertide') return 'Alleluia';
+  return name;
+}
+
+const _lenten = {'Septuagesima', 'Lent', 'Passiontide'};
+
 /// The variant of a celebration's Propers for [season].
 ProperVariant? variantFor(List<ProperVariant> variants, String season) {
   if (variants.isEmpty) return null;
@@ -221,7 +231,7 @@ Mass todaysLatinMass(
     if (items.isEmpty) continue;
     sections.add(
       Section(
-        name: s.name,
+        name: gradualName(s.name, day.season),
         la: s.la,
         rite: s.rite,
         posture: s.posture,

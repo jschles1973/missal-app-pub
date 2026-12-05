@@ -13,6 +13,8 @@ date can be picked to read ahead or look back.
 - **Day strip (`day_strip.dart`, R22.13).** A row of days under the top bar, 180 either side of
   today, that swipes a day at a time; the picked day sits on the style's active face and today on
   the same face at 40%. Its ends fade out.
+  A small label above it names the month and year of the day in its middle, and changes as it
+  scrolls (R1.5).
 - **Card buttons.** Back to today, then the calendar, sit at the day card's top right as small
   square `SquareIconButton`s; each keeps a 48-px tap area, with its face leaning toward the other.
 - **Silence status.** Under the card's chips, the status and its square schedule button open the

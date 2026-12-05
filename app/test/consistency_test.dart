@@ -54,19 +54,20 @@ void main() {
     await tapBegin(tester);
     await tester.pumpAndSettle();
     expect(tester.getSize(find.byKey(const Key('mass-top-bar'))).height, 60);
-    // The part buttons' faces are small; their tap areas stay 48.
-    final up = find.byKey(const Key('section-up'));
-    expect(tester.getSize(up), const Size(48, 48));
-    final face = find.descendant(of: up, matching: find.byType(ControlFace));
-    expect(tester.getSize(face), const Size(28, 28));
-    // The pair hugs the right edge, 4 px apart (Jason).
-    final width = tester.view.physicalSize.width / tester.view.devicePixelRatio;
-    final down = find.descendant(
-      of: find.byKey(const Key('section-down')),
-      matching: find.byType(ControlFace),
+    // Up and down: the size and spacing of the lower-right buttons (Jason, R3.19).
+    Rect face(String key) => tester.getRect(
+      find.ancestor(
+        of: find.byKey(Key(key)),
+        matching: find.byType(ControlFace),
+      ),
     );
-    expect(tester.getRect(down).right, width - 4);
-    expect(tester.getRect(face).right, tester.getRect(down).left - 4);
+    expect(face('section-up').size, face('legend').size);
+    expect(face('section-up').size.width, greaterThanOrEqualTo(48));
+    expect(
+      face('section-down').left - face('section-up').right,
+      face('legend').left - face('line-toggle').right,
+    );
+    expect(face('section-down').right, face('legend').right);
   });
 
   testWidgets('Swatches carry each style\'s letter', (tester) async {

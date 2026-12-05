@@ -13,7 +13,7 @@ Future<Size> _open(WidgetTester tester) async {
   tester.view.physicalSize = const Size(1236, 2580);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
-  final s = Settings.memory()..diagram = DiagramMode.float;
+  final s = Settings.memory();
   await pumpToday(
     tester,
     MissalApp(
@@ -28,7 +28,7 @@ Future<Size> _open(WidgetTester tester) async {
   await tester.pump();
   await tapBegin(tester);
   await tester.pumpAndSettle();
-  return tester.getSize(find.byKey(const Key('diagram')));
+  return tester.getSize(find.byKey(const Key('diagram-top')));
 }
 
 double _scale(WidgetTester tester, Finder f) =>
@@ -53,7 +53,7 @@ void main() {
       await tester.tap(find.byTooltip('Increase font size'));
       await tester.pumpAndSettle();
     }
-    final big = tester.getSize(find.byKey(const Key('diagram')));
+    final big = tester.getSize(find.byKey(const Key('diagram-top')));
     expect(_scale(tester, railChip), closeTo(31 / 19, .01));
     // The rail keeps its height; the chips only widen.
     expect(tester.getSize(find.byKey(const Key('rail'))).height, lessThan(48));

@@ -98,6 +98,21 @@ class MissalTokens extends ThemeExtension<MissalTokens> {
   Color get diagramBg =>
       Color.alphaBlend(accent.withValues(alpha: 0.12), chrome);
 
+  bool get _dark => brightness == Brightness.dark;
+
+  /// The current block's box: dark styles lift it 5% toward white (Jason, R3.18).
+  Color get currentBox =>
+      _dark ? Color.lerp(highlight, Colors.white, .05)! : highlight;
+
+  /// The halo around the current block, all four sides: dark shadow, or white glow in dark styles (LOCKED, R3.18).
+  BoxShadow get currentHalo => _dark
+      ? const BoxShadow(color: Color(0xB3FFFFFF), blurRadius: 18)
+      : const BoxShadow(
+          color: Color(0x55000000),
+          blurRadius: 28,
+          spreadRadius: 2,
+        );
+
   /// Background behind cards and sheets.
   final Color page;
 

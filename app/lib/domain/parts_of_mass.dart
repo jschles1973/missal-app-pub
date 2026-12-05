@@ -105,7 +105,12 @@ const massParts = <MassPart>[
   ),
   MassPart(id: 'gospel', group: 'Liturgy of the Word', en: 'Gospel'),
   MassPart(id: 'creed', group: 'Liturgy of the Word', en: 'Creed'),
-  MassPart(id: 'offertory', group: 'Liturgy of the Eucharist', en: 'Offertory'),
+  // The modern name first, like the Canon's entry (R3.21).
+  MassPart(
+    id: 'offertory',
+    group: 'Liturgy of the Eucharist',
+    en: 'Preparation of the Gifts / Offertory',
+  ),
   MassPart(
     id: 'canon',
     group: 'Liturgy of the Eucharist',

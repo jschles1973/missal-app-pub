@@ -8,7 +8,8 @@ import 'package:missal/platform/pack_files.dart';
 
 import 'support/open_today.dart';
 
-FontWeight? _weight(WidgetTester tester, String words) {
+/// Whether [words] look bold: regular weight, thickened by side shadows (R3.18).
+bool _thick(WidgetTester tester, String words) {
   final rich = tester.widget<RichText>(
     find
         .byWidgetPredicate(
@@ -16,15 +17,16 @@ FontWeight? _weight(WidgetTester tester, String words) {
         )
         .first,
   );
-  FontWeight? found;
+  TextStyle? found;
   rich.text.visitChildren((s) {
     if (s is TextSpan && (s.text ?? '').contains(words)) {
-      found = s.style?.fontWeight;
+      found = s.style;
       return false;
     }
     return true;
   });
-  return found;
+  expect(found?.fontWeight, FontWeight.w400, reason: 'never real bold');
+  return found?.shadows?.isNotEmpty ?? false;
 }
 
 void main() {
@@ -60,7 +62,7 @@ void main() {
       tester.getCenter(title).dx,
       closeTo(206 - (206 - 64 - w / 2) / 2, 1),
     );
-    expect(_weight(tester, 'The Lord speaks of peace'), FontWeight.w700);
+    expect(_thick(tester, 'The Lord speaks of peace'), isTrue);
     // One text block at a time, not a whole part (Jason).
     Finder words(String w) => find
         .byWidgetPredicate(
@@ -71,8 +73,8 @@ void main() {
     await tester.pumpAndSettle();
     final line = tester.getTopLeft(words('In the name of the Father')).dy;
     // Only the block you are on is bold; the one before goes back to regular (Jason).
-    expect(_weight(tester, 'In the name of the Father'), FontWeight.w700);
-    expect(_weight(tester, 'The grace of our Lord Jesus'), FontWeight.w400);
+    expect(_thick(tester, 'In the name of the Father'), isTrue);
+    expect(_thick(tester, 'The grace of our Lord Jesus'), isFalse);
     await tester.tap(find.byKey(const Key('section-down')));
     await tester.pumpAndSettle();
     // The people's Amen is its own block, now on the reading line.
@@ -85,7 +87,7 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('section-up')));
     await tester.pumpAndSettle();
-    expect(_weight(tester, 'The Lord speaks of peace'), FontWeight.w700);
+    expect(_thick(tester, 'The Lord speaks of peace'), isTrue);
   });
 
   testWidgets('The consecration is in capitals, bold only when you are on it', (
@@ -123,7 +125,7 @@ void main() {
       await tester.tap(find.byKey(const Key('section-down')));
       await tester.pumpAndSettle();
     }
-    expect(_weight(tester, 'TAKE THIS'), FontWeight.w400);
+    expect(_thick(tester, 'TAKE THIS'), isFalse);
   });
 
   testWidgets('Sliding the reading line leaves the text where it is', (

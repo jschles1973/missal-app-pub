@@ -2,15 +2,21 @@
 part of 'calendar_screen.dart';
 
 extension _CalendarMonth on _CalendarScreenState {
-  Widget _monthView(MissalTokens t) {
-    final first = DateTime(_month.year, _month.month);
-    final days = DateTime(_month.year, _month.month + 1, 0).day;
+  /// The day cells of [month]; its seasons and colored dots go into [seasons] and [dots] for the key.
+  Widget _grid(
+    MissalTokens t,
+    DateTime month, [
+    Map<String, String>? seasons,
+    Set<String>? dots,
+  ]) {
+    seasons ??= {};
+    dots ??= {};
+    final first = DateTime(month.year, month.month);
+    final days = DateTime(month.year, month.month + 1, 0).day;
     final blank = first.weekday % 7; // Sunday first
-    final seasons = <String, String>{}; // season name -> color
-    final dots = <String>{};
     final cells = <Widget>[for (var i = 0; i < blank; i++) const SizedBox()];
     for (var n = 1; n <= days; n++) {
-      final date = DateTime(_month.year, _month.month, n);
+      final date = DateTime(month.year, month.month, n);
       final d = _day(date);
       final sc = d == null ? 'green' : _seasonColor(d);
       if (d != null) seasons.putIfAbsent(d.season, () => sc);
@@ -66,6 +72,63 @@ extension _CalendarMonth on _CalendarScreenState {
         ),
       );
     }
+    return GridView.count(
+      crossAxisCount: 7,
+      physics: const NeverScrollableScrollPhysics(),
+      padding: EdgeInsets.zero,
+      mainAxisSpacing: 3,
+      crossAxisSpacing: 3,
+      // Wider than tall, so six weeks, the day's card and the key fit on a phone (Jason).
+      childAspectRatio: 1.1,
+      children: cells,
+    );
+  }
+
+  /// Moves the month view to [m]: sliding for the arrows, at once for a jump.
+  void _goMonth(DateTime m, {bool slide = false}) {
+    final page = _CalendarScreenState._pageOf(m).clamp(0, 101 * 12 - 1);
+    _update(() => _month = _CalendarScreenState._monthOf(page));
+    if (!_pages.hasClients) return;
+    if (slide) {
+      _pages.animateToPage(
+        page,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+      );
+    } else {
+      _pages.jumpToPage(page);
+    }
+  }
+
+  /// The swiping grid, as tall as this month's weeks (R6.9).
+  Widget _pager(MissalTokens t, Map<String, String> seasons, Set<String> dots) {
+    _grid(t, _month, seasons, dots);
+    final first = DateTime(_month.year, _month.month).weekday % 7;
+    final days = DateTime(_month.year, _month.month + 1, 0).day;
+    final weeks = ((first + days) / 7).ceil();
+    return LayoutBuilder(
+      builder: (context, box) {
+        final cell = (box.maxWidth - 6 * 3) / 7 / 1.1;
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          height: weeks * cell + (weeks - 1) * 3,
+          child: PageView.builder(
+            key: const Key('month-pages'),
+            controller: _pages,
+            itemCount: 101 * 12,
+            onPageChanged: (p) =>
+                _update(() => _month = _CalendarScreenState._monthOf(p)),
+            itemBuilder: (_, p) => _grid(t, _CalendarScreenState._monthOf(p)),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _monthView(MissalTokens t) {
+    final seasons = <String, String>{}; // season name -> color
+    final dots = <String>{};
+    final grid = _pager(t, seasons, dots);
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
       children: [
@@ -77,27 +140,40 @@ extension _CalendarMonth on _CalendarScreenState {
               icon: const Icon(Icons.chevron_left),
               onPressed: _month.year <= 2000 && _month.month == 1
                   ? null
-                  : () => _update(
-                      () => _month = DateTime(_month.year, _month.month - 1),
+                  : () => _goMonth(
+                      DateTime(_month.year, _month.month - 1),
+                      slide: true,
                     ),
             ),
+            // Tapping the title opens the year grid (Jason, R6.9).
             Expanded(
-              child: Text(
-                '${CalendarScreen._months[_month.month - 1]} ${_month.year}',
-                key: const Key('month-title'),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: t.ink,
+              child: InkWell(
+                key: const Key('month-year-button'),
+                borderRadius: BorderRadius.circular(8),
+                onTap: () async {
+                  final y = await pickYear(context, _month);
+                  if (y != null) _goMonth(DateTime(y, _month.month));
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Text(
+                    '${CalendarScreen._months[_month.month - 1]} ${_month.year}',
+                    key: const Key('month-title'),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: t.ink,
+                    ),
+                  ),
                 ),
               ),
             ),
             TextButton(
-              onPressed: () => _update(() {
-                _sel = widget.today;
-                _month = DateTime(_sel.year, _sel.month);
-              }),
+              onPressed: () {
+                _update(() => _sel = widget.today);
+                _goMonth(DateTime(_sel.year, _sel.month));
+              },
               child: const Text('Today'),
             ),
             IconButton(
@@ -106,8 +182,9 @@ extension _CalendarMonth on _CalendarScreenState {
               icon: const Icon(Icons.chevron_right),
               onPressed: _month.year >= 2100 && _month.month == 12
                   ? null
-                  : () => _update(
-                      () => _month = DateTime(_month.year, _month.month + 1),
+                  : () => _goMonth(
+                      DateTime(_month.year, _month.month + 1),
+                      slide: true,
                     ),
             ),
           ],
@@ -135,16 +212,7 @@ extension _CalendarMonth on _CalendarScreenState {
         const SizedBox(height: 10),
         _weekdays(),
         const SizedBox(height: 6),
-        GridView.count(
-          crossAxisCount: 7,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 3,
-          crossAxisSpacing: 3,
-          // Wider than tall, so six weeks, the day's card and the key fit on a phone (Jason).
-          childAspectRatio: 1.1,
-          children: cells,
-        ),
+        grid,
         // The picked day's card right under the month, then the divider and the key (Jason).
         const SizedBox(height: 12),
         _sheet(t, _sel),

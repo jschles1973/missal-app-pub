@@ -24,9 +24,6 @@ enum LightStyle { linen, parchment, season }
 /// The dark themes: Vespers (the default) and Night Chapel.
 enum DarkStyle { vespers, nightChapel }
 
-/// The diagram during Mass (R5.3, R5.6): none, solid, see-through, in the text, in the header.
-enum DiagramMode { off, float, see, inText, top }
-
 /// Auto-silence (R8.1): phone's own sound, silenced, or silenced at scheduled times.
 enum SilenceMode { off, on, scheduled }
 
@@ -47,14 +44,16 @@ class Settings extends ChangeNotifier {
   DarkStyle darkStyle = DarkStyle.vespers;
   LatinMode latinMode = LatinMode.stack;
   RubricMode rubrics = RubricMode.verbose;
-  DiagramMode diagram = DiagramMode.float;
 
-  /// Floating diagram see-through; kept while docked so it floats the same way (Jason).
-  bool diagramSee = false;
-
-  /// Floating diagram's last spot as fractions of its room (0 left/top); null: the corner.
-  double? diagramX, diagramY;
+  /// The diagram in the Mass screen's title card, on or off (R2.5).
+  bool diagram = true;
   bool readingLine = true;
+
+  /// The halo around the block you are on (R2.9, R3.18).
+  bool glow = true;
+
+  /// Each run of silent prayers shown as one line (R2.7, R3.17).
+  bool collapseSilent = false;
 
   /// The reading line's place, as a fraction of the text area's height.
   double lineAt = 0.28;
@@ -104,14 +103,6 @@ class Settings extends ChangeNotifier {
   /// Saves the reading line's place; no listeners told, the Mass screen moves it.
   void saveLineAt() => _prefs?.setDouble('lineAt', lineAt);
 
-  /// Remember where the floating diagram was left. Listeners are not told.
-  void saveDiagramAt(double x, double y) {
-    diagramX = x;
-    diagramY = y;
-    _prefs?.setDouble('diagramX', x);
-    _prefs?.setDouble('diagramY', y);
-  }
-
   void _read() {
     final p = _prefs!;
     theme = ThemeChoice.values.asNameMap()[p.getString('theme')] ?? theme;
@@ -121,7 +112,8 @@ class Settings extends ChangeNotifier {
         DarkStyle.values.asNameMap()[p.getString('darkStyle')] ?? darkStyle;
     latinMode =
         LatinMode.values.asNameMap()[p.getString('latinMode')] ?? latinMode;
-    diagram = DiagramMode.values.asNameMap()[p.getString('diagram')] ?? diagram;
+    // An old floating or in-text choice reads as on (R2.5).
+    diagram = p.getString('diagram') != 'off';
     rubrics = RubricMode.values.asNameMap()[p.getString('rubrics')] ?? rubrics;
     readingLine = p.getBool('readingLine') ?? readingLine;
     keepScreenOn = p.getBool('keepScreenOn') ?? keepScreenOn;
@@ -151,9 +143,8 @@ class Settings extends ChangeNotifier {
     }
     textSize = p.getDouble('textSize');
     lineAt = p.getDouble('lineAt') ?? lineAt;
-    diagramX = p.getDouble('diagramX');
-    diagramY = p.getDouble('diagramY');
-    diagramSee = p.getBool('diagramSee') ?? diagramSee;
+    glow = p.getBool('glow') ?? glow;
+    collapseSilent = p.getBool('collapseSilent') ?? collapseSilent;
     try {
       final saved = jsonDecode(p.getString('picks') ?? '{}') as Map;
       picks.addAll(saved.map((k, v) => MapEntry('$k', '$v')));
@@ -171,9 +162,10 @@ class Settings extends ChangeNotifier {
     p.setString('lightStyle', lightStyle.name);
     p.setString('darkStyle', darkStyle.name);
     p.setString('latinMode', latinMode.name);
-    p.setString('diagram', diagram.name);
+    p.setString('diagram', diagram ? 'top' : 'off');
     p.setString('rubrics', rubrics.name);
-    p.setBool('diagramSee', diagramSee);
+    p.setBool('glow', glow);
+    p.setBool('collapseSilent', collapseSilent);
     p.setBool('readingLine', readingLine);
     p.setBool('keepScreenOn', keepScreenOn);
     p.setBool('timelineAll', timelineAll);

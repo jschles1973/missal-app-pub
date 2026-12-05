@@ -6,7 +6,8 @@ and feasts. Tapping a day shows it; "Open this Mass" takes that date back to the
 | File | Holds |
 | --- | --- |
 | `calendar_screen.dart` | The screen's state, the picked day, and the switch between the two views. |
-| `calendar_month.dart` | The month view and the sheet for a picked day. |
+| `calendar_month.dart` | The month view, which swipes month to month (a `PageView` from January 2000 to December 2100; the arrows slide it too), and the sheet for a picked day. |
+| `year_picker.dart` | The year grid the month title opens: Flutter's `YearPicker` on the feast-card surface, the chosen year on the style's active color (R6.9). |
 | `calendar_timeline.dart` | The timeline: a year of Sundays and feasts. |
 
 The two view files are `part`s of the screen and hold `extension`s on its state class. An extension

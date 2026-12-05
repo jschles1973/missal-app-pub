@@ -1,4 +1,5 @@
 // Lines between the Latin and the English (Jason): drawn in both layouts, seasonal color in Season.
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:missal/app.dart';
 import 'package:missal/data/content_pack.dart';
@@ -15,6 +16,10 @@ Future<Packs> packs() async => Packs(
 );
 
 Future<Hairline> firstLine(WidgetTester tester, Settings s) async {
+  // A phone's height: the title card's diagram fills a short test screen.
+  tester.view.physicalSize = const Size(1080, 2400);
+  tester.view.devicePixelRatio = 2.625;
+  addTearDown(tester.view.reset);
   await pumpToday(
     tester,
     MissalApp(now: () => DateTime(2026, 11, 8), packs: packs, settings: s),

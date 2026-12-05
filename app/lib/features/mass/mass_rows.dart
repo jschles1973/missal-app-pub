@@ -35,18 +35,43 @@ class _ChoiceRow extends _Row {
   final String picked;
 }
 
-/// A diagram in the text where the position or your posture changes (R5.6).
-class _Diagram extends _Row {
-  const _Diagram(super.section, this.pos, this.up);
-  final String pos;
-  final Posture up;
-}
-
 class _End extends _Row {
   const _End() : super(0);
 }
 
+/// Regular letters thickened by two side copies, so the width and line breaks never change (R3.18).
+List<Shadow> _thickened(Color ink) => [
+  for (final dx in const [-0.45, 0.45])
+    Shadow(offset: Offset(dx, 0), color: ink),
+];
+
 extension _MassRows on _MassScreenState {
+  /// A collapsed run of silent prayers: the silent icon and one line (R3.17).
+  Widget _silentRun(MissalTokens t, double size, bool here) => Text.rich(
+    key: const Key('silent-run'),
+    TextSpan(
+      children: [
+        WidgetSpan(
+          alignment: PlaceholderAlignment.middle,
+          child: Padding(
+            padding: const EdgeInsets.only(right: 6),
+            child: MissalIcon('silent', size: size * 1.1, color: t.silent),
+          ),
+        ),
+        TextSpan(
+          text: SilentRun.words,
+          style: TextStyle(
+            fontFamily: t.textFont,
+            fontSize: size,
+            fontStyle: FontStyle.italic,
+            color: t.silent,
+            shadows: here ? _thickened(t.silent) : null,
+          ),
+        ),
+      ],
+    ),
+  );
+
   bool get _brief => widget.settings.rubrics == RubricMode.brief;
 
   Widget _rail(MissalTokens t) {
@@ -174,19 +199,6 @@ extension _MassRows on _MassScreenState {
             ],
           ),
         );
-      case _Diagram():
-        return Padding(
-          key: Key('inline-diagram-$i'),
-          padding: const EdgeInsets.fromLTRB(14, 6, 14, 6),
-          child: SanctuaryInline(
-            form: widget.mass.form,
-            pos: r.pos,
-            up: r.up,
-            gospelSide: _gospelSide(r.section),
-            solemn: widget.mass.kind == 'solemn',
-            size: size,
-          ),
-        );
       case _ChoiceRow():
         return _ChoiceChips(
           choice: r.choice,
@@ -204,9 +216,10 @@ extension _MassRows on _MassScreenState {
           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
           decoration: here
               ? BoxDecoration(
-                  color: t.highlight,
+                  color: t.currentBox,
                   borderRadius: BorderRadius.circular(6),
-                  border: Border(left: BorderSide(color: t.accent, width: 3)),
+                  // Painted only: the halo takes no space and moves nothing (Jason).
+                  boxShadow: widget.settings.glow ? [t.currentHalo] : null,
                 )
               : null,
           child: _item(t, size, r.item, i),
@@ -216,6 +229,8 @@ extension _MassRows on _MassScreenState {
 
   Widget _item(MissalTokens t, double size, Item i, [int row = -1]) {
     switch (i) {
+      case SilentRun():
+        return _silentRun(t, size, row >= 0 && row == _current);
       case Line():
         final people = i.who == '℟';
         final silent = i.voice == Voice.silent;
@@ -236,21 +251,23 @@ extension _MassRows on _MassScreenState {
         final leadEnglish = mode == LatinMode.english && latinMass;
         final stackEn = latinMass && mode == LatinMode.stack;
         final side = latinMass && mode == LatinMode.side;
-        // Only the highlighted block, the one you are on, is bold (Jason).
+        // The block you are on looks bold, but real bold wraps taller and made Next skip blocks (R3.18).
         final here = row >= 0 && row == _current;
+        final ink = silent
+            ? t.silent
+            : people
+            ? t.people
+            : t.ink;
         List<InlineSpan> words(String text, {bool english = false}) => [
           TextSpan(
             text: i.consecration ? text.toUpperCase() : text,
             style: TextStyle(
-              fontWeight: here ? FontWeight.w700 : FontWeight.w400,
+              fontWeight: FontWeight.w400,
+              shadows: here ? _thickened(ink) : null,
               fontStyle: english || leadEnglish
                   ? FontStyle.italic
                   : FontStyle.normal,
-              color: silent
-                  ? t.silent
-                  : people
-                  ? t.people
-                  : t.ink,
+              color: ink,
             ),
           ),
         ];

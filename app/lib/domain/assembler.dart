@@ -153,17 +153,3 @@ Set<int> skippedParts(Mass mass, String? Function(String group) saved) {
   }
   return out;
 }
-
-/// Rows that get a diagram in the text (R5.6): where position or posture changes.
-Set<int> diagramPoints(List<MassRow> rows) {
-  final out = <int>{};
-  (String, Posture)? shown;
-  for (var k = 0; k < rows.length; k++) {
-    final r = rows[k];
-    if (r is! ItemRow || (r.item is! Line && r.item is! Bell)) continue;
-    if ((r.pos, r.up) == shown) continue;
-    shown = (r.pos, r.up);
-    out.add(k);
-  }
-  return out;
-}
