@@ -1,0 +1,17 @@
+# English prayers read by the phone's own Google voice (R7.7, R7.10; design §7.6).
+# Jason tunes these by ear on the emulator or phone; the app reads them as english_speech.json.
+
+# Google's offline US English voices, by their exact names; never an online voice (R20.3).
+locale: en-US
+voices:
+  - {id: man, label: Man, name: en-us-x-iom-local}
+  - {id: woman, label: Woman, name: en-us-x-tpf-local}
+
+# Silence the app adds after a sentence, and between two lines of a prayer, in milliseconds.
+pauses_ms:
+  sentence: 700
+  line: 500
+
+# Words the voice is given spelled another way, so it says them as Jason chose.
+words:
+  blessed: blessid    # bless-ed, two syllables (Jason, 2026-12-05)

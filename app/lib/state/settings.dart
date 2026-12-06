@@ -91,6 +91,9 @@ class Settings extends ChangeNotifier {
   /// The Latin voice for the prayers' Play in Latin button, by id (R7.8).
   String latinPrayerVoice = 'gregory';
 
+  /// The English voice for the prayers' Play in English button, by id (R7.10).
+  String englishPrayerVoice = 'man';
+
   /// Prayer text size in points; null means the theme's default.
   double? textSize;
 
@@ -128,6 +131,8 @@ class Settings extends ChangeNotifier {
     form = p.getString('form') ?? form;
     kind = p.getString('kind') ?? kind;
     latinPrayerVoice = p.getString('latinPrayerVoice') ?? latinPrayerVoice;
+    englishPrayerVoice =
+        p.getString('englishPrayerVoice') ?? englishPrayerVoice;
     silenceMode = switch (p.getString('silenceMode')) {
       'on' => SilenceMode.on,
       'scheduled' || 'schedule' => SilenceMode.scheduled,
@@ -178,6 +183,7 @@ class Settings extends ChangeNotifier {
     p.setString('form', form);
     p.setString('kind', kind);
     p.setString('latinPrayerVoice', latinPrayerVoice);
+    p.setString('englishPrayerVoice', englishPrayerVoice);
     p.setString('silenceMode', silenceMode.name);
     p.setString(
       'silenceRules',

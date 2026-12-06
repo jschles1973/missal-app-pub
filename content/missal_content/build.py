@@ -10,7 +10,7 @@ import sys
 
 import yaml
 
-from . import brief_rubrics, calendar1962, calendar_of, holydays, ids, lectionary, lectionary_licensed, lectionary_usccb, of_dec08, pack, respelling, roman_missal, rules, tlm_dec08, tlm_kinds, tlm_prefaces, tlm_propers, voice
+from . import brief_rubrics, calendar1962, calendar_of, english_speech, holydays, ids, lectionary, lectionary_licensed, lectionary_usccb, of_dec08, pack, respelling, roman_missal, rules, tlm_dec08, tlm_kinds, tlm_prefaces, tlm_propers, voice
 from .do_data import Library
 
 VERSION = "2026.11.0"
@@ -363,7 +363,8 @@ def main(argv=None):
     with open(os.path.join(os.path.dirname(a.report), "brief_rubrics.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(brief_rubrics.report(ms, cels, *brief_rubrics.load())) + "\n")
 
-    errors = validate(ms, cels) + validate_prayers(ps) + validate_calendar(days, cels) + respelling.errors(respelling.load())
+    errors = (validate(ms, cels) + validate_prayers(ps) + validate_calendar(days, cels) + respelling.errors(respelling.load())
+              + english_speech.errors(english_speech.load()))
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
@@ -384,6 +385,7 @@ def main(argv=None):
         print(f"{pid}: {out['counts']['masses']} Mass(es){extra}, {out['counts']['items']} items, "
               f"{os.path.getsize(os.path.join(a.out, out['file'])) // 1024} KB")
     respelling.write(a.out)
+    english_speech.write(a.out)
     err = check_size([os.path.join(a.out, f"{pid}.sqlite") for pid in PACKS])
     if err:
         print(err, file=sys.stderr)

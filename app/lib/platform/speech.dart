@@ -14,17 +14,21 @@ abstract class Speech {
   factory Speech() =>
       !kIsWeb && Platform.isAndroid ? PhoneSpeech() : StandInSpeech();
 
-  /// Speaks [text] in [locale]; completes when the sentence ends or [stop] is called.
+  /// Speaks [text] in [locale], with the named [voice] if given; completes when it ends or on [stop].
   Future<void> say(
     String text,
     String locale, {
     double pitch = 1,
     double speed = 1,
+    String? voice,
   });
   Future<void> stop();
 
   /// True when the phone has voice data for [locale] (R20.3).
   Future<bool> hasLanguage(String locale);
+
+  /// True when the named offline [voice] is installed and needs no network (R7.10).
+  Future<bool> hasVoice(String voice);
 
   /// Opens the phone's text-to-speech settings to download a language (R20.3).
   Future<void> openSettings();
@@ -34,7 +38,14 @@ abstract class Speech {
 class PhoneSpeech implements Speech {
   final _tts = FlutterTts();
   static const _platform = MethodChannel('missal/platform');
-  bool _ready = false;
+  // Google's engine on every phone, so a voice name means the same voice (Jason, 2026-12-05).
+  static const _google = 'com.google.android.tts';
+  Future<void>? _ready;
+
+  Future<void> _start() => _ready ??= () async {
+    await _tts.setEngine(_google);
+    await _tts.awaitSpeakCompletion(true);
+  }();
 
   @override
   Future<void> say(
@@ -42,12 +53,14 @@ class PhoneSpeech implements Speech {
     String locale, {
     double pitch = 1,
     double speed = 1,
+    String? voice,
   }) async {
-    if (!_ready) {
-      await _tts.awaitSpeakCompletion(true);
-      _ready = true;
+    await _start();
+    if (voice != null) {
+      await _tts.setVoice({'name': voice, 'locale': locale});
+    } else {
+      await _tts.setLanguage(locale);
     }
-    await _tts.setLanguage(locale);
     await _tts.setPitch(pitch);
     await _tts.setSpeechRate(speed / 2); // the plugin doubles it on Android
     await _tts.speak(text);
@@ -57,8 +70,22 @@ class PhoneSpeech implements Speech {
   Future<void> stop() async => _tts.stop();
 
   @override
-  Future<bool> hasLanguage(String locale) async =>
-      await _tts.isLanguageInstalled(locale) == true;
+  Future<bool> hasLanguage(String locale) async {
+    await _start();
+    return await _tts.isLanguageInstalled(locale) == true;
+  }
+
+  @override
+  Future<bool> hasVoice(String voice) async {
+    await _start();
+    final all = await _tts.getVoices as List<dynamic>? ?? const [];
+    return all.any(
+      (v) =>
+          v['name'] == voice &&
+          v['network_required'] != '1' &&
+          !'${v['features']}'.contains('notInstalled'),
+    );
+  }
 
   @override
   Future<void> openSettings() async {
@@ -81,6 +108,7 @@ class StandInSpeech implements Speech {
     String locale, {
     double pitch = 1,
     double speed = 1,
+    String? voice,
   }) {
     spoken.add(text);
     final c = _now = Completer<void>();
@@ -97,6 +125,9 @@ class StandInSpeech implements Speech {
 
   @override
   Future<bool> hasLanguage(String locale) async => true;
+
+  @override
+  Future<bool> hasVoice(String voice) async => true;
 
   @override
   Future<void> openSettings() async {}

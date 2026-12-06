@@ -332,3 +332,8 @@ Goal: the nine changes from Jason's build 307 phone test. One pull request, afte
 
 - [x] **16.1 Announcement table and pipeline** (R3.23). `content/lectionary/announcements.yaml` gives every book's wording; the pipeline puts the reader's line before each First and Second Reading. **Done when** tests show the line for each kind of book (prophets, Paul's letters, Acts, Hebrews, the Catholic letters, the daily pages' misspellings), none for the psalm or Gospel, and every First and Second Reading in the pack has one.
 - [ ] **16.2 Try it on the phone**: a Sunday and a weekday Mass open both readings with "A reading from ...". *Needs you.*
+
+## M17. English prayers on the phone's named voices (R7.10; design §7.5)
+
+- [x] **17.1 Voices, pauses and respellings** (R7.10). `content/rules/english_speech.yaml` checked and copied as `english_speech.json`; the reader speaks the named voice, waits the set pauses, joins a lone Amen, respells "blessed"; Settings' "English prayer voice" with samples; a missing voice prompts. **Done when** tests show the voice name, pauses, Amen, respelling, the Settings pick and the prompt.
+- [ ] **17.2 Hear it on the emulator or phone**: the Our Father and Hail Mary with the man and the woman; the pauses and bless-ed sound right, and the man and woman are what their names say. *Needs you.*

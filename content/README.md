@@ -26,6 +26,7 @@ Needs Python 3.10+ and PyYAML for the rule files (`pip install -r requirements.t
 | `rules/tlm.yaml`, `rules/of.yaml` | Tagging rules and hand corrections (task 1.5): sections, postures, the priest's positions, bells, aloud/silent/sung, genuflections. Edit these, not the code. |
 | `missal_content/rules.py`, `voice.py` | Apply the rule files. A rule that matches nothing fails the build. |
 | `rules/latin_respelling.yaml`, `missal_content/respelling.py` | Church Latin respelled for the phone's own Catalan, Spanish and Romanian voices (R18.12). Checked and copied into the app as `latin_respelling.json` beside the packs; the app's `domain/latin_respelling.dart` applies it. See "Latin respelling" below. |
+| `rules/english_speech.yaml`, `missal_content/english_speech.py` | The English prayers' phone voices by exact name, the app's pauses and respelled words (R7.10). Checked and copied into the app as `english_speech.json`; the app's `domain/english_speech.dart` applies it. |
 | `prayers/prayers.yaml` | The Library's prayers (task 1.7), each with its source. |
 | `reports/tagging.txt` | Rule coverage for the whole 1962 Ordinary: what each rule set, and which lines kept the default. |
 | `missal_content/ids.py` | Stable line IDs (R4.7), recorded in `ids.lock.json`. |
