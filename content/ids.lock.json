@@ -9544,6 +9544,41 @@
   "text": "Kneel.",
   "sha": "b7f60ea2f0f835d0"
  },
+ "of.ord.agnus-dei.008": {
+  "kind": "rub:",
+  "text": "The priest breaks the Host and places a small piece in the chalice, saying quietly:",
+  "sha": "2eb3ca57e56f4568"
+ },
+ "of.ord.agnus-dei.009": {
+  "kind": "line:P",
+  "text": "May this mingling of the Body and Blood of our Lord Jesus Christ bring eternal life to us who receive it.",
+  "sha": "c360cdb1fdca2bf0"
+ },
+ "of.ord.agnus-dei.010": {
+  "kind": "rub:",
+  "text": "Meanwhile all sing or say:",
+  "sha": "1d2ee34311ccc864"
+ },
+ "of.ord.agnus-dei.011": {
+  "kind": "line:℟",
+  "text": "Agnus Dei, qui tollis peccáta mundi: miserére nobis.",
+  "sha": "d0b10e6119e1a733"
+ },
+ "of.ord.agnus-dei.012": {
+  "kind": "line:℟",
+  "text": "Agnus Dei, qui tollis peccáta mundi: miserére nobis.",
+  "sha": "d0b10e6119e1a733"
+ },
+ "of.ord.agnus-dei.013": {
+  "kind": "line:℟",
+  "text": "Agnus Dei, qui tollis peccáta mundi: dona nobis pacem.",
+  "sha": "a1155e6882ce2b66"
+ },
+ "of.ord.agnus-dei.014": {
+  "kind": "rub:",
+  "text": "Kneel.",
+  "sha": "b7f60ea2f0f835d0"
+ },
  "of.ord.blessing.001": {
   "kind": "line:P",
   "text": "Dóminus vobíscum.",
@@ -9560,6 +9595,1066 @@
   "sha": "dfdb093e40452f57"
  },
  "of.ord.blessing.004": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.005": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.006": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.007": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.008": {
+  "kind": "line:P",
+  "text": "May the almighty and merciful God, by whose grace you have placed your faith in the First Coming of his Only Begotten So",
+  "sha": "0f4322a0a31e1e2f"
+ },
+ "of.ord.blessing.009": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.010": {
+  "kind": "line:P",
+  "text": "As you run the race of this present life, may he make you firm in faith, joyful in hope and active in charity.",
+  "sha": "8e0ebcd1c286d660"
+ },
+ "of.ord.blessing.011": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.012": {
+  "kind": "line:P",
+  "text": "So that, rejoicing now with devotion at the Redeemer’s coming in the flesh, you may be endowed with the rich reward of e",
+  "sha": "9ddb3fd3ae5692f1"
+ },
+ "of.ord.blessing.013": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.014": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.015": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.016": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.017": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.018": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.019": {
+  "kind": "line:P",
+  "text": "May the God of infinite goodness, who by the Incarnation of his Son has driven darkness from the world and by that glori",
+  "sha": "e51d0e823ac13a78"
+ },
+ "of.ord.blessing.020": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.021": {
+  "kind": "line:P",
+  "text": "May God, who willed that the great joy of his Son’s saving Birth be announced to shepherds by the Angel, fill your minds",
+  "sha": "75bc969d190b9c35"
+ },
+ "of.ord.blessing.022": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.023": {
+  "kind": "line:P",
+  "text": "And may God, who by the Incarnation brought together the earthly and heavenly realm, fill you with the gift of his peace",
+  "sha": "583cf9bdddb375b8"
+ },
+ "of.ord.blessing.024": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.025": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.026": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.027": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.028": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.029": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.030": {
+  "kind": "line:P",
+  "text": "May God, the source and origin of all blessing, grant you grace, pour out his blessing in abundance, and keep you safe f",
+  "sha": "cf5fe8ee8f66aa36"
+ },
+ "of.ord.blessing.031": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.032": {
+  "kind": "line:P",
+  "text": "May he give you integrity in the faith, endurance in hope, and perseverance in charity with holy patience to the end.",
+  "sha": "206f9492e7a32e34"
+ },
+ "of.ord.blessing.033": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.034": {
+  "kind": "line:P",
+  "text": "May he order your days and your deeds in his peace, grant your prayers in this and in every place, and lead you happily ",
+  "sha": "3637029ea9ac6169"
+ },
+ "of.ord.blessing.035": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.036": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.037": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.038": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.039": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.040": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.041": {
+  "kind": "line:P",
+  "text": "May God, who has called you out of darkness into his wonderful light, pour out in kindness his blessing upon you and mak",
+  "sha": "a4795c95e4152b4c"
+ },
+ "of.ord.blessing.042": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.043": {
+  "kind": "line:P",
+  "text": "And since in all confidence you follow Christ, who today appeared in the world as a light shining in darkness, may God m",
+  "sha": "f8e721eeff481c28"
+ },
+ "of.ord.blessing.044": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.045": {
+  "kind": "line:P",
+  "text": "And so when your pilgrimage is ended, may you come to him whom the Magi sought as they followed the star and whom they f",
+  "sha": "d81ae2a783b4580e"
+ },
+ "of.ord.blessing.046": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.047": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.048": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.049": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.050": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.051": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.052": {
+  "kind": "line:P",
+  "text": "May God, the Father of mercies, who has given you an example of love in the Passion of his Only Begotten Son, grant that",
+  "sha": "c012b535542cd758"
+ },
+ "of.ord.blessing.053": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.054": {
+  "kind": "line:P",
+  "text": "So that you may receive the reward of everlasting life from him, through whose earthly Death you believe that you escape",
+  "sha": "9484c5506cc2aeec"
+ },
+ "of.ord.blessing.055": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.056": {
+  "kind": "line:P",
+  "text": "And by following the example of his self-abasement, may you possess a share in his Resurrection.",
+  "sha": "44687afad050ae6f"
+ },
+ "of.ord.blessing.057": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.058": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.059": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.060": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.061": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.062": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.063": {
+  "kind": "line:P",
+  "text": "May God, who by the Resurrection of his Only Begotten Son was pleased to confer on you the gift of redemption and of ado",
+  "sha": "efbd0694b4692d85"
+ },
+ "of.ord.blessing.064": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.065": {
+  "kind": "line:P",
+  "text": "May he, by whose redeeming work you have received the gift of everlasting freedom, make you heirs to an eternal inherita",
+  "sha": "ed0eb8a2bc3738dc"
+ },
+ "of.ord.blessing.066": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.067": {
+  "kind": "line:P",
+  "text": "And may you, who have already risen with Christ in Baptism through faith, by living in a right manner on this earth, be ",
+  "sha": "87f922bd369b2c1b"
+ },
+ "of.ord.blessing.068": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.069": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.070": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.071": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.072": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.073": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.074": {
+  "kind": "line:P",
+  "text": "May almighty God bless you, for on this very day his Only Begotten Son pierced the heights of heaven and unlocked for yo",
+  "sha": "0d637044ed675011"
+ },
+ "of.ord.blessing.075": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.076": {
+  "kind": "line:P",
+  "text": "May he grant that, as Christ after his Resurrection was seen plainly by his disciples, so when he comes as Judge he may ",
+  "sha": "1f96ffb0b3ee3670"
+ },
+ "of.ord.blessing.077": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.078": {
+  "kind": "line:P",
+  "text": "And may you, who believe he is seated with the Father in his majesty, know with joy the fulfillment of his promise to st",
+  "sha": "158fa800ff133b10"
+ },
+ "of.ord.blessing.079": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.080": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.081": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.082": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.083": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.084": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.085": {
+  "kind": "line:P",
+  "text": "May God, the Father of lights, who was pleased to enlighten the disciples’ minds by the outpouring of the Spirit, the Pa",
+  "sha": "8b523097bc6ad03a"
+ },
+ "of.ord.blessing.086": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.087": {
+  "kind": "line:P",
+  "text": "May the wondrous flame that appeared above the disciples, powerfully cleanse your hearts from every evil and pervade the",
+  "sha": "ff59516f6591faaa"
+ },
+ "of.ord.blessing.088": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.089": {
+  "kind": "line:P",
+  "text": "And may God, who has been pleased to unite many tongues in the profession of one faith, give you perseverance in that sa",
+  "sha": "4a5db8de042c2c2e"
+ },
+ "of.ord.blessing.090": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.091": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.092": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.093": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.094": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.095": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.096": {
+  "kind": "line:P",
+  "text": "May the Lord bless you and keep you.",
+  "sha": "71016b7cd65964b6"
+ },
+ "of.ord.blessing.097": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.098": {
+  "kind": "line:P",
+  "text": "May he let his face shine upon you and show you his mercy.",
+  "sha": "ae5b7d35b2a80bf0"
+ },
+ "of.ord.blessing.099": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.100": {
+  "kind": "line:P",
+  "text": "May he turn his countenance towards you and give you his peace.",
+  "sha": "86234b69489fa750"
+ },
+ "of.ord.blessing.101": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.102": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.103": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.104": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.105": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.106": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.107": {
+  "kind": "line:P",
+  "text": "May the peace of God, which surpasses all understanding, keep your hearts and minds in the knowledge and love of God, an",
+  "sha": "ebf3c0e5aa401d55"
+ },
+ "of.ord.blessing.108": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.109": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.110": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.111": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.112": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.113": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.114": {
+  "kind": "line:P",
+  "text": "May almighty God bless you in his kindness and pour out saving wisdom upon you.",
+  "sha": "2f52a00085c2ea6e"
+ },
+ "of.ord.blessing.115": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.116": {
+  "kind": "line:P",
+  "text": "May he nourish you always with the teachings of the faith and make you persevere in holy deeds.",
+  "sha": "510bd9464058394a"
+ },
+ "of.ord.blessing.117": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.118": {
+  "kind": "line:P",
+  "text": "May he turn your steps towards himself and show you the path of charity and peace.",
+  "sha": "7a1061d6eb252df4"
+ },
+ "of.ord.blessing.119": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.120": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.121": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.122": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.123": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.124": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.125": {
+  "kind": "line:P",
+  "text": "May the God of all consolation order your days in his peace and grant you the gifts of his blessing.",
+  "sha": "d98fd92a40667a09"
+ },
+ "of.ord.blessing.126": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.127": {
+  "kind": "line:P",
+  "text": "May he free you always from every distress and confirm your hearts in his love.",
+  "sha": "2a476969e764f18e"
+ },
+ "of.ord.blessing.128": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.129": {
+  "kind": "line:P",
+  "text": "So that on this life’s journey you may be effective in good works, rich in the gifts of hope, faith and charity, and may",
+  "sha": "b404be5045aab4dc"
+ },
+ "of.ord.blessing.130": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.131": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.132": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.133": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.134": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.135": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.136": {
+  "kind": "line:P",
+  "text": "May almighty God always keep every adversity far from you and in his kindness pour out upon you the gifts of his blessin",
+  "sha": "0440cd45cee8c640"
+ },
+ "of.ord.blessing.137": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.138": {
+  "kind": "line:P",
+  "text": "May God keep your hearts attentive to his words, that they may be filled with everlasting gladness.",
+  "sha": "c244df4bef3d49d5"
+ },
+ "of.ord.blessing.139": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.140": {
+  "kind": "line:P",
+  "text": "And so, may you always understand what is good and right, and be found ever hastening along in the path of God’s command",
+  "sha": "17ae496228bcf1f4"
+ },
+ "of.ord.blessing.141": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.142": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.143": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.144": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.145": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.146": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.147": {
+  "kind": "line:P",
+  "text": "May God bless you with every heavenly blessing, make you always holy and pure in his sight, pour out in abundance upon y",
+  "sha": "4fd14fd88833f4d3"
+ },
+ "of.ord.blessing.148": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.149": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.150": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.151": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.152": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.153": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.154": {
+  "kind": "line:P",
+  "text": "May God, who through the childbearing of the Blessed Virgin Mary willed in his great kindness to redeem the human race, ",
+  "sha": "6c683dd2278f4ed2"
+ },
+ "of.ord.blessing.155": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.156": {
+  "kind": "line:P",
+  "text": "May you know always and everywhere the protection of her, through whom you have been found worthy to receive the author ",
+  "sha": "f63cef9ef21d9367"
+ },
+ "of.ord.blessing.157": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.158": {
+  "kind": "line:P",
+  "text": "May you, who have devoutly gathered on this day, carry away with you the gifts of spiritual joys and heavenly rewards.",
+  "sha": "d590b1ae7fea22e0"
+ },
+ "of.ord.blessing.159": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.160": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.161": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.162": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.163": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.164": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.165": {
+  "kind": "line:P",
+  "text": "May almighty God bless you, for he has made you steadfast in Saint Peter’s saving confession and through it has set you ",
+  "sha": "72b4b0cd083b52cc"
+ },
+ "of.ord.blessing.166": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.167": {
+  "kind": "line:P",
+  "text": "And having instructed you by the tireless preaching of Saint Paul, may God teach you constantly by his example to win br",
+  "sha": "c0b4477bd4243dd5"
+ },
+ "of.ord.blessing.168": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.169": {
+  "kind": "line:P",
+  "text": "So that by the keys of St Peter and the words of St Paul, and by the support of their intercession, God may bring us hap",
+  "sha": "5aaf76e3e7d8ae50"
+ },
+ "of.ord.blessing.170": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.171": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.172": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.173": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.174": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.175": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.176": {
+  "kind": "line:P",
+  "text": "May God, who has granted you to stand firm on apostolic foundations, graciously bless you through the glorious merits of",
+  "sha": "160ec24f71f17429"
+ },
+ "of.ord.blessing.177": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.178": {
+  "kind": "line:P",
+  "text": "And may he who endowed you with the teaching and example of the Apostles, make you, under their protection, witnesses to",
+  "sha": "7a57ee6ec80654cd"
+ },
+ "of.ord.blessing.179": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.180": {
+  "kind": "line:P",
+  "text": "So that through the intercession of the Apostles, you may inherit the eternal homeland, for by their teaching you posses",
+  "sha": "6357f87a9586c36d"
+ },
+ "of.ord.blessing.181": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.182": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.183": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.184": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.185": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.186": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.187": {
+  "kind": "line:P",
+  "text": "May God, the glory and joy of the Saints, who has caused you to be strengthened by means of their outstanding prayers, b",
+  "sha": "eb26d0db914bb443"
+ },
+ "of.ord.blessing.188": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.189": {
+  "kind": "line:P",
+  "text": "Freed through their intercession from present ills and formed by the example of their holy way of life, may you be ever ",
+  "sha": "b81b6225cbd45f9e"
+ },
+ "of.ord.blessing.190": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.191": {
+  "kind": "line:P",
+  "text": "So that, together with all, you may possess the joys of the homeland, where Holy Church rejoices that her children are a",
+  "sha": "4e92d6b7d12d9b6e"
+ },
+ "of.ord.blessing.192": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.193": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.194": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.195": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.196": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.197": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.198": {
+  "kind": "line:P",
+  "text": "May God, the Lord of heaven and earth, who has gathered you today for the dedication of this church, make you abound in ",
+  "sha": "eded791a33df2bc3"
+ },
+ "of.ord.blessing.199": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.200": {
+  "kind": "line:P",
+  "text": "And may he who has willed that all his scattered children should be gathered together in his Son, grant that you may bec",
+  "sha": "662a65c241dd5622"
+ },
+ "of.ord.blessing.201": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.202": {
+  "kind": "line:P",
+  "text": "And so, when you are thoroughly cleansed, may God dwell within you and grant you to possess with all the Saints the inhe",
+  "sha": "0b540ebfe0aa2047"
+ },
+ "of.ord.blessing.203": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.204": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.205": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.206": {
+  "kind": "line:P",
+  "text": "Dóminus vobíscum.",
+  "sha": "da1479a3843a2b78"
+ },
+ "of.ord.blessing.207": {
+  "kind": "line:℟",
+  "text": "Et cum spíritu tuo.",
+  "sha": "bfe973d4ce7e6b7e"
+ },
+ "of.ord.blessing.208": {
+  "kind": "line:D",
+  "text": "Bow down for the blessing.",
+  "sha": "6ca5042f4b0da5ff"
+ },
+ "of.ord.blessing.209": {
+  "kind": "line:P",
+  "text": "May the God of all consolation bless you, for in his unfathomable goodness he created the human race, and in the Resurre",
+  "sha": "3ab3e0f3993184b3"
+ },
+ "of.ord.blessing.210": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.211": {
+  "kind": "line:P",
+  "text": "To us who are alive, may God grant pardon for our sins, and to all the dead, a place of light and peace.",
+  "sha": "c330547b66ff8c39"
+ },
+ "of.ord.blessing.212": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.213": {
+  "kind": "line:P",
+  "text": "So may we all live happily for ever with Christ, whom we believe truly rose from the dead.",
+  "sha": "3bc232135eab04f0"
+ },
+ "of.ord.blessing.214": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
+ },
+ "of.ord.blessing.215": {
+  "kind": "line:P",
+  "text": "And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with y",
+  "sha": "f21f23e766ded79f"
+ },
+ "of.ord.blessing.216": {
   "kind": "line:℟",
   "text": "Amen.",
   "sha": "251ae9e67f577ac9"
@@ -9643,6 +10738,51 @@
   "kind": "line:P",
   "text": "What has passed our lips as food, O Lord, may we possess in purity of heart, that what has been given to us in time may ",
   "sha": "6c7ed209b433ac2f"
+ },
+ "of.ord.communion.015": {
+  "kind": "mark:",
+  "text": "head:Communion Antiphon",
+  "sha": "806c9987a7cce387"
+ },
+ "of.ord.communion.016": {
+  "kind": "mark:",
+  "text": "optional",
+  "sha": "48a7b8889e154265"
+ },
+ "of.ord.communion.017": {
+  "kind": "mark:",
+  "text": "head:Communion Hymn",
+  "sha": "b61b9b99117bf1b4"
+ },
+ "of.ord.communion.018": {
+  "kind": "mark:",
+  "text": "optional",
+  "sha": "48a7b8889e154265"
+ },
+ "of.ord.communion.019": {
+  "kind": "mark:",
+  "text": "music",
+  "sha": "3a01be17246d588c"
+ },
+ "of.ord.communion.020": {
+  "kind": "line:M",
+  "text": "(Communion hymn)",
+  "sha": "0f6c9bfa853a8469"
+ },
+ "of.ord.communion.021": {
+  "kind": "mark:",
+  "text": "end",
+  "sha": "7a92f3d26362d655"
+ },
+ "of.ord.communion.022": {
+  "kind": "mark:",
+  "text": "optional",
+  "sha": "48a7b8889e154265"
+ },
+ "of.ord.communion.023": {
+  "kind": "line:M",
+  "text": "(A hymn of praise may be sung after Communion.)",
+  "sha": "e52684e60ce71ed5"
  },
  "of.ord.consecration.001": {
   "kind": "line:P",
@@ -9844,6 +10984,56 @@
   "text": "I believe in the Holy Spirit, the holy catholic Church, the communion of saints, the forgiveness of sins, the resurrecti",
   "sha": "062838698480a5d5"
  },
+ "of.ord.creed.017": {
+  "kind": "line:℟",
+  "text": "Credo in unum Deum, Patrem omnipoténtem, factórem cæli et terræ, visibílium ómnium et invisibílium.",
+  "sha": "b28ff4f2e7c2961b"
+ },
+ "of.ord.creed.018": {
+  "kind": "line:℟",
+  "text": "Et in unum Dóminum Iesum Christum, Fílium Dei unigénitum, et ex Patre natum ante ómnia sǽcula.",
+  "sha": "5b57fe37fd37c10e"
+ },
+ "of.ord.creed.019": {
+  "kind": "line:℟",
+  "text": "Deum de Deo, lumen de lúmine, Deum verum de Deo vero, génitum, non factum, consubstantiálem Patri: per quem ómnia facta ",
+  "sha": "5a60978fb016395f"
+ },
+ "of.ord.creed.020": {
+  "kind": "line:℟",
+  "text": "Qui propter nos hómines et propter nostram salútem descéndit de cælis.",
+  "sha": "8d064750d2a8946b"
+ },
+ "of.ord.creed.021": {
+  "kind": "rub:",
+  "text": "All kneel at the following words, up to and including “and became man.”",
+  "sha": "31f3995e7735c336"
+ },
+ "of.ord.creed.022": {
+  "kind": "line:℟",
+  "text": "Et incarnátus est de Spíritu Sancto ex María Vírgine, et homo factus est.",
+  "sha": "8e2cdfe510f3eb9e"
+ },
+ "of.ord.creed.023": {
+  "kind": "line:℟",
+  "text": "Crucifíxus étiam pro nobis sub Póntio Piláto; passus et sepúltus est, et resurréxit tértia die, secúndum Scriptúras, et ",
+  "sha": "44b4ca65912ecca1"
+ },
+ "of.ord.creed.024": {
+  "kind": "line:℟",
+  "text": "Et íterum ventúrus est cum glória, iudicáre vivos et mórtuos, cuius regni non erit finis.",
+  "sha": "49e422e64daa6c5b"
+ },
+ "of.ord.creed.025": {
+  "kind": "line:℟",
+  "text": "Et in Spíritum Sanctum, Dóminum et vivificántem: qui ex Patre Filióque procédit. Qui cum Patre et Fílio simul adorátur e",
+  "sha": "072e948680445e3e"
+ },
+ "of.ord.creed.026": {
+  "kind": "line:℟",
+  "text": "Et unam, sanctam, cathólicam et apostólicam Ecclésiam. Confíteor unum baptísma in remissiónem peccatórum. Et exspécto re",
+  "sha": "b986b13f02e2cc58"
+ },
  "of.ord.dismissal.001": {
   "kind": "line:P",
   "text": "Ite, missa est.",
@@ -9857,7 +11047,8 @@
  "of.ord.dismissal.003": {
   "kind": "rub:",
   "text": "A recessional hymn is usually sung as the priest and ministers leave.",
-  "sha": "ec33b8a9a37e2f8c"
+  "sha": "ec33b8a9a37e2f8c",
+  "retired": true
  },
  "of.ord.dismissal.004": {
   "kind": "line:P",
@@ -9872,7 +11063,8 @@
  "of.ord.dismissal.006": {
   "kind": "rub:",
   "text": "A recessional hymn is usually sung as the priest and ministers leave.",
-  "sha": "ec33b8a9a37e2f8c"
+  "sha": "ec33b8a9a37e2f8c",
+  "retired": true
  },
  "of.ord.dismissal.007": {
   "kind": "line:P",
@@ -9887,7 +11079,8 @@
  "of.ord.dismissal.009": {
   "kind": "rub:",
   "text": "A recessional hymn is usually sung as the priest and ministers leave.",
-  "sha": "ec33b8a9a37e2f8c"
+  "sha": "ec33b8a9a37e2f8c",
+  "retired": true
  },
  "of.ord.dismissal.010": {
   "kind": "line:P",
@@ -9902,7 +11095,88 @@
  "of.ord.dismissal.012": {
   "kind": "rub:",
   "text": "A recessional hymn is usually sung as the priest and ministers leave.",
-  "sha": "ec33b8a9a37e2f8c"
+  "sha": "ec33b8a9a37e2f8c",
+  "retired": true
+ },
+ "of.ord.dismissal.013": {
+  "kind": "mark:",
+  "text": "optional",
+  "sha": "48a7b8889e154265"
+ },
+ "of.ord.dismissal.014": {
+  "kind": "line:M",
+  "text": "(Recessional hymn)",
+  "sha": "0fd50b283072a730"
+ },
+ "of.ord.dismissal.015": {
+  "kind": "mark:",
+  "text": "optional",
+  "sha": "48a7b8889e154265"
+ },
+ "of.ord.dismissal.016": {
+  "kind": "line:M",
+  "text": "(Recessional hymn)",
+  "sha": "0fd50b283072a730"
+ },
+ "of.ord.dismissal.017": {
+  "kind": "mark:",
+  "text": "optional",
+  "sha": "48a7b8889e154265"
+ },
+ "of.ord.dismissal.018": {
+  "kind": "line:M",
+  "text": "(Recessional hymn)",
+  "sha": "0fd50b283072a730"
+ },
+ "of.ord.dismissal.019": {
+  "kind": "mark:",
+  "text": "optional",
+  "sha": "48a7b8889e154265"
+ },
+ "of.ord.dismissal.020": {
+  "kind": "line:M",
+  "text": "(Recessional hymn)",
+  "sha": "0fd50b283072a730"
+ },
+ "of.ord.dismissal.021": {
+  "kind": "line:P",
+  "text": "Ite, missa est, allelúia, allelúia.",
+  "sha": "0755bac89214e29f"
+ },
+ "of.ord.dismissal.022": {
+  "kind": "line:℟",
+  "text": "Deo grátias, allelúia, allelúia.",
+  "sha": "83fe9976fb7fb7b4"
+ },
+ "of.ord.dismissal.023": {
+  "kind": "mark:",
+  "text": "optional",
+  "sha": "48a7b8889e154265"
+ },
+ "of.ord.dismissal.024": {
+  "kind": "line:M",
+  "text": "(Recessional hymn)",
+  "sha": "0fd50b283072a730"
+ },
+ "of.ord.dismissal.025": {
+  "kind": "line:P",
+  "text": "Go in peace, alleluia, alleluia.",
+  "sha": "09260d9abb6d3ba4"
+ },
+ "of.ord.dismissal.026": {
+  "kind": "line:℟",
+  "text": "Deo grátias, allelúia, allelúia.",
+  "sha": "83fe9976fb7fb7b4"
+ },
+ "of.ord.dismissal.027": {
+  "kind": "mark:",
+  "text": "optional",
+  "sha": "48a7b8889e154265"
+ },
+ "of.ord.dismissal.028": {
+  "kind": "line:M",
+  "text": "(Recessional hymn)",
+  "sha": "0fd50b283072a730"
  },
  "of.ord.doxology-and-amen.001": {
   "kind": "rub:",
@@ -9922,12 +11196,38 @@
  "of.ord.entrance.001": {
   "kind": "rub:",
   "text": "As the priest and ministers process to the altar, the entrance chant is sung, or a hymn takes its place.",
-  "sha": "4322d6ca9d568c3a"
+  "sha": "4322d6ca9d568c3a",
+  "retired": true
  },
  "of.ord.entrance.002": {
   "kind": "rub:",
   "text": "The priest reverences the altar with a kiss and goes to the chair.",
   "sha": "1ca2ffc470c33770"
+ },
+ "of.ord.entrance.003": {
+  "kind": "mark:",
+  "text": "head:Entrance Hymn",
+  "sha": "fe898e5e9eed6634"
+ },
+ "of.ord.entrance.004": {
+  "kind": "mark:",
+  "text": "optional",
+  "sha": "48a7b8889e154265"
+ },
+ "of.ord.entrance.005": {
+  "kind": "line:M",
+  "text": "(Entrance hymn)",
+  "sha": "80750873b0b9ab7d"
+ },
+ "of.ord.entrance.006": {
+  "kind": "mark:",
+  "text": "head:Entrance Antiphon",
+  "sha": "45b7623c0291a3e3"
+ },
+ "of.ord.entrance.007": {
+  "kind": "mark:",
+  "text": "optional",
+  "sha": "48a7b8889e154265"
  },
  "of.ord.eucharistic-prayer.001": {
   "kind": "rub:",
@@ -10134,6 +11434,56 @@
   "text": "cum Sancto Spíritu: in glória Dei Patris. Amen.",
   "sha": "a170bf7b7b133728"
  },
+ "of.ord.gloria.011": {
+  "kind": "rub:",
+  "text": "Sung or said by all on Sundays outside Advent and Lent, and on solemnities and feasts.",
+  "sha": "cae3b62333b80e40"
+ },
+ "of.ord.gloria.012": {
+  "kind": "line:℟",
+  "text": "Glória in excélsis Deo",
+  "sha": "419c8da2264aa072"
+ },
+ "of.ord.gloria.013": {
+  "kind": "line:℟",
+  "text": "et in terra pax homínibus bonæ voluntátis.",
+  "sha": "2579d30630d55b70"
+ },
+ "of.ord.gloria.014": {
+  "kind": "line:℟",
+  "text": "Laudámus te, benedícimus te, adorámus te, glorificámus te, grátias ágimus tibi propter magnam glóriam tuam,",
+  "sha": "0ec1a740c67fa0da"
+ },
+ "of.ord.gloria.015": {
+  "kind": "line:℟",
+  "text": "Dómine Deus, Rex cæléstis, Deus Pater omnípotens.",
+  "sha": "0b71f4b9c075fe5b"
+ },
+ "of.ord.gloria.016": {
+  "kind": "line:℟",
+  "text": "Dómine Fili unigénite, Iesu Christe, Dómine Deus, Agnus Dei, Fílius Patris,",
+  "sha": "587d0ab53a669c84"
+ },
+ "of.ord.gloria.017": {
+  "kind": "line:℟",
+  "text": "qui tollis peccáta mundi, miserére nobis; qui tollis peccáta mundi, súscipe deprecatiónem nostram.",
+  "sha": "cc2489f10aaaf16e"
+ },
+ "of.ord.gloria.018": {
+  "kind": "line:℟",
+  "text": "Qui sedes ad déxteram Patris, miserére nobis.",
+  "sha": "4b95b2a572cd8e62"
+ },
+ "of.ord.gloria.019": {
+  "kind": "line:℟",
+  "text": "Quóniam tu solus Sanctus, tu solus Dóminus, tu solus Altíssimus, Iesu Christe,",
+  "sha": "4d8cc5ea737a947a"
+ },
+ "of.ord.gloria.020": {
+  "kind": "line:℟",
+  "text": "cum Sancto Spíritu: in glória Dei Patris. Amen.",
+  "sha": "a170bf7b7b133728"
+ },
  "of.ord.gospel-acclamation.001": {
   "kind": "rub:",
   "text": "All stand and sing the Alleluia.",
@@ -10269,6 +11619,36 @@
   "text": "Et cum spíritu tuo.",
   "sha": "bfe973d4ce7e6b7e"
  },
+ "of.ord.greeting.016": {
+  "kind": "mark:",
+  "text": "optional",
+  "sha": "48a7b8889e154265"
+ },
+ "of.ord.greeting.017": {
+  "kind": "line:P",
+  "text": "(The priest may briefly introduce today’s Mass in his own words.)",
+  "sha": "1f2cdb44a9e8464c"
+ },
+ "of.ord.greeting.018": {
+  "kind": "mark:",
+  "text": "optional",
+  "sha": "48a7b8889e154265"
+ },
+ "of.ord.greeting.019": {
+  "kind": "line:P",
+  "text": "(The priest may briefly introduce today’s Mass in his own words.)",
+  "sha": "1f2cdb44a9e8464c"
+ },
+ "of.ord.greeting.020": {
+  "kind": "mark:",
+  "text": "optional",
+  "sha": "48a7b8889e154265"
+ },
+ "of.ord.greeting.021": {
+  "kind": "line:P",
+  "text": "(The priest may briefly introduce today’s Mass in his own words.)",
+  "sha": "1f2cdb44a9e8464c"
+ },
  "of.ord.homily.001": {
   "kind": "rub:",
   "text": "The priest or deacon preaches. Sit.",
@@ -10305,6 +11685,41 @@
   "sha": "33bfc4dc84ecd19d"
  },
  "of.ord.kyrie.007": {
+  "kind": "line:℟",
+  "text": "Kýrie, eléison.",
+  "sha": "33bfc4dc84ecd19d"
+ },
+ "of.ord.kyrie.008": {
+  "kind": "rub:",
+  "text": "Omitted when the Penitential Act has just used the “Lord, have mercy” invocations.",
+  "sha": "5d15ed30f4441e15"
+ },
+ "of.ord.kyrie.009": {
+  "kind": "line:P",
+  "text": "Kýrie, eléison.",
+  "sha": "33bfc4dc84ecd19d"
+ },
+ "of.ord.kyrie.010": {
+  "kind": "line:℟",
+  "text": "Kýrie, eléison.",
+  "sha": "33bfc4dc84ecd19d"
+ },
+ "of.ord.kyrie.011": {
+  "kind": "line:P",
+  "text": "Christe, eléison.",
+  "sha": "0255c2b1a740d1f2"
+ },
+ "of.ord.kyrie.012": {
+  "kind": "line:℟",
+  "text": "Christe, eléison.",
+  "sha": "0255c2b1a740d1f2"
+ },
+ "of.ord.kyrie.013": {
+  "kind": "line:P",
+  "text": "Kýrie, eléison.",
+  "sha": "33bfc4dc84ecd19d"
+ },
+ "of.ord.kyrie.014": {
   "kind": "line:℟",
   "text": "Kýrie, eléison.",
   "sha": "33bfc4dc84ecd19d"
@@ -10562,13 +11977,99 @@
  },
  "of.ord.offertory.015": {
   "kind": "rub:",
-  "text": "Members of the people bring the gifts of bread and wine forward while an offertory hymn is sung. The priest, with the se",
-  "sha": "c4655543906f4af5"
+  "text": "Members of the people bring the gifts of bread and wine forward. The priest, with the servers, receives them in front of",
+  "sha": "0dbb7c23a54bd3e9"
  },
  "of.ord.offertory.016": {
   "kind": "rub:",
   "text": "The priest goes to the altar and prepares it. If there is no singing, he may say aloud:",
-  "sha": "2828034c8418ceaa"
+  "sha": "2828034c8418ceaa",
+  "retired": true
+ },
+ "of.ord.offertory.017": {
+  "kind": "mark:",
+  "text": "music",
+  "sha": "3a01be17246d588c"
+ },
+ "of.ord.offertory.018": {
+  "kind": "line:M",
+  "text": "(Offertory hymn)",
+  "sha": "89709df08d200e5d"
+ },
+ "of.ord.offertory.019": {
+  "kind": "rub:",
+  "text": "Meanwhile the priest prepares the altar and prays quietly:",
+  "sha": "67d305c74142feb8"
+ },
+ "of.ord.offertory.020": {
+  "kind": "rub:",
+  "text": "He pours wine and a little water into the chalice:",
+  "sha": "5d172f12243cd479"
+ },
+ "of.ord.offertory.021": {
+  "kind": "mark:",
+  "text": "end",
+  "sha": "7a92f3d26362d655"
+ },
+ "of.ord.offertory.022": {
+  "kind": "rub:",
+  "text": "Members of the people bring the gifts of bread and wine forward. The priest, with the servers, receives them in front of",
+  "sha": "0dbb7c23a54bd3e9"
+ },
+ "of.ord.offertory.023": {
+  "kind": "rub:",
+  "text": "When there is no hymn and no organ, the priest may say aloud:",
+  "sha": "d5489b93e63ef836"
+ },
+ "of.ord.offertory.024": {
+  "kind": "line:P",
+  "text": "Benedíctus es, Dómine, Deus univérsi, quia de tua largitáte accépimus panem, quem tibi offérimus, fructum terræ et óperi",
+  "sha": "76697b3551f5be4e"
+ },
+ "of.ord.offertory.025": {
+  "kind": "line:P",
+  "text": "Per huius aquæ et vini mystérium eius efficiámur divinitátis consórtes, qui humanitátis nostræ fíeri dignátus est pártic",
+  "sha": "d39c0cca656b41d8"
+ },
+ "of.ord.offertory.026": {
+  "kind": "line:P",
+  "text": "Benedíctus es, Dómine, Deus univérsi, quia de tua largitáte accépimus vinum, quod tibi offérimus, fructum vitis et óperi",
+  "sha": "e2f68dd79d3a809e"
+ },
+ "of.ord.offertory.027": {
+  "kind": "rub:",
+  "text": "Bowing, the priest says quietly:",
+  "sha": "ec6511d020d3bbac"
+ },
+ "of.ord.offertory.028": {
+  "kind": "line:P",
+  "text": "In spíritu humilitátis et in ánimo contríto suscipiámur a te, Dómine; et sic fiat sacrifícium nostrum in conspéctu tuo h",
+  "sha": "51d3110ba3e1cb71"
+ },
+ "of.ord.offertory.029": {
+  "kind": "rub:",
+  "text": "At the side of the altar, a server pours water over the priest’s hands.",
+  "sha": "812b155b86b6e161"
+ },
+ "of.ord.offertory.030": {
+  "kind": "line:P",
+  "text": "Lava me, Dómine, ab iniquitáte mea, et a peccáto meo munda me.",
+  "sha": "9bd677b54e04e1f3"
+ },
+ "of.ord.offertory.031": {
+  "kind": "rub:",
+  "text": "Stand as the priest says:",
+  "sha": "cd613bd5364048d6"
+ },
+ "of.ord.offertory.032": {
+  "kind": "line:P",
+  "text": "Oráte, fratres: ut meum ac vestrum sacrifícium acceptábile fiat apud Deum Patrem omnipoténtem.",
+  "sha": "9c0794e2d14c71a2"
+ },
+ "of.ord.offertory.033": {
+  "kind": "line:℟",
+  "text": "Suscípiat Dóminus sacrifícium de mánibus tuis ad laudem et glóriam nóminis sui, ad utilitátem quoque nostram totiúsque E",
+  "sha": "34e91101ea59e594"
  },
  "of.ord.penitential-act.001": {
   "kind": "line:P",
@@ -10750,6 +12251,16 @@
   "text": "Kneel.",
   "sha": "b7f60ea2f0f835d0"
  },
+ "of.ord.sanctus.003": {
+  "kind": "line:℟",
+  "text": "Sanctus, Sanctus, Sanctus Dóminus Deus Sábaoth. Pleni sunt cæli et terra glória tua. Hosánna in excélsis. Benedíctus qui",
+  "sha": "42befc6e1d080464"
+ },
+ "of.ord.sanctus.004": {
+  "kind": "rub:",
+  "text": "Kneel.",
+  "sha": "b7f60ea2f0f835d0"
+ },
  "of.ord.second-reading.001": {
   "kind": "line:L",
   "text": "Verbum Dómini.",
@@ -10793,7 +12304,33 @@
  "of.ord.universal-prayer.001": {
   "kind": "rub:",
   "text": "Each parish writes its own intentions. After each one, all respond “Lord, hear our prayer” or a similar response, and an",
-  "sha": "53edb37074ce6973"
+  "sha": "53edb37074ce6973",
+  "retired": true
+ },
+ "of.ord.universal-prayer.002": {
+  "kind": "line:P",
+  "text": "(The priest invites all to pray.)",
+  "sha": "35a6c9dd50de8568"
+ },
+ "of.ord.universal-prayer.003": {
+  "kind": "line:D",
+  "text": "(The parish’s intentions. Any number are said here, by a deacon or a reader.)",
+  "sha": "e9a172248d405d2e"
+ },
+ "of.ord.universal-prayer.004": {
+  "kind": "line:℟",
+  "text": "Lord, hear our prayer.",
+  "sha": "9444c2032c6fe38d"
+ },
+ "of.ord.universal-prayer.005": {
+  "kind": "line:P",
+  "text": "(The priest closes with a prayer.)",
+  "sha": "8393902d2fdc3dd2"
+ },
+ "of.ord.universal-prayer.006": {
+  "kind": "line:℟",
+  "text": "Amen.",
+  "sha": "251ae9e67f577ac9"
  },
  "of.sanct.01-01.first-reading.001": {
   "kind": "cite:",
@@ -13923,57 +15460,68 @@
  "of.sanct.12-08.universal-prayer.001": {
   "kind": "rub:",
   "text": "Sample intentions written for this mock-up:",
-  "sha": "b36dcbbf6fa551a7"
+  "sha": "b36dcbbf6fa551a7",
+  "retired": true
  },
  "of.sanct.12-08.universal-prayer.002": {
   "kind": "line:P",
   "text": "Fratres caríssimi, Deum Patrem omnipoténtem supplíciter exorémus.",
-  "sha": "72dac2cafffe3515"
+  "sha": "72dac2cafffe3515",
+  "retired": true
  },
  "of.sanct.12-08.universal-prayer.003": {
   "kind": "line:L",
   "text": "Pro Ecclésia sancta Dei: ut, sicut María, voluntáti Dei promptam se præbeat.",
-  "sha": "a4e40ada79af5850"
+  "sha": "a4e40ada79af5850",
+  "retired": true
  },
  "of.sanct.12-08.universal-prayer.004": {
   "kind": "line:℟",
   "text": "Te rogámus, audi nos.",
-  "sha": "786c1c62578cf320"
+  "sha": "786c1c62578cf320",
+  "retired": true
  },
  "of.sanct.12-08.universal-prayer.005": {
   "kind": "line:L",
   "text": "Pro ómnibus qui ad Natívitatem Dómini se præparant: ut corda eórum Christo suscipiéndo apta fiant.",
-  "sha": "63254c4cbc1986a5"
+  "sha": "63254c4cbc1986a5",
+  "retired": true
  },
  "of.sanct.12-08.universal-prayer.006": {
   "kind": "line:℟",
   "text": "Te rogámus, audi nos.",
-  "sha": "786c1c62578cf320"
+  "sha": "786c1c62578cf320",
+  "retired": true
  },
  "of.sanct.12-08.universal-prayer.007": {
   "kind": "line:L",
   "text": "Pro infírmis, solitáriis et defúnctis: ut misericórdiam Dei experiántur.",
-  "sha": "3cc609896248d624"
+  "sha": "3cc609896248d624",
+  "retired": true
  },
  "of.sanct.12-08.universal-prayer.008": {
   "kind": "line:℟",
   "text": "Te rogámus, audi nos.",
-  "sha": "786c1c62578cf320"
+  "sha": "786c1c62578cf320",
+  "retired": true
  },
  "of.sanct.12-08.universal-prayer.009": {
   "kind": "line:P",
   "text": "Deus, qui nos per Fílium tuum vocásti, preces nostras benígnus exáudi.",
-  "sha": "3d28943742f52382"
+  "sha": "3d28943742f52382",
+  "retired": true
  },
  "of.sanct.12-08.universal-prayer.010": {
   "kind": "line:P",
   "text": "Per Christum Dóminum nostrum.",
-  "sha": "935996aa1cf07de6"
+  "sha": "935996aa1cf07de6",
+  "retired": true
  },
  "of.sanct.12-08.universal-prayer.011": {
   "kind": "line:℟",
   "text": "Amen.",
-  "sha": "251ae9e67f577ac9"
+  "sha": "251ae9e67f577ac9",
+  "retired": true
  },
  "of.sanct.12-12.first-reading.001": {
   "kind": "cite:",

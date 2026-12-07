@@ -29,6 +29,7 @@ import '../../ui/widgets/text_size_button.dart';
 
 part 'mass_rows.dart';
 part 'mass_diagram.dart';
+part 'mass_marks.dart';
 part 'mass_title_card.dart';
 part 'mass_widgets.dart';
 
@@ -137,6 +138,7 @@ class _MassScreenState extends State<MassScreen> {
       _up[0] = _up[1];
     }
     _rows.add(const _End());
+    _markRows();
     _pos.add(_pos.last);
     _up.add(_up.last);
     final sections = widget.mass.sections;

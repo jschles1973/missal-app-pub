@@ -20,17 +20,33 @@ Packs _packs() => Packs(
   ContentPack.open('assets/packs/of-ordinary-en.sqlite'),
 );
 
-/// The text blocks Next stops on: every line, said, sung or silent.
+/// The text blocks Next stops on: every line, but a quiet hymn box is one stop (R3.27).
 int _blocks() {
   final p = _packs();
   final mass = Assembler(
     core: p.core,
     ordinary: p.ordinary,
   ).mass(_day, form: 'OF')!;
-  return flatten(
+  final items = flatten(
     mass,
     (_) => null,
-  ).whereType<ItemRow>().where((r) => r.item is Line).length;
+  ).whereType<ItemRow>().map((r) => r.item);
+  var count = 0;
+  var box = <Line>[];
+  var inBox = false;
+  for (final i in items) {
+    if (i is Mark && i.kind == 'music') {
+      inBox = true;
+      box = [];
+    } else if (i is Mark && i.kind == 'end') {
+      inBox = false;
+      final quiet = box.every((l) => l.who == 'M' || l.voice == Voice.silent);
+      count += quiet ? box.where((l) => l.who == 'M').length : box.length;
+    } else if (i is Line) {
+      inBox ? box.add(i) : count++;
+    }
+  }
+  return count;
 }
 
 Future<void> _open(WidgetTester tester) async {

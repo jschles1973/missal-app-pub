@@ -58,9 +58,21 @@ class OptionChip extends StatelessWidget {
     this.italic = false,
     this.height = 36,
     this.radius = 999,
+    this.color,
+    this.icon,
+    this.ring = false,
   });
   final String label;
   final bool selected, italic;
+
+  /// A hymn's or a season's own color for this pill (R3.29); null = the style's.
+  final Color? color;
+
+  /// An icon before the words, e.g. 'sung' on a Hymn pill.
+  final String? icon;
+
+  /// A second ring in the style's edge color: the Latin (or Greek) pill (R3.29).
+  final bool ring;
   final VoidCallback onTap;
 
   /// Fixed whatever the text size; the rail's chips are a little shorter.
@@ -72,7 +84,7 @@ class OptionChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final m = context.material;
-    final text = Text(
+    final words = Text(
       label,
       maxLines: 1,
       style: TextStyle(
@@ -83,6 +95,20 @@ class OptionChip extends StatelessWidget {
         color: selected ? m.activeInk : m.controlInk,
       ),
     );
+    final text = icon == null
+        ? words
+        : Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              MissalIcon(
+                icon!,
+                size: 15,
+                color: selected ? m.activeInk : color ?? m.controlInk,
+              ),
+              const SizedBox(width: 5),
+              words,
+            ],
+          );
     final r = BorderRadius.circular(radius);
     final tap = Material(
       type: MaterialType.transparency,
@@ -99,25 +125,53 @@ class OptionChip extends StatelessWidget {
         ),
       ),
     );
+    final c = color;
+    final face = selected
+        ? DecoratedBox(
+            key: const Key('option-on'),
+            decoration: BoxDecoration(
+              borderRadius: r,
+              border: Border.all(
+                color: c ?? m.edge,
+                width: c == null ? 1.4 : 2,
+              ),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: c == null
+                    ? [m.activeHi, m.activeLo]
+                    : [
+                        Color.lerp(c, Colors.white, 0.08)!,
+                        Color.lerp(c, Colors.black, 0.3)!,
+                      ],
+              ),
+            ),
+            child: tap,
+          )
+        : c == null
+        ? ControlFace(radius: radius, child: tap)
+        : DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: r,
+              border: Border.all(color: c, width: 2),
+            ),
+            child: ControlFace(radius: radius, child: tap),
+          );
     return Semantics(
       button: true,
       selected: selected,
       inMutuallyExclusiveGroup: true,
-      child: selected
-          ? DecoratedBox(
-              key: const Key('option-on'),
+      child: ring
+          ? Container(
+              key: const Key('option-ring'),
+              padding: const EdgeInsets.all(2),
               decoration: BoxDecoration(
-                borderRadius: r,
-                border: Border.all(color: m.edge, width: 1.4),
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [m.activeHi, m.activeLo],
-                ),
+                borderRadius: BorderRadius.circular(radius + 3),
+                border: Border.all(color: m.edge, width: 1.2),
               ),
-              child: tap,
+              child: face,
             )
-          : ControlFace(radius: radius, child: tap),
+          : face,
     );
   }
 }

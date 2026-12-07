@@ -332,3 +332,10 @@ Goal: the nine changes from Jason's build 307 phone test. One pull request, afte
 
 - [x] **16.1 Announcement table and pipeline** (R3.23). `content/lectionary/announcements.yaml` gives every book's wording; the pipeline puts the reader's line before each First and Second Reading. **Done when** tests show the line for each kind of book (prophets, Paul's letters, Acts, Hebrews, the Catholic letters, the daily pages' misspellings), none for the psalm or Gospel, and every First and Second Reading in the pack has one.
 - [ ] **16.2 Try it on the phone**: a Sunday and a weekday Mass open both readings with "A reading from ...". *Needs you.*
+
+## M17. Modern Mass gaps (Jason, 2026-12-06)
+
+- [x] **17.1 Content** (R3.24-R3.28). Optional marks and headings, hymn boxes, the priest's introduction, English or Latin chips, the Universal Prayer boxes, Hymn or Said aloud at the Gifts, the Communion and recessional hymns. **Done when** the Dec 8 golden and pack tests pass.
+- [x] **17.2 Day rules and Solemn Blessings** (R3.25, R3.26). `content/rules/of_days.yaml`; the 20 blessings read from the Roman Missal. **Done when** tests show the alleluia dismissal in the Easter octave only, the kneel at Christmas, and only the Advent blessing in Advent.
+- [x] **17.3 Screen** (R3.8, R3.24, R3.27, R3.29, R5.12). OPTIONAL and headings, hymn boxes (one stop when quiet), the four pill kinds, fixed role colors, the Music bead, the mini key removed. **Done when** widget tests show each, and Next stops once on a quiet hymn box.
+- [ ] **17.4 Try it on the phone**: Sunday Mass in Advent: OPTIONAL lines, the Hymn pill at the Gifts, the Advent Solemn Blessing pill in violet. *Needs you.*

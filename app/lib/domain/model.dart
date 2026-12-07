@@ -142,14 +142,38 @@ class ChoiceOption {
     required this.label,
     required this.items,
     this.missing = false,
+    this.when,
+    this.replaces = false,
   });
 
   final String key;
   final String label;
   final List<Item> items;
 
+  /// The day rule (content/rules/of_days.yaml) that offers this option; null = every day.
+  final String? when;
+
+  /// On a day [when] matches, this option is the only kind offered (the others go).
+  final bool replaces;
+
   /// The option's text is not in the app yet (only its citation).
   final bool missing;
+}
+
+/// A layout mark (R3.24): a small heading, OPTIONAL before the next box, or a hymn box's start and end.
+class Mark extends Item {
+  const Mark({
+    required super.id,
+    required super.source,
+    required this.kind,
+    this.text = '',
+  });
+
+  /// 'head', 'optional', 'music' or 'end'.
+  final String kind;
+
+  /// A heading's words.
+  final String text;
 }
 
 /// A named part of the Mass, such as the Kyrie or the Canon.

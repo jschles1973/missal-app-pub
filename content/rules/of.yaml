@@ -9,6 +9,9 @@ rites: {}
 voice:
   - when: {who: Ch}
     set: sung
+  # Music: the hymns (R3.27).
+  - when: {who: M}
+    set: sung
   - when: {starts: [Per huius aquæ, In spíritu humilitátis, Lava me]}
     set: silent
   # The priest's quiet prayers added from the Roman Missal (2011), English only.

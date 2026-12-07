@@ -2,7 +2,7 @@
 
 The modern Mass Propers from the Roman Missal (English translation, third typical edition, 2011,
 United States printing): Entrance and Communion Antiphons, Collects, Prayers over the Offerings,
-Prefaces, Prayers after Communion, and the Lenten Prayers over the People.
+Prefaces, Prayers after Communion, the Lenten Prayers over the People, and the 20 Solemn Blessings.
 
 | File | Holds |
 | --- | --- |
@@ -10,6 +10,7 @@ Prefaces, Prayers after Communion, and the Lenten Prayers over the People.
 | `reader.py` | Reading one printed Mass, its parts, and the Prefaces |
 | `sections.py` | Walking the Proper of Time, the Proper of Saints and the Commons |
 | `builder.py` | Matching printed Masses to calendar celebrations and writing the pack's items |
+| `blessings.py` | The Solemn Blessings, as forms of the Blessing; their days are in `content/rules/of_days.yaml` |
 
 ## Licensing
 

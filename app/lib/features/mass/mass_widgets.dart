@@ -169,6 +169,7 @@ class _ChoiceChips extends StatefulWidget {
     required this.size,
     required this.t,
     required this.onPick,
+    this.season,
   });
 
   final Choice choice;
@@ -176,6 +177,9 @@ class _ChoiceChips extends StatefulWidget {
   final double size;
   final MissalTokens t;
   final ValueChanged<String> onPick;
+
+  /// The day's liturgical color, for an option that fits only some days (R3.29).
+  final Color? season;
 
   @override
   State<_ChoiceChips> createState() => _ChoiceChipsState();
@@ -257,6 +261,14 @@ class _ChoiceChipsState extends State<_ChoiceChips> {
                         key: Key('choice-${o.key}'),
                         label: o.label,
                         italic: o.missing,
+                        // Four kinds of pill: normal, Hymn, Latin or Greek, and seasonal (R3.29).
+                        icon: o.key == 'Hymn' ? 'sung' : null,
+                        color: o.key == 'Hymn'
+                            ? speakerColor('M', widget.t)
+                            : o.when != null && !o.replaces
+                            ? widget.season
+                            : null,
+                        ring: o.key == 'Latin' || o.key == 'Greek',
                         selected: o.key == picked,
                         onTap: () => onPick(o.key),
                       ),
