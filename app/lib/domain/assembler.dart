@@ -6,6 +6,7 @@ import '../data/content_pack.dart';
 import 'day_rules.dart';
 import 'latin_mass.dart';
 import 'model.dart';
+import 'sung_or_said.dart';
 import 'todays_mass.dart';
 
 /// Builds the Mass of any date from the two packs.
@@ -101,6 +102,7 @@ List<MassRow> flatten(Mass mass, String? Function(String group) saved) {
   final out = <MassRow>[];
   final sections = mass.sections;
   final skip = skippedParts(mass, saved);
+  final voiced = sungOrSaidPick(mass, saved);
   var pos = sections.isEmpty ? '' : sections.first.pos;
   var up = sections.isEmpty ? Posture.stand : sections.first.posture;
   String? rite;
@@ -117,7 +119,8 @@ List<MassRow> flatten(Mass mass, String? Function(String group) saved) {
       rite = s.rite;
       out.add(RiteRow(si, pos, up, s.rite));
     }
-    pos = s.pos;
+    final pick = sungOrSaidParts.contains(s.name) ? voiced : null;
+    pos = pick == null ? s.pos : posAsPicked(s.pos, s.name, pick);
     up = s.posture;
     out.add(HeadRow(si, pos, up, s));
     for (final i in s.items) {
@@ -126,11 +129,11 @@ List<MassRow> flatten(Mass mass, String? Function(String group) saved) {
         if (!i.follows) out.add(ChoiceRow(si, pos, up, i, key));
         for (final o in i.options.where((o) => o.key == key)) {
           for (final j in o.items) {
-            item(si, j);
+            item(si, pick == null ? j : asPicked(j, pick));
           }
         }
       } else {
-        item(si, i);
+        item(si, pick == null ? i : asPicked(i, pick));
       }
     }
   }

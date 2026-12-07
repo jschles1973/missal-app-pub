@@ -344,3 +344,8 @@ Goal: the nine changes from Jason's build 307 phone test. One pull request, afte
 - [x] **18.2 Day rules and Solemn Blessings** (R3.25, R3.26). `content/rules/of_days.yaml`; the 20 blessings read from the Roman Missal. **Done when** tests show the alleluia dismissal in the Easter octave only, the kneel at Christmas, and only the Advent blessing in Advent.
 - [x] **18.3 Screen** (R3.8, R3.24, R3.27, R3.29, R5.12). OPTIONAL and headings, hymn boxes (one stop when quiet), the four pill kinds, fixed role colors, the Music bead, the mini key removed. **Done when** widget tests show each, and Next stops once on a quiet hymn box.
 - [ ] **18.4 Try it on the phone**: Sunday Mass in Advent: OPTIONAL lines, the Hymn pill at the Gifts, the Advent Solemn Blessing pill in violet. *Needs you.*
+
+## M19. Sung or Said (Jason, 2026-12-07)
+
+- [x] **19.1 One pick for the sung parts** (R3.30, R3.26). Sung or Said chips at the start of the modern Mass; said gives the cantor's lines to the reader and the diagram follows; Sundays and solemnities start on Sung. The Apostles' Creed stays offered at Christmas. **Done when** tests show the default by day, the reader's lines and positions when said, and both Creeds on Christmas.
+- [ ] **19.2 Try it on the phone**: a Sunday starts on Sung with the cantor at the psalm; tap Said and the reader takes it, in the text and the diagram. *Needs you.*

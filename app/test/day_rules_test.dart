@@ -40,17 +40,26 @@ void main() {
     );
   });
 
-  test('Christmas has the Creed with the kneel; other days do not', () {
-    bool kneels(DateTime d) {
-      final m = a.mass(d, form: 'OF')!;
-      final c = m.sections.singleWhere((s) => s.name == 'Creed').items.single;
-      return (c as Choice).options.any((o) => o.when == 'kneel-at-incarnation');
-    }
+  test(
+    'Christmas: the Nicene Creed with the kneel, and the Apostles\' Creed',
+    () {
+      bool kneels(DateTime d) {
+        final m = a.mass(d, form: 'OF')!;
+        final c = m.sections.singleWhere((s) => s.name == 'Creed').items.single;
+        return (c as Choice).options.any(
+          (o) => o.when == 'kneel-at-incarnation',
+        );
+      }
 
-    expect(kneels(DateTime(2026, 12, 25)), isTrue);
-    expect(labels(DateTime(2026, 12, 25), 'Creed'), ['Nicene Creed']);
-    expect(kneels(DateTime(2026, 12, 13)), isFalse);
-  });
+      expect(kneels(DateTime(2026, 12, 25)), isTrue);
+      // Only the Nicene Creed has "and became man"; the Apostles' Creed stays (Jason).
+      expect(labels(DateTime(2026, 12, 25), 'Creed'), [
+        'Nicene Creed',
+        'Apostles’ Creed',
+      ]);
+      expect(kneels(DateTime(2026, 12, 13)), isFalse);
+    },
+  );
 
   test('Advent offers only the Advent Solemn Blessing', () {
     final got = labels(DateTime(2026, 12, 13), 'Blessing');
