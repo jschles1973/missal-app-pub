@@ -32,6 +32,8 @@ The phone's own text-to-speech for the prayers' Play buttons (R7.7, R20.1, R20.2
 `flutter_tts` plugin: one sentence at a time, in a locale, with a pitch and pace; whether a
 language's voice data is on the phone; and `openSpeechSettings` on `missal/platform` to download
 one (R20.3). The manifest's TTS_SERVICE query lets Android 11 and later find the speech engine.
+English uses Google's engine and a voice picked by its exact name; `hasVoice` checks that voice is
+installed and needs no network (R7.10).
 Linux and tests have no phone voices, so `StandInSpeech` records each sentence and waits about as
 long as speaking it would.
 

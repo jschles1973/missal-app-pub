@@ -13,6 +13,7 @@ import '../../ui/widgets/surface/raised.dart';
 import '../about/about_screen.dart';
 import '../silence/silence_settings.dart';
 import 'diagram_key.dart';
+import 'english_prayer_voice.dart';
 import 'latin_prayer_voice.dart';
 import 'switch_row.dart';
 import '../../ui/widgets/screen_title.dart';
@@ -235,6 +236,8 @@ class SettingsScreen extends StatelessWidget {
                   onChanged: (v) => s.update((x) => x.collapseSilent = v),
                 ),
               ]),
+              _head(t, 'English prayer voice'),
+              _card(t, [EnglishPrayerVoice(settings: s)]),
               _head(t, 'Latin prayer voice'),
               _card(t, [LatinPrayerVoice(settings: s)]),
               _head(t, 'Mute Phone'),
