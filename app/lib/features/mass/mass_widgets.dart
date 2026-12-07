@@ -102,32 +102,17 @@ class _Legend extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           row(
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-              decoration: BoxDecoration(
-                color: t.people,
-                borderRadius: BorderRadius.circular(4),
-              ),
-              child: Text(
-                'ALL',
-                style: TextStyle(
-                  fontFamily: t.uiFont,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                  color: t.paper,
-                ),
-              ),
-            ),
+            const SpeakerBead('℟', height: 24),
             'Everyone says or sings this. The words are in color.',
           ),
           row(
-            Text(
-              'P  S  L',
-              style: TextStyle(
-                fontFamily: t.uiFont,
-                fontWeight: FontWeight.w700,
-                color: t.rubric,
-              ),
+            const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SpeakerBead('P', height: 24),
+                SpeakerBead('S', height: 24),
+                SpeakerBead('L', height: 24),
+              ],
             ),
             'Priest, server, reader (also D deacon, Ch cantor or choir).',
           ),

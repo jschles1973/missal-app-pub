@@ -648,20 +648,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(rail);
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('all-label')), findsWidgets);
-    // The ALL label shares the people's color with their words (Jason).
-    final label = tester.widget<Container>(
-      find
-          .descendant(
-            of: find.byKey(const Key('all-label')).first,
-            matching: find.byType(Container),
-          )
-          .first,
-    );
-    final tokens = Theme.of(
-      tester.element(find.byKey(const Key('all-label')).first),
-    ).extension<MissalTokens>()!;
-    expect((label.decoration! as BoxDecoration).color, tokens.people);
+    // The people's lines lead with their ℟ bead (Jason, 2026-12-07).
+    expect(find.byKey(const Key('people-bead')), findsWidgets);
     // One double icon at the start of the Gloria, not on every line.
     final gloria = find.byKey(const Key('said-or-sung'));
     expect(gloria, findsWidgets);

@@ -8,7 +8,6 @@ import 'package:missal/domain/model.dart';
 import 'package:missal/state/settings.dart';
 import 'package:missal/ui/theme/theme.dart';
 import 'package:missal/ui/theme/tokens.dart';
-import 'package:missal/ui/widgets/all_label.dart';
 import 'package:missal/ui/widgets/sanctuary.dart';
 import 'package:missal/ui/widgets/sanctuary/drawing.dart' show speakerBeadSvg;
 
@@ -91,7 +90,7 @@ void main() {
           closeTo(0, 0.5),
           reason: '$name $up',
         );
-        expect(find.byType(AllLabel), findsOneWidget);
+        expect(find.byKey(const Key('diagram-all')), findsOneWidget);
       }
     });
   }

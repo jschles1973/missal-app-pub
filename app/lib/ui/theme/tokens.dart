@@ -269,7 +269,7 @@ class MissalTokens extends ThemeExtension<MissalTokens> {
     highlight: Color(0xFFEFE6CF),
     muted: Color(0xFF77543A),
     line: Color(0xFFDDD7CD),
-    people: Color(0xFF155E75),
+    people: Color(0xFF0F4A5C),
     server: Color(0xFF2F5A8A),
     deacon: Color(0xFF6A4A8C),
     liturgical: LiturgicalColors(
@@ -394,10 +394,10 @@ const topBarHeight = 60.0;
 TextStyle screenTitleStyle(MissalTokens t) =>
     TextStyle(fontFamily: t.textFont, fontSize: 26, color: t.ink);
 
-/// Each speaker's color, the same in every style and season (Jason, 2026-12-06): light and dark paper.
+/// Each speaker's color, the same in every style and season (Jason, 2026-12-06; priest, people 12-07).
 abstract final class RoleColors {
   static const _light = {
-    'P': Color(0xFFF10036),
+    'P': Color(0xFF9E2A3A),
     'D': Color(0xFF7A5C1E),
     'Sd': Color(0xFFAA7300),
     'S': Color(0xFF1D0BA8),
@@ -409,14 +409,14 @@ abstract final class RoleColors {
 
   // Lifted a little so the darker beads still show on dark paper; white letters stay readable.
   static const _dark = {
-    'P': Color(0xFFF10036),
+    'P': Color(0xFF9E2A3A),
     'D': Color(0xFF8F6C24),
     'Sd': Color(0xFFAA7300),
     'S': Color(0xFF3A28D6),
     'L': Color(0xFF6A8400),
     'Ch': Color(0xFF8E428E),
     'M': Color(0xFFB544B5),
-    '℟': Color(0xFF1F7C99),
+    '℟': Color(0xFF155E75),
   };
 
   /// [who]'s color (P, D, Sd, S, L, Ch, M, ℟); the priest's for anyone else.

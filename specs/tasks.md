@@ -348,4 +348,5 @@ Goal: the nine changes from Jason's build 307 phone test. One pull request, afte
 ## M19. Sung or Said (Jason, 2026-12-07)
 
 - [x] **19.1 One pick for the sung parts** (R3.30, R3.26). Sung or Said chips at the start of the modern Mass; said gives the cantor's lines to the reader and the diagram follows; Sundays and solemnities start on Sung. The Apostles' Creed stays offered at Christmas. **Done when** tests show the default by day, the reader's lines and positions when said, and both Creeds on Christmas.
-- [ ] **19.2 Try it on the phone**: a Sunday starts on Sung with the cantor at the psalm; tap Said and the reader takes it, in the text and the diagram. *Needs you.*
+- [x] **19.2 People and priest colors** (R3.6, R5.2, R5.12). The ℟ bead replaces the ALL label in the text, the diagram and the Key; priest muted crimson; the people's bead the same teal on dark styles; their words a darker teal. **Done when** tests show the bead, the fixed colors and dark equal to light for the priest and people.
+- [ ] **19.3 Try it on the phone**: a Sunday starts on Sung with the cantor at the psalm; tap Said and the reader takes it, in the text and the diagram. *Needs you.*

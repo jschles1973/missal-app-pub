@@ -5,8 +5,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../domain/model.dart';
 import '../../theme/tokens.dart';
-import '../all_label.dart';
 import 'drawing.dart';
+import 'speaker_bead.dart';
 import 'positions.dart';
 import 'posture.dart';
 
@@ -64,11 +64,11 @@ class SanctuaryBox extends StatelessWidget {
                   key: const Key('diagram-posture-group'),
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // The text's ALL label names who takes this posture (Jason, 2026-12-05).
-                    const AllLabel(key: Key('diagram-all'), fontSize: 9),
+                    // The people's ℟ bead, as in the text, names who takes this posture (Jason, 2026-12-07).
+                    const SpeakerBead('℟', key: Key('diagram-all'), height: 20),
                     const SizedBox(height: 3),
                     SvgPicture.string(
-                      postureSvg(up, t.people),
+                      postureSvg(up, speakerColor('℟', t)),
                       key: const Key('diagram-posture'),
                       width: 30,
                       height: 30,
