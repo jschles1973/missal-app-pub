@@ -47,12 +47,14 @@ def unpack(spec, paths, out):
                     shutil.copyfileobj(src, dst)
 
 
-def set_metadata(model, values, drop_all=False):
-    """Rewrites the ONNX model's metadata in place; the weights are untouched."""
+def set_metadata(model, values, drop_all=False, seed=False):
+    """Rewrites the ONNX model's metadata in place, and with seed fixes its random ops; weights untouched."""
     import onnx
     m = onnx.load(model)
     if drop_all:
         del m.metadata_props[:]
+    for i, n in enumerate(x for x in m.graph.node if seed and x.op_type.startswith("Random")):
+        n.attribute.append(onnx.helper.make_attribute("seed", float(i + 1)))  # same sound on every launch (R20.4)
     old = {p.key: p for p in m.metadata_props}
     for k, v in values.items():
         if k in old:
@@ -79,7 +81,7 @@ def trim_kokoro(folder, keep):
     set_metadata(model, {
         "n_speakers": str(len(keep)), "speaker_names": ",".join(keep),
         "id2speaker": ",".join(f"{i}->{n}" for i, n in enumerate(keep)),
-        "speaker2id": ",".join(f"{n}->{i}" for i, n in enumerate(keep))})
+        "speaker2id": ",".join(f"{n}->{i}" for i, n in enumerate(keep))}, seed=True)
 
 
 def piper_tokens(config):
@@ -122,7 +124,7 @@ def manifest(spec, out):
             v["length_scale"] = j.get("inference", {}).get("length_scale", 1.0)
         voices.append(v)
     with open(os.path.join(out, "voices.json"), "w", encoding="utf-8") as f:
-        json.dump({"voices": voices}, f, ensure_ascii=False, indent=1)
+        json.dump({"voices": voices, "pauses_ms": spec["pauses_ms"]}, f, ensure_ascii=False, indent=1)
 
 
 def check(spec, out, print_hashes=False):

@@ -53,9 +53,12 @@ voices:
 - {id: ona, name: Ona, kind: Woman, engine: piper, model: ona}
 - {id: serena, name: Serena, kind: Woman, engine: piper, model: serena}
 
+# The app's silences after a sentence and between lines, as for English (english_speech.yaml).
+pauses_ms: {sentence: 700, line: 500}
+
 # The app's files, as made from the downloads above; the build fails if one comes out different.
 made:
-  kokoro/model.onnx: 8576fb59c917b01ccb0bd7dcf31903a1313c5a07bdc14b5dc36e4ef56529eb21
+  kokoro/model.onnx: 1fe3165c4992de9b035d57737f46b287977815cac18c28242b6222cc937581e7
   kokoro/voices.bin: 4fbd54b2a5122382909a2fe83cdae9c564b58199b5401591c3ce7525965c7b4e
   riccardo/model.onnx: 5dcc9ef27cd389946fc139d11743dd154ae7684ddf0fa2b10d8efdca9fc42e5f
   ona/model.onnx: a8358f588c27b8a6e6508fa73dc9c32d2cb2a05476baff1ee05985e0a311089f
