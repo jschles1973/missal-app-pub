@@ -1,4 +1,4 @@
-# Days that change a part of the modern Mass (R3.24-R3.26, tasks M17). A rule matches a day by
+# Days that change a part of the modern Mass (R3.24-R3.26, tasks M18). A rule matches a day by
 # season, celebration id, rank or a word in its English title; any one match is enough.
 # The app reads these from the of-ordinary-en pack; how in app/lib/data/README.md.
 

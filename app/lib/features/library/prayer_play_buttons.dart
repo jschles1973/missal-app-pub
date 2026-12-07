@@ -1,9 +1,12 @@
-// Play in English and Play in Latin under a prayer's title (R7.7, task 12.2).
+// Play in English and Play in Latin under a prayer's title (R7.7, R7.10, task 12.2).
 // The playing button reads Stop; leaving the prayer stops it.
 
 import 'package:flutter/material.dart';
 
+import '../../data/english_speech_file.dart';
 import '../../data/respelling_rules.dart';
+import '../../domain/english_speech.dart';
+import '../../domain/latin_respelling.dart';
 import '../../domain/latin_voices.dart';
 import '../../domain/model.dart';
 import '../../platform/speech.dart';
@@ -37,10 +40,13 @@ class _PrayerPlayButtonsState extends State<PrayerPlayButtons> {
   @override
   void initState() {
     super.initState();
-    loadRespellingRules().then((rules) {
+    Future.wait([loadRespellingRules(), loadEnglishSpeech()]).then((r) {
       if (!mounted) return;
+      final rules = r[0] as RespellingRules, english = r[1] as EnglishSpeech;
       setState(
-        () => _reader = PrayerReader(_speech, rules)..addListener(_redraw),
+        () =>
+            _reader = PrayerReader(_speech, rules, english)
+              ..addListener(_redraw),
       );
     });
   }
@@ -59,20 +65,29 @@ class _PrayerPlayButtonsState extends State<PrayerPlayButtons> {
     final reader = _reader;
     if (reader == null) return;
     final voice = latinVoice(widget.settings.latinPrayerVoice);
-    if (language == PrayerLanguage.latin &&
-        reader.playing != language &&
-        !await _speech.hasLanguage(voice.locale)) {
-      if (mounted) _missing(voice);
-      return;
+    final english = reader.english.voice(widget.settings.englishPrayerVoice);
+    if (reader.playing != language) {
+      final missing = language == PrayerLanguage.latin
+          ? !await _speech.hasLanguage(voice.locale)
+          : !await _speech.hasVoice(english.name);
+      if (missing) {
+        if (mounted) {
+          _missing(
+            language == PrayerLanguage.latin
+                ? '${voice.name} needs the phone’s ${voice.languageName} voice.'
+                : 'The English voice needs Google’s US English voice data.',
+          );
+        }
+        return;
+      }
     }
-    await reader.toggle(widget.prayer, language, voice);
+    await reader.toggle(widget.prayer, language, voice, englishVoice: english);
   }
 
-  void _missing(LatinVoice voice) => ScaffoldMessenger.of(context).showSnackBar(
+  // Never another voice in its place: the user gets the missing one (R20.3, R7.10).
+  void _missing(String text) => ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
-      content: Text(
-        '${voice.name} needs the phone’s ${voice.languageName} voice.',
-      ),
+      content: Text(text),
       action: SnackBarAction(label: 'Get it', onPressed: _speech.openSettings),
     ),
   );
