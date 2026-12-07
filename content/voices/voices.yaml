@@ -1,0 +1,63 @@
+# The eight Latin voices the app ships (R20.2, task M20), tuned by Jason's ear on the Beelink
+# (2026-12-05). missal_content/voice_files.py downloads, checks and prepares them into
+# app/assets/voices/ (git-ignored, R20.6). See README.md in this folder.
+
+# Official downloads, pinned by SHA-256. `take` maps a file in the download to its name in the app.
+downloads:
+- name: kokoro
+  url: https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2
+  sha256: 72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653
+  take:
+    kokoro-int8-multi-lang-v1_0/model.int8.onnx: model.onnx
+    kokoro-int8-multi-lang-v1_0/voices.bin: voices.bin
+    kokoro-int8-multi-lang-v1_0/tokens.txt: tokens.txt
+    kokoro-int8-multi-lang-v1_0/LICENSE: LICENSE
+- name: riccardo
+  url: https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-it_IT-riccardo-x_low.tar.bz2
+  sha256: 8ad0791558ae2b3e96054fc5756ae3ae2f6457fb1765bc01f43bbab85e0a7021
+  take:
+    vits-piper-it_IT-riccardo-x_low/it_IT-riccardo-x_low.onnx: model.onnx
+    vits-piper-it_IT-riccardo-x_low/it_IT-riccardo-x_low.onnx.json: model.onnx.json
+    vits-piper-it_IT-riccardo-x_low/tokens.txt: tokens.txt
+    vits-piper-it_IT-riccardo-x_low/MODEL_CARD: MODEL_CARD
+- name: ona
+  url: https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ca_ES-upc_ona-medium-int8.tar.bz2
+  sha256: 3df5cd549d74c9d38267dfbb68b7f919f63d4351d778733b99d4a21be5567cb4
+  take:
+    vits-piper-ca_ES-upc_ona-medium-int8/ca_ES-upc_ona-medium.onnx: model.onnx
+    vits-piper-ca_ES-upc_ona-medium-int8/ca_ES-upc_ona-medium.onnx.json: model.onnx.json
+    vits-piper-ca_ES-upc_ona-medium-int8/tokens.txt: tokens.txt
+    vits-piper-ca_ES-upc_ona-medium-int8/MODEL_CARD: MODEL_CARD
+# Serena has no sherpa-onnx download: Piper's own files, at a pinned revision, made into int8 here.
+- name: serena
+  url: https://huggingface.co/rhasspy/piper-voices/resolve/b9110752e0ab85cfcf6fc4606b9a08df4c5c1c25/it/it_IT/serena/medium/it_IT-serena-medium.onnx
+  sha256: fe4e26b2c1236e2a44d2e295cad564d94a0d8b0a9fca1ccdfd70dd4af3116eb5
+  as: model.onnx
+- name: serena
+  url: https://huggingface.co/rhasspy/piper-voices/resolve/b9110752e0ab85cfcf6fc4606b9a08df4c5c1c25/it/it_IT/serena/medium/it_IT-serena-medium.onnx.json
+  sha256: 14cb4995874138b2792ae07753b5540942124761af9ae6609f9b520f28837881
+  as: model.onnx.json
+
+# Kokoro keeps only these speakers, in this order (output unchanged, checked on the Beelink).
+kokoro_speakers: [bm_george, ef_dora, em_alex, em_santa, im_nicola]
+
+# Shown in this order. pitch: played at pitch x the model's rate after speaking at speed / pitch
+# (George, R20.2); shelves in dB as tools/fuller.py on the Beelink (300 Hz low, 4 kHz high).
+voices:
+- {id: george, name: George, kind: Man, engine: kokoro, speaker: bm_george, speed: 1.08, pitch: 0.93, low_shelf: -3, high_shelf: 2}
+- {id: alex, name: Alex, kind: Man, engine: kokoro, speaker: em_alex}
+- {id: santa, name: Santa, kind: Man, engine: kokoro, speaker: em_santa}
+- {id: nicola, name: Nicola, kind: Man, engine: kokoro, speaker: im_nicola}
+- {id: riccardo, name: Riccardo, kind: Man, engine: piper, model: riccardo}
+- {id: dora, name: Dora, kind: Woman, engine: kokoro, speaker: ef_dora}
+- {id: ona, name: Ona, kind: Woman, engine: piper, model: ona}
+- {id: serena, name: Serena, kind: Woman, engine: piper, model: serena}
+
+# The app's files, as made from the downloads above; the build fails if one comes out different.
+made:
+  kokoro/model.onnx: 8576fb59c917b01ccb0bd7dcf31903a1313c5a07bdc14b5dc36e4ef56529eb21
+  kokoro/voices.bin: 4fbd54b2a5122382909a2fe83cdae9c564b58199b5401591c3ce7525965c7b4e
+  riccardo/model.onnx: 5dcc9ef27cd389946fc139d11743dd154ae7684ddf0fa2b10d8efdca9fc42e5f
+  ona/model.onnx: a8358f588c27b8a6e6508fa73dc9c32d2cb2a05476baff1ee05985e0a311089f
+  serena/model.onnx: b916be2e77cf5bc64e1b8ac6b32f554ce8c09031fabc6087913459892c6731c3
+  serena/tokens.txt: e8a50ae0c75612d18cfcf3f90800dca79f961e3ed97f9574f3535194469187fd

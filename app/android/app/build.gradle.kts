@@ -29,6 +29,13 @@ android {
         versionName = flutter.versionName
     }
 
+    // Phones (arm64) and the Beelink emulator (x86_64) only: each extra ABI adds ~25 MB of voice engine.
+    packaging {
+        jniLibs {
+            excludes += listOf("lib/armeabi-v7a/**", "lib/x86/**")
+        }
+    }
+
     // Beta builds (sideloaded from the "Latest build" release) are all signed
     // with one key, kept in the repo's Actions secrets, so each new build
     // installs over the last. Without the secret (a local build, or a pull

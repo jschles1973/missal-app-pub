@@ -71,6 +71,12 @@ jobs:
           gh release download lectionary-texts --repo "${{ vars.PRIVATE_REPO }}" \
             --pattern usccb-readings.json --dir sources --clobber \
             || echo "No lectionary-texts release yet: the dev pack keeps the psalm-only sets."
+      # The Latin voices' official downloads (~250 MB), kept between runs; make packs checks each by SHA-256.
+      - name: Cache voice downloads
+        uses: actions/cache@v4
+        with:
+          path: content/sources/voices
+          key: voices-${{ hashFiles('content/voices/voices.yaml') }}
       # Content pipeline: fetch pinned sources, run its tests, build the packs
       # into app/assets/packs. Fails if any line ID would change (R4.7).
       - name: Build content packs
@@ -103,7 +109,7 @@ jobs:
         run: |
           echo "BUILD=$(( ${{ github.run_number }} + 300 ))" >> "$GITHUB_ENV"
           echo "OUR_BUILD=$(cat ../BUILD_NUMBER)" >> "$GITHUB_ENV"
-      - run: flutter build apk --release --build-number=$BUILD
+      - run: flutter build apk --release --target-platform android-arm64,android-x64 --build-number=$BUILD
         env:
           BETA_KEYSTORE_PASSWORD: ${{ secrets.BETA_KEYSTORE_PASSWORD }}
       # On main (a push, or Run workflow), publish the APK as the private storage repo's "Latest build"
