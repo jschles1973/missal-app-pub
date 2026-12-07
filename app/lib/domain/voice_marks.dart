@@ -48,6 +48,7 @@ String speakerName(String who) => switch (who) {
   'S' => 'Server',
   '℟' => 'All',
   'Ch' => 'Choir',
+  'M' => 'Music',
   'D' => 'Deacon',
   'Sd' => 'Subdeacon',
   'L' => 'Reader',

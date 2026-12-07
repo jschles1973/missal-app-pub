@@ -51,6 +51,13 @@ void main() {
           case Rubric():
             expect(w['t'], 'rub', reason: where);
             expect(g.en, w['en'], reason: where);
+          case Mark():
+            expect(w['t'], 'mark', reason: where);
+            expect(
+              g.text.isEmpty ? g.kind : '${g.kind}:${g.text}',
+              w['en'],
+              reason: where,
+            );
           case Choice():
             fail('a pack Mass holds no choices: $where');
         }
@@ -119,8 +126,10 @@ void main() {
     final mass = pack.mass('of.sanct.12-08')!;
     Choice choice(String part) =>
         mass.sections.singleWhere((s) => s.name == part).items.single as Choice;
-    List<String> labels(String part) =>
-        choice(part).options.map((o) => o.label).toList();
+    List<String> labels(String part) => [
+      for (final o in choice(part).options)
+        if (o.when == null) o.label,
+    ];
     expect(labels('Greeting'), hasLength(3));
     expect(labels('Creed'), ['Nicene Creed', 'Apostles’ Creed']);
     expect(labels('Mystery of Faith'), hasLength(3));

@@ -62,6 +62,10 @@ void main() {
       tester.getCenter(title).dx,
       closeTo(206 - (206 - 64 - w / 2) / 2, 1),
     );
+    // The optional Entrance hymn comes first, then the antiphon.
+    expect(_thick(tester, '(Entrance hymn)'), isTrue);
+    await tester.tap(find.byKey(const Key('section-down')));
+    await tester.pumpAndSettle();
     expect(_thick(tester, 'The Lord speaks of peace'), isTrue);
     // One text block at a time, not a whole part (Jason).
     Finder words(String w) => find

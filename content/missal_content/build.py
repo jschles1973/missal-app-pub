@@ -69,6 +69,30 @@ PACKS = {
 ID_NAMES = {"Preparation of the Gifts": "Offertory"}
 
 
+def day_rules():
+    """rules/of_days.yaml: which days change a part of the modern Mass (R3.24-R3.26)."""
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules", "of_days.yaml"),
+              encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def with_solemn_blessings(sections, src_dir):
+    """The Missal's Solemn Blessings as forms after the simple blessing; none if the scan isn't fetched."""
+    path = os.path.join(src_dir, roman_missal.FILE)
+    if not os.path.exists(path):
+        return sections
+    with open(path, encoding="utf-8") as f:
+        found = roman_missal.blessings.read(f.read().split("\n"))
+    at = next(k for k, s in enumerate(sections) if s["name"].startswith("Blessing~"))
+    simple = sections[at]["items"]
+    forms = roman_missal.blessings.forms(found, simple[:2], simple[-1], day_rules()["solemn-blessings"])
+    for f in forms:
+        for it in f["items"]:
+            if it["t"] == "line" and it["who"] in ("P", "D") and it["en"] != "The Lord be with you.":
+                it["source"] = "roman-missal"
+    return sections[:at + 1] + forms + sections[at + 1:]
+
+
 def masses(src_dir, report=None):
     """Builds the Masses, tagged with their sources; `report` gets the coverage (reports/tagging.txt)."""
     tlm_rules, of_rules = rules.Rules("tlm"), rules.Rules("of")
@@ -93,6 +117,7 @@ def masses(src_dir, report=None):
     if report is not None:
         report += ["", "# Solemn High Mass overlay (rules/tlm_solemn.yaml): items each rule changed", ""]
         report += [f"  {k}: {v}" for k, v in solemn_rules.hits.items()]
+    of["sections"] = with_solemn_blessings(of["sections"], src_dir)
     for sec in of["sections"]:
         for it in sec["items"]:
             it.setdefault("source", "icel" if it["t"] == "line" else "missal-app")
@@ -370,6 +395,7 @@ def main(argv=None):
         return 1
 
     os.makedirs(a.out, exist_ok=True)
+    PACKS["of-ordinary-en"]["day_rules"] = json.dumps(day_rules(), sort_keys=True)
     for pid, manifest in PACKS.items():
         mine = [m for m in ms if m["pack"] == pid]
         props = [c for c in cels if c.get("pack", "core") == pid]

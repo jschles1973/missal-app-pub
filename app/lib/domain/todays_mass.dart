@@ -3,6 +3,7 @@
 // prayers, Preface and readings in their places.
 // Pure Dart, no Flutter imports.
 
+import 'day_rules.dart';
 import 'model.dart';
 
 const _people = '℟';
@@ -34,8 +35,11 @@ Mass todaysModernMass(
   ProperVariant? readings, {
   ProperVariant? licensed,
   List<ProperVariant> missal = const [],
+  DayRules rules = const DayRules({}),
 }) {
-  if (day.celebrationId == ordinary.celebrationId) return ordinary;
+  if (day.celebrationId == ordinary.celebrationId) {
+    return _forDay(ordinary, day, rules, ordinary.sections);
+  }
   final slots = {...?readings?.slots, ...?licensed?.slots};
   final proper = missalOptions(missal, day);
   // Dec 8's own texts never reach another day; the Order of Mass is shared.
@@ -60,8 +64,47 @@ Mass todaysModernMass(
       ),
     );
   }
+  return _forDay(ordinary, day, rules, sections, id: 'today.${day.date}');
+}
+
+/// [sections] with each choice cut to the options [day] allows (rules/of_days.yaml).
+Mass _forDay(
+  Mass ordinary,
+  CalendarDay day,
+  DayRules rules,
+  List<Section> sections, {
+  String? id,
+}) {
+  final out = <Section>[];
+  for (final s in sections) {
+    final items = [
+      for (final i in s.items)
+        if (i is Choice) ?rules.optionsFor(i, day) else i,
+    ];
+    if (items.isEmpty) continue;
+    out.add(
+      Section(
+        name: s.name,
+        la: s.la,
+        rite: s.rite,
+        posture: s.posture,
+        pos: s.pos,
+        items: items,
+      ),
+    );
+  }
+  if (id == null) {
+    return Mass(
+      id: ordinary.id,
+      celebrationId: ordinary.celebrationId,
+      form: ordinary.form,
+      kind: ordinary.kind,
+      rankLine: ordinary.rankLine,
+      sections: out,
+    );
+  }
   return Mass(
-    id: 'today.${day.date}',
+    id: id,
     celebrationId: day.celebrationId,
     form: 'OF',
     kind: 'of',
@@ -69,7 +112,7 @@ Mass todaysModernMass(
       if (day.rank.isNotEmpty) day.rank,
       if (day.color.isNotEmpty) day.color,
     ].join(' · '),
-    sections: sections,
+    sections: out,
   );
 }
 
@@ -126,15 +169,10 @@ List<Item>? _section(
       return own('postcommunion', (p) => _prayer(s, p)) ?? _prayer(s);
     case 'Blessing':
       // In Lent, the Prayer over the People before the blessing.
-      return own('people', (p) {
-            final head = s.items.takeWhile((i) => !_isBlessing(i)).toList();
-            return [
-              ...head,
-              _note('people', 'Prayer over the People'),
-              ...p,
-              ...s.items.skip(head.length),
-            ];
-          }) ??
+      return own(
+            'people',
+            (p) => [for (final i in s.items) _withPeople(i, p)],
+          ) ??
           s.items;
     case 'Preface':
       final dialogue = s.items.takeWhile((i) => i is! Rubric).toList();
@@ -254,7 +292,41 @@ List<Item> _missing(Section s, String what) => [
   ),
 ];
 
-bool _isBlessing(Item i) => i is Line && i.en.startsWith('May almighty God');
+/// A blessing (each form, when [i] is the choice) with the Prayer over the People [p] after the greeting.
+Item _withPeople(Item i, List<Item> p) {
+  if (i is! Choice) return i;
+  List<Item> add(List<Item> items) {
+    final at =
+        items.indexWhere((x) => x is Line && x.en == 'And with your spirit.') +
+        1;
+    return [
+      ...items.take(at),
+      _note('people', 'Prayer over the People'),
+      ...p,
+      ...items.skip(at),
+    ];
+  }
+
+  return Choice(
+    id: i.id,
+    source: i.source,
+    group: i.group,
+    label: i.label,
+    initial: i.initial,
+    follows: i.follows,
+    options: [
+      for (final o in i.options)
+        ChoiceOption(
+          key: o.key,
+          label: o.label,
+          items: add(o.items),
+          missing: o.missing,
+          when: o.when,
+          replaces: o.replaces,
+        ),
+    ],
+  );
+}
 
 /// The Roman Missal's texts for [day]: slot -> (label, items) options; see README.md.
 Map<String, List<(String, List<Item>)>> missalOptions(

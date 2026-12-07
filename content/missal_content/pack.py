@@ -107,6 +107,8 @@ def write(path, manifest, sources, masses, propers=(), prayers=(), calendar=(), 
     for k in ("id", "version", "form", "license"):
         db.execute("INSERT INTO pack VALUES (?, ?)", (k, manifest[k]))
     db.execute("INSERT INTO pack VALUES ('schema', ?)", (str(SCHEMA_VERSION),))
+    if manifest.get("day_rules"):
+        db.execute("INSERT INTO pack VALUES ('day_rules', ?)", (manifest["day_rules"],))
     for s in sources:
         db.execute("INSERT INTO source VALUES (?, ?, ?, ?, ?)",
                    (s["id"], s["name"], s["license"], s.get("url"), int(s.get("restricted", False))))

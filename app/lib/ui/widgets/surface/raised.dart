@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/materials.dart';
 import '../../theme/tokens.dart';
+import '../icons.dart';
 
 part 'faces.dart';
 

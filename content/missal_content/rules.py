@@ -73,7 +73,7 @@ class Rules:
         for sec in mass["sections"]:
             started = {}
             for item in sec["items"]:
-                if item["t"] != "line":
+                if item["t"] != "line" or item.get("fixed_voice"):
                     continue
                 item["voice"] = "aloud"
                 for n, rule in enumerate(self.data.get("voice", [])):

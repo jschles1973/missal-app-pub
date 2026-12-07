@@ -16,13 +16,9 @@ String _hex(Color c) =>
 
 String _n(double v) => v == v.roundToDouble() ? '${v.toInt()}' : '$v';
 
-/// Each speaker's bead color, one source for the diagram and the Mass text (R5.11).
-Color speakerColor(String who, MissalTokens t) => switch (who) {
-  'S' => t.server,
-  'D' || 'Sd' => t.accent,
-  'L' || 'Ch' => t.liturgical.green,
-  _ => t.rubric,
-};
+/// Each speaker's bead color, one source for the diagram and the Mass text (R5.11, R5.12).
+Color speakerColor(String who, MissalTokens t) =>
+    RoleColors.of(who, t.brightness);
 
 /// The bead's frame for the text: the bead, its ring and its shadow.
 const double speakerBeadWidth = 34, speakerBeadHeight = 35;
@@ -151,7 +147,12 @@ String sanctuarySvg(
   }
   if (p.l case final l?) {
     out.write(
-      _pip(l, pos == 'ambo-psalm' ? 'Ch' : 'L', speakerColor('L', t), t.chrome),
+      _pip(
+        l,
+        pos == 'ambo-psalm' ? 'Ch' : 'L',
+        speakerColor(pos == 'ambo-psalm' ? 'Ch' : 'L', t),
+        t.chrome,
+      ),
     );
   }
   final priest = m != null && pos == 'gospelSung' ? solemnGospelPriest : p.p;
@@ -167,7 +168,14 @@ String speakerBeadSvg(String who, MissalTokens t) {
   return '<svg xmlns="http://www.w3.org/2000/svg" '
       'viewBox="0 0 ${_n(speakerBeadWidth)} ${_n(speakerBeadHeight)}">'
       '${_bead('speaker$who', c, c, _r, speakerColor(who, t), t.chrome)}'
-      '<text x="$c" y="${_n(c + size * 0.36)}" text-anchor="middle" '
-      'font-size="${_n(size)}" font-weight="700" fill="#ffffff" '
-      'font-family="Source Sans 3">$who</text></svg>';
+      '${who == 'M' ? _note : _letter(who, c, size)}</svg>';
 }
+
+// Music's bead shows a note instead of a letter (R5.12).
+const _note =
+    '<g transform="translate(5.5 5.3) scale(0.92)"><path d="M8.5 5.6 20 3v12.6a2.7 2.2 0 1 1-1.8-2.1V7.4l-7.9 1.8v9.4A2.7 2.2 0 1 1 8.5 16.5z" fill="#ffffff"/></g>';
+
+String _letter(String who, double c, double size) =>
+    '<text x="$c" y="${_n(c + size * 0.36)}" text-anchor="middle" '
+    'font-size="${_n(size)}" font-weight="700" fill="#ffffff" '
+    'font-family="Source Sans 3">$who</text>';

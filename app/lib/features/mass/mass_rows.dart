@@ -21,11 +21,21 @@ class _Head extends _Row {
 }
 
 class _ItemRow extends _Row {
-  const _ItemRow(super.section, this.item);
+  _ItemRow(super.section, this.item);
   final Item item;
 
-  /// Lines and bells are what the reading line stops on.
-  bool get tick => item is Line || item is Bell;
+  /// The hymn box this row is in (R3.27), set by _markRows.
+  _Box? box;
+
+  /// Marked OPTIONAL (R3.24), set by _markRows.
+  bool optional = false;
+
+  /// Lines and bells are what the reading line stops on; a quiet hymn box is one stop (R3.27).
+  bool get tick =>
+      (item is Line || item is Bell) &&
+      !(box != null &&
+          box!.whole &&
+          !(item is Line && (item as Line).who == 'M'));
 }
 
 /// The chips of a choice (R3.13); the picked option's items follow it.
@@ -55,7 +65,11 @@ extension _MassRows on _MassScreenState {
           alignment: PlaceholderAlignment.middle,
           child: Padding(
             padding: const EdgeInsets.only(right: 6),
-            child: MissalIcon('silent', size: size * 1.1, color: t.silent),
+            child: MissalIcon(
+              'silent',
+              size: size * 1.1,
+              color: speakerColor('P', t),
+            ),
           ),
         ),
         TextSpan(
@@ -119,7 +133,8 @@ extension _MassRows on _MassScreenState {
           constraints: BoxConstraints(minHeight: h * _line),
           alignment: Alignment.bottomLeft,
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 18),
-          child: _scaled(_DayCard(t: t)),
+          // The mini key left the top of the Mass (R3.28); the full key stays on the (i) button.
+          child: const SizedBox.shrink(),
         );
       case _End():
         return SizedBox(
@@ -206,9 +221,14 @@ extension _MassRows on _MassScreenState {
           size: size,
           t: t,
           onPick: (key) => _choose(r.choice, key),
+          season: _seasonColor(t),
         );
       case _ItemRow(item: Rubric(brief: '')) when _brief:
         return const SizedBox.shrink(); // left out in brief mode
+      case _ItemRow(item: final Mark m):
+        return _mark(t, size, m);
+      case _ItemRow(:final box?):
+        return _boxed(t, size, r, box, i);
       case _ItemRow():
         final here = i == _current; // highlighted with or without the line
         return Container(
@@ -231,6 +251,8 @@ extension _MassRows on _MassScreenState {
     switch (i) {
       case SilentRun():
         return _silentRun(t, size, row >= 0 && row == _current);
+      case Mark():
+        return _mark(t, size, i);
       case Line():
         final people = i.who == '℟';
         final silent = i.voice == Voice.silent;
@@ -239,11 +261,8 @@ extension _MassRows on _MassScreenState {
           Voice.sung => 'sung',
           Voice.aloud => 'aloud',
         };
-        final iconColor = switch (i.voice) {
-          Voice.silent => t.silent,
-          Voice.sung => t.accent,
-          Voice.aloud => t.muted,
-        };
+        // Color = who, shape = how (Jason, 2026-12-06).
+        final iconColor = people ? t.people : speakerColor(i.who, t);
         // Latin Mass: Latin, English or both (style guide §2); modern Mass: English.
         final latinMass = widget.mass.form == 'TLM';
         final mode = latinMass ? widget.settings.latinMode : LatinMode.english;
@@ -264,7 +283,7 @@ extension _MassRows on _MassScreenState {
             style: TextStyle(
               fontWeight: FontWeight.w400,
               shadows: here ? _thickened(ink) : null,
-              fontStyle: english || leadEnglish
+              fontStyle: english || leadEnglish || text.startsWith('(')
                   ? FontStyle.italic
                   : FontStyle.normal,
               color: ink,
@@ -281,6 +300,8 @@ extension _MassRows on _MassScreenState {
         final first = Text.rich(
           TextSpan(
             children: [
+              if (row >= 0 && (_rows[row] as _ItemRow).optional)
+                TextSpan(text: 'OPTIONAL;\n', style: _optionalStyle(t, size)),
               if (people && row >= 0 && !_allAt.contains(row))
                 TextSpan(text: '\u200B', semanticsLabel: '$heard ')
               else if (people)
@@ -322,16 +343,16 @@ extension _MassRows on _MassScreenState {
                               key: const Key('said-or-sung'),
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                glyph('aloud', t.muted),
+                                glyph('aloud', iconColor),
                                 Text(
                                   '/',
                                   style: TextStyle(
                                     fontFamily: t.uiFont,
                                     fontSize: size * 0.7,
-                                    color: t.muted,
+                                    color: iconColor,
                                   ),
                                 ),
-                                glyph('sung', t.accent),
+                                glyph('sung', iconColor),
                               ],
                             )
                           : glyph(iconName, iconColor),

@@ -149,7 +149,9 @@ extension _MassTitleCard on _MassScreenState {
   int? _nextBlock(int step) {
     final from = _current >= 0 ? _current : _at;
     for (var k = from + step; k >= 0 && k < _rows.length; k += step) {
-      if (_rows[k] case _ItemRow(item: Line())) return k;
+      if (_rows[k] case final _ItemRow r when r.item is Line && r.tick) {
+        return k;
+      }
     }
     return null;
   }
@@ -351,66 +353,4 @@ extension _MassTitleCard on _MassScreenState {
       ),
     ),
   );
-}
-
-class _DayCard extends StatelessWidget {
-  const _DayCard({required this.t});
-  final MissalTokens t;
-
-  @override
-  Widget build(BuildContext context) {
-    final small = TextStyle(fontFamily: t.uiFont, fontSize: 12, color: t.ink);
-    Widget key(String icon, Color c, String label) => Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        MissalIcon(icon, size: 16, color: c),
-        const SizedBox(width: 3),
-        Text(label, style: small),
-        const SizedBox(width: 10),
-      ],
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Scroll up. The line on the gold bar is where you are.',
-          style: TextStyle(
-            fontFamily: t.uiFont,
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: t.accent,
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text.rich(
-          TextSpan(
-            children: [
-              TextSpan(
-                text: 'Bold',
-                style: TextStyle(fontWeight: FontWeight.w700),
-              ),
-              const TextSpan(text: ' = the part you are at · '),
-              TextSpan(
-                text: 'Colored',
-                style: TextStyle(color: t.people),
-              ),
-              const TextSpan(text: ' = you say it'),
-            ],
-          ),
-          style: small,
-        ),
-        const SizedBox(height: 4),
-        Wrap(
-          runSpacing: 4,
-          children: [
-            key('aloud', t.muted, 'aloud'),
-            key('silent', t.silent, 'silent'),
-            key('sung', t.accent, 'sung'),
-            key('bell', t.rubric, 'bell'),
-            Text('Red = what to do', style: small.copyWith(color: t.rubric)),
-          ],
-        ),
-      ],
-    );
-  }
 }

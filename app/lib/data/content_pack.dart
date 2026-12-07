@@ -208,6 +208,7 @@ class ContentPack {
     final id = r['id'] as String;
     final source = r['source_id'] as String;
     return switch (r['t'] as String) {
+      'mark' => _mark(id, source, r['en'] as String),
       'cite' => Cite(id: id, source: source, en: r['en'] as String),
       'rub' => Rubric(
         id: id,
@@ -249,6 +250,7 @@ class ContentPack {
         label: r['en'] as String,
         rings: r['rings'] as int,
       ),
+      'mark' => _mark(id, source, r['en'] as String),
       'cite' => Cite(
         id: id,
         source: source,
@@ -265,6 +267,17 @@ class ContentPack {
         up: up,
       ),
     };
+  }
+
+  // A mark's en is "kind" or "kind:text" (README.md).
+  static Mark _mark(String id, String source, String en) {
+    final at = en.indexOf(':');
+    return Mark(
+      id: id,
+      source: source,
+      kind: at < 0 ? en : en.substring(0, at),
+      text: at < 0 ? '' : en.substring(at + 1),
+    );
   }
 
   void close() => _db.close();
@@ -292,6 +305,12 @@ List<Section> foldForms(List<Section> stored) {
     final options = <ChoiceOption>[];
     for (final f in forms) {
       var label = f.name.substring(at + 1);
+      String? when;
+      final h = label.indexOf('#');
+      if (h >= 0) {
+        when = label.substring(h + 1);
+        label = label.substring(0, h);
+      }
       final g = label.indexOf('@');
       if (g >= 0) {
         shared = label.substring(g + 1);
@@ -301,7 +320,15 @@ List<Section> foldForms(List<Section> stored) {
         label = label.substring(1);
         initial = label;
       }
-      options.add(ChoiceOption(key: label, label: label, items: f.items));
+      options.add(
+        ChoiceOption(
+          key: label,
+          label: label,
+          items: f.items,
+          when: when?.replaceFirst('!', ''),
+          replaces: when?.startsWith('!') ?? false,
+        ),
+      );
     }
     final group = 'order.${shared ?? slug}';
     out.add(

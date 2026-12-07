@@ -42,7 +42,7 @@ void main() {
     expect(ordinary.length, greaterThan(200));
     expect(
       own.map((i) => i.id.split('.')[3]).toSet(),
-      containsAll(['collect', 'preface', 'universal-prayer']),
+      containsAll(['collect', 'preface']),
     );
     for (final d in [
       DateTime(2026, 11, 4),

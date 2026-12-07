@@ -22,6 +22,8 @@ Each convention carries one meaning only, so a reader can decode any line at a g
 | Red tag in capitals | Posture for the section | KNEEL · STAND · SIT |
 | Bell icon(s) + short red label | A bell rings here; one icon per ring, up to three | 🔔🔔🔔 Elevation of the Host |
 | CAPITALS, bold | Words of Consecration | HOC EST ENIM CORPUS MEUM |
+| ***OPTIONAL;*** on its own line | The parish may leave this box out (modern Mass) | Entrance Antiphon |
+| Box edged in the Music color | A hymn, with what happens while it is sung inside | Preparation of the Gifts |
 
 ### Marks that lead each line
 
@@ -35,9 +37,9 @@ Every line starts with two marks, inline, before its first word: no column of sp
 
 Bell lines start with their bell icons (`icon-bell`): one bell for a single ring, three bells for three rings. The label after them is short and says *when*, not *what*: "Elevation of the Host", "At the genuflection", "Sanctus", "Domine, non sum dignus". The words "the bell rings" are never used, because the icon says it.
 
-Speaker letters are red: **P** priest, **S** server, **℟** people, **Ch** choir or cantor, **L** reader. **D** deacon and **Sd** subdeacon are reserved for the Solemn High Mass.
+Each speaker has one fixed color, the same in every style and season, and the voice icon takes the speaker's color (color = who, shape = how; requirements R5.12): **P** priest, **S** server, **℟** people, **Ch** choir or cantor, **L** reader, **D** deacon, **Sd** subdeacon, and a note for Music (modern Mass hymns).
 
-A one-line key appears at the top of every Mass.
+The Key panel (lower right) explains the marks; there is no key line at the top of the Mass (Jason, 2026-12-06).
 
 ## 2. Display modes (Latin Mass only)
 

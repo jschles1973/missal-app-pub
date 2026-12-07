@@ -57,9 +57,9 @@ Requirement format: EARS. "The app shall" applies always; "When" applies to an e
 3. The page shall not scroll. Only the text area shall scroll.
 4. No element inside the text area shall open another screen.
 5. The app shall show each part's English name, Latin name and posture.
-6. The app shall start each line with its speaker and voice icon (aloud, silent or sung), inline at the start of the text, with no column reserved for them. The speaker is the diagram's raised bead with its letter (P, S, Ch, L, D, Sd) in the diagram's color for that person; the people's lines keep the ALL label (Jason, 2026-12-05).
+6. The app shall start each line with its speaker and voice icon (aloud, silent or sung), inline at the start of the text, with no column reserved for them. The speaker is the diagram's raised bead with its letter (P, S, Ch, L, D, Sd, and a note for Music) in the diagram's color for that person; the people's lines keep the ALL label (Jason, 2026-12-05).
 7. The app shall render text by the conventions in the style guide: bold for the user's words, italic for English, the silent color for silent lines, and red for rubrics.
-8. The app shall show a one-line key to the conventions at the top of the Mass.
+8. (Removed 2026-12-06, Jason: the one-line key at the top of the Mass; the Key panel, R3.20, stays.)
 9. The app shall show a bell line wherever a bell customarily rings, with one or three bell icons leading a short inline label (for example "Elevation of the Host").
 10. When the user taps A− or A+, the app shall change the text size in 2 pt steps between 15 and 31 pt, and shall keep the current line in place.
 11. Where the kind is High Mass or Solemn High Mass, the app shall mark the parts sung by the priest, ministers or choir as sung, and shall show the Asperges before the principal Sunday Mass.
@@ -76,6 +76,12 @@ Requirement format: EARS. "The app shall" applies always; "When" applies to an e
 21. In the modern Mass, the part called Offertory shall be named "Preparation of the Gifts", as in the 2011 Roman Missal, on the rail and in the Library's Parts of the Mass (Jason, 2026-12-04).
 22. In the Latin Mass, the part "Gradual and Alleluia" shall be named for what is said that day: "Gradual and Tract" in Lent (from Septuagesima), "Alleluia" in Eastertide, and "Gradual and Alleluia" otherwise (Jason, 2026-12-04).
 23. In the modern Mass, the reader shall open the First and Second Reading, and each of their choices, with the Lectionary's announcement for the book cited, for example "A reading from the Book of the Prophet Isaiah.", "A reading from the first Letter of Saint Paul to the Corinthians." or "A reading from the Acts of the Apostles."; the wording for each book comes from a data file (Jason, 2026-12-05).
+24. In the modern Mass, a part the parish may leave out (the Entrance hymn and antiphon, the priest's introduction, the Communion antiphon and hymn, the hymn after Communion, the recessional) shall be marked by a small plain heading where it helps (for example "Entrance Antiphon") and the word "OPTIONAL;" in bold italic capitals on its own line at the start of its box, before the speaker bead. Nothing else marks it: no dashed edges, no faded text, no extra red notes (Jason, 2026-12-06).
+25. In the modern Mass, the Blessing shall offer the simple blessing and, on the days the Roman Missal gives one, that day's Solemn Blessing (Advent, Christmas, Easter Time, Ordinary Time, Our Lady, the Apostles, and the others), read from the Roman Missal; which days each fits comes from a data file (Jason, 2026-12-06).
+26. In the modern Mass, from Easter Sunday through its octave and on Pentecost, the dismissal shall be the two forms with the double alleluia; at Christmas and the Annunciation, the Creed shall show that all kneel at "and by the Holy Spirit was incarnate"; the days come from the same data file (Jason, 2026-12-06).
+27. In the modern Mass, Music shall be its own speaker (a bead with a note). A hymn shall be a box in the Music color holding what happens while it is sung (at the Preparation of the Gifts, the priest's quiet prayers; at Communion, the people going forward). If everything inside is silent, the box is one stop for the up and down buttons; if anything inside is said aloud, each line is a stop (Jason, 2026-12-06).
+28. The Universal Prayer shall show the priest's invitation, one box for the parish's intentions ("any number are said here"), the people's "Lord, hear our prayer.", and the priest's closing prayer; the Kyrie, Gloria, Sanctus and Agnus Dei shall each offer English or Latin (Greek for the Kyrie); the Preparation of the Gifts shall offer Hymn (the quiet prayers) or Said aloud (Jason, 2026-12-06).
+29. Choice pills come in four kinds: normal; Latin or Greek, with a second ring in the style's edge color; seasonal, named for the day (for example "Advent: Solemn Blessing") in the day's liturgical color; and Hymn, in the Music color with a note (Jason, 2026-12-06).
 
 ## R4. Reading line and rail
 
@@ -105,6 +111,7 @@ Requirement format: EARS. "The app shall" applies always; "When" applies to an e
 10. The diagram and posture figure sit on their own light tint of the theme's accent color, in the title card, so they stand apart from what is around them.
 8. Diagram captions shall scale with the text size.
 11. The speaker beads and ALL label in the Mass text shall look the same as the diagram's and take the same colors in every style (Jason, 2026-12-05).
+12. Each role has one fixed color, never changed by a style or season, with a slightly lighter value on dark styles: Priest #F10036, Deacon #7A5C1E, Subdeacon #AA7300, Servers #1D0BA8, Reader #586E00, Cantor #7B397B, Music #A739A7, People #155E75. Color says who, shape says how: the spoken, silent and sung icons take the speaker's color (Jason, 2026-12-06).
 
 ## R6. Liturgical calendar
 

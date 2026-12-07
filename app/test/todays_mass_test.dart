@@ -24,8 +24,9 @@ void main() {
   Section part(Mass m, String name) =>
       m.sections.firstWhere((s) => s.name == name);
 
-  test('Dec 8 is the full Mass as it is', () {
-    expect(on(DateTime(2026, 12, 8)), same(ordinary));
+  test('Dec 8 is the full Mass as it is, its choices cut to the day', () {
+    final m = on(DateTime(2026, 12, 8));
+    expect(m.sections.map((s) => s.name), ordinary.sections.map((s) => s.name));
   });
 
   test('the reader announces each reading by its book (R3.23)', () {

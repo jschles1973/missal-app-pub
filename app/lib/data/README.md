@@ -13,6 +13,12 @@ The packs are built by `content/` (`make packs`) into `assets/packs/`.
   such part shows the chips, later ones follow it (the Eucharistic Prayer chosen once covers the
   Consecration and what follows the acclamation). A label starting with `*` is the form shown
   before any pick.
+- **Day rules (R3.25, R3.26):** a label ending in `#rule` is offered only on the days that rule
+  in `content/rules/of_days.yaml` matches; `#!rule` also hides, on those days, every form
+  without a rule (the Easter dismissal replaces the everyday ones). The rules travel in the
+  of-ordinary-en pack under `day_rules`; `domain/day_rules.dart` applies them.
+- **Marks (R3.24, R3.27):** an item with `t = mark` carries layout only: `head:<text>` (a small
+  heading), `optional` (OPTIONAL; on the next box), `music` and `end` (a hymn box around them).
 
 ## Latin respelling rules (`respelling_rules.dart`)
 

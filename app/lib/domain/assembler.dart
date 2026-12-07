@@ -3,6 +3,7 @@
 // The steps are in README.md.
 
 import '../data/content_pack.dart';
+import 'day_rules.dart';
 import 'latin_mass.dart';
 import 'model.dart';
 import 'todays_mass.dart';
@@ -45,6 +46,7 @@ class Assembler {
       missal: ordinary.propers(
         'of.missal.${day.celebrationId.replaceFirst('of.', '')}',
       ),
+      rules: DayRules.parse(ordinary.info['day_rules']),
     );
   }
 }

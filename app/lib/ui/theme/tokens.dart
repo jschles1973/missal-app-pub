@@ -393,3 +393,34 @@ const topBarHeight = 60.0;
 /// A screen's name in its top row: the text font at 26 (Jason).
 TextStyle screenTitleStyle(MissalTokens t) =>
     TextStyle(fontFamily: t.textFont, fontSize: 26, color: t.ink);
+
+/// Each speaker's color, the same in every style and season (Jason, 2026-12-06): light and dark paper.
+abstract final class RoleColors {
+  static const _light = {
+    'P': Color(0xFFF10036),
+    'D': Color(0xFF7A5C1E),
+    'Sd': Color(0xFFAA7300),
+    'S': Color(0xFF1D0BA8),
+    'L': Color(0xFF586E00),
+    'Ch': Color(0xFF7B397B),
+    'M': Color(0xFFA739A7),
+    '℟': Color(0xFF155E75),
+  };
+
+  // Lifted a little so the darker beads still show on dark paper; white letters stay readable.
+  static const _dark = {
+    'P': Color(0xFFF10036),
+    'D': Color(0xFF8F6C24),
+    'Sd': Color(0xFFAA7300),
+    'S': Color(0xFF3A28D6),
+    'L': Color(0xFF6A8400),
+    'Ch': Color(0xFF8E428E),
+    'M': Color(0xFFB544B5),
+    '℟': Color(0xFF1F7C99),
+  };
+
+  /// [who]'s color (P, D, Sd, S, L, Ch, M, ℟); the priest's for anyone else.
+  static Color of(String who, Brightness b) =>
+      (b == Brightness.dark ? _dark : _light)[who] ??
+      (b == Brightness.dark ? _dark : _light)['P']!;
+}
