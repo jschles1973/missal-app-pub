@@ -130,7 +130,7 @@ const Map<String, Map<String, Spot>> spots = {
       s: _modernServers,
       l: (23, 52, 'down'),
       book: _ambo,
-      cap: 'The cantor leads the psalm at the ambo; the priest sits at the chair.',
+      cap: 'The cantor leads the singing at the ambo; the priest sits at the chair.',
     ),
     'ambo-gospel': (
       p: (23, 52, 'down'),

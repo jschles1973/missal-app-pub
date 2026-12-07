@@ -178,4 +178,10 @@ const _note =
 String _letter(String who, double c, double size) =>
     '<text x="$c" y="${_n(c + size * 0.36)}" text-anchor="middle" '
     'font-size="${_n(size)}" font-weight="700" fill="#ffffff" '
-    'font-family="Source Sans 3">$who</text>';
+    'font-family="Source Sans 3">${who == '℟' ? 'R' : who}</text>'
+    '${who == '℟' ? _response(c) : ''}';
+
+// The missal's response sign: an R with a stroke through its leg (the fonts have no ℟).
+String _response(double c) =>
+    '<path d="M${_n(c + 0.2)} ${_n(c + 5.4)}L${_n(c + 5.4)} ${_n(c + 1.2)}" '
+    'stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>';

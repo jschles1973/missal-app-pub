@@ -262,7 +262,7 @@ extension _MassRows on _MassScreenState {
           Voice.aloud => 'aloud',
         };
         // Color = who, shape = how (Jason, 2026-12-06).
-        final iconColor = people ? t.people : speakerColor(i.who, t);
+        final iconColor = speakerColor(i.who, t);
         // Latin Mass: Latin, English or both (style guide §2); modern Mass: English.
         final latinMass = widget.mass.form == 'TLM';
         final mode = latinMass ? widget.settings.latinMode : LatinMode.english;
@@ -304,20 +304,8 @@ extension _MassRows on _MassScreenState {
                 TextSpan(text: 'OPTIONAL;\n', style: _optionalStyle(t, size)),
               if (people && row >= 0 && !_allAt.contains(row))
                 TextSpan(text: '\u200B', semanticsLabel: '$heard ')
-              else if (people)
-                WidgetSpan(
-                  alignment: PlaceholderAlignment.middle,
-                  child: Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: AllLabel(
-                      key: const Key('all-label'),
-                      fontSize: size * 0.55,
-                      semanticsLabel: heard,
-                    ),
-                  ),
-                )
               else
-                // The diagram's own bead, so the text and the diagram match (Jason, 2026-12-05).
+                // The diagram's own bead, the people's ℟ too, so text and diagram match (Jason, 2026-12-07).
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
                   child: Semantics(
@@ -326,7 +314,7 @@ extension _MassRows on _MassScreenState {
                       padding: const EdgeInsets.only(right: 6),
                       child: SpeakerBead(
                         i.who,
-                        key: const Key('speaker-bead'),
+                        key: Key(people ? 'people-bead' : 'speaker-bead'),
                         height: size * 1.4,
                       ),
                     ),

@@ -76,7 +76,7 @@ Stable line IDs (R4.7) let a later listening mode or training mode point to an e
 
 | On screen | Comes from |
 | --- | --- |
-| Speaker bead or ALL label (P, S, ℟, Ch, L, D, Sd) | `Line.who` |
+| Speaker bead (P, S, ℟, Ch, L, D, Sd, M) | `Line.who` |
 | Voice icon: aloud, silent, sung | `Line.voice` |
 | Bell icon, one or three bells | `Bell.rings` |
 | Posture tag on each part | `Section.posture` |
@@ -231,12 +231,13 @@ Approved look: Jason's mock-up 3, the centered list (2026-11-22). Mock-ups: http
 ### 7.1 Text list
 
 - One scrolling list of render items. The page itself never scrolls (R3.3).
-- Each line starts with its speaker and voice icon inline, before the first word; no column is reserved, so text uses the full width (style guide §1). The speaker is the diagram's own bead (`speakerBeadSvg` in `sanctuary/drawing.dart`, without the facing arrow), so text and diagram share one drawing and one set of theme colors; the people's lines use the shared `AllLabel` (`ui/widgets/all_label.dart`), which also sits over the diagram's posture figure (R3.6, R5.11).
+- Each line starts with its speaker and voice icon inline, before the first word; no column is reserved, so text uses the full width (style guide §1). The speaker is the diagram's own bead (`speakerBeadSvg` in `sanctuary/drawing.dart`, without the facing arrow), so text and diagram share one drawing and one set of theme colors; the people's ℟ bead (an R with a stroke, drawn, since the fonts have no ℟) also sits over the diagram's posture figure (R3.6, R5.11).
 - Latin display modes switch the text column between Latin, English, side by side, and over and under.
 - Text size changes in 2 pt steps (R3.10). The current line's ID is remembered and scrolled back under the reading line after the change.
 - **Choices (R3.13).** A `Choice` shows as a small row of labeled chips where the variation begins, for example "Penitential Act: A · B · C" or "Gospel: Long · Short". A chip row is used rather than a slider because it reads clearly with three or more options and needs one tap. Tapping a chip swaps that option's lines in place, keeps the current line on the reading line, and saves the pick per group. The chips change only the text in place, never open a screen (R3.4).
 - **Marks and hymn boxes (R3.24, R3.27).** The content carries layout marks as items of their own (`t: mark`): `head:Entrance Antiphon` draws a small plain heading, `optional` puts "OPTIONAL;" before the next box's bead, and `music` ... `end` wrap a hymn box. The screen reads the marks once (`features/mass/mass_marks.dart`) and gives each row its box and optional flag, so the content says what is optional and the screen only draws it. A hymn box whose lines inside are all silent is one stop for Next and Previous.
-- **Day rules (R3.25, R3.26).** An option's section name may end in `#rule` (offered only on the rule's days) or `#!rule` (on those days it replaces the options without a rule). The rules live in `content/rules/of_days.yaml` and travel in the of-ordinary-en pack; `domain/day_rules.dart` trims each choice for the day. The Solemn Blessings are read from the Roman Missal at build time, so their text stays in the licensed pack.
+- **Day rules (R3.25, R3.26).** An option's section name may end in `#rule` (offered only on the rule's days) or `#!rule` (on those days it replaces the everyday option of the same name, or, if none has it, every everyday option). The rules live in `content/rules/of_days.yaml` and travel in the of-ordinary-en pack; `domain/day_rules.dart` trims each choice for the day. The Solemn Blessings are read from the Roman Missal at build time, so their text stays in the licensed pack.
+- **Sung or Said (R3.30).** `domain/sung_or_said.dart` adds one Choice with empty options at the start of the Entrance; `flatten` reads its pick and, when Said, gives the cantor's lines in the four parts to the reader, aloud, and moves the diagram from `ambo-psalm` to `ambo` (Sung puts the Alleluia at `ambo-psalm`). One pick, no copies of the texts.
 - **Pills (R3.29).** One `OptionChip` with three optional touches: `color` (Music color for Hymn, the day's color for a seasonal option), `icon` (the note) and `ring` (Latin or Greek).
 - **Role colors (R5.12).** `RoleColors` in `ui/theme/tokens.dart` holds one light and one dark value per speaker, outside every style; `speakerColor` uses them for beads, diagram figures and the voice icons.
 - **Why one custom renderer.** Every Mass, across the three-year Sunday cycle, the two-year weekday cycle, both forms and all three Latin kinds, is the same structured data, so one renderer lays out any of them. There is no per-day layout or formatting work: the variety lives in the content, not in the screen code.
@@ -254,7 +255,7 @@ The Mass has about 300 to 600 rows, so the list can lay out everything once and 
 ### 7.3 Diagram and your posture (R5)
 
 - The sanctuary diagram (`app/lib/ui/widgets/sanctuary/`) draws one fixed plan (Jason, 2026-11-05): the back wall, high altar with tabernacle and cross, sanctuary lamp and altar rail never move. The middle differs by form: three deep altar steps and altar cards for the Latin Mass; the forward altar, ambo and chair for the modern Mass; a credence table in both for the washing of hands. No zooming. Every person is a lettered circle with a white arrow inside for the way they face. Positions live in `positions.dart`; the Latin Mass Missal moves to the Gospel side from the Gospel to the Communion verse. The posture figure uses the people's color.
-- `PostureFigure` draws stand, sit, kneel, and walk, attached to the left of the diagram, with the ALL label above it and the posture's name below, centered as one group (R5.2).
+- `PostureFigure` draws stand, sit, kneel, and walk, attached to the left of the diagram, with the people's ℟ bead above it and the posture's name below, centered as one group (R5.2).
 - **On / off** (Jason, 2026-12-04): the diagram lives only in the Mass screen's title card; the switch in Settings hides it (R2.5, R5.7). The floating, see-through and in-the-text modes, dragging and minimizing were removed with their code; a saved old mode reads as on.
 - **Mass screen fixes (2026-12-04):** the current block is thickened with two 0.45 px side shadows in its own ink at regular weight, so layout is identical to the other blocks (R3.18; EB Garamond has a weight axis only, no grade axis). Silent runs collapse to one row when the rows are built (R3.17). The key is an in-screen panel under the lower-right buttons, not a modal sheet (R3.20). The Calendar month view is a `PageView`; the year grid is Flutter's `YearPicker` themed through `DatePickerThemeData` (R6.9). The day strip's label follows the middle day (R1.5).
 

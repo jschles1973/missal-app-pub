@@ -57,7 +57,7 @@ Requirement format: EARS. "The app shall" applies always; "When" applies to an e
 3. The page shall not scroll. Only the text area shall scroll.
 4. No element inside the text area shall open another screen.
 5. The app shall show each part's English name, Latin name and posture.
-6. The app shall start each line with its speaker and voice icon (aloud, silent or sung), inline at the start of the text, with no column reserved for them. The speaker is the diagram's raised bead with its letter (P, S, Ch, L, D, Sd, and a note for Music) in the diagram's color for that person; the people's lines keep the ALL label (Jason, 2026-12-05).
+6. The app shall start each line with its speaker and voice icon (aloud, silent or sung), inline at the start of the text, with no column reserved for them. The speaker is the diagram's raised bead with its letter (P, S, Ch, L, D, Sd, ℟ for the people, and a note for Music) in the diagram's color for that person (Jason, 2026-12-05; the people's ALL label became the ℟ bead 2026-12-07).
 7. The app shall render text by the conventions in the style guide: bold for the user's words, italic for English, the silent color for silent lines, and red for rubrics.
 8. (Removed 2026-12-06, Jason: the one-line key at the top of the Mass; the Key panel, R3.20, stays.)
 9. The app shall show a bell line wherever a bell customarily rings, with one or three bell icons leading a short inline label (for example "Elevation of the Host").
@@ -78,10 +78,11 @@ Requirement format: EARS. "The app shall" applies always; "When" applies to an e
 23. In the modern Mass, the reader shall open the First and Second Reading, and each of their choices, with the Lectionary's announcement for the book cited, for example "A reading from the Book of the Prophet Isaiah.", "A reading from the first Letter of Saint Paul to the Corinthians." or "A reading from the Acts of the Apostles."; the wording for each book comes from a data file (Jason, 2026-12-05).
 24. In the modern Mass, a part the parish may leave out (the Entrance hymn and antiphon, the priest's introduction, the Communion antiphon and hymn, the hymn after Communion, the recessional) shall be marked by a small plain heading where it helps (for example "Entrance Antiphon") and the word "OPTIONAL;" in bold italic capitals on its own line at the start of its box, before the speaker bead. Nothing else marks it: no dashed edges, no faded text, no extra red notes (Jason, 2026-12-06).
 25. In the modern Mass, the Blessing shall offer the simple blessing and, on the days the Roman Missal gives one, that day's Solemn Blessing (Advent, Christmas, Easter Time, Ordinary Time, Our Lady, the Apostles, and the others), read from the Roman Missal; which days each fits comes from a data file (Jason, 2026-12-06).
-26. In the modern Mass, from Easter Sunday through its octave and on Pentecost, the dismissal shall be the two forms with the double alleluia; at Christmas and the Annunciation, the Creed shall show that all kneel at "and by the Holy Spirit was incarnate"; the days come from the same data file (Jason, 2026-12-06).
+26. In the modern Mass, from Easter Sunday through its octave and on Pentecost, the dismissal shall be the two forms with the double alleluia; at Christmas and the Annunciation, the Nicene Creed shall show that all kneel at "and became man", and the Apostles' Creed stays offered; the days come from the same data file (Jason, 2026-12-06; Apostles' Creed kept 2026-12-07).
 27. In the modern Mass, Music shall be its own speaker (a bead with a note). A hymn shall be a box in the Music color holding what happens while it is sung (at the Preparation of the Gifts, the priest's quiet prayers; at Communion, the people going forward). If everything inside is silent, the box is one stop for the up and down buttons; if anything inside is said aloud, each line is a stop (Jason, 2026-12-06).
 28. The Universal Prayer shall show the priest's invitation, one box for the parish's intentions ("any number are said here"), the people's "Lord, hear our prayer.", and the priest's closing prayer; the Kyrie, Gloria, Sanctus and Agnus Dei shall each offer English or Latin (Greek for the Kyrie); the Preparation of the Gifts shall offer Hymn (the quiet prayers) or Said aloud (Jason, 2026-12-06).
 29. Choice pills come in four kinds: normal; Latin or Greek, with a second ring in the style's edge color; seasonal, named for the day (for example "Advent: Solemn Blessing") in the day's liturgical color; and Hymn, in the Music color with a note (Jason, 2026-12-06).
+30. In the modern Mass, one Sung or Said pick, shown at the start of the Mass, shall set who leads the Entrance and Communion antiphons, the Responsorial Psalm and the Gospel Acclamation: sung, the cantor (Ch, sung icon, the cantor at the ambo in the diagram); said, the reader (L, spoken icon, the reader at the ambo). It starts on Sung on Sundays and solemnities and on Said on other days, until the user picks (Jason, 2026-12-07).
 
 ## R4. Reading line and rail
 
@@ -100,7 +101,7 @@ Requirement format: EARS. "The app shall" applies always; "When" applies to an e
 **User story:** As a learner, I want to see where the priest and servers are, where the missal is, and what I should be doing.
 
 1. The diagram shall show the altar, the priest (with the direction he faces), the servers, and the missal's position. For the Latin Mass it shall also show the steps, credence table and altar rail, and for Solemn High Mass the deacon and subdeacon. For the modern Mass it shall show the chair, ambo, credence table and reader.
-2. Attached to the left of the diagram, the app shall show a small side-view figure of your posture: standing, sitting, kneeling, or walking (kneeling with an arrow to walking, for going to Communion). The Mass text's ALL label sits above the figure and the posture's name below it; the three are centered top to bottom as one group, with equal space above and below (Jason, 2026-12-05).
+2. Attached to the left of the diagram, the app shall show a small side-view figure of your posture: standing, sitting, kneeling, or walking (kneeling with an arrow to walking, for going to Communion). The people's ℟ bead (as in the Mass text) sits above the figure and the posture's name below it; the three are centered top to bottom as one group, with equal space above and below (Jason, 2026-12-05).
 3. Each line shall carry a diagram position and your posture, inherited from its part unless the line changes them.
 4. (Removed 2026-12-04, Jason: the floating diagram.)
 5. (Removed 2026-12-04, Jason: minimizing the floating diagram.)
@@ -110,8 +111,8 @@ Requirement format: EARS. "The app shall" applies always; "When" applies to an e
 9. (Removed 2026-12-04, Jason: dragging the diagram between the title card and the Mass.)
 10. The diagram and posture figure sit on their own light tint of the theme's accent color, in the title card, so they stand apart from what is around them.
 8. Diagram captions shall scale with the text size.
-11. The speaker beads and ALL label in the Mass text shall look the same as the diagram's and take the same colors in every style (Jason, 2026-12-05).
-12. Each role has one fixed color, never changed by a style or season, with a slightly lighter value on dark styles: Priest #F10036, Deacon #7A5C1E, Subdeacon #AA7300, Servers #1D0BA8, Reader #586E00, Cantor #7B397B, Music #A739A7, People #155E75. Color says who, shape says how: the spoken, silent and sung icons take the speaker's color (Jason, 2026-12-06).
+11. The speaker beads in the Mass text shall look the same as the diagram's and take the same colors in every style (Jason, 2026-12-05).
+12. Each role has one fixed color, never changed by a style or season, with a slightly lighter value on dark styles (except the priest and the people, which stay the same): Priest #9E2A3A (muted crimson), Deacon #7A5C1E, Subdeacon #AA7300, Servers #1D0BA8, Reader #586E00, Cantor #7B397B, Music #A739A7, People #155E75. Color says who, shape says how: the spoken, silent and sung icons take the speaker's color (Jason, 2026-12-06). The people's own words are in a slightly darker teal, #0F4A5C, on light styles (Jason, 2026-12-07).
 
 ## R6. Liturgical calendar
 

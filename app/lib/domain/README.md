@@ -57,7 +57,7 @@ the Roman Missal 40, 48, 87). Only the Homily and the priest's prayers at the Pr
 Gifts have no music.
 
 An icon goes on the first line of each part, on the first line of each response of the people
-(ALL), and wherever the voice changes (said, sung, silent, said or sung) before the part ends.
+(the ℟ bead), and wherever the voice changes (said, sung, silent, said or sung) before the part ends.
 
 ## Season theme branch (`season_motif.dart`, R22.5)
 

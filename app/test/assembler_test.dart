@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:missal/data/content_pack.dart';
 import 'package:missal/domain/assembler.dart';
 import 'package:missal/domain/model.dart';
+import 'package:missal/domain/sung_or_said.dart';
 
 void main() {
   late ContentPack core, ord;
@@ -90,7 +91,8 @@ void main() {
     final heads = rows.whereType<HeadRow>().toList();
     expect(heads.length, m.sections.length);
     for (final h in heads) {
-      expect(h.pos, h.s.pos);
+      // Sung (Dec 8 is a solemnity): the cantor leads the Alleluia at the ambo (R3.30).
+      expect(h.pos, posAsPicked(h.s.pos, h.s.name, 'Sung'));
       expect(h.up, h.s.posture);
     }
     // Lines inherit the part's posture unless they change it.

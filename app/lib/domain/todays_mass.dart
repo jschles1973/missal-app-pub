@@ -5,6 +5,7 @@
 
 import 'day_rules.dart';
 import 'model.dart';
+import 'sung_or_said.dart';
 
 const _people = '℟';
 
@@ -78,6 +79,7 @@ Mass _forDay(
   final out = <Section>[];
   for (final s in sections) {
     final items = [
+      if (s.name == 'Entrance') sungOrSaid(day),
       for (final i in s.items)
         if (i is Choice) ?rules.optionsFor(i, day) else i,
     ];

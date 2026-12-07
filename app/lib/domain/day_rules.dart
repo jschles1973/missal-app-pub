@@ -60,16 +60,20 @@ class DayRules {
 
   bool matches(String name, CalendarDay d) => rules[name]?.matches(d) ?? false;
 
-  /// [c]'s options for [d]: ruled options on their days only; a matched `replaces` drops the rest.
+  /// [c]'s options for [d]: ruled options on their days only; a matched `replaces` drops others.
   Choice? optionsFor(Choice c, CalendarDay d) {
     final fits = [
       for (final o in c.options)
         if (o.when == null || matches(o.when!, d)) o,
     ];
-    final replaced = fits.any((o) => o.replaces);
+    final by = fits.where((o) => o.replaces).map((o) => o.label).toSet();
+    // A replacing option drops the everyday one of its name, or, if none has it, all of them.
+    final named = fits.any((o) => o.when == null && by.contains(o.label));
+    bool dropped(ChoiceOption o) =>
+        o.when == null && by.isNotEmpty && (!named || by.contains(o.label));
     final shown = [
       for (final o in fits)
-        if (!replaced || o.when != null) o,
+        if (!dropped(o)) o,
     ];
     if (shown.isEmpty) return null;
     if (shown.length == c.options.length) return c;
