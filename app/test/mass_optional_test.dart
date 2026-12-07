@@ -52,9 +52,9 @@ void main() {
     (tester) async {
       await _open(tester, DateTime(2026, 12, 13));
       expect(find.text('Entrance Antiphon'), findsOneWidget);
-    // Sung or Said leads the Mass; a Sunday starts on Sung (R3.30).
-    expect(_chip(tester, 'Sung').selected, isTrue);
-    expect(_chip(tester, 'Said').selected, isFalse);
+      // Sung or Said leads the Mass; a Sunday starts on Sung (R3.30).
+      expect(_chip(tester, 'Sung').selected, isTrue);
+      expect(_chip(tester, 'Said').selected, isFalse);
       final optional = find.byWidgetPredicate(
         (w) => w is RichText && w.text.toPlainText().startsWith('OPTIONAL;\n'),
       );
