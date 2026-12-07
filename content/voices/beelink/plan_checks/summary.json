@@ -1,0 +1,1471 @@
+{
+ "made": "2026-12-06 on the Beelink, sherpa-onnx 2.0.3, Python_test/.venv. No commits, no app code changes.",
+ "check1_sound_codes": {
+  "voices": {
+   "george": "Kokoro bm_george sid 26, speed 1.08/0.93, played at 24000*0.93 Hz, tighter1 shelf (-3 dB @300 Hz, +2 dB @4 kHz), tuum = t ˈ u w u m",
+   "dora": "Kokoro ef_dora sid 28, speed 1.0, US English list + Latin list"
+  },
+  "today_route": "text through lexicon = English list + a Latin word list of every word in content/prayers/prayers.yaml (471 words), built with tools/build_lexicon.py rules",
+  "new_route": "our Church Latin codes per word, joined per sentence with commas kept as Kokoro ',' tokens, fed via phoneme_codepoints (one piece per sentence)",
+  "missing_symbols": "none (every symbol is in tokens.txt)",
+  "credo_long_piece_tokens": 394,
+  "kokoro_errors_or_warnings_on_new_route": "none",
+  "today_route_skipped_words": [
+   "benedicat",
+   "filius",
+   "vos"
+  ],
+  "today_route_english_sounds": [
+   "sanctus (in the English list, so read the English way)"
+  ],
+  "renders": [
+   {
+    "file": "pater_george_1.wav",
+    "voice": "george",
+    "text": "pater",
+    "seconds": 22.67
+   },
+   {
+    "file": "pater_george_2.wav",
+    "voice": "george",
+    "text": "pater",
+    "seconds": 23.76
+   },
+   {
+    "file": "ave_george_1.wav",
+    "voice": "george",
+    "text": "ave",
+    "seconds": 15.1
+   },
+   {
+    "file": "ave_george_2.wav",
+    "voice": "george",
+    "text": "ave",
+    "seconds": 14.39
+   },
+   {
+    "file": "credo_long_george_1.wav",
+    "voice": "george",
+    "text": "credo_long",
+    "seconds": 24.66
+   },
+   {
+    "file": "credo_long_george_2.wav",
+    "voice": "george",
+    "text": "credo_long",
+    "seconds": 21.08
+   },
+   {
+    "file": "unknown_george_1.wav",
+    "voice": "george",
+    "text": "unknown",
+    "seconds": 4.14
+   },
+   {
+    "file": "unknown_george_2.wav",
+    "voice": "george",
+    "text": "unknown",
+    "seconds": 4.86
+   },
+   {
+    "file": "pater_dora_1.wav",
+    "voice": "dora",
+    "text": "pater",
+    "seconds": 20.25
+   },
+   {
+    "file": "pater_dora_2.wav",
+    "voice": "dora",
+    "text": "pater",
+    "seconds": 18.59
+   },
+   {
+    "file": "ave_dora_1.wav",
+    "voice": "dora",
+    "text": "ave",
+    "seconds": 12.23
+   },
+   {
+    "file": "ave_dora_2.wav",
+    "voice": "dora",
+    "text": "ave",
+    "seconds": 12.53
+   },
+   {
+    "file": "credo_long_dora_1.wav",
+    "voice": "dora",
+    "text": "credo_long",
+    "seconds": 18.14
+   },
+   {
+    "file": "credo_long_dora_2.wav",
+    "voice": "dora",
+    "text": "credo_long",
+    "seconds": 21.7
+   },
+   {
+    "file": "unknown_dora_1.wav",
+    "voice": "dora",
+    "text": "unknown",
+    "seconds": 3.64
+   },
+   {
+    "file": "unknown_dora_2.wav",
+    "voice": "dora",
+    "text": "unknown",
+    "seconds": 4.23
+   }
+  ],
+  "key_file": "private/check1_key.json"
+ },
+ "check4_piper": {
+  "model": "piper/vits-piper-it_IT-riccardo-x_low/it_IT-riccardo-x_low.onnx (uncompressed), 16 kHz",
+  "text": "pater_noster_accented.txt via piper_samples_lib.latin_ipa (same rules as the Kokoro word list), pieces split after . and ,",
+  "A": {
+   "noise_scale": 0.0,
+   "noise_scale_w": 0.0,
+   "length_scale": 1,
+   "speed": 0.52,
+   "seconds": 17.432
+  },
+  "B": {
+   "noise_scale": 0.667,
+   "noise_scale_w": 0.8,
+   "length_scale": 1,
+   "speed": 1.0,
+   "seconds": 17.54
+  },
+  "A_search": [
+   [
+    0.4,
+    20.073
+   ],
+   [
+    0.42,
+    19.465
+   ],
+   [
+    0.44,
+    18.877
+   ],
+   [
+    0.46,
+    18.505
+   ],
+   [
+    0.48,
+    18.127
+   ],
+   [
+    0.5,
+    17.768
+   ],
+   [
+    0.52,
+    17.432
+   ],
+   [
+    0.54,
+    17.141
+   ],
+   [
+    0.56,
+    16.814
+   ],
+   [
+    0.58,
+    16.469
+   ],
+   [
+    0.6,
+    16.174
+   ],
+   [
+    0.62,
+    16.04
+   ],
+   [
+    0.64,
+    15.753
+   ],
+   [
+    0.66,
+    15.485
+   ],
+   [
+    0.68,
+    15.242
+   ],
+   [
+    0.7,
+    15.069
+   ],
+   [
+    0.72,
+    14.969
+   ],
+   [
+    0.74,
+    14.949
+   ],
+   [
+    0.76,
+    14.85
+   ],
+   [
+    0.78,
+    14.679
+   ],
+   [
+    0.8,
+    14.742
+   ],
+   [
+    0.82,
+    14.61
+   ],
+   [
+    0.84,
+    14.852
+   ],
+   [
+    0.86,
+    14.737
+   ],
+   [
+    0.88,
+    14.695
+   ],
+   [
+    0.9,
+    14.666
+   ],
+   [
+    0.92,
+    14.77
+   ],
+   [
+    0.94,
+    14.869
+   ],
+   [
+    0.96,
+    14.847
+   ],
+   [
+    0.98,
+    14.847
+   ],
+   [
+    1.0,
+    14.844
+   ]
+  ],
+  "symbols_not_in_voice": [],
+  "earlier_noise_off_folder": {
+   "riccardo_approved_01.wav": "noise_scale 0.667, noise_scale_w 0.8, length_scale 1 (model .onnx.json), 18.42 s",
+   "riccardo_noiseoff_01/02.wav": "noise_scale 0, noise_scale_w 0, length_scale 1, 14.84 s (bit-identical pair)",
+   "note": "so the earlier pair differed in pace by 3.6 s as well as texture"
+  },
+  "key_file": "private/check4_key.json"
+ },
+ "check2_expert": {
+  "sources": {
+   "wikipron": {
+    "file": "dl/wikipron/lat_latn_eccl_narrow.tsv",
+    "entries": 42988,
+    "licence": "WikiPron code Apache 2.0; the pronunciations are scraped from Wiktionary (CC BY-SA). Data licence not separately stated in the file (unverified)."
+   },
+   "latineloquamur": {
+    "file": "dl/latineloquamur/handbook.csv (+ HANDBOOK_OF_LATIN_PHONETICS_LAS.txt from the St Andrews portal)",
+    "entries": 6676,
+    "format": "CSV: SEARCH, GRAMMAR AND PROSODY, ACCENTUATION (hyphenated syllables, acute on the stressed vowel), CLASSICAL PRONUNCIATION, ECCLESIASTICAL PRONUNCIATION (IPA, no stress marks). The portal TXT has the same rows as prose lines.",
+    "licence": "St Andrews research portal dataset 10.17630/19ce37ba-2d35-4920-bd7f-6287977de369: 'License: CC BY' linking http://creativecommons.org/licenses/by/4.0/. The GitHub repo has NO licence file (GitHub reports none)."
+   },
+   "openipa": {
+    "code": "github.com/hfellerhoff/openipa @266c002 (AGPL 3), run locally with node 22 after transpiling with VS Code's TypeScript; zod/react/supabase replaced by tiny stubs",
+    "rules": "45 Latin rules + IPA tables are not in the repo (they live in openipa's database); taken from the public page openipa.org/transcription/latin (embedded page data), saved in dl/openipa_data/",
+    "self_test": "50 of openipa's own 52 Latin test words match; 2 differ (agens, potens: final s voicing)"
+   }
+  },
+  "per_source": {
+   "wikipron": {
+    "compared": 3690,
+    "agree": 396,
+    "style_only": 3140,
+    "real": 154
+   },
+   "latineloquamur": {
+    "compared": 6349,
+    "agree": 1322,
+    "style_only": 3765,
+    "real": 1262
+   },
+   "openipa": {
+    "compared": 30456,
+    "agree": 2869,
+    "style_only": 25933,
+    "real": 1654
+   }
+  },
+  "style_folded": {
+   "wikipron": {
+    "length": 2423,
+    "r": 1539,
+    "affr": 459,
+    "open": 363,
+    "ng": 94
+   },
+   "latineloquamur": {
+    "open": 2365,
+    "r": 2250,
+    "length": 525,
+    "lax": 2
+   },
+   "openipa": {
+    "a": 15351,
+    "open": 19177,
+    "length": 3813,
+    "r": 1653,
+    "ng": 193
+   }
+  },
+  "style_descriptions": {
+   "length": "vowel length marks (ː) - we mark none",
+   "open": "e/ɛ and o/ɔ openness",
+   "lax": "ɪ/ʊ lax vowels (Latineloquamur classical habit) vs i/u",
+   "r": "tap ɾ vs trill r (Jason chose the tap 2026-11-15)",
+   "gem": "double consonants (we hold with ː; the tap r is never doubled)",
+   "ng": "ŋ vs n before k/g",
+   "a": "ɑ vs a",
+   "affr": "affricate spelling (ʧ vs tʃ, tie bars)",
+   "stress": "stress marks (only WikiPron/LL carry them; not compared here)"
+  },
+  "real_by_rule": {
+   "wikipron": {
+    "s voiced (z) between vowels": {
+     "words": 112,
+     "pack_uses": 3412,
+     "examples": [
+      "jesus",
+      "jesu",
+      "jesum",
+      "jerusalem",
+      "nisi"
+     ]
+    },
+    "i before/after a vowel (j glide vs own syllable)": {
+     "words": 26,
+     "pack_uses": 1229,
+     "examples": [
+      "jesu",
+      "jesum",
+      "cui",
+      "eius",
+      "iesu"
+     ]
+    },
+    "nasal before consonant": {
+     "words": 1,
+     "pack_uses": 45,
+     "examples": [
+      "verumtamen"
+     ]
+    },
+    "x (ks / gz, xc before e,i)": {
+     "words": 12,
+     "pack_uses": 34,
+     "examples": [
+      "exitus",
+      "resurrexisset",
+      "exeunt",
+      "sexagesimum",
+      "excepto"
+     ]
+    },
+    "other: s→m": {
+     "words": 2,
+     "pack_uses": 17,
+     "examples": [
+      "notas",
+      "quartus"
+     ]
+    },
+    "other: ∅→s": {
+     "words": 1,
+     "pack_uses": 14,
+     "examples": [
+      "totius"
+     ]
+    },
+    "qu / ngu / su (u as w)": {
+     "words": 2,
+     "pack_uses": 12,
+     "examples": [
+      "mansueti",
+      "mansuetis"
+     ]
+    },
+    "h (silent; mihi/nihil = k)": {
+     "words": 1,
+     "pack_uses": 6,
+     "examples": [
+      "nihilo"
+     ]
+    },
+    "ae / oe": {
+     "words": 2,
+     "pack_uses": 3,
+     "examples": [
+      "aerem",
+      "troes"
+     ]
+    },
+    "other: a→∅": {
+     "words": 1,
+     "pack_uses": 0,
+     "examples": [
+      "aenus"
+     ]
+    },
+    "c/g before e,i,ae,oe": {
+     "words": 1,
+     "pack_uses": 0,
+     "examples": [
+      "coeo"
+     ]
+    },
+    "other: m→s": {
+     "words": 1,
+     "pack_uses": 0,
+     "examples": [
+      "monitus"
+     ]
+    },
+    "other: us→∅": {
+     "words": 1,
+     "pack_uses": 0,
+     "examples": [
+      "usus"
+     ]
+    }
+   },
+   "latineloquamur": {
+    "i before/after a vowel (j glide vs own syllable)": {
+     "words": 1000,
+     "pack_uses": 7978,
+     "examples": [
+      "quia",
+      "quoniam",
+      "filius",
+      "gloria",
+      "dies"
+     ]
+    },
+    "ci/gi + vowel (i silent after soft c/g)": {
+     "words": 181,
+     "pack_uses": 572,
+     "examples": [
+      "judicium",
+      "sacrificium",
+      "facies",
+      "facio",
+      "refugium"
+     ]
+    },
+    "h (silent; mihi/nihil = k)": {
+     "words": 1,
+     "pack_uses": 158,
+     "examples": [
+      "nihil"
+     ]
+    },
+    "x (ks / gz, xc before e,i)": {
+     "words": 54,
+     "pack_uses": 107,
+     "examples": [
+      "exercitus",
+      "exemplum",
+      "exinde",
+      "exitus",
+      "excelsus"
+     ]
+    },
+    "qu / ngu / su (u as w)": {
+     "words": 6,
+     "pack_uses": 33,
+     "examples": [
+      "suavis",
+      "suadeo",
+      "suavitas",
+      "persuasio",
+      "persuadeo"
+     ]
+    },
+    "u next to a vowel (w vs own syllable)": {
+     "words": 1,
+     "pack_uses": 18,
+     "examples": [
+      "paulum"
+     ]
+    },
+    "ae / oe": {
+     "words": 3,
+     "pack_uses": 10,
+     "examples": [
+      "aes",
+      "troes",
+      "aer"
+     ]
+    },
+    "other: si→j": {
+     "words": 14,
+     "pack_uses": 7,
+     "examples": [
+      "mentior",
+      "patior",
+      "spatior",
+      "sortior",
+      "potior"
+     ]
+    },
+    "ch / th / ph": {
+     "words": 6,
+     "pack_uses": 6,
+     "examples": [
+      "antiochus",
+      "zephуrus",
+      "phrуgius",
+      "phrуgium",
+      "phrуgia"
+     ]
+    },
+    "other: a→∅": {
+     "words": 1,
+     "pack_uses": 0,
+     "examples": [
+      "aerius"
+     ]
+    },
+    "c/g before e,i,ae,oe": {
+     "words": 1,
+     "pack_uses": 0,
+     "examples": [
+      "agger"
+     ]
+    },
+    "other: y→i": {
+     "words": 18,
+     "pack_uses": 0,
+     "examples": [
+      "tуrius",
+      "tуrium",
+      "tуrii",
+      "tуrannus",
+      "sуrie"
+     ]
+    }
+   },
+   "openipa": {
+    "s voiced (z) between vowels": {
+     "words": 1152,
+     "pack_uses": 9540,
+     "examples": [
+      "jesus",
+      "jesu",
+      "quaesumus",
+      "quasi",
+      "jesum"
+     ]
+    },
+    "c/g before e,i,ae,oe": {
+     "words": 214,
+     "pack_uses": 1911,
+     "examples": [
+      "ecce",
+      "accepit",
+      "accesserunt",
+      "accessit",
+      "accepta"
+     ]
+    },
+    "x (ks / gz, xc before e,i)": {
+     "words": 172,
+     "pack_uses": 683,
+     "examples": [
+      "exsultatione",
+      "exsultate",
+      "exsultabit",
+      "excelsis",
+      "exsultavit"
+     ]
+    },
+    "i before/after a vowel (j glide vs own syllable)": {
+     "words": 93,
+     "pack_uses": 640,
+     "examples": [
+      "jn",
+      "adjutor",
+      "ii",
+      "iis",
+      "j"
+     ]
+    },
+    "ch / th / ph": {
+     "words": 8,
+     "pack_uses": 33,
+     "examples": [
+      "michaeli",
+      "michaelem",
+      "michael",
+      "raphael",
+      "michaelis"
+     ]
+    },
+    "h (silent; mihi/nihil = k)": {
+     "words": 5,
+     "pack_uses": 24,
+     "examples": [
+      "nihilum",
+      "nihilo",
+      "mihique",
+      "nihilque",
+      "nihilominus"
+     ]
+    },
+    "other: ∅→s": {
+     "words": 6,
+     "pack_uses": 19,
+     "examples": [
+      "totius",
+      "commixtio",
+      "petierint",
+      "vettius",
+      "satietas"
+     ]
+    },
+    "other: s→∅": {
+     "words": 8,
+     "pack_uses": 12,
+     "examples": [
+      "distinctio",
+      "unctionem",
+      "unctio",
+      "sanctior",
+      "compunctionis"
+     ]
+    },
+    "other: o→∅": {
+     "words": 8,
+     "pack_uses": 7,
+     "examples": [
+      "poetarum",
+      "joel",
+      "introeas",
+      "joelis",
+      "poeto"
+     ]
+    },
+    "other: ː→n": {
+     "words": 1,
+     "pack_uses": 1,
+     "examples": [
+      "joannnes"
+     ]
+    },
+    "other: a→∅": {
+     "words": 3,
+     "pack_uses": 0,
+     "examples": [
+      "aerius",
+      "aenus",
+      "aenum"
+     ]
+    },
+    "qu / ngu / su (u as w)": {
+     "words": 1,
+     "pack_uses": 0,
+     "examples": [
+      "anguis"
+     ]
+    },
+    "other: v→u": {
+     "words": 1,
+     "pack_uses": 0,
+     "examples": [
+      "euander"
+     ]
+    },
+    "other: a→o": {
+     "words": 1,
+     "pack_uses": 0,
+     "examples": [
+      "incolo"
+     ]
+    },
+    "other: m→s": {
+     "words": 1,
+     "pack_uses": 0,
+     "examples": [
+      "monitus"
+     ]
+    },
+    "other: us→∅": {
+     "words": 1,
+     "pack_uses": 0,
+     "examples": [
+      "usus"
+     ]
+    }
+   }
+  },
+  "stress": {
+   "compared": 1368,
+   "agree": 1001,
+   "differ": 367,
+   "pack_uses_of_differing_words": 10884,
+   "top": [
+    {
+     "word": "dominus",
+     "pack_uses": 1825,
+     "latineloquamur": "dó-mi-nus",
+     "ours": "domˈinus"
+    },
+    {
+     "word": "quoniam",
+     "pack_uses": 1049,
+     "latineloquamur": "quó-ni-am",
+     "ours": "kwonˈiˌam"
+    },
+    {
+     "word": "domino",
+     "pack_uses": 762,
+     "latineloquamur": "dó-mi-no",
+     "ours": "domˈino"
+    },
+    {
+     "word": "filius",
+     "pack_uses": 408,
+     "latineloquamur": "fí-li-us",
+     "ours": "filˈiˌus"
+    },
+    {
+     "word": "spiritus",
+     "pack_uses": 392,
+     "latineloquamur": "spí-ri-tus",
+     "ours": "spiɾˈitus"
+    },
+    {
+     "word": "anima",
+     "pack_uses": 257,
+     "latineloquamur": "á-ni-ma",
+     "ours": "anˈima"
+    },
+    {
+     "word": "feria",
+     "pack_uses": 246,
+     "latineloquamur": "fé-ri-a",
+     "ours": "feɾˈiˌa"
+    },
+    {
+     "word": "opera",
+     "pack_uses": 231,
+     "latineloquamur": "ó-pe-ra",
+     "ours": "opˈɛɾa"
+    },
+    {
+     "word": "testimonium",
+     "pack_uses": 217,
+     "latineloquamur": "tes-ti-mó-ni-um",
+     "ours": "tˌestimonˈiˌum"
+    },
+    {
+     "word": "populus",
+     "pack_uses": 204,
+     "latineloquamur": "pó-pu-lus",
+     "ours": "popˈulus"
+    },
+    {
+     "word": "quomodo",
+     "pack_uses": 202,
+     "latineloquamur": "quó-mo-do",
+     "ours": "kwomˈɔdo"
+    },
+    {
+     "word": "misericordia",
+     "pack_uses": 188,
+     "latineloquamur": "mi-se-ri-cór-di-a",
+     "ours": "mˌiseɾikoɾdˈiˌa"
+    },
+    {
+     "word": "iterum",
+     "pack_uses": 187,
+     "latineloquamur": "í-te-rum",
+     "ours": "itˈɛɾum"
+    },
+    {
+     "word": "saeculum",
+     "pack_uses": 167,
+     "latineloquamur": "sǽ-cu-lum",
+     "ours": "sekˈulum"
+    },
+    {
+     "word": "populo",
+     "pack_uses": 153,
+     "latineloquamur": "pó-pu-lo",
+     "ours": "popˈulo"
+    }
+   ]
+  },
+  "pack_accent_coverage": {
+   "core item (Ordinary)": "93% of 3+ vowel words carry an accent",
+   "core prayer_line": "93%",
+   "core text (propers, Vulgate)": "33%",
+   "of-ordinary-en text": "0%",
+   "of-ordinary-en item": "73%"
+  },
+  "our_rules_crash": [
+   "íerit"
+  ],
+  "rows": [
+   {
+    "row": 1,
+    "word": "dominus",
+    "rule": "stress on a word the packs spell without an accent",
+    "pack_uses": 1825,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "domˈinus",
+      "kokoro_codes": "domˈinus",
+      "file": "row01_dominus_ours.wav"
+     },
+     {
+      "source": "latineloquamur",
+      "ipa": "dɔminus",
+      "kokoro_codes": "dˈɔminus",
+      "file": "row01_dominus_latineloquamur.wav"
+     }
+    ]
+   },
+   {
+    "row": 2,
+    "word": "spiritus",
+    "rule": "stress on a word the packs spell without an accent",
+    "pack_uses": 392,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "spiɾˈitus",
+      "kokoro_codes": "spiɾˈitus",
+      "file": "row02_spiritus_ours.wav"
+     },
+     {
+      "source": "latineloquamur",
+      "ipa": "spiritus",
+      "kokoro_codes": "spˈiritus",
+      "file": "row02_spiritus_latineloquamur.wav"
+     }
+    ]
+   },
+   {
+    "row": 3,
+    "word": "quoniam",
+    "rule": "stress + i before a vowel",
+    "pack_uses": 1049,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "kwonˈiˌam",
+      "kokoro_codes": "kwonˈiˌam",
+      "file": "row03_quoniam_ours.wav"
+     },
+     {
+      "source": "latineloquamur",
+      "ipa": "kwɔnjam",
+      "kokoro_codes": "kwˈɔnjam",
+      "file": "row03_quoniam_latineloquamur.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "kwɔniɑm",
+      "kokoro_codes": "kwɔnˈiɑm",
+      "file": "row03_quoniam_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 4,
+    "word": "filius",
+    "rule": "i before a vowel (glide j vs own syllable) + stress",
+    "pack_uses": 408,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "filˈiˌus",
+      "kokoro_codes": "filˈiˌus",
+      "file": "row04_filius_ours.wav"
+     },
+     {
+      "source": "latineloquamur",
+      "ipa": "filjus",
+      "kokoro_codes": "fˈiljus",
+      "file": "row04_filius_latineloquamur.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "filius",
+      "kokoro_codes": "filˈius",
+      "file": "row04_filius_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 5,
+    "word": "hodie",
+    "rule": "i before a vowel (glide j vs own syllable)",
+    "pack_uses": 128,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "odˈiˌe",
+      "kokoro_codes": "odˈiˌe",
+      "file": "row05_hodie_ours.wav"
+     },
+     {
+      "source": "latineloquamur",
+      "ipa": "ɔdje",
+      "kokoro_codes": "ˈɔdje",
+      "file": "row05_hodie_latineloquamur.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "ɔdiɛ",
+      "kokoro_codes": "ɔdˈiɛ",
+      "file": "row05_hodie_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 6,
+    "word": "cui",
+    "rule": "i after a vowel (glide j vs own syllable)",
+    "pack_uses": 185,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "kˈuˌi",
+      "kokoro_codes": "kˈuˌi",
+      "file": "row06_cui_ours.wav"
+     },
+     {
+      "source": "wikipron",
+      "ipa": "kuj",
+      "kokoro_codes": "kˈuj",
+      "file": "row06_cui_wikipron.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "kui",
+      "kokoro_codes": "kˈui",
+      "file": "row06_cui_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 7,
+    "word": "jesus",
+    "rule": "s voiced (z) between vowels",
+    "pack_uses": 1030,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "jˈɛsus",
+      "kokoro_codes": "jˈɛsus",
+      "file": "row07_jesus_ours.wav"
+     },
+     {
+      "source": "wikipron",
+      "ipa": "jɛːs̬us",
+      "kokoro_codes": "jˈɛzus",
+      "file": "row07_jesus_wikipron.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "jɛzus",
+      "kokoro_codes": "jˈɛzus",
+      "file": "row07_jesus_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 8,
+    "word": "quaesumus",
+    "rule": "s voiced (z) between vowels",
+    "pack_uses": 527,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "kwˈɛsumus",
+      "kokoro_codes": "kwˈɛsumus",
+      "file": "row08_quaesumus_ours.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "kwɛzumus",
+      "kokoro_codes": "kwˈɛzumus",
+      "file": "row08_quaesumus_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 9,
+    "word": "miserere",
+    "rule": "s voiced (z) between vowels",
+    "pack_uses": 95,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "mˌiseɾˈɛɾe",
+      "kokoro_codes": "mˌiseɾˈɛɾe",
+      "file": "row09_miserere_ours.wav"
+     },
+     {
+      "source": "wikipron",
+      "ipa": "mis̬erɛːre",
+      "kokoro_codes": "mizerˈɛre",
+      "file": "row09_miserere_wikipron.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "mizɛɾɛɾɛ",
+      "kokoro_codes": "mizɛɾˈɛɾɛ",
+      "file": "row09_miserere_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 10,
+    "word": "ecce",
+    "rule": "cc before e",
+    "pack_uses": 721,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "ˈɛtʃːe",
+      "kokoro_codes": "ˈɛʧːe",
+      "file": "row10_ecce_ours.wav"
+     },
+     {
+      "source": "latineloquamur",
+      "ipa": "ettʃɛ",
+      "kokoro_codes": "ˈetʧɛ",
+      "file": "row10_ecce_latineloquamur.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "ɛktʃɛ",
+      "kokoro_codes": "ˈɛkʧɛ",
+      "file": "row10_ecce_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 11,
+    "word": "accepit",
+    "rule": "cc before e",
+    "pack_uses": 72,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "atʃːˈɛpit",
+      "kokoro_codes": "aʧːˈɛpit",
+      "file": "row11_accepit_ours.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "ɑktʃɛpit",
+      "kokoro_codes": "ɑkʧˈɛpit",
+      "file": "row11_accepit_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 12,
+    "word": "excelsis",
+    "rule": "xc before e",
+    "pack_uses": 26,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "ekʃˈɛlsis",
+      "kokoro_codes": "ekʃˈɛlsis",
+      "file": "row12_excelsis_ours.wav"
+     },
+     {
+      "source": "wikipron",
+      "ipa": "ekʃɛlsis",
+      "kokoro_codes": "ekʃˈɛlsis",
+      "file": "row12_excelsis_wikipron.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "ɛkstʃɛlsis",
+      "kokoro_codes": "ɛksʧˈɛlsis",
+      "file": "row12_excelsis_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 13,
+    "word": "exsultate",
+    "rule": "xs",
+    "pack_uses": 43,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "ˌekssultˈate",
+      "kokoro_codes": "ˌekssultˈate",
+      "file": "row13_exsultate_ours.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "ɛgzultɑtɛ",
+      "kokoro_codes": "ɛɡzultˈɑtɛ",
+      "file": "row13_exsultate_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 14,
+    "word": "exitus",
+    "rule": "x between vowels (ks vs gz)",
+    "pack_uses": 13,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "eɡzˈitus",
+      "kokoro_codes": "eɡzˈitus",
+      "file": "row14_exitus_ours.wav"
+     },
+     {
+      "source": "wikipron",
+      "ipa": "ɛksitus",
+      "kokoro_codes": "ɛksˈitus",
+      "file": "row14_exitus_wikipron.wav"
+     },
+     {
+      "source": "latineloquamur",
+      "ipa": "eksitus",
+      "kokoro_codes": "ˈeksitus",
+      "file": "row14_exitus_latineloquamur.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "ɛgzitus",
+      "kokoro_codes": "ɛɡzˈitus",
+      "file": "row14_exitus_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 15,
+    "word": "sacrificium",
+    "rule": "ci + vowel (i silent after soft c?)",
+    "pack_uses": 113,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "sˌakɾifˈitʃiˌum",
+      "kokoro_codes": "sˌakɾifˈiʧiˌum",
+      "file": "row15_sacrificium_ours.wav"
+     },
+     {
+      "source": "latineloquamur",
+      "ipa": "sakrifitʃum",
+      "kokoro_codes": "sakrifˈiʧum",
+      "file": "row15_sacrificium_latineloquamur.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "sɑkɾifitʃium",
+      "kokoro_codes": "sɑkɾifˈiʧium",
+      "file": "row15_sacrificium_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 16,
+    "word": "facies",
+    "rule": "ci + vowel (i silent after soft c?)",
+    "pack_uses": 73,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "fatʃˈiˌes",
+      "kokoro_codes": "faʧˈiˌes",
+      "file": "row16_facies_ours.wav"
+     },
+     {
+      "source": "latineloquamur",
+      "ipa": "fatʃɛs",
+      "kokoro_codes": "fˈaʧɛs",
+      "file": "row16_facies_latineloquamur.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "fɑtʃiɛs",
+      "kokoro_codes": "fɑʧˈiɛs",
+      "file": "row16_facies_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 17,
+    "word": "nihil",
+    "rule": "h in nihil (k vs silent)",
+    "pack_uses": 158,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "nˈikil",
+      "kokoro_codes": "nˈikil",
+      "file": "row17_nihil_ours.wav"
+     },
+     {
+      "source": "latineloquamur",
+      "ipa": "niil",
+      "kokoro_codes": "nˈiil",
+      "file": "row17_nihil_latineloquamur.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "nikil",
+      "kokoro_codes": "nˈikil",
+      "file": "row17_nihil_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 18,
+    "word": "unctionem",
+    "rule": "ti + vowel after c",
+    "pack_uses": 2,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "ˌunktsiˈɔnem",
+      "kokoro_codes": "ˌunkʦiˈɔnem",
+      "file": "row18_unctionem_ours.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "uŋktiɔnɛm",
+      "kokoro_codes": "uŋktiˈɔnɛm",
+      "file": "row18_unctionem_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 19,
+    "word": "totius",
+    "rule": "ti + vowel when the i is stressed",
+    "pack_uses": 14,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "totˈiˌus",
+      "kokoro_codes": "totˈiˌus",
+      "file": "row19_totius_ours.wav"
+     },
+     {
+      "source": "wikipron",
+      "ipa": "tot͡siːus",
+      "kokoro_codes": "toʦˈius",
+      "file": "row19_totius_wikipron.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "tɔtsius",
+      "kokoro_codes": "tɔʦˈius",
+      "file": "row19_totius_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 20,
+    "word": "suavis",
+    "rule": "su + vowel (u as w)",
+    "pack_uses": 29,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "suˈavis",
+      "kokoro_codes": "suˈavis",
+      "file": "row20_suavis_ours.wav"
+     },
+     {
+      "source": "latineloquamur",
+      "ipa": "swavis",
+      "kokoro_codes": "swˈavis",
+      "file": "row20_suavis_latineloquamur.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "suɑvis",
+      "kokoro_codes": "suˈɑvis",
+      "file": "row20_suavis_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 21,
+    "word": "verumtamen",
+    "rule": "m before t",
+    "pack_uses": 45,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "vˌeɾumtˈamen",
+      "kokoro_codes": "vˌeɾumtˈamen",
+      "file": "row21_verumtamen_ours.wav"
+     },
+     {
+      "source": "wikipron",
+      "ipa": "veruntamen",
+      "kokoro_codes": "veruntˈamen",
+      "file": "row21_verumtamen_wikipron.wav"
+     },
+     {
+      "source": "latineloquamur",
+      "ipa": "verumtamɛn",
+      "kokoro_codes": "verˈumtamɛn",
+      "file": "row21_verumtamen_latineloquamur.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "vɛɾumtɑmɛn",
+      "kokoro_codes": "vɛɾumtˈɑmɛn",
+      "file": "row21_verumtamen_openipa.wav"
+     }
+    ]
+   },
+   {
+    "row": 22,
+    "word": "aerem",
+    "rule": "ae as two vowels (a-e) vs one (e)",
+    "pack_uses": 3,
+    "versions": [
+     {
+      "source": "ours",
+      "ipa": "ˈeɾem",
+      "kokoro_codes": "ˈeɾem",
+      "file": "row22_aerem_ours.wav"
+     },
+     {
+      "source": "wikipron",
+      "ipa": "aːerem",
+      "kokoro_codes": "ˈaerem",
+      "file": "row22_aerem_wikipron.wav"
+     },
+     {
+      "source": "openipa",
+      "ipa": "ɛɾɛm",
+      "kokoro_codes": "ˈɛɾɛm",
+      "file": "row22_aerem_openipa.wav"
+     }
+    ]
+   }
+  ],
+  "mapping": {
+   "table": [
+    [
+     "t͡ʃ",
+     "ʧ"
+    ],
+    [
+     "d͡ʒ",
+     "ʤ"
+    ],
+    [
+     "t͡s",
+     "ʦ"
+    ],
+    [
+     "d͡z",
+     "ʣ"
+    ],
+    [
+     "tʃ",
+     "ʧ"
+    ],
+    [
+     "dʒ",
+     "ʤ"
+    ],
+    [
+     "ts",
+     "ʦ"
+    ],
+    [
+     "dz",
+     "ʣ"
+    ],
+    [
+     "s̬",
+     "z"
+    ],
+    [
+     "ʷ",
+     "w"
+    ],
+    [
+     "ɱ",
+     "m"
+    ],
+    [
+     "g",
+     "ɡ"
+    ],
+    [
+     "у",
+     "y"
+    ],
+    [
+     "ā",
+     "aː"
+    ],
+    [
+     "ē",
+     "eː"
+    ],
+    [
+     "ī",
+     "iː"
+    ],
+    [
+     "ō",
+     "oː"
+    ],
+    [
+     "ū",
+     "uː"
+    ]
+   ],
+   "dropped_marks": [
+    "͡",
+    "̬",
+    "̠",
+    "̯",
+    "̆",
+    "̣",
+    "̄"
+   ],
+   "unmappable": "none",
+   "notes": [
+    "WikiPron and Open IPA carry no stress marks: our stressed syllable is copied onto their version. Latineloquamur's own accent (ACCENTUATION column) is used for its version.",
+    "Vowel length marks (ː after a vowel) are removed from the sources before rendering, as a style difference; consonant length is kept."
+   ]
+  }
+ }
+}

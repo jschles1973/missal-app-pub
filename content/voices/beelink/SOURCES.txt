@@ -1,0 +1,55 @@
+Beelink Latin voice sources, copied as-is on 2026-12-07 from ~/AI/Missal_App/missal-app-pub/Python_test/
+(that folder is not in git). sherpa-onnx 2.0.3, model kokoro-int8-multi-lang-v1_0. Times below are Beelink local (CST).
+No WAV, model or voice files copied; nothing from private/ or english_fix/.
+
+APPROVED SAMPLES (Jason, 2026-12-05) and the commands that made them (run in Python_test/ with .venv/bin/python -I):
+  George   pater_noster_bm_george_lower93_tighter1_tuumB_faster.wav (07:55)
+           SPEEDUP=1.08 LATIN_LEX=$PWD/tuum_variants/lex_B.txt TAG=_tuumB_faster tools/kokoro_lowered.py bm_george 26 0.93
+           then tools/fuller.py <that file> pater_noster_bm_george_lower93_tighter1_tuumB_faster.wav -3 2
+  Nicola   pater_noster_im_nicola.wav (07:15)   tools/make_samples.py pater_noster.txt pater_noster im_nicola,...
+  Dora/Alex/Santa  pater_noster_ef_dora / em_alex / em_santa.wav (07:18-07:19)  tools/make_samples.py pater_noster.txt pater_noster ef_dora,em_alex,em_santa
+           (word list first built: tools/build_lexicon.py pater_noster_accented.txt latin_lexicon.txt)
+  Riccardo pater_noster_piper_riccardo.wav (07:33, uncompressed)  tools/piper_samples.py
+  Serena   pater_noster_piper_serena_int8.wav (08:04)  VOICES='{"serena_int8":"serena-int8/it_IT-serena-medium"}' tools/piper_samples.py
+  Ona      pater_noster_piper_ona_int8.wav (08:12)  VOICES='{"ona_int8":"vits-piper-ca_ES-upc_ona-medium-int8/ca_ES-upc_ona-medium"}' tools/piper_samples.py
+
+FILES (original path | sha256 | role):
+Python_test/tools/church_latin.py
+  sha256 2b10c22c432bde39becb1c0632916b78f7ad635674363faab6acdf46b386726a
+  Church Latin (Liber Usualis) spelling-to-IPA rules. Used by build_lexicon.py (Kokoro word list) and imported directly by piper_samples.py. ALL 8 approved voices.
+Python_test/tools/build_lexicon.py
+  sha256 509007b46dacacf5d65593ec0229a8660ea07953111a951a608a252879446626
+  Builds latin_lexicon.txt from pater_noster_accented.txt via church_latin.word_to_ipa. Kokoro voices (George, Dora, Alex, Santa, Nicola).
+Python_test/tools/make_samples.py
+  sha256 a05e01ed32c0fcddec0aaa5b976d46924e6ca3ebbba01d97058158c47eeed1b4
+  Kokoro renders: Dora (ef_dora 28), Alex (em_alex 29), Santa (em_santa 53), Nicola (im_nicola 36). Note: Nicola's file (07:15) predates this file's last edit (07:18), which only added the Dora/Alex/Santa voice ids.
+Python_test/tools/kokoro_lowered.py
+  sha256 9073ade028b3646c4756731313711326a1c21bcefe17137123b1cda7d8a3d2fd
+  George render: bm_george sid 26, pitch factor 0.93, SPEEDUP 1.08, tuum word list B.
+Python_test/tools/fuller.py
+  sha256 c703856fa23c5ae1460114a05e9cc37372bf5b65bf21f568c04083fc4abadd44
+  George 'tighter1' shelf filter (-3 dB at 300 Hz, +2 dB at 4 kHz), applied after kokoro_lowered.py.
+Python_test/tools/piper_samples.py
+  sha256 97749f61cf5dba22ba7801ca1b4b93e8e48432d7cd9c6823c6251b942414b2c5
+  Piper renders: Riccardo (it_IT-riccardo-x_low, uncompressed), Serena int8, Ona int8 (original pitch/tone). Latin IPA from church_latin.py fed in as phonemes. Note: Riccardo's file (07:33) predates this file's last edit (08:04, which added the VOICES override used for the int8 runs).
+Python_test/latin_lexicon.txt
+  sha256 1f9a3367dfc98e419c4f8a711782a90b4f49d13e5a83cbfb776d053ab7cb3328
+  Church Latin word list (built 2026-12-05 07:15 from pater_noster_accented.txt). Kokoro: Dora, Alex, Santa, Nicola.
+Python_test/tuum_variants/lex_B.txt
+  sha256 c30ecadba8eafc3d0fe81486639be2c85cdb38263a3392248fc5b7a61d88de14
+  Same as latin_lexicon.txt except tuum = 't ˈ u w u m' (approved). Kokoro: George only.
+Python_test/pater_noster.txt
+  sha256 feac011490874b18b389dacd295217893d92da589915f4017f821c7b4ea21b7c
+  Pater Noster text read by the Kokoro voices.
+Python_test/pater_noster_accented.txt
+  sha256 cea744e82a49eaa5b2b8ad5f81ac9782635a50b31b2206e2492a33ad9a82ff29
+  Accented Pater Noster: input to build_lexicon.py and to piper_samples.py.
+Python_test/README.txt
+  sha256 958969378de5fe76be109976ae01d041ad8f18746dedb14e39ec0cdb4a819e24
+  Python_test notes: approved lineup, locked George settings, sizes, rebuild commands.
+Python_test/plan_checks/README.txt
+  sha256 408eb4de654fb15e4f320e3374554f5757100de903d09007abdde96fda358909
+  2026-12-06 listening checks for 'better-sounding prayers' (reference, not used to make the approved samples).
+Python_test/plan_checks/summary.json
+  sha256 165f74ee50e6f13351ac2182013d4f3d7cdec0854aa9e938f204fd323c7e8ced
+  Numbers behind plan_checks/README.txt (reference).
