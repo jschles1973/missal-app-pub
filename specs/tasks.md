@@ -353,11 +353,12 @@ Goal: the nine changes from Jason's build 307 phone test. One pull request, afte
 
 ## M20. The app's own voices for the prayers (R7.7–R7.9, R20; design §7.5)
 
-Jason's go, 2026-12-05. Estimates are hours of Claude's work and tokens.
+Jason's go, 2026-12-05; built as Build 10 (2026-12-07). Estimates are hours of Claude's work and tokens.
 
-- [ ] **20.1 Voice files script** (R20.5, R20.6). `content/voices/make_voices.py` downloads, checks and trims the files; CI runs and caches it. **Done when** it rebuilds the eight voices from a clean folder and the trimmed Kokoro speaks exactly as the full one. *About 1 h, 200K tokens.*
-- [ ] **20.2 Word lists** (R20.3). Latin list from our Church Latin rules, English list plus extra words; pack checks for missing words. **Done when** every word of every prayer and reading is in its list. *About 1.5 h, 250K tokens.*
-- [ ] **20.3 Engine, effects and player** (R20.1, R20.2, R20.4). `voice_engine.dart` with the Android library reading from the APK (`VoiceEngine.kt`) and the Dart plugin on Linux, `voice_effects.dart`, `sound_player.dart`; remove `flutter_tts` and the old speech, voices and respelling code. **Done when** the Linux check matches Jason's Beelink samples and a speed check runs on the emulator. *About 3.5 h, 600K tokens.*
-- [ ] **20.4 Reader, controls, deck and voice list** (R7.7–R7.9). Two voices by ℟, the six round buttons, the shared level slider and voice list, Settings. **Done when** the widget and reader tests pass in all five styles. *About 2 h, 350K tokens.*
-- [ ] **20.5 Response marks** (R7.9). Hail Mary and Glory Be split; same-split check. **Done when** the pack check passes. *About 0.5 h, 80K tokens.*
-- [ ] **20.6 Try it on the phone**: each voice reads a few prayers in Latin, George in English, one and two voices, speed and reverb, the deck buttons, and how fast it starts. *Needs you.*
+- [x] **20.1 Voice files script** (R20.5, R20.6). `content/missal_content/voice_files.py` downloads, checks and trims the files; CI runs it and caches the downloads. **Done when** it rebuilds the eight voices from a clean folder and the trimmed Kokoro speaks exactly as the full one.
+- [x] **20.2 Word lists** (R20.3). Latin list from our Church Latin rules; English stays on the phone's voices (R7.10). **Done when** every Latin word of every prayer is in the list with sounds the voices know.
+- [x] **20.3 Engine, effects and player** (R20.1, R20.2, R20.4). `voice_engine.dart` (Dart plugin, own isolate), `voice_files.dart` (copied out of the APK on first use, option A), `voice_effects.dart`, `sound_player.dart`; the old Latin phone-voice and respelling code removed. **Done when** the Dart route matches the Beelink's Python route on the same files.
+- [x] **20.4 Reader, controls, deck and voice list** (R7.7–R7.9). Two voices by ℟, the six round buttons, the shared level slider and voice list, Settings. **Done when** the widget and reader tests pass in all five styles.
+- [x] **20.5 Response marks** (R7.9). Hail Mary and Glory Be split; same-split check. **Done when** the pack check passes.
+- [ ] **20.6 Try it on the phone**: each voice reads a few prayers in Latin, one and two voices, English on the phone's voices, speed and reverb, the deck buttons, and how fast it starts. *Needs you.*
+- [ ] **20.7 One copy of the voices** (R20.5), before the Play Store release (Jason, 2026-12-07: "roll to B when the time is right"). Read the voice files straight from the APK (sherpa-onnx's Android library) or ship them as a Google Play asset pack, so the phone no longer keeps a second copy. **Done when** the phone holds one copy and the voices sound as in Build 10.

@@ -193,6 +193,8 @@ def validate_prayers(ps):
             errors.append(f"prayer {p['id']}: no source (R7.5)")
         if not p["lines"] or any(not ln.get("en") for ln in p["lines"]):
             errors.append(f"prayer {p['id']}: a line has no English")
+        if p.get("la") and any(not ln.get("la") for ln in p["lines"]):
+            errors.append(f"prayer {p['id']}: a line has no Latin, so the two are split differently (R7.9)")
     return errors
 
 

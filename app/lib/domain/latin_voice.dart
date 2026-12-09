@@ -67,12 +67,17 @@ class LatinVoices {
   final Duration sentencePause, linePause;
 
   /// The voice with [id], else [fallback]'s, else the first.
-  LatinVoice byId(String? id, {String fallback = 'george'}) => voices
-      .firstWhere((v) => v.id == id, orElse: () => byIdOrFirst(fallback));
+  LatinVoice byId(String? id, {String fallback = 'george'}) =>
+      voices.firstWhere((v) => v.id == id, orElse: () => byIdOrFirst(fallback));
 
   LatinVoice byIdOrFirst(String id) =>
       voices.firstWhere((v) => v.id == id, orElse: () => voices.first);
 }
+
+/// The user's speed and reverb for one voice (R7.8).
+typedef VoiceTuning = ({double speed, double reverb});
+
+const plainTuning = (speed: 1.0, reverb: 0.0);
 
 /// Default prayer and response voices (R7.8).
 const defaultPrayerVoice = 'george', defaultResponseVoice = 'dora';
@@ -80,8 +85,22 @@ const defaultPrayerVoice = 'george', defaultResponseVoice = 'dora';
 final latinWord = RegExp(r'[\p{L}\p{M}]+', unicode: true);
 
 const _plain = {
-  'á': 'a', 'à': 'a', 'â': 'a', 'é': 'e', 'è': 'e', 'ê': 'e', 'í': 'i', 'ì': 'i', //
-  'î': 'i', 'ó': 'o', 'ò': 'o', 'ô': 'o', 'ú': 'u', 'ù': 'u', 'û': 'u', 'ý': 'y',
+  'á': 'a',
+  'à': 'a',
+  'â': 'a',
+  'é': 'e',
+  'è': 'e',
+  'ê': 'e',
+  'í': 'i',
+  'ì': 'i', //
+  'î': 'i',
+  'ó': 'o',
+  'ò': 'o',
+  'ô': 'o',
+  'ú': 'u',
+  'ù': 'u',
+  'û': 'u',
+  'ý': 'y',
   'ǽ': 'ae', 'æ': 'ae', 'œ': 'oe', 'ë': 'e', 'ï': 'i', 'ü': 'u',
 };
 

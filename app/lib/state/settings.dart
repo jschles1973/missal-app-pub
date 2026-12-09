@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../domain/latin_voice.dart';
 import '../domain/season_motif.dart';
 import '../platform/silence.dart';
 
@@ -88,11 +89,20 @@ class Settings extends ChangeNotifier {
   /// The Season theme's branch for the same day (R22.5); not saved.
   SeasonMotif seasonMotif = SeasonMotif.olive;
 
-  /// The Latin voice for the prayers' Play in Latin button, by id (R7.8).
-  String latinPrayerVoice = 'gregory';
+  /// The prayers' Latin voices, by id: the prayer voice and the response voice (R7.8).
+  String latinPrayerVoice = defaultPrayerVoice,
+      latinResponseVoice = defaultResponseVoice;
 
-  /// The English voice for the prayers' Play in English button, by id (R7.10).
-  String englishPrayerVoice = 'man';
+  /// The prayers' English phone voices, by id (R7.10).
+  String englishPrayerVoice = 'man', englishResponseVoice = 'woman';
+
+  /// A prayer is read in Latin (else English), by one voice or two (R7.7, R7.9).
+  bool readInLatin = true, twoVoices = false;
+
+  /// Each Latin voice's speed and reverb, shared by all prayers (R7.8).
+  final Map<String, VoiceTuning> voiceTuning = {};
+
+  VoiceTuning tuningOf(String voice) => voiceTuning[voice] ?? plainTuning;
 
   /// Prayer text size in points; null means the theme's default.
   double? textSize;
@@ -131,8 +141,15 @@ class Settings extends ChangeNotifier {
     form = p.getString('form') ?? form;
     kind = p.getString('kind') ?? kind;
     latinPrayerVoice = p.getString('latinPrayerVoice') ?? latinPrayerVoice;
+    latinResponseVoice =
+        p.getString('latinResponseVoice') ?? latinResponseVoice;
     englishPrayerVoice =
         p.getString('englishPrayerVoice') ?? englishPrayerVoice;
+    englishResponseVoice =
+        p.getString('englishResponseVoice') ?? englishResponseVoice;
+    readInLatin = p.getBool('readInLatin') ?? readInLatin;
+    twoVoices = p.getBool('twoVoices') ?? twoVoices;
+    _readTuning(p.getString('voiceTuning'));
     silenceMode = switch (p.getString('silenceMode')) {
       'on' => SilenceMode.on,
       'scheduled' || 'schedule' => SilenceMode.scheduled,
@@ -183,7 +200,18 @@ class Settings extends ChangeNotifier {
     p.setString('form', form);
     p.setString('kind', kind);
     p.setString('latinPrayerVoice', latinPrayerVoice);
+    p.setString('latinResponseVoice', latinResponseVoice);
     p.setString('englishPrayerVoice', englishPrayerVoice);
+    p.setString('englishResponseVoice', englishResponseVoice);
+    p.setBool('readInLatin', readInLatin);
+    p.setBool('twoVoices', twoVoices);
+    p.setString(
+      'voiceTuning',
+      jsonEncode({
+        for (final e in voiceTuning.entries)
+          e.key: [e.value.speed, e.value.reverb],
+      }),
+    );
     p.setString('silenceMode', silenceMode.name);
     p.setString(
       'silenceRules',
@@ -198,6 +226,20 @@ class Settings extends ChangeNotifier {
       p.remove('textSize');
     } else {
       p.setDouble('textSize', textSize!);
+    }
+  }
+
+  void _readTuning(String? saved) {
+    try {
+      for (final e in (jsonDecode(saved ?? '{}') as Map).entries) {
+        final v = e.value as List;
+        voiceTuning['${e.key}'] = (
+          speed: (v[0] as num).toDouble(),
+          reverb: (v[1] as num).toDouble(),
+        );
+      }
+    } on Object {
+      // A damaged value: every voice as made.
     }
   }
 }

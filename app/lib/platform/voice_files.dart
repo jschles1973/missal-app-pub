@@ -43,7 +43,9 @@ class CopiedVoiceFiles implements VoiceFiles {
     final build = await rootBundle.loadString('assets/packs/build.json');
     final fresh = await stamp.exists() && await stamp.readAsString() == build;
     final out = <String, String>{};
-    for (final MapEntry(key: role, value: asset) in voiceAssets(voice).entries) {
+    for (final MapEntry(key: role, value: asset) in voiceAssets(
+      voice,
+    ).entries) {
       final file = File('${dir.path}/${asset.split('/').last}');
       if (!fresh || !await file.exists()) {
         final data = await rootBundle.load(asset);

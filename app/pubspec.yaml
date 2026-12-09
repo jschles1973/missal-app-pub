@@ -68,6 +68,12 @@ flutter:
 
   assets:
     - assets/packs/
+    # The Latin voices, made by `make packs` from pinned downloads (R20.5, R20.6; git-ignored).
+    - assets/voices/
+    - assets/voices/kokoro/
+    - assets/voices/ona/
+    - assets/voices/riccardo/
+    - assets/voices/serena/
     - assets/splash/
     - assets/themes/textures/
     - assets/themes/watermarks/

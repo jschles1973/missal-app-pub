@@ -15,8 +15,12 @@ Float32List voiceEffects(
 }) {
   var out = samples;
   if (voice.lowShelf != 0 || voice.highShelf != 0) {
-    if (voice.lowShelf != 0) out = shelf(out, rate, 300, voice.lowShelf, low: true);
-    if (voice.highShelf != 0) out = shelf(out, rate, 4000, voice.highShelf, low: false);
+    if (voice.lowShelf != 0) {
+      out = shelf(out, rate, 300, voice.lowShelf, low: true);
+    }
+    if (voice.highShelf != 0) {
+      out = shelf(out, rate, 4000, voice.highShelf, low: false);
+    }
     out = peakTo(out, 0.95);
   }
   if (reverb > 0) out = churchReverb(out, rate, reverb);

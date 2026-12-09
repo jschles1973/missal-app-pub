@@ -41,17 +41,17 @@ downloads:
 # Kokoro keeps only these speakers, in this order (output unchanged, checked on the Beelink).
 kokoro_speakers: [bm_george, ef_dora, em_alex, em_santa, im_nicola]
 
-# Shown in this order. pitch: played at pitch x the model's rate after speaking at speed / pitch
+# Shown in this order (women, then men, as the mock-up Jason approved). pitch: played at pitch x the model's rate after speaking at speed / pitch
 # (George, R20.2); shelves in dB as tools/fuller.py on the Beelink (300 Hz low, 4 kHz high).
 voices:
+- {id: dora, name: Dora, kind: Woman, engine: kokoro, speaker: ef_dora}
+- {id: ona, name: Ona, kind: Woman, engine: piper, model: ona}
+- {id: serena, name: Serena, kind: Woman, engine: piper, model: serena}
 - {id: george, name: George, kind: Man, engine: kokoro, speaker: bm_george, speed: 1.08, pitch: 0.93, low_shelf: -3, high_shelf: 2}
 - {id: alex, name: Alex, kind: Man, engine: kokoro, speaker: em_alex}
 - {id: santa, name: Santa, kind: Man, engine: kokoro, speaker: em_santa}
 - {id: nicola, name: Nicola, kind: Man, engine: kokoro, speaker: im_nicola}
 - {id: riccardo, name: Riccardo, kind: Man, engine: piper, model: riccardo}
-- {id: dora, name: Dora, kind: Woman, engine: kokoro, speaker: ef_dora}
-- {id: ona, name: Ona, kind: Woman, engine: piper, model: ona}
-- {id: serena, name: Serena, kind: Woman, engine: piper, model: serena}
 
 # The app's silences after a sentence and between lines, as for English (english_speech.yaml).
 pauses_ms: {sentence: 700, line: 500}

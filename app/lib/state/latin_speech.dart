@@ -10,11 +10,6 @@ import '../platform/sound_player.dart';
 import '../platform/voice_engine.dart';
 import '../platform/voice_files.dart';
 
-/// The user's speed and reverb for one voice (R7.8).
-typedef VoiceTuning = ({double speed, double reverb});
-
-const plainTuning = (speed: 1.0, reverb: 0.0);
-
 /// Makes and plays Latin sentences; one per app, shared by the prayers and Settings.
 class LatinSpeech {
   LatinSpeech({
@@ -60,11 +55,16 @@ class LatinSpeech {
         files: await files.forVoice(v),
         speed: t.speed,
         text: piper ? '' : kokoroText(text),
-        codes: piper ? piperCodes(text, data.sounds, data.symbols[v.model]!) : null,
+        codes: piper
+            ? piperCodes(text, data.sounds, data.symbols[v.model]!)
+            : null,
       ),
     );
     final rate = (sound.sampleRate * v.pitch).floor();
-    return wavBytes(voiceEffects(sound.samples, rate, v, reverb: t.reverb), rate);
+    return wavBytes(
+      voiceEffects(sound.samples, rate, v, reverb: t.reverb),
+      rate,
+    );
   }
 
   /// Plays [text]; completes when it ends or on [stop].

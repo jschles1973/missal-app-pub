@@ -17,9 +17,9 @@ class LatinVoiceData {
       jsonDecode(await b.loadString('assets/voices/voices.json'))
           as Map<String, dynamic>,
     );
-    final sounds = (jsonDecode(await b.loadString('assets/packs/latin_sounds.json'))
-            as Map<String, dynamic>)
-        .cast<String, String>();
+    final sounds = (jsonDecode(
+      await b.loadString('assets/packs/latin_sounds.json'),
+    ) as Map<String, dynamic>).cast<String, String>();
     final words = (await b.loadString('assets/packs/latin_words.txt'))
         .split('\n')
         .where((l) => l.isNotEmpty)

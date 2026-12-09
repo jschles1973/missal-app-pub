@@ -43528,8 +43528,13 @@
  },
  "prayer.ave.001": {
   "kind": "line:",
-  "text": "Ave María, grátia plena, Dóminus tecum. Benedícta tu in muliéribus, et benedíctus fructus ventris tui, Iesus. Sancta Mar",
-  "sha": "bae00384917592ae"
+  "text": "Ave María, grátia plena, Dóminus tecum. Benedícta tu in muliéribus, et benedíctus fructus ventris tui, Iesus.",
+  "sha": "fbe1714e79667ed8"
+ },
+ "prayer.ave.002": {
+  "kind": "line:℟",
+  "text": "Sancta María, Mater Dei, ora pro nobis peccatóribus, nunc et in hora mortis nostræ. Amen.",
+  "sha": "f9a259914175a29e"
  },
  "prayer.confiteor.001": {
   "kind": "line:",
@@ -43553,8 +43558,13 @@
  },
  "prayer.gloria.001": {
   "kind": "line:",
-  "text": "Glória Patri, et Fílio, et Spirítui Sancto. Sicut erat in princípio, et nunc, et semper, et in sǽcula sæculórum. Amen.",
-  "sha": "2fbcb5fb1c260e51"
+  "text": "Glória Patri, et Fílio, et Spirítui Sancto.",
+  "sha": "65429d04f76ac029"
+ },
+ "prayer.gloria.002": {
+  "kind": "line:℟",
+  "text": "Sicut erat in princípio, et nunc, et semper, et in sǽcula sæculórum. Amen.",
+  "sha": "8d3517104f9186dc"
  },
  "prayer.graceafter.001": {
   "kind": "line:",
