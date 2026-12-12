@@ -398,6 +398,27 @@ Status: **approved** by Jason · 2026-11-27. Built before the voice work (Jason)
 | Watermark layer | 5 | A picture layer under the screen's content. |
 | Same look on every screen | 4 | Every card and button moves to one shared surface; most of the work. |
 
+## R23. Missal menu, Devotions and paper-missal additions
+
+**User story:** As a Catholic used to a paper hand missal, I want the app to hold what a paper missal holds, each in a place I can predict: what belongs to the day's Mass beside that Mass, the Missal's general resources in the Missal menu, and devotions in their own area.
+
+Status: **draft**, from Jason's decisions in the thread "Compare the app to a paper missal" (2026-12-06 to 2026-12-12). Release not yet placed. Mock-ups come before any build, in the exact theme styles.
+
+1. Each paper-missal addition shall be sorted first into one of two kinds: **Per-Mass**, tied to the date and Mass the user picked, shown as buttons beside Begin Mass; or **Supra-Mass**, the same every day, reached from the Missal menu. Prayer-based items stay with the prayers (Library or Devotions), not under Missal (Jason, 2026-12-07).
+2. Menu and button labels shall be the plain names below, with no notes in brackets (Jason, 2026-12-12).
+3. The main menu shall list, in this order: **Missal**, **Devotions**, **Library**, **Training**, **Settings**, **About** and **Exit**. This amends R21.2.
+4. When the user taps Missal, the app shall open a new **Missal** menu, listing in this order: **Mass Selection**, **Prayers Before and After Mass**, **Confession Guide**, **Kyriale**, **Church Rules**, **Liturgical Year Guide** and **Special Masses**. This amends R21.3: the Today screen is reached through this menu.
+5. The Today screen (R1, R22.13) shall be renamed **Mass Selection** (the active Mass screen keeps the name Mass).
+6. Mass Selection shall show three buttons beside Begin Mass: **About Today's Mass**, **Saint** and **Martyrology**. About Today's Mass shall open a new section of information about the picked day's Mass. Saint and Martyrology shall show inactive until their Library entries exist (R12, R13); then they shall open those entries for the picked day.
+7. **Prayers Before and After Mass** shall be a short list grouped by when each is said (Before Mass, After Communion, After Mass), each line opening that prayer in the Library's Prayers (R7). The prayers have no fixed number or order. The list shall hold at least: Saint Thomas Aquinas's prayer before Mass, Saint Ambrose's prayer before Mass, an Act of Spiritual Communion, the Anima Christi, Saint Thomas Aquinas's thanksgiving after Communion, the Prayer before a Crucifix, the Suscipe of Saint Ignatius, and the Acts of Faith, Hope and Love. The ones not yet in the Library shall be added to its Prayers (amends R7.4), in Latin and English.
+8. **Special Masses** shall open a menu listing **Weddings** and **Funerals** (more may be added later).
+9. When the user taps Devotions, the app shall open the **Devotions** menu, listing in this order: **Rosaries and Chaplets**, **Eucharistic Adoration**, **Litanies**, **Novenas**, **Consecrations** and **Stations of the Cross**. Where Consecrations sits is still open (its own item or joined with Novenas).
+10. **Rosaries and Chaplets** shall hold every bead devotion (the Rosary, the Chaplet of Divine Mercy, others to be chosen) on one shared bead screen with its own design, including a dedication for each Hail Mary, decade or group. Its design is parked (Jason, 2026-12-12).
+11. **Eucharistic Adoration** shall hold prayers for a holy hour and the rite of Benediction. Benediction and **Litanies** shall use the Mass screen's scrolling text (mock-ups approved by Jason, 2026-12-07).
+12. **Novenas** shall use the Mass screen's scrolling text, with a section at its top that states the novena's schedule (for example nine days in a row, once a day) and a choice of day. A scheduler, reminders and a record of days prayed come later, built on the Mass calendar.
+13. **Stations of the Cross** shall have its own design, with one picture per station.
+14. The Library shall gain a **Glossary** shelf and lose the "Rosary and devotions" shelf. This amends R7.1.
+
 ## Approved for P2
 
 Added and approved by Jason 2026-11-02, from ideas Jason saw in another missal app's store screenshots. The ideas are borrowed; the design is our own. These are P2 requirements, written now so v1 does not design them out.
