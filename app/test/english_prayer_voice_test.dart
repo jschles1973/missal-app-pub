@@ -4,7 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:missal/domain/model.dart';
-import 'package:missal/features/library/prayer_play_buttons.dart';
+import 'package:missal/features/library/prayer_read_aloud.dart';
 import 'package:missal/features/settings/english_prayer_voice.dart';
 import 'package:missal/platform/speech.dart';
 import 'package:missal/state/settings.dart';
@@ -73,11 +73,20 @@ void main() {
     final speech = _NoMan();
     await _pump(
       tester,
-      PrayerPlayButtons(prayer: _prayer, settings: s, speech: speech),
+      SizedBox(
+        height: 400,
+        child: PrayerReadAloud(
+          prayer: _prayer,
+          settings: s,
+          speech: speech,
+          latin: () => Future.error('not in this test'),
+          builder: (context, controls) => controls,
+        ),
+      ),
       s,
     );
     await tester.runAsync(() async {
-      await tester.tap(find.text('Play in English'));
+      await tester.tap(find.byKey(const Key('deck-play')));
       await Future<void>.delayed(const Duration(milliseconds: 50));
     });
     await tester.pump();

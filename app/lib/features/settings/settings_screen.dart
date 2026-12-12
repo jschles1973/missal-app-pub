@@ -238,7 +238,7 @@ class SettingsScreen extends StatelessWidget {
               ]),
               _head(t, 'English prayer voice'),
               _card(t, [EnglishPrayerVoice(settings: s)]),
-              _head(t, 'Latin prayer voice'),
+              _head(t, 'Latin prayer voices'),
               _card(t, [LatinPrayerVoice(settings: s)]),
               _head(t, 'Mute Phone'),
               _card(t, [SilenceSettings(settings: s)]),

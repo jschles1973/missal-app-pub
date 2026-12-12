@@ -123,27 +123,13 @@ extension _MassTitleCard on _MassScreenState {
     );
   }
 
-  /// A round button of the Mass screen, 8 px from the one on its left.
+  /// A round button of the Mass screen (shared with the prayers' deck).
   Widget _roundButton(
     Key key,
     String tip,
     IconData icon,
     VoidCallback? onTap,
-  ) => Padding(
-    padding: const EdgeInsets.only(left: 8),
-    child: ControlFace(
-      radius: 999,
-      child: Material(
-        type: MaterialType.transparency,
-        child: IconButton(
-          key: key,
-          tooltip: tip,
-          icon: Icon(icon, color: context.material.controlInk),
-          onPressed: onTap,
-        ),
-      ),
-    ),
-  );
+  ) => RoundButton(buttonKey: key, tip: tip, icon: icon, onTap: onTap);
 
   /// The row of the text block (spoken, sung or silent) [step] away; null at either end (Jason).
   int? _nextBlock(int step) {

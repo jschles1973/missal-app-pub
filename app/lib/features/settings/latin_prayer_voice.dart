@@ -1,89 +1,97 @@
-// Settings' "Latin prayer voice": the six voices by name, each with a sample (R7.8, task 12.2).
-// A voice whose phone language is missing says so and opens the phone's speech settings (R20.3).
+// Settings' Latin prayer voices (R7.8, task M20): the prayer voice and the response voice, each
+// opening the same voice list as the prayer screen, with its sample, Speed and Reverb.
 
 import 'package:flutter/material.dart';
 
-import '../../data/respelling_rules.dart';
-import '../../domain/latin_voices.dart';
-import '../../platform/speech.dart';
+import '../../domain/latin_voice.dart';
+import '../../state/latin_speech.dart';
 import '../../state/settings.dart';
+import '../../ui/widgets/surface/raised.dart';
+import '../../ui/widgets/voice_list.dart';
+import '../library/prayer_read_aloud.dart' show latinSample;
 
-const _sample = 'Dóminus vobíscum. Et cum spíritu tuo.';
-
-/// The six voices as a radio list; the speaker button plays the sample.
+/// Two buttons, "Prayer voice: George" and "Response voice: Dora".
 class LatinPrayerVoice extends StatefulWidget {
-  const LatinPrayerVoice({super.key, required this.settings, this.speech});
+  const LatinPrayerVoice({super.key, required this.settings, this.latin});
 
   final Settings settings;
 
-  /// The phone's speech; tests pass a stand-in.
-  final Speech? speech;
+  /// The app's Latin speech; tests pass a stand-in.
+  final Future<LatinSpeech> Function()? latin;
 
   @override
   State<LatinPrayerVoice> createState() => _LatinPrayerVoiceState();
 }
 
 class _LatinPrayerVoiceState extends State<LatinPrayerVoice> {
-  late final Speech _speech = widget.speech ?? Speech();
-  final _missing = <String>{};
+  LatinSpeech? _latin;
 
   @override
   void initState() {
     super.initState();
-    _check();
-  }
-
-  Future<void> _check() async {
-    for (final v in latinVoices) {
-      if (!await _speech.hasLanguage(v.locale)) _missing.add(v.locale);
-    }
-    if (mounted) setState(() {});
+    (widget.latin ?? LatinSpeech.load)().then((l) {
+      if (mounted) setState(() => _latin = l);
+    }, onError: (Object _) {});
   }
 
   @override
   void dispose() {
-    _speech.stop();
+    _latin?.stop();
     super.dispose();
   }
 
-  Future<void> _play(LatinVoice v) async {
-    final rules = await loadRespellingRules();
-    await _speech.stop();
-    await _speech.say(
-      rules.respellLine(_sample, v.language),
-      v.locale,
-      pitch: v.pitch,
-      speed: v.speed,
+  Future<void> _open(LatinSpeech latin, bool response) async {
+    final s = widget.settings;
+    await showVoiceList(
+      context,
+      title: response ? 'Response voice (Latin)' : 'Prayer voice (Latin)',
+      voices: [
+        for (final v in latin.voices.voices) VoiceChoice(v.id, v.name, v.kind),
+      ],
+      selected: response ? s.latinResponseVoice : s.latinPrayerVoice,
+      onPick: (id) => s.update(
+        (x) => response ? x.latinResponseVoice = id : x.latinPrayerVoice = id,
+      ),
+      onSample: (id) async {
+        await latin.stop();
+        await latin.say(latinSample, latin.voices.byId(id), s.tuningOf(id));
+      },
+      tuning: s.tuningOf,
+      onTune: (id, t) => s.update((x) => x.voiceTuning[id] = t),
     );
+    await latin.stop();
   }
 
   @override
   Widget build(BuildContext context) {
-    final s = widget.settings;
-    return RadioGroup<String>(
-      groupValue: latinVoice(s.latinPrayerVoice).id,
-      onChanged: (id) => s.update((x) => x.latinPrayerVoice = id!),
-      child: Column(
+    final latin = _latin, s = widget.settings;
+    if (latin == null) return const SizedBox(height: 56);
+    final v = latin.voices;
+    final prayer = v.byId(s.latinPrayerVoice).name;
+    final response = v
+        .byId(s.latinResponseVoice, fallback: defaultResponseVoice)
+        .name;
+    return Padding(
+      padding: const EdgeInsets.all(12),
+      child: Row(
         children: [
-          for (final v in latinVoices)
-            RadioListTile<String>(
-              key: Key('latin-voice-${v.id}'),
-              value: v.id,
-              title: Text(v.name),
-              subtitle: Text(
-                _missing.contains(v.locale)
-                    ? 'Needs the phone’s ${v.languageName} voice: tap the speaker to get it'
-                    : '${v.male ? 'Man' : 'Woman'}, from the phone’s ${v.languageName} voice',
-              ),
-              secondary: IconButton(
-                key: Key('latin-voice-play-${v.id}'),
-                tooltip: 'Hear ${v.name}',
-                icon: const Icon(Icons.volume_up_outlined),
-                onPressed: () => _missing.contains(v.locale)
-                    ? _speech.openSettings()
-                    : _play(v),
-              ),
+          Expanded(
+            child: OptionChip(
+              key: const Key('settings-prayer-voice'),
+              label: 'Prayer voice: $prayer',
+              selected: false,
+              onTap: () => _open(latin, false),
             ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: OptionChip(
+              key: const Key('settings-response-voice'),
+              label: 'Response voice: $response',
+              selected: false,
+              onTap: () => _open(latin, true),
+            ),
+          ),
         ],
       ),
     );

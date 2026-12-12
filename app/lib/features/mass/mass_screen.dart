@@ -25,6 +25,7 @@ import '../settings/settings_screen.dart';
 import '../../ui/widgets/screen_title.dart';
 import '../../ui/widgets/top_bar.dart';
 import '../../ui/widgets/text_size_button.dart';
+import '../../ui/widgets/round_button.dart';
 
 part 'mass_rows.dart';
 part 'mass_diagram.dart';

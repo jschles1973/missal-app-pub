@@ -1,4 +1,4 @@
-// The phone's own text-to-speech, for the prayers' Play buttons (R7.7, R20.1, R20.2).
+// The phone's own text-to-speech, for the prayers read in English (R7.10).
 // Linux and tests have no phone voices: a stand-in waits as long as speaking would take.
 
 import 'dart:async';
@@ -23,9 +23,6 @@ abstract class Speech {
     String? voice,
   });
   Future<void> stop();
-
-  /// True when the phone has voice data for [locale] (R20.3).
-  Future<bool> hasLanguage(String locale);
 
   /// True when the named offline [voice] is installed and needs no network (R7.10).
   Future<bool> hasVoice(String voice);
@@ -68,12 +65,6 @@ class PhoneSpeech implements Speech {
 
   @override
   Future<void> stop() async => _tts.stop();
-
-  @override
-  Future<bool> hasLanguage(String locale) async {
-    await _start();
-    return await _tts.isLanguageInstalled(locale) == true;
-  }
 
   @override
   Future<bool> hasVoice(String voice) async {
@@ -122,9 +113,6 @@ class StandInSpeech implements Speech {
   Future<void> stop() async {
     if (_now case final c? when !c.isCompleted) c.complete();
   }
-
-  @override
-  Future<bool> hasLanguage(String locale) async => true;
 
   @override
   Future<bool> hasVoice(String voice) async => true;

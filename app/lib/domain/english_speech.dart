@@ -1,17 +1,14 @@
 // How the phone's English voice reads a prayer: which named voice, the pauses the app adds,
 // and words respelled so the voice says them as chosen (R7.7, R7.10; english_speech.json).
 
+import 'spoken_pieces.dart';
+
+export 'spoken_pieces.dart' show SpokenPiece, SpokenLine;
+
 /// One of Google's offline English voices, by its exact name.
 class EnglishVoice {
   const EnglishVoice(this.id, this.label, this.name);
   final String id, label, name;
-}
-
-/// One piece the voice speaks, and the silence the app adds after it.
-class SpokenPiece {
-  const SpokenPiece(this.text, this.pause);
-  final String text;
-  final Duration pause;
 }
 
 /// The settings of english_speech.json, ready to use.
@@ -65,34 +62,12 @@ class EnglishSpeech {
   });
 
   /// The prayer's [lines] cut at sentence ends, each with its pause; nothing after the last.
-  List<SpokenPiece> pieces(Iterable<String> lines) {
-    final out = <SpokenPiece>[];
-    for (final line in lines.where((l) => l.trim().isNotEmpty)) {
-      final parts = _sentences(line);
-      for (var i = 0; i < parts.length; i++) {
-        final last = i == parts.length - 1;
-        if (_amen.hasMatch(parts[i]) && out.isNotEmpty) {
-          // A lone Amen is said too high; it joins the sentence before (Jason, 2026-12-05).
-          final prev = out.removeLast();
-          out.add(
-            SpokenPiece('${prev.text} ${parts[i]}', last ? _line : _sentence),
-          );
-        } else {
-          out.add(SpokenPiece(respell(parts[i]), last ? _line : _sentence));
-        }
-      }
-    }
-    if (out.isEmpty) return out;
-    out.add(SpokenPiece(out.removeLast().text, Duration.zero));
-    return out;
-  }
+  List<SpokenPiece> pieces(Iterable<String> lines) =>
+      linePieces([for (final l in lines) (text: l, response: false)]);
+
+  /// As [pieces], keeping which lines the response voice reads (R7.9).
+  List<SpokenPiece> linePieces(Iterable<SpokenLine> lines) =>
+      spokenPieces(lines, sentence: _sentence, line: _line, respell: respell);
 }
 
 final _word = RegExp(r"[A-Za-z’']+");
-final _amen = RegExp(r'^amen[.!]?$', caseSensitive: false);
-
-// Sentence ends only: a cut at a comma, colon or semicolon makes the voice fall early.
-List<String> _sentences(String text) => [
-  for (final m in RegExp(r'[^.?!]+[.?!]*').allMatches(text))
-    if (m.group(0)!.trim().isNotEmpty) m.group(0)!.trim(),
-];

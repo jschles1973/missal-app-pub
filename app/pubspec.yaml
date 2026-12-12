@@ -32,11 +32,14 @@ dependencies:
     sdk: flutter
   flutter_svg: ^2.3.2
   flutter_tts: ^4.2.5
+  sherpa_onnx: 2.0.3
   package_info_plus: ^10.2.2
   scrollable_positioned_list: ^0.3.8
   shared_preferences: ^2.5.6
   sqlite3: ^3.8.0
   wakelock_plus: ^1.8.2
+  audioplayers: ^6.8.1
+  path_provider: ^2.1.6
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -65,6 +68,12 @@ flutter:
 
   assets:
     - assets/packs/
+    # The Latin voices, made by `make packs` from pinned downloads (R20.5, R20.6; git-ignored).
+    - assets/voices/
+    - assets/voices/kokoro/
+    - assets/voices/ona/
+    - assets/voices/riccardo/
+    - assets/voices/serena/
     - assets/splash/
     - assets/themes/textures/
     - assets/themes/watermarks/

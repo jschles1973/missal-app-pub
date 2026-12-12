@@ -7,6 +7,7 @@ content packs the app reads (design §3.3–3.4, tasks M1).
 make packs   # fetch sources, build all packs into ../app/assets/packs
 make test    # pipeline tests
 make ids     # accept line ID changes and update ids.lock.json (commit it)
+make voices  # make the Latin voices into ../app/assets/voices (part of make packs)
 ```
 
 Needs Python 3.10+ and PyYAML for the rule files (`pip install -r requirements.txt`).
@@ -25,7 +26,8 @@ Needs Python 3.10+ and PyYAML for the rule files (`pip install -r requirements.t
 | `rules/brief_rubrics.yaml`, `missal_content/brief_rubrics.py` | Brief red text (R3.14): each rubric's short form (at most 60 characters) or `hide`, by line id for the Order of Mass and by full wording for notes in the day's Propers. Stored in the packs' `brief` columns. `reports/brief_rubrics.txt` lists long rubrics still without one. |
 | `rules/tlm.yaml`, `rules/of.yaml` | Tagging rules and hand corrections (task 1.5): sections, postures, the priest's positions, bells, aloud/silent/sung, genuflections. Edit these, not the code. |
 | `missal_content/rules.py`, `voice.py` | Apply the rule files. A rule that matches nothing fails the build. |
-| `rules/latin_respelling.yaml`, `missal_content/respelling.py` | Church Latin respelled for the phone's own Catalan, Spanish and Romanian voices (R18.12). Checked and copied into the app as `latin_respelling.json` beside the packs; the app's `domain/latin_respelling.dart` applies it. See "Latin respelling" below. |
+| `missal_content/church_latin.py`, `latin_words.py`, `rules/latin_word_fixes.yaml` | Church Latin sounds for every Latin word of the Library prayers (R20.3): `latin_words.txt` (Kokoro's word list) and `latin_sounds.json` (Piper's sounds) beside the packs. The rules came from the Beelink voice tests; a word whose sound a voice lacks fails the build. |
+| `voices/voices.yaml`, `missal_content/voice_files.py` | The eight Latin voices (R20.2, R20.6): see `voices/README.md`. |
 | `rules/english_speech.yaml`, `missal_content/english_speech.py` | The English prayers' phone voices by exact name, the app's pauses and respelled words (R7.10). Checked and copied into the app as `english_speech.json`; the app's `domain/english_speech.dart` applies it. |
 | `prayers/prayers.yaml` | The Library's prayers (task 1.7), each with its source. |
 | `reports/tagging.txt` | Rule coverage for the whole 1962 Ordinary: what each rule set, and which lines kept the default. |
@@ -39,28 +41,6 @@ Needs Python 3.10+ and PyYAML for the rule files (`pip install -r requirements.t
 The 1962 Propers are built by our own code from DO's data files only; DO's Perl
 engine is never run. The whole DO tree we need is a sparse git checkout pinned to
 one commit (`divinum-officium-tree` in `sources.lock.json`).
-
-## Latin respelling
-
-The phone has no Latin voice, so each voice gets the Latin spelled the way its own language would
-say Church Latin (R18.12). Each Latin word is respelled on its own, so the app can still highlight it:
-
-1. **Church Latin, every language** (`church_latin`): the Latin as an Italian reader says it.
-   *ch* and *th* lose the *h*, *h* between vowels sounds as *k* (*mihi*), other *h* is silent,
-   *æ* and *œ* become *e*, *x* becomes *cs*, *j* becomes *i*, *ti* before a vowel becomes *zi*
-   (*grátias*), *y* becomes *i*, and *k* is written as Italian spells its sound. Accents turn
-   grave, as Italian writes the stressed vowel.
-2. **Endings** (`endings`): a Latin word with this ending gets its last letters changed, only
-   when the Latin spelling matches (Jason's rule, 2026-11-29): Catalan *bonæ* becomes *bonay*,
-   but a plain final *e* stays.
-3. **Word fixes** (`words`): whole words, keyed on the step 1 spelling without accents.
-4. **Letters** (`letters`): the language's own letters for the Church Latin sounds, such as
-   Spanish *ch* for soft *c* and Romanian *sh* for *sc* before e or i.
-
-Every rule in steps 2 to 4 comes from a spelling Jason locked by ear on the phone voice test
-page (2026-11-29). Catalan *qui* is *qwi* in every line: he made it universal after locking lines
-2 and 7 with *qui*. The app's test (`app/test/latin_respelling_test.dart`) holds the ten sample
-lines in each language.
 
 ## Line IDs
 

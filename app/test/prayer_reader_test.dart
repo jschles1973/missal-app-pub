@@ -1,29 +1,23 @@
-// The prayers read aloud: the six voices, sentence order, Latin respelled, second tap stops,
-// English voice by name with the app's pauses (R7.7, R7.8, R7.10, R20.5, task 12.1).
+// The prayers read aloud: pieces and pauses, the English voices by name, two voices by ℟, and the
+// six deck buttons (R7.7, R7.9, R7.10, task M20).
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:missal/domain/english_speech.dart';
-import 'package:missal/domain/latin_respelling.dart';
-import 'package:missal/domain/latin_voices.dart';
 import 'package:missal/domain/model.dart';
 import 'package:missal/platform/speech.dart';
 import 'package:missal/state/prayer_reader.dart';
-
-final _rules = RespellingRules.fromJson(
-  jsonDecode(File('assets/packs/latin_respelling.json').readAsStringSync())
-      as Map<String, dynamic>,
-);
 
 final _english = EnglishSpeech.fromJson(
   jsonDecode(File('assets/packs/english_speech.json').readAsStringSync())
       as Map<String, dynamic>,
 );
 
-Line _line(String la, String en) =>
-    Line(id: la, source: 't', who: '', voice: Voice.aloud, la: la, en: en);
+Line _line(String la, String en, {String who = ''}) =>
+    Line(id: la, source: 't', who: who, voice: Voice.aloud, la: la, en: en);
 
 final _glory = Prayer(
   id: 'glory',
@@ -39,17 +33,17 @@ final _glory = Prayer(
       'Glory be to the Father, and to the Son, and to the Holy Spirit.',
     ),
     _line(
-      'Sicut erat in princípio: et nunc et semper.',
-      'As it was in the beginning: is now.',
+      'Sicut erat in princípio, et nunc, et semper. Amen.',
+      'As it was in the beginning, is now. Amen.',
+      who: '℟',
     ),
   ],
 );
 
-/// Records what the reader asked for: text, locale, pitch and speed.
+/// Records what was said, and by which named voice.
 class _Recorder extends StandInSpeech {
   _Recorder() : super(msPerLetter: 1);
-  final calls = <(String, String, double, double)>[];
-  final voices = <String?>[];
+  final said = <(String, String?)>[];
 
   @override
   Future<void> say(
@@ -59,74 +53,101 @@ class _Recorder extends StandInSpeech {
     double speed = 1,
     String? voice,
   }) {
-    calls.add((text, locale, pitch, speed));
-    voices.add(voice);
-    return super.say(text, locale, pitch: pitch, speed: speed);
+    said.add((text, voice));
+    return super.say(text, locale, voice: voice);
   }
 }
 
+/// Holds each piece until [release]; records what was said.
+class _Held implements PieceVoice {
+  final said = <String>[];
+  Completer<void>? _now;
+
+  @override
+  Future<void> say(SpokenPiece p) {
+    said.add(p.text);
+    return (_now = Completer<void>()).future;
+  }
+
+  void release() => _now?.complete();
+
+  @override
+  void prepare(SpokenPiece p) {}
+
+  @override
+  Future<void> stop() async {
+    if (_now case final c? when !c.isCompleted) c.complete();
+  }
+}
+
+EnglishPieceVoice _voice(Speech s, {String response = 'woman'}) =>
+    EnglishPieceVoice(
+      s,
+      'en-US',
+      _english.voice('man'),
+      _english.voice(response),
+    );
+
+Future<void> _noWait(Duration _) async {}
+
 void main() {
-  test('Gregory is the default and an unknown voice falls back to him', () {
-    expect(latinVoice(null).name, 'Gregory');
-    expect(latinVoice('nobody').name, 'Gregory');
-    expect(latinVoices.map((v) => v.name), [
-      'Cecilia',
-      'Gregory',
-      'Agnes',
-      'Ambrose',
-      'Clare',
-      'Jerome',
-    ]);
-  });
-
-  test('men are lowered well below the phone voice and women stay near it', () {
-    for (final v in latinVoices) {
-      expect(v.male ? v.pitch < 0.75 : v.pitch > 0.7, isTrue, reason: v.name);
-    }
-    expect(latinVoice('gregory').pitch, closeTo(135 / 207.2, 0.001));
-  });
-
-  test('sentences split at stops, colons and semicolons, not commas', () {
-    expect(sentences('Sicut erat in princípio: et nunc, et semper. Amen.'), [
-      'Sicut erat in princípio:',
-      'et nunc, et semper.',
-      'Amen.',
-    ]);
-  });
-
-  test('English plays each sentence with the named voice, not cut at colons or commas', () async {
+  test('one voice: sentences in order, the man by name, Amen joined', () async {
     final speech = _Recorder();
-    final reader = PrayerReader(speech, _rules, _english, wait: _noWait);
-    await reader.toggle(_glory, PrayerLanguage.english, latinVoice(null));
-    expect(speech.calls.map((c) => c.$1), [
+    final reader = PrayerReader(wait: _noWait);
+    final lines = prayerLines(_glory, latin: false, twoVoices: false);
+    await reader.load(_english.linePieces(lines), _voice(speech));
+    await reader.play();
+    expect(speech.said.map((s) => s.$1), [
       'Glory be to the Father, and to the Son, and to the Holy Spirit.',
-      'As it was in the beginning: is now.',
+      'As it was in the beginning, is now. Amen.',
     ]);
-    expect(speech.calls.every((c) => c.$2 == 'en-US' && c.$3 == 1), isTrue);
-    expect(speech.voices.toSet(), {'en-us-x-iom-local'});
-    expect(reader.playing, isNull);
+    expect(speech.said.map((s) => s.$2).toSet(), {'en-us-x-iom-local'});
+    expect(reader.playing, isFalse);
+    expect(reader.at, 0);
+  });
+
+  test('two voices: the ℟ line goes to the response voice (R7.9)', () async {
+    final speech = _Recorder();
+    final reader = PrayerReader(wait: _noWait);
+    final lines = prayerLines(_glory, latin: false, twoVoices: true);
+    await reader.load(_english.linePieces(lines), _voice(speech));
+    await reader.play();
+    expect(speech.said.map((s) => s.$2), [
+      'en-us-x-iom-local',
+      'en-us-x-tpf-local',
+    ]);
+  });
+
+  test('a ℟ Amen is not joined to the prayer voice before it', () {
+    final p = _english.linePieces([
+      (text: 'Deliver us from evil.', response: false),
+      (text: 'Amen.', response: true),
+    ]);
+    expect(p.map((x) => (x.text, x.response)), [
+      ('Deliver us from evil.', false),
+      ('Amen.', true),
+    ]);
   });
 
   test(
     'the app waits its own pauses: sentence, line, none at the end',
     () async {
       final waits = <Duration>[];
-      final reader = PrayerReader(
-        _Recorder(),
-        _rules,
-        _english,
-        wait: (d) async => waits.add(d),
-      );
-      await reader.toggle(_glory, PrayerLanguage.english, latinVoice(null));
+      final reader = PrayerReader(wait: (d) async => waits.add(d));
+      final lines = prayerLines(_glory, latin: false, twoVoices: false);
+      await reader.load(_english.linePieces(lines), _voice(_Recorder()));
+      await reader.play();
       expect(waits, [const Duration(milliseconds: 500)]);
       final p = _english.pieces(['One. Two.', 'Three.']);
       expect(p.map((x) => x.pause.inMilliseconds), [700, 500, 0]);
     },
   );
 
-  test('a lone Amen joins the sentence before it, with no pause', () {
-    final p = _english.pieces(['Deliver us from evil. Amen.']);
-    expect(p.map((x) => x.text), ['Deliver us from evil. Amen.']);
+  test('Latin is cut at full stops only, never at commas', () {
+    final lines = prayerLines(_glory, latin: true, twoVoices: false);
+    expect(lines.first.text, startsWith('Glória Patri, et Fílio'));
+    final p = _english.linePieces(lines);
+    expect(p, hasLength(2));
   });
 
   test('blessed is respelled as two syllables, keeping its capital', () {
@@ -136,72 +157,65 @@ void main() {
     );
   });
 
-  test(
-    'the woman voice is chosen by id; an unknown id gives the man',
-    () async {
-      final speech = _Recorder();
-      await PrayerReader(speech, _rules, _english, wait: _noWait).toggle(
-        _glory,
-        PrayerLanguage.english,
-        latinVoice(null),
-        englishVoice: _english.voice('woman'),
-      );
-      expect(speech.voices.first, 'en-us-x-tpf-local');
-      expect(_english.voice('nobody').id, 'man');
-    },
-  );
-
-  test(
-    'Latin is respelled for the chosen voice and uses its settings',
-    () async {
-      final speech = _Recorder();
-      final voice = latinVoice('agnes');
-      await PrayerReader(
-        speech,
-        _rules,
-        _english,
-      ).toggle(_glory, PrayerLanguage.latin, voice);
-      expect(
-        speech.calls.first.$1,
-        'Glòria Patri, et Fìlio, et Spirìtui Sancto.',
-      );
-      expect(speech.calls.first.$2, 'es-ES');
-      expect(speech.calls.first.$3, voice.pitch);
-      expect(speech.calls.first.$4, voice.speed);
-    },
-  );
-
-  test('a second tap stops and nothing more is spoken', () async {
-    final speech = StandInSpeech(msPerLetter: 20);
-    final reader = PrayerReader(speech, _rules, _english, wait: _noWait);
-    final playing = reader.toggle(
-      _glory,
-      PrayerLanguage.english,
-      latinVoice(null),
-    );
-    expect(reader.playing, PrayerLanguage.english);
-    await reader.toggle(_glory, PrayerLanguage.english, latinVoice(null));
-    await playing;
-    expect(reader.playing, isNull);
-    expect(speech.spoken, hasLength(1));
+  test('Stop keeps the place; Play goes on from that sentence', () async {
+    final voice = _Held();
+    final reader = PrayerReader(wait: _noWait);
+    await reader.load(_english.pieces(['A. B. C.']), voice);
+    unawaited(reader.play());
+    await pumpEventQueue();
+    voice.release();
+    await pumpEventQueue();
+    expect(reader.at, 1);
+    await reader.stop();
+    expect(reader.playing, isFalse);
+    expect(reader.at, 1);
+    unawaited(reader.play());
+    await pumpEventQueue();
+    expect(voice.said, ['A.', 'B.', 'B.']);
+    await reader.stop();
   });
 
-  test('tapping the other language switches to it', () async {
-    final speech = StandInSpeech(msPerLetter: 20);
-    final reader = PrayerReader(speech, _rules, _english, wait: _noWait);
-    final english = reader.toggle(
-      _glory,
-      PrayerLanguage.english,
-      latinVoice(null),
-    );
-    final latin = reader.toggle(_glory, PrayerLanguage.latin, latinVoice(null));
-    expect(reader.playing, PrayerLanguage.latin);
-    await Future<void>.delayed(const Duration(milliseconds: 50));
+  test('the deck moves one sentence, to the start and to the end', () async {
+    final reader = PrayerReader(wait: _noWait);
+    await reader.load(_english.pieces(['A. B. C. D.']), _Held());
+    await reader.forward();
+    await reader.forward();
+    expect(reader.at, 2);
+    await reader.back();
+    expect(reader.at, 1);
+    await reader.toEnd();
+    expect(reader.at, 3);
+    await reader.forward();
+    expect(reader.at, 3);
+    await reader.toStart();
+    expect(reader.at, 0);
+    await reader.back();
+    expect(reader.at, 0);
+  });
+
+  test('moving while playing plays on from the new sentence', () async {
+    final voice = _Held();
+    final reader = PrayerReader(wait: _noWait);
+    await reader.load(_english.pieces(['A. B. C.']), voice);
+    unawaited(reader.play());
+    await pumpEventQueue();
+    await reader.toEnd();
+    await pumpEventQueue();
+    expect(reader.playing, isTrue);
+    expect(voice.said, ['A.', 'C.']);
     await reader.stop();
-    await Future.wait([english, latin]);
-    expect(speech.spoken.first, startsWith('Glory'));
-    expect(speech.spoken[1], startsWith('Glòria'));
+  });
+
+  test('a failure stops the reading and is kept for the screen', () async {
+    final reader = PrayerReader(wait: _noWait);
+    await reader.load(_english.pieces(['A.']), _Failing());
+    await reader.play();
+    expect(reader.playing, isFalse);
+    expect(reader.error, isA<StateError>());
   });
 }
 
-Future<void> _noWait(Duration _) async {}
+class _Failing extends _Held {
+  @override
+  Future<void> say(SpokenPiece p) async => throw StateError('no engine');
+}

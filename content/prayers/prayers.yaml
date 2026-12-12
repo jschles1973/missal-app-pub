@@ -35,21 +35,23 @@ prayers:
   source: Traditional Catholic prayer; English in common use. Public domain.
   lines:
   - la: Ave María, grátia plena, Dóminus tecum. Benedícta tu in muliéribus, et benedíctus fructus ventris
-      tui, Iesus. Sancta María, Mater Dei, ora pro nobis peccatóribus, nunc et in hora mortis nostræ.
-      Amen.
+      tui, Iesus.
     en: Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is
-      the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour
-      of our death. Amen.
+      the fruit of thy womb, Jesus.
+  - who: ℟
+    la: Sancta María, Mater Dei, ora pro nobis peccatóribus, nunc et in hora mortis nostræ. Amen.
+    en: Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.
 - id: gloria
   group: Basic prayers
   en: Glory Be
   la: Gloria Patri
   source: Traditional Catholic prayer; English in common use. Public domain.
   lines:
-  - la: Glória Patri, et Fílio, et Spirítui Sancto. Sicut erat in princípio, et nunc, et semper, et in
-      sǽcula sæculórum. Amen.
-    en: Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is
-      now, and ever shall be, world without end. Amen.
+  - la: Glória Patri, et Fílio, et Spirítui Sancto.
+    en: Glory be to the Father, and to the Son, and to the Holy Spirit.
+  - who: ℟
+    la: Sicut erat in princípio, et nunc, et semper, et in sǽcula sæculórum. Amen.
+    en: As it was in the beginning, is now, and ever shall be, world without end. Amen.
 - id: credo
   group: Basic prayers
   en: Apostles’ Creed

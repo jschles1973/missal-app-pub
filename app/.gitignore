@@ -50,3 +50,4 @@ app.*.map.json
 # Built by `make packs` in content/
 /assets/packs/*
 !/assets/packs/.gitkeep
+/assets/voices/

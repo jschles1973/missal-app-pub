@@ -1,0 +1,4 @@
+# Latin words whose sounds Jason set by ear, over the Church Latin rules (R20.3, task M20).
+# kokoro: the Kokoro word list only; the Piper voices were approved on the rules' own sounds.
+kokoro:
+  tuum: t ˈ u w u m   # TOO-woom, not TOO-oom (Jason, 2026-12-05; Beelink tuum_variants/lex_B.txt)
