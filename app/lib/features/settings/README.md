@@ -12,9 +12,5 @@ size, the During Mass switches, auto-silence (from `features/silence/`), feedbac
   (`showInfoDialog`): centered, on the feast-card surface, a title and an X. The diagram's (i)
   opens the Diagram key (`diagram_key.dart`): a modern and a Latin sample diagram with a spoke
   from each part to its name, placed so no spokes cross (Jason).
-- **Latin prayer voices (R7.8, `latin_prayer_voice.dart`).** Two option chips, Prayer voice
-  (George by default) and Response voice (Dora), each opening the shared voice list
-  (`ui/widgets/voice_list.dart`) with the eight voices, a sample, and Speed and Reverb for the
-  chosen voice.
 - **Feedback.** Opens an email to the feedback address. Without an email app (or on a desktop), it
   copies the message and says where to send it.

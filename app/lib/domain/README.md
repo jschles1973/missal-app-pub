@@ -66,13 +66,3 @@ first match wins: a Requiem or All Souls (black, or the All Souls celebration), 
 day named for Pentecost, flames; a rose Sunday (Gaudete, Laetare), rose; any other red day
 (martyrs, apostles, Palm Sunday, Good Friday), palm; then by season, Advent evergreen,
 Christmas holly, Lent with Septuagesima and Passiontide thorns, Easter lily; else olive.
-
-## Latin voices (`latin_voice.dart`, `voice_effects.dart`, `spoken_pieces.dart`)
-
-`latin_voice.dart` holds the eight voices of R20.2 as read from `voices.json`, and what each
-engine is given: Kokoro the plain text without accents (capitals kept), read through the word
-list; Piper the sounds of each accented word as codes, cut after full stops and commas. A voice's
-engine speed is its speed ÷ its pitch × the user's speed. `voice_effects.dart` is plain Dart:
-George's pitch (a slower play rate) and shelf filters, then reverb from none to a large church,
-with no randomness, so a sentence sounds the same every time. `spoken_pieces.dart` cuts prayer
-lines into sentences with their pauses, for English and Latin alike.

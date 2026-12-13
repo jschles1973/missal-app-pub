@@ -71,12 +71,6 @@ jobs:
           gh release download lectionary-texts --repo "${{ vars.PRIVATE_REPO }}" \
             --pattern usccb-readings.json --dir sources --clobber \
             || echo "No lectionary-texts release yet: the dev pack keeps the psalm-only sets."
-      # The Latin voices' official downloads (~250 MB), kept between runs; make packs checks each by SHA-256.
-      - name: Cache voice downloads
-        uses: actions/cache@v4
-        with:
-          path: content/sources/voices
-          key: voices-${{ hashFiles('content/voices/voices.yaml') }}
       # Content pipeline: fetch pinned sources, run its tests, build the packs
       # into app/assets/packs. Fails if any line ID would change (R4.7).
       - name: Build content packs

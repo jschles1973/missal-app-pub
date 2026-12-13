@@ -24,7 +24,7 @@ class Prayers(unittest.TestCase):
         ps[0]["source"] = ""
         self.assertTrue(build.validate_prayers(ps))
 
-    def test_hail_mary_and_glory_be_give_their_second_half_to_the_response_voice(self):
+    def test_hail_mary_and_glory_be_give_their_second_half_to_the_people(self):
         ps = {p["id"]: p for p in build.prayers()}
         for pid, start in (("ave", "Sancta María"), ("gloria", "Sicut erat")):
             self.assertEqual([ln.get("who", "") for ln in ps[pid]["lines"]], ["", "℟"])
