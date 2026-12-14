@@ -25,24 +25,3 @@ closed and after a restart (R8, design §8.1).
   start's comes only after everything is muted, and its channel has no sound (R8.11).
 - **Permissions:** exact alarms (Android 12 and later) or the schedule may run a few minutes
   late; notifications (Android 13 and later) for the start and end notices.
-
-## Speech (`speech.dart`)
-
-The phone's own text-to-speech for the English prayers (R7.10), through the `flutter_tts`
-plugin: one sentence at a time, with Google's engine and a voice picked by its exact name;
-`hasVoice` checks that voice is installed and needs no network, and `openSpeechSettings` on
-`missal/platform` opens the phone's speech settings. The manifest's TTS_SERVICE query lets
-Android 11 and later find the speech engine. Linux and tests have no phone voices, so
-`StandInSpeech` records each sentence and waits about as long as speaking it would.
-
-## Latin voices (`voice_engine.dart`, `voice_files.dart`, `sound_player.dart`)
-
-The app's own Latin voices (R20, design §7.5). `VoiceEngine` runs sherpa-onnx 2.0.3 on its own
-long-lived isolate, keeping Kokoro and the last Piper voice loaded, and returns each sentence as
-samples. Piper's noise is set to 1e-9, not 0, because the engine reads 0 as "use the default".
-The engine needs real file paths: `CopiedVoiceFiles` copies the voice files out of the APK on
-first use into the app's support folder, and again only when the build changes (Build 10,
-Jason's option A; task 20.7 moves to one copy before release). `FolderVoiceFiles` reads the
-folder `make voices` writes, for tests and the Beelink. `SoundPlayer` plays a finished WAV from
-memory with the `audioplayers` plugin.
-

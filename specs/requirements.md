@@ -138,10 +138,10 @@ Requirement format: EARS. "The app shall" applies always; "When" applies to an e
 4. Prayers shall include at least: Sign of the Cross, Our Father, Hail Mary, Glory Be, Apostles' Creed, Act of Contrition, Hail Holy Queen, Prayer to St Michael, the Fatima Prayer ("O my Jesus"), the Rosary closing prayer ("O God, whose only-begotten Son"), the Memorare, the Angelus, the Regina Caeli, the Guardian Angel Prayer, the Anima Christi, Grace before and after meals, Eternal Rest, Come Holy Spirit, the Morning Offering, and the Acts of Faith, Hope and Love.
 5. The app shall show each prayer in English, Latin (where a traditional Latin text exists), or both, using the Latin display modes.
 6. The app shall let the user search the Library by English or Latin name.
-7. Each prayer shall have reading controls under its title (Jason, 2026-12-05, mock-up v3): a **Read in** slider, English or Latin, shown only when the prayer has a Latin text; a **Voices** slider, One voice or Two voices; and a **Readers** row with one voice button ("Voice: George"), or two ("Prayer voice: George", "Response voice: Dora") when Two voices is on. The two sliders sit side by side and every one of these controls is the same height, the option chip's. Six round buttons float in a row at the bottom of the screen, like the Mass screen's: Back to start, Rewind, Play, Stop, Fast forward and To end. Rewind and Fast forward move one sentence. Leaving the prayer stops it. There is no word highlight in this release. This replaces the Play in English and Play in Latin buttons of 2026-11-29.
-8. A voice button opens the voice list for the language being read; Settings has the same list for the prayer voice and the response voice. Each voice has a sample to hear. The chosen voice's row shows **Speed** and **Reverb** sliders, their lines level with the centre of the row (the choice dot and the speaker icon); the sample plays with them. Speed and reverb are kept per voice and shared by all prayers. Names and their second line ("Woman", "Man") use the theme's text colors. The Latin list holds the eight voices of R20.2, George by default for the prayer and Dora for the response. The English list holds the two phone voices of R7.10 (Man, Woman), with no sliders, since the phone's voices take no reverb.
-9. With Two voices, the response voice reads the parts of a prayer marked ℟, and the prayer voice reads the rest. The prayer data marks them: the eight ℟ lines already there (the Angelus, for example), plus the Hail Mary split at "Holy Mary, Mother of God" ("Sancta María, Mater Dei") and the Glory Be at "As it was in the beginning" ("Sicut erat"). The Latin and English of a prayer are split at the same places.
-10. English prayers shall be read by the phone's own voices, never an engine shipped in the app (Jason, 2026-12-06): always Google's speech engine and one of two named offline US English voices, a man (default) and a woman, chosen in Settings under "English prayer voice" with a sample to hear. If the named voice is not on the phone, the app says so and opens the phone's speech settings; it never uses another voice in its place. The app cuts a prayer at sentence ends only (never at commas, colons or semicolons), adds its own set silence after each sentence and between lines, joins a lone closing "Amen" to the sentence before, and gives the voice a few words respelled ("blessed" as bless-ed). The voices, pauses and respellings are data (`content/rules/english_speech.yaml`), tuned by Jason's ear.
+7. *Withdrawn 2026-12-13 (Jason): prayers are no longer read aloud, in Latin or English, and the app ships no voices (task M21).*
+8. *Withdrawn 2026-12-13 (see 7).*
+9. *Withdrawn 2026-12-13 (see 7).*
+10. *Withdrawn 2026-12-13 (see 7).*
 
 ## R8. Auto-silence (Mute Phone)
 
@@ -254,7 +254,7 @@ Numbered after R16. Drafted 2026-11-15 from Jason's Q&A answers; approved by Jas
 
 ## R18. Speaker mode (practice)
 
-Drafted 2026-11-15; approved by Jason 2026-11-22. Revised 2026-11-27 for the phone's built-in voices (R18.6, R18.12–R18.15, R18.18); revision approved 2026-11-29. Note 2026-12-05: Speaker mode will use the app's own voices of R20, not the phone's; R18.6 and R18.12–R18.15 are rewritten for them before Speaker mode is designed.
+Drafted 2026-11-15; approved by Jason 2026-11-22. Revised 2026-11-27 for the phone's built-in voices (R18.6, R18.12–R18.15, R18.18); revision approved 2026-11-29. Note 2026-12-05: Speaker mode will use the app's own voices of R20, not the phone's; R18.6 and R18.12–R18.15 are rewritten for them before Speaker mode is designed. Note 2026-12-13: those voices are removed (R20), so Speaker mode needs a new speech route before it is designed.
 
 **User story:** As someone learning the Mass, I want the phone to read the Mass aloud with each word highlighted as it is spoken, so I can practice the responses and learn Church Latin.
 
@@ -284,27 +284,7 @@ Drafted 2026-11-15; approved by Jason 2026-11-22. Revised 2026-11-27 for the pho
 
 ## R20. Speech files and size
 
-Drafted 2026-11-15; approved by Jason 2026-11-23. Revised 2026-11-27 for the phone's built-in voices; revision approved 2026-11-29. **Rewritten 2026-12-05** (Jason): the app's own voices replace Android's.
-
-1. All the app's Latin speech shall be made inside the app by the sherpa-onnx engine, version 2.0.3 (the same engine and version Jason tuned the voices with on the Beelink), from voice files shipped inside the app. The app shall never use Android's own voices for Latin, so every phone sounds the same and nothing can change or disappear under it (Jason, 2026-12-05). English uses the phone's own English voices (R7.10; Jason, 2026-12-06). The six saint-named phone voices, their respelling rules and the voice shaper plan are dropped.
-2. The app shall ship these eight voices, tuned by Jason's ear (2026-12-05), shown by these names:
-
-   | Name | Voice | Kind | Settings |
-   | --- | --- | --- | --- |
-   | Dora | Kokoro ef_dora | Woman | as made |
-   | Ona | Piper ca_ES-upc_ona-medium, int8 | Woman | original pitch and throat |
-   | Serena | Piper it_IT-serena-medium, int8 | Woman | as made |
-   | George | Kokoro bm_george | Man | pitch 0.93 (made at speed 1.08 ÷ 0.93, played at 0.93 × 24,000 Hz); low shelf −3 dB at 300 Hz, high shelf +2 dB at 4 kHz |
-   | Alex | Kokoro em_alex | Man | as made |
-   | Santa | Kokoro em_santa | Man | as made |
-   | Nicola | Kokoro im_nicola | Man | as made |
-   | Riccardo | Piper it_IT-riccardo-x_low, full size | Man | as made (the int8 copy sounded wrong) |
-
-3. Latin shall be read in Church Latin from our own Church Latin rules: each Latin word becomes its sounds through a Latin word list built from those rules (for example *tuum* = "t ˈu w u m"), and the engine reads the sounds. The build fails if a Latin word of a prayer is missing from the list or has a sound a voice lacks, because the engine skips an unknown word silently.
-4. The same line in the same voice at the same settings shall sound the same every time, on every phone (R18.13). Piper's small built-in timing randomness is turned off, after Jason hears Ona, Serena and Riccardo that way.
-5. The voices ship inside the APK, about 170 MB more. Build 10 copies them out of the APK on first use, so the phone keeps two copies (Jason, 2026-12-07, option A). Before the Play Store release the app shall keep one copy, by reading them from the APK or from a Google Play asset pack (Jason: "roll to B when the time is right").
-6. The voice files shall be made by one script from the official downloads, pinned by checksum, so they can be rebuilt exactly; no large voice file is kept in git. The build runs the script.
-7. Latin listening (R17) keeps the size agreed on 2026-11-15: a Latin download of roughly 60–150 MB.
+*Withdrawn 2026-12-13 (Jason): prayers are no longer read aloud, in Latin or English, and the app ships no voices (task M21). The eight voices, the sherpa-onnx engine and their files are removed; git history keeps the old text (Build 10).*
 
 ## R19. Testing with recordings
 

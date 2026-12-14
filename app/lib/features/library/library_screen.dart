@@ -8,7 +8,6 @@ import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/surface/raised.dart';
 import '../../ui/widgets/settings_button.dart';
 import '../../ui/widgets/screen_title.dart';
-import 'prayer_read_aloud.dart';
 
 /// The Library (R7): shelves for reading outside of Mass.
 class LibraryScreen extends StatelessWidget {
@@ -313,44 +312,38 @@ class _PrayerScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: ScreenTitle(p.en)),
-      body: PrayerReadAloud(
-        prayer: p,
-        settings: settings,
-        builder: (context, controls) => ListView(
-          // Room at the foot for the deck's round buttons (R7.7).
-          padding: const EdgeInsets.fromLTRB(18, 16, 18, 96),
-          children: [
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
+        children: [
+          Text(
+            p.en,
+            style: TextStyle(
+              fontFamily: t.textFont,
+              fontSize: 28,
+              height: 1.1,
+              color: t.ink,
+            ),
+          ),
+          if (p.la != null)
             Text(
-              p.en,
+              p.la!,
               style: TextStyle(
                 fontFamily: t.textFont,
-                fontSize: 28,
-                height: 1.1,
-                color: t.ink,
+                fontSize: 18,
+                fontStyle: FontStyle.italic,
+                color: t.muted,
               ),
             ),
-            if (p.la != null)
-              Text(
-                p.la!,
-                style: TextStyle(
-                  fontFamily: t.textFont,
-                  fontSize: 18,
-                  fontStyle: FontStyle.italic,
-                  color: t.muted,
-                ),
-              ),
-            controls,
-            const SizedBox(height: 16),
-            for (final l in p.lines) line(l),
-            if (p.note != null) ...[
-              const SizedBox(height: 8),
-              Text(
-                p.note!,
-                style: TextStyle(fontSize: 13, color: t.muted, height: 1.4),
-              ),
-            ],
+          const SizedBox(height: 16),
+          for (final l in p.lines) line(l),
+          if (p.note != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              p.note!,
+              style: TextStyle(fontSize: 13, color: t.muted, height: 1.4),
+            ),
           ],
-        ),
+        ],
       ),
     );
   }

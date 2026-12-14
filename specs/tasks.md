@@ -239,6 +239,8 @@ Approved by Jason 2026-11-29. One pull request per task, in this order; each pas
 
 ## M12. Prayers read aloud, first speech release (R7.7, R7.8, R20.5; design §7.5)
 
+*Withdrawn 2026-12-13 (Jason): removed by M21.*
+
 Approved by Jason 2026-11-29. It takes tasks 11.1, 11.3, 11.4 and the reverb part of 11.5 first, then adds:
 
 Jason's go of 2026-12-05: the first release uses the phone's own pitch setting instead of the voice shaper, so 11.3 is reduced to `platform/speech.dart` (no word positions) and 11.4 and 11.5 wait until he has heard the men (design §7.5).
@@ -335,6 +337,8 @@ Goal: the nine changes from Jason's build 307 phone test. One pull request, afte
 
 ## M17. English prayers on the phone's named voices (R7.10; design §7.5)
 
+*Withdrawn 2026-12-13 (Jason): removed by M21.*
+
 - [x] **17.1 Voices, pauses and respellings** (R7.10). `content/rules/english_speech.yaml` checked and copied as `english_speech.json`; the reader speaks the named voice, waits the set pauses, joins a lone Amen, respells "blessed"; Settings' "English prayer voice" with samples; a missing voice prompts. **Done when** tests show the voice name, pauses, Amen, respelling, the Settings pick and the prompt.
 - [ ] **17.2 Hear it on the emulator or phone**: the Our Father and Hail Mary with the man and the woman; the pauses and bless-ed sound right, and the man and woman are what their names say. *Needs you.*
 
@@ -353,6 +357,8 @@ Goal: the nine changes from Jason's build 307 phone test. One pull request, afte
 
 ## M20. The app's own voices for the prayers (R7.7–R7.9, R20; design §7.5)
 
+*Withdrawn 2026-12-13 (Jason): removed by M21.*
+
 Jason's go, 2026-12-05; built as Build 10 (2026-12-07). Estimates are hours of Claude's work and tokens.
 
 - [x] **20.1 Voice files script** (R20.5, R20.6). `content/missal_content/voice_files.py` downloads, checks and trims the files; CI runs it and caches the downloads. **Done when** it rebuilds the eight voices from a clean folder and the trimmed Kokoro speaks exactly as the full one.
@@ -362,3 +368,11 @@ Jason's go, 2026-12-05; built as Build 10 (2026-12-07). Estimates are hours of C
 - [x] **20.5 Response marks** (R7.9). Hail Mary and Glory Be split; same-split check. **Done when** the pack check passes.
 - [ ] **20.6 Try it on the phone**: each voice reads a few prayers in Latin, one and two voices, English on the phone's voices, speed and reverb, the deck buttons, and how fast it starts. *Needs you.*
 - [ ] **20.7 One copy of the voices** (R20.5), before the Play Store release (Jason, 2026-12-07: "roll to B when the time is right"). Read the voice files straight from the APK (sherpa-onnx's Android library) or ship them as a Google Play asset pack, so the phone no longer keeps a second copy. **Done when** the phone holds one copy and the voices sound as in Build 10.
+
+## M21. Remove the voices and prayer read-aloud (Jason, 2026-12-13)
+
+Jason's go, 2026-12-13: back out every voice feature to shrink the app (about 248 MB to about 51 MB).
+
+- [x] **21.1 Remove** the prayer reading controls and deck, the Settings voice sections, the Latin engine and voice files, `flutter_tts`, `sherpa_onnx`, `audioplayers`, `path_provider`, the pipeline's voice, word-list and English speech steps, and CI's voice cache. **Done when** the build, analyzer, tests and covenant check pass and specs match. Build 11.
+- [ ] **21.2 Light audit** (Jason's option B): unused files, packages and pictures; a size report; a phone-only APK beside the emulator one. Build 12.
+- [ ] **21.3 Try it on the phone**: prayers open and read as text; Settings has no voice sections; the APK is about 51 MB. *Needs you.*

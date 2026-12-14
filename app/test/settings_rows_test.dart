@@ -52,6 +52,14 @@ void main() {
   // Real fonts: label widths decide whether the right-hand words fit.
   setUpAll(loadRealFonts);
 
+  // Jason, 2026-12-13 (task M21): the prayer voices were removed.
+  testWidgets('Settings has no prayer voice sections', (tester) async {
+    await _open(tester, 'Linen');
+    for (final head in ['English prayer voice', 'Latin prayer voices']) {
+      expect(find.text(head, skipOffstage: false), findsNothing);
+    }
+  });
+
   for (final style in _styles.keys) {
     testWidgets('$style: rows, (i) button and the Diagram key', (tester) async {
       final s = await _open(tester, style);
