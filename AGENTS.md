@@ -6,7 +6,7 @@ so leave it in a state the next one can pick up.
 
 ## Where things are
 - GitHub: `jschles1973/Missal_App`. `main` is the released app; CI builds the APK on every push to
-  `main` and publishes it to the `latest-build` release as `missal-build-<our build number>.apk`.
+  `main` and publishes it to the `latest-build` release as `missal-build-<our build number>.apk` (phones, arm64) and `missal-build-<our build number>-emulator.apk` (x86-64).
 - Jason's Beelink clone: `~/AI/Missal_App` (Pop!_OS, Python 3.10, so content code stays
   3.10-compatible).
 - Specs: `specs/requirements.md` (R numbers), `specs/design.md`, `specs/tasks.md`, `specs/backlog.md`.

@@ -3,3 +3,6 @@
 .aider-desk/
 .kilo/*
 !.kilo/kilo.jsonc
+
+# Python byte code.
+__pycache__/

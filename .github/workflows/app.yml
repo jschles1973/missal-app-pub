@@ -103,9 +103,16 @@ jobs:
         run: |
           echo "BUILD=$(( ${{ github.run_number }} + 300 ))" >> "$GITHUB_ENV"
           echo "OUR_BUILD=$(cat ../BUILD_NUMBER)" >> "$GITHUB_ENV"
-      - run: flutter build apk --release --target-platform android-arm64,android-x64 --build-number=$BUILD
+      # Two APKs with the same version code (task 21.2): phones (arm64) and the Beelink emulator (x86-64).
+      - name: Build the phone and emulator APKs
         env:
           BETA_KEYSTORE_PASSWORD: ${{ secrets.BETA_KEYSTORE_PASSWORD }}
+        run: |
+          flutter build apk --release --target-platform android-x64 --build-number=$BUILD
+          mv build/app/outputs/flutter-apk/app-release.apk missal-build-$OUR_BUILD-emulator.apk
+          flutter build apk --release --target-platform android-arm64 --build-number=$BUILD
+          mv build/app/outputs/flutter-apk/app-release.apk missal-build-$OUR_BUILD.apk
+          ls -l missal-build-*.apk
       # On main (a push, or Run workflow), publish the APK as the private storage repo's "Latest build"
       # pre-release. The APK holds the licensed texts, so it is never an artifact or release here.
       - name: Publish latest build
@@ -114,9 +121,8 @@ jobs:
           GH_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
           GH_REPO: ${{ vars.PRIVATE_REPO }}
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk missal-build-$OUR_BUILD.apk
           gh release delete latest-build --cleanup-tag --yes || true
-          gh release create latest-build missal-build-$OUR_BUILD.apk \
+          gh release create latest-build missal-build-$OUR_BUILD.apk missal-build-$OUR_BUILD-emulator.apk \
             --prerelease \
             --title "Latest build (Build $OUR_BUILD)" \
-            --notes "Built from ${{ github.sha }}. Download the .apk on an Android phone and tap it to install."
+            --notes "Built from ${{ github.sha }}. On an Android phone, download missal-build-$OUR_BUILD.apk and tap it to install. The -emulator file is for the Beelink emulator."
