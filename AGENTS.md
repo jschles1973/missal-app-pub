@@ -1,4 +1,4 @@
-# Working rules for every coding agent (Claude Code, Kilo Code, any model)
+# Working rules for every coding agent (Claude Code or any other model)
 
 Read this file and `CLAUDE.md` (the code covenant) before any change. Jason (GitHub `jschles1973`)
 is the designer and the only one who approves and merges. Several agents share this repository,
