@@ -14,11 +14,7 @@ class SlideSwitch<T> extends StatelessWidget {
     required this.choices,
     required this.selected,
     required this.onChanged,
-    this.trackHeight = 40,
   });
-
-  /// 40 for the view toggles; 36 beside the option chips of a prayer's reading controls (R7.7).
-  final double trackHeight;
 
   final List<(T, String)> choices;
   final T selected;
@@ -40,7 +36,7 @@ class SlideSwitch<T> extends StatelessWidget {
             children: [
               // The standard control face for the track and the active face for the thumb (Jason).
               SizedBox(
-                height: trackHeight,
+                height: 40,
                 child: ControlFace(
                   radius: 999,
                   child: AnimatedAlign(
