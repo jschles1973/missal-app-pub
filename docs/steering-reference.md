@@ -1,0 +1,34 @@
+# Steering reference (read on demand)
+
+Moved out of `CLAUDE.md` and `AGENTS.md` to keep them short. Read the section that matches
+your task; add new one-line lessons here, not to the main files.
+
+## Beelink (Jason's PC, Pop!_OS)
+- Python 3.10, so content code stays 3.10-compatible.
+- Clone: `~/AI/Missal_App/missal-app-pub` (needs `git-crypt unlock` once). The older
+  `~/AI/Missal_App/Missal_App` is the private repo and is stale.
+- Emulator: AVD `missal` (Pixel 7, API 35). Start `emulator -avd missal &`, then
+  `adb install -r ~/Downloads/missal-build-N.apk` (APK from the `latest-build` release).
+- Git commits use Jason's name: `git config user.name` and `user.email` must be set.
+
+## Voices
+- Kokoro is unfit for singing or chant. It takes no per-syllable durations, so putting it on
+  notes means overriding its pitch and loudness, which erases each voice's character (Nicola,
+  Alex and Santa ended up sounding alike); it also needed heavy leveling (loud S sounds) and
+  forced held final consonants (clicks). Piper (Riccardo) takes durations directly and sang
+  cleanly with per-note pitch, so chant and singing use Piper only. Kokoro is for speech.
+- Every voice sample offered to Jason must be reproducible in the app; say the cost when offering.
+
+## Flutter traps seen here
+- In a `Stack`, later children sit on top and take taps first. A button drawn before a
+  full-screen `ListView` never gets tapped (the main-menu gear bug, 2026-11-27).
+- Files copied out of /mnt/project-files gain extra picture metadata (C2PA); copy theme
+  pictures from the original upload or zip instead.
+
+## Evidence lessons
+- A workflow run number (e.g. #163) is not a PR number (e.g. #67).
+- "Artifact storage quota has been hit ... recalculated every 6-12 hours" means wait; deleting
+  more will not help at once.
+
+## History
+- Full project history: `Harness_Handoff_Missal.md` (568 lines; read only when asked).
