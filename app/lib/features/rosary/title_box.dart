@@ -30,7 +30,7 @@ class TitleBox extends StatelessWidget {
   });
   final TitleInfo info;
   final bool slim;
-  final int reveal; // shown so far while read: 1 group, 2 name, 3 verse + picture, 4 fruit (B11, B04a)
+  final int reveal; // shown so far while read: 1 group, 2 name + picture (B18), 3 verse, 4 fruit (B11, B04a)
 
   @override
   Widget build(BuildContext context) {
@@ -108,7 +108,7 @@ class TitleBox extends StatelessWidget {
               ),
               if (info.picture != null) ...[
                 const SizedBox(width: 12),
-                fade(3, MysteryFrame(asset: info.picture!)),
+                fade(2, MysteryFrame(asset: info.picture!)),
               ],
             ],
           ),
