@@ -1,5 +1,5 @@
-// The rosary's mystery names, fruits, verse references and pictures (assets/rosary/mysteries/). Verse texts (NABRE)
-// are licensed and wait for the licensed pack (covenant rule 9); the title box shows the reference until then. R23.
+// The rosary's mystery names, fruits, verses and pictures (assets/rosary/mysteries/). Verses are Douay-Rheims
+// (public domain) until NABRE is licensed (covenant rule 9). R23.
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -7,8 +7,8 @@ import 'package:flutter/services.dart';
 import '../domain/rosary/rosary_steps.dart';
 
 class Mystery {
-  const Mystery(this.name, this.fruit, this.ref, this.picture);
-  final String name, fruit, ref, picture;
+  const Mystery(this.name, this.fruit, this.ref, this.verse, this.picture);
+  final String name, fruit, ref, verse, picture;
 }
 
 class RosaryMysteries {
@@ -28,6 +28,7 @@ class RosaryMysteries {
       (_j['groups'] as Map<String, dynamic>)[g.name] as Map<String, dynamic>;
   String title(MysteryGroup g) => _g(g)['title'] as String;
   String get openingRef => (_j['opening'] as Map)['ref'] as String;
+  String get openingVerse => ((_j['opening'] as Map)['verse'] as String?) ?? '';
 
   Mystery mystery(MysteryGroup g, int n) {
     final m = (_g(g)['mysteries'] as List)[n - 1] as Map<String, dynamic>;
@@ -35,6 +36,7 @@ class RosaryMysteries {
       m['name'] as String,
       m['fruit'] as String,
       m['ref'] as String,
+      (m['verse'] as String?) ?? '',
       'assets/rosary/mysteries/${g.name}/$n.webp',
     );
   }

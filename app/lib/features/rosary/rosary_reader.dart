@@ -95,6 +95,11 @@ class RosaryReader extends ChangeNotifier {
       onStart?.call();
       if (text.trim().isEmpty) continue;
       await speech.say(_say(text), speed: sound.speed, pitch: 0.95);
+      if (parts.length > 1) {
+        await Future<void>.delayed(
+          const Duration(milliseconds: 700),
+        ); // a pause between parts
+      }
     }
     if (t != _token) return;
     _speaking(false);

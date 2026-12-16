@@ -57,12 +57,16 @@ class PrayerBox extends StatelessWidget {
         children: [
           for (final l in lines)
             ...() {
-              final r = leadResponse(l.la, l.en, marks);
+              final r = lineSplit(l.who, l.la, l.en, marks);
               final lead = en || l.la.isEmpty ? r.leadEn : r.leadLa;
               final resp = en || l.la.isEmpty ? r.respEn : r.respLa;
+              final group = lines.any(
+                (x) => x.who == '℟',
+              ); // the pack's own ℟ line follows: this is the ℣
               return [
-                part(r.split ? '℣' : l.who, lead, s),
-                if (r.split) part('℟', resp, s),
+                if (lead.isNotEmpty)
+                  part(r.split || group ? '℣' : l.who, lead, s),
+                if (resp.isNotEmpty) part('℟', resp, s),
               ];
             }(),
         ],

@@ -22,6 +22,14 @@ LeadResponse leadResponse(String la, String en, Map<String, dynamic>? marks) {
   );
 }
 
+/// A pack line: its own ℟ lines (Hail Mary, Glory Be) are responses; others split at [marks] (B01).
+LeadResponse lineSplit(
+  String who,
+  String la,
+  String en,
+  Map<String, dynamic>? marks,
+) => who == '℟' ? LeadResponse('', '', la, en) : leadResponse(la, en, marks);
+
 /// What the voice says for these lines: everything, or only the leader's parts (the response is yours, B01).
 String spokenText(List<LeadResponse> lines, {required bool leadOnly}) => [
   for (final l in lines) ...[l.leadEn, if (!leadOnly || !l.split) l.respEn],

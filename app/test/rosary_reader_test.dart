@@ -21,6 +21,15 @@ void main() {
     expect(leadResponse('Credo', 'I believe', null).split, isFalse);
   });
 
+  test('Glory Be: the pack\'s own ℟ line is not read when you respond (B01)', () {
+    final lines = [
+      lineSplit('', 'Glória Patri.', 'Glory be to the Father.', null),
+      lineSplit('℟', 'Sicut erat.', 'As it was in the beginning.', null),
+    ];
+    expect(spokenText(lines, leadOnly: true), 'Glory be to the Father.');
+    expect(spokenText(lines, leadOnly: false), contains('As it was'));
+  });
+
   for (final mode in ReadMode.values) {
     test('reading mode ${mode.name}', () async {
       final speech = StandInSpeech(msPerLetter: 0);

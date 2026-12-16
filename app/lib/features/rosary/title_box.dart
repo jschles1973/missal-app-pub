@@ -26,11 +26,11 @@ class TitleBox extends StatelessWidget {
     super.key,
     required this.info,
     this.slim = false,
-    this.reveal = 3,
+    this.reveal = 4,
   });
   final TitleInfo info;
   final bool slim;
-  final int reveal; // lines shown so far while the voice reads them: 1 name + picture, 2 verse, 3 fruit (B11)
+  final int reveal; // shown so far while read: 1 group, 2 name + picture, 3 verse, 4 fruit (B11, B04a)
 
   @override
   Widget build(BuildContext context) {
@@ -78,9 +78,9 @@ class TitleBox extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(info.group.toUpperCase(), style: group),
+          fade(1, Text(info.group.toUpperCase(), style: group)),
           const SizedBox(height: 6),
-          const MarkedDivider(),
+          fade(1, const MarkedDivider()),
           const SizedBox(height: 10),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -89,14 +89,14 @@ class TitleBox extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    fade(1, Text(info.name, style: name)),
+                    fade(2, Text(info.name, style: name)),
                     if (info.ref != null)
                       fade(
-                        2,
+                        3,
                         Padding(
                           padding: const EdgeInsets.only(top: 8),
                           child: Text(
-                            info.verse == null
+                            info.verse == null || info.verse!.isEmpty
                                 ? info.ref!
                                 : '“${info.verse}” ${info.ref}',
                             style: verse,
@@ -108,14 +108,14 @@ class TitleBox extends StatelessWidget {
               ),
               if (info.picture != null) ...[
                 const SizedBox(width: 12),
-                fade(1, MysteryFrame(asset: info.picture!)),
+                fade(2, MysteryFrame(asset: info.picture!)),
               ],
             ],
           ),
           if (info.fruit != null) ...[
             const SizedBox(height: 10),
             fade(
-              3,
+              4,
               Text.rich(
                 TextSpan(
                   children: [

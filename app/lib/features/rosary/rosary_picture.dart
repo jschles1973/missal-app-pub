@@ -1,6 +1,5 @@
 // The rosary picture (design "The picture"): background loop, glow on the current node, pointer fingers, sharp
 // strand, thumb; or the holder hand behind the crucifix. One camera (scale + offset) places it on screen. R23.
-import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -49,36 +48,6 @@ class RosaryPicture extends StatefulWidget {
 }
 
 class _RosaryPictureState extends State<RosaryPicture> {
-  bool _holding = false; // the holder stays on while the camera zooms in, then the pointer takes over (B04)
-  Timer? _swap;
-
-  @override
-  void initState() {
-    super.initState();
-    _holding = widget.node < 0;
-  }
-
-  @override
-  void didUpdateWidget(RosaryPicture old) {
-    super.didUpdateWidget(old);
-    if (widget.node < 0) {
-      _swap?.cancel();
-      _holding = true;
-    } else if (old.node < 0 && _holding) {
-      _swap?.cancel();
-      _swap = Timer(
-        const Duration(milliseconds: 650),
-        () => mounted ? setState(() => _holding = false) : null,
-      );
-    }
-  }
-
-  @override
-  void dispose() {
-    _swap?.cancel();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     final nodes = widget.layers.plan.nodes;
@@ -91,21 +60,27 @@ class _RosaryPictureState extends State<RosaryPicture> {
         tween: Tween(end: Offset(n.at.x, n.at.y + n.half)),
         duration: const Duration(milliseconds: 450),
         curve: Curves.easeInOut,
+        // holder and pointer crossfade in place (Jason B04c)
         builder: (_, hand, _) => TweenAnimationBuilder<double>(
-          key: ValueKey(widget.pulse),
-          tween: Tween(begin: 1, end: 0),
-          duration: const Duration(milliseconds: 1100),
-          curve: Curves.easeOut,
-          builder: (_, flare, _) => CustomPaint(
-            size: Size.infinite,
-            painter: _Painter(
-              widget.layers,
-              widget.parts,
-              cam,
-              _holding ? null : n,
-              hand,
-              widget.dark,
-              flare,
+          tween: Tween(end: widget.node < 0 ? 1.0 : 0.0),
+          duration: const Duration(milliseconds: 550),
+          builder: (_, hold, _) => TweenAnimationBuilder<double>(
+            key: ValueKey(widget.pulse),
+            tween: Tween(begin: 1, end: 0),
+            duration: const Duration(milliseconds: 1100),
+            curve: Curves.easeOut,
+            builder: (_, flare, _) => CustomPaint(
+              size: Size.infinite,
+              painter: _Painter(
+                widget.layers,
+                widget.parts,
+                cam,
+                n,
+                hand,
+                widget.dark,
+                flare,
+                hold,
+              ),
             ),
           ),
         ),
@@ -123,14 +98,16 @@ class _Painter extends CustomPainter {
     this.hand,
     this.dark,
     this.flare,
+    this.hold,
   );
   final ViewLayers l;
   final RosaryParts parts;
   final RosaryCamera cam;
-  final Node? node;
+  final Node node;
   final Offset hand; // pointer: the bead's centre x, its bottom y (canvas px)
   final bool dark;
   final double flare; // 1 at a new prayer, easing to 0
+  final double hold; // 1 = holder hand, 0 = pointer hand
 
   @override
   void paint(Canvas c, Size size) {
@@ -139,34 +116,27 @@ class _Painter extends CustomPainter {
     c.translate(cam.dx, cam.dy);
     c.scale(cam.scale);
     c.drawImage(l.back, Offset.zero, q);
-    final n = node;
-    if (n == null) {
-      // holder (compose_final.holding): palm on the crucifix, slid right, fully behind it
-      final palm = h['palm'] as List,
-          s = (h['hold_scale'] as num).toDouble(),
-          cx = l.plan.crucifixCentre;
-      _hand(
-        c,
-        parts['hand:holder_H2'],
-        Offset(
-          cx.x - (palm[0] as num) * s + (h['hold_dx'] as num),
-          cx.y - (palm[1] as num) * s,
-        ),
-        s,
-        q,
-      );
-      c.drawImage(l.front, Offset.zero, q);
-    } else {
-      final g = _glowAt(n);
-      _pool(c, g.$1, g.$2);
-      // pointer (compose_final.pointing): thumb tip just below the bead, fingers behind, thumb in front
-      final tip = h['tip'] as List, s = (h['point_scale'] as num).toDouble();
-      final t = Offset(hand.dx + 12 * s, hand.dy + (h['tip_gap'] as num) * s);
-      final at = Offset(t.dx - (tip[0] as num) * s, t.dy - (tip[1] as num) * s);
-      _hand(c, parts['hand:pointer_P2_fingers'], at, s, q);
-      c.drawImage(l.front, Offset.zero, q);
-      _shine(c, g.$1, g.$2);
-      _hand(c, parts['hand:pointer_P2_thumb'], at, s, q);
+    final n = node, point = 1 - hold;
+    final g = _glowAt(n);
+    if (point > 0) _pool(c, g.$1, g.$2, point);
+    // holder (compose_final.holding): palm on the crucifix, slid right, fully behind it
+    final palm = h['palm'] as List,
+        hs = (h['hold_scale'] as num).toDouble(),
+        cx = l.plan.crucifixCentre;
+    final holdAt = Offset(
+      cx.x - (palm[0] as num) * hs + (h['hold_dx'] as num),
+      cx.y - (palm[1] as num) * hs,
+    );
+    if (hold > 0) _hand(c, parts['hand:holder_H2'], holdAt, hs, hold);
+    // pointer (compose_final.pointing): thumb tip just below the bead, fingers behind, thumb in front
+    final tip = h['tip'] as List, s = (h['point_scale'] as num).toDouble();
+    final t = Offset(hand.dx + 12 * s, hand.dy + (h['tip_gap'] as num) * s);
+    final at = Offset(t.dx - (tip[0] as num) * s, t.dy - (tip[1] as num) * s);
+    if (point > 0) _hand(c, parts['hand:pointer_P2_fingers'], at, s, point);
+    c.drawImage(l.front, Offset.zero, q);
+    if (point > 0) {
+      _shine(c, g.$1, g.$2, point);
+      _hand(c, parts['hand:pointer_P2_thumb'], at, s, point);
     }
     c.restore();
   }
@@ -182,7 +152,7 @@ class _Painter extends CustomPainter {
     _ => (Offset(n.at.x, n.at.y), n.half * 2.2 + 18),
   };
 
-  void _hand(Canvas c, ui.Image img, Offset at, double s, Paint q) {
+  void _hand(Canvas c, ui.Image img, Offset at, double s, double a) {
     final src = Offset.zero & Size(img.width.toDouble(), img.height.toDouble()),
         dst = at & Size(img.width * s, img.height * s);
     if (!dark) {
@@ -193,20 +163,27 @@ class _Painter extends CustomPainter {
         dst.shift(const Offset(7, 10)),
         Paint()
           ..imageFilter = ui.ImageFilter.blur(sigmaX: 6, sigmaY: 6)
-          ..colorFilter = const ColorFilter.mode(
-            Color.fromRGBO(0, 0, 0, 0.38),
+          ..colorFilter = ColorFilter.mode(
+            Color.fromRGBO(0, 0, 0, 0.38 * a),
             BlendMode.srcIn,
           ),
       );
     }
-    c.drawImageRect(img, src, dst, q);
+    c.drawImageRect(
+      img,
+      src,
+      dst,
+      Paint()
+        ..filterQuality = FilterQuality.medium
+        ..color = Color.fromRGBO(0, 0, 0, a),
+    );
   }
 
   /// Spotlight behind the rosary: dark = warm pool of light; light = the surround dims, the pool lightens.
-  void _pool(Canvas c, Offset p, double r) {
-    final big = r * 2.4;
+  void _pool(Canvas c, Offset p, double r, double k) {
+    final big = r * 2.4, f = flare * k;
     if (dark) {
-      final a = (0.42 + 0.35 * flare).clamp(0.0, 1.0);
+      final a = ((0.42 + 0.35 * f) * k).clamp(0.0, 1.0);
       c.drawCircle(
         p,
         big,
@@ -219,7 +196,12 @@ class _Painter extends CustomPainter {
       );
     } else {
       c.drawRect(
-        const Rect.fromLTWH(0, 0, canvasW, canvasH),
+        const Rect.fromLTWH(
+          -4 * canvasW,
+          -4 * canvasH,
+          9 * canvasW,
+          9 * canvasH,
+        ),
         Paint()
           ..shader = ui.Gradient.radial(
             p,
@@ -227,7 +209,7 @@ class _Painter extends CustomPainter {
             [
               const Color(0x00000000),
               const Color(0x00000000),
-              Color.fromRGBO(40, 25, 10, 0.16 + 0.08 * flare),
+              Color.fromRGBO(40, 25, 10, (0.16 + 0.08 * f) * k),
             ],
             const [0, 0.3, 1],
           ),
@@ -241,7 +223,7 @@ class _Painter extends CustomPainter {
               255,
               236,
               190,
-              (0.55 + 0.35 * flare).clamp(0.0, 1.0),
+              ((0.55 + 0.35 * f) * k).clamp(0.0, 1.0),
             ),
             const Color.fromRGBO(255, 236, 190, 0),
           ]),
@@ -250,8 +232,8 @@ class _Painter extends CustomPainter {
   }
 
   /// The current object itself brightens (drawn over the strand), flaring at each new prayer.
-  void _shine(Canvas c, Offset p, double r) {
-    final a = ((dark ? 0.28 : 0.22) + 0.4 * flare).clamp(0.0, 1.0);
+  void _shine(Canvas c, Offset p, double r, double k) {
+    final a = (((dark ? 0.28 : 0.22) + 0.4 * flare) * k).clamp(0.0, 1.0);
     c.drawCircle(
       p,
       r,
@@ -271,5 +253,6 @@ class _Painter extends CustomPainter {
       o.l != l ||
       o.node != node ||
       o.dark != dark ||
-      o.flare != flare;
+      o.flare != flare ||
+      o.hold != hold;
 }

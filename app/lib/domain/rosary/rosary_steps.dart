@@ -55,7 +55,7 @@ List<RosaryStep> rosarySteps() {
     ),
     const RosaryStep(
       view: 0,
-      node: 0,
+      node: -1,
       mode: RosaryMode.pray,
       title: TitleKind.opening,
       prayer: 'sign',
