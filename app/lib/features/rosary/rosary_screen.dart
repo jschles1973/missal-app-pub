@@ -98,6 +98,21 @@ class _RosaryScreenState extends State<RosaryScreen>
 
   void _changed() => mounted ? setState(() {}) : null;
 
+  /// Back to "Choose the Mysteries", the rosary at its start.
+  void _restart() {
+    reader.cancel();
+    _trans++;
+    setState(() {
+      reader.on = false;
+      at = 0;
+      reveal = 4;
+      phase = 0;
+      old = null;
+      choosing = true;
+    });
+    _prepare();
+  }
+
   void _show(int r) =>
       setState(() => reveal = r); // title lines revealed while read
 
@@ -301,6 +316,29 @@ class _RosaryScreenState extends State<RosaryScreen>
                   ],
                 ),
               ),
+              // after the closing prayers (Jason 2026-12-16): pray again, or back to the Library
+              if (at == steps.length - 1 && !choosing && phase == 0)
+                Center(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        ActionButton(
+                          key: const Key('begin-again'),
+                          label: 'Begin Again?',
+                          onTap: _restart,
+                        ),
+                        const SizedBox(height: 20),
+                        ActionButton(
+                          key: const Key('rosary-exit'),
+                          label: 'Exit',
+                          onTap: () => Navigator.of(context).pop(),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               if (choosing && mysteries != null)
                 Positioned.fill(
                   child: MysteryChooser(
