@@ -1,5 +1,6 @@
 // Rosary read-aloud (R23, Jason 2026-12-16): ℣/℟ split, phrase rests, the two reading modes.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:missal/data/content_pack.dart';
 import 'package:missal/domain/rosary/lead_response.dart';
 import 'package:missal/features/rosary/rosary_reader.dart';
 import 'package:missal/platform/speech.dart';
@@ -28,6 +29,14 @@ void main() {
     ];
     expect(spokenText(lines, leadOnly: true), 'Glory be to the Father.');
     expect(spokenText(lines, leadOnly: false), contains('As it was'));
+  });
+
+  test('the pack\'s Hail Mary: only the ℣ part is read when you respond (Jason 21:31)', () {
+    final ave = ContentPack.open('assets/packs/core.sqlite').prayers.firstWhere((p) => p.id == 'ave');
+    final lines = [for (final l in ave.lines) lineSplit(l.who, l.la, l.en, _ave)];
+    final said = spokenText(lines, leadOnly: true);
+    expect(said, startsWith('Hail Mary'));
+    expect(said, isNot(contains('Holy Mary')));
   });
 
   for (final mode in ReadMode.values) {

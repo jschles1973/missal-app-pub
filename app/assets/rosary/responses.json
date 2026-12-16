@@ -19,7 +19,6 @@
  },
  "_say": "Speech-only respellings, so the phone voice says the word as prayed (Jason 2026-12-16, B14).",
  "say": {
-  "lead all souls": "leed all souls",
-  "pray for us sinners": "pray for us, sinners"
+  "lead all souls": "leed all souls"
  }
 }

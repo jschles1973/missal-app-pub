@@ -11,6 +11,7 @@ import '../../data/rosary_mysteries.dart';
 import '../../domain/model.dart';
 import '../../domain/rosary/hand_track.dart';
 import '../../domain/rosary/lead_response.dart';
+import '../../domain/rosary/plan.dart';
 import '../../domain/rosary/rosary_steps.dart';
 import '../../domain/rosary/sheet.dart';
 import '../../state/rosary_sound.dart';
@@ -27,6 +28,8 @@ import 'rosary_views.dart';
 import 'sound_panel.dart';
 import 'title_box.dart';
 import 'view_render.dart';
+
+part 'rosary_texts.dart';
 
 class RosaryScreen extends StatefulWidget {
   const RosaryScreen({
@@ -71,7 +74,10 @@ class _RosaryScreenState extends State<RosaryScreen>
   RosaryMysteries? mysteries;
   RosaryLook? look;
   int at = 0, reveal = 4;
-  double titleH = 0;
+  double titleH = 0, cardH = 250; // cardH: the full mystery card, where a zoomed-out decade view starts
+  // moving to a new view (Jason 21:25): 1 = cards out, old view zooms out to centre; 2 = crossfade, hand slides
+  int phase = 0, _trans = 0;
+  ({int view, int node})? from;
   static const controlsH = 76.0;
 
   RosaryStep get step => steps[at];
@@ -91,6 +97,9 @@ class _RosaryScreenState extends State<RosaryScreen>
   }
 
   void _changed() => mounted ? setState(() {}) : null;
+
+  void _show(int r) =>
+      setState(() => reveal = r); // title lines revealed while read
 
   @override
   void didChangeDependencies() {
@@ -121,10 +130,12 @@ class _RosaryScreenState extends State<RosaryScreen>
         .skip(at + 1)
         .map((s) => s.view)
         .firstWhere((x) => x != v, orElse: () => v);
+    // the view we are leaving stays while it zooms out and fades
+    final hold = {nxt, ?from?.view, ?old?.view};
     views
-        .ensure(0, keep: {v, nxt})
-        .then((_) => views.ensure(v, keep: {nxt}))
-        .then((_) => views.ensure(nxt, keep: {v}));
+        .ensure(0, keep: {v, ...hold})
+        .then((_) => views.ensure(v, keep: hold))
+        .then((_) => views.ensure(nxt, keep: {v, ...hold}));
   }
 
   void _go(int d, {bool auto = false}) {
@@ -132,22 +143,47 @@ class _RosaryScreenState extends State<RosaryScreen>
     if (n == at) return;
     final was = step;
     if (reader.speaking) reader.cancel(); // cut off at once (B12)
+    final change = was.view != steps[n].view && views[was.view] != null;
+    _trans++;
     setState(() {
       at = n;
       reveal = 4;
-      if (was.view != step.view && views[was.view] != null) {
+      phase = 0;
+      if (change && d > 0) {
+        phase = 1;
+        from = (view: was.view, node: was.node);
+      } else if (change) {
         old = (view: was.view, node: was.node);
         fade.forward(from: 0);
       }
     });
     _prepare();
-    final swap =
-        was.node < 0 &&
-        step.node >=
-            0; // holder crossfades to the pointer before reading (B04c)
+    if (phase == 1) {
+      _transition(_trans);
+      return;
+    }
+    // the holder crossfades to the pointer before reading (B04c)
+    final swap = was.node < 0 && step.node >= 0;
     if (reader.on) {
       _read(wait: Duration(milliseconds: swap ? 700 : (auto ? 900 : 250)));
     }
+  }
+
+  /// New view (Jason 21:25): cards out, zoom out, beat; title back, views crossfade, hand slides; staged reading.
+  Future<void> _transition(int t) async {
+    await Future<void>.delayed(const Duration(milliseconds: 1100));
+    if (t != _trans || !mounted) return;
+    final f = from!;
+    setState(() {
+      phase = 2;
+      reveal = reader.on && step.title == TitleKind.mystery ? 2 : 4;
+      old = (view: f.view, node: step.node);
+      fade.forward(from: 0);
+    });
+    await Future<void>.delayed(const Duration(milliseconds: 850));
+    if (t != _trans || !mounted) return;
+    setState(() => phase = 0);
+    if (reader.on) _read(wait: const Duration(milliseconds: 300));
   }
 
   /// Read aloud on or off; on reads the current step at once.
@@ -156,89 +192,12 @@ class _RosaryScreenState extends State<RosaryScreen>
     reader.on ? _read() : reader.cancel();
   }
 
-  /// This step's English for the voice (℣ parts only when you respond); announcements reveal the title (B11).
-  void _read({Duration wait = Duration.zero}) {
-    final m = mysteries;
-    final List<SpokenPart> parts;
-    void show(int r) => setState(() => reveal = r);
-    if (step.prayer != null) {
-      final mk = marks?[step.prayer] as Map<String, dynamic>?;
-      final lines = [
-        for (final l in _lines()) lineSplit(l.who, l.la, l.en, mk),
-      ];
-      final leadOnly =
-          sound.mode == ReadMode.lead &&
-          mk?['whole'] != true; // Fatima Prayer: always whole (B06)
-      parts = [(spokenText(lines, leadOnly: leadOnly), null)];
-    } else if (step.title == TitleKind.mystery && m != null) {
-      // the group stays; the name and picture, the verse, then the fruit appear as each is read (B11)
-      final x = m.mystery(group, step.mystery);
-      show(1);
-      parts = [
-        (
-          'The ${ordinal(step.mystery)} ${m.title(group).split(' ')[1]} Mystery. ${x.name}.',
-          () => show(2),
-        ),
-        (x.verse, () => show(3)),
-        ('The fruit of the mystery: ${x.fruit}.', () => show(4)),
-      ];
-    } else if (step.title == TitleKind.opening &&
-        step.prayer == null &&
-        m != null) {
-      // the card appears at once, empty; the group fades in as read, then "Opening prayers" with its verse (B04a)
-      show(0);
-      parts = [
-        ('${m.title(group)}.', () => show(1)),
-        (m.openingVerse, () => show(4)),
-      ];
-    } else {
-      parts = const [];
-    }
-    if (at == steps.length - 1) reader.on = false;
-    reader.read(parts, () => _go(1, auto: true), wait: wait);
-  }
-
-  TitleInfo? _title() {
-    final m = mysteries;
-    if (m == null || step.title == TitleKind.none) return null;
-    final g = m.title(group);
-    return switch (step.title) {
-      TitleKind.opening => TitleInfo(
-        group: g,
-        name: 'Opening prayers',
-        ref: m.openingRef,
-        verse: m.openingVerse,
-      ),
-      TitleKind.closing => TitleInfo(group: g, name: 'Closing prayers'),
-      _ => () {
-        final x = m.mystery(group, step.mystery);
-        return TitleInfo(
-          group: g,
-          name: '${ordinal(step.mystery)} Mystery: ${x.name}',
-          ref: x.ref,
-          fruit: x.fruit,
-          verse: x.verse,
-          picture: x.picture,
-        );
-      }(),
-    };
-  }
-
-  List<Line> _lines() {
-    final p = widget.prayers.where((p) => p.id == step.prayer).firstOrNull;
-    if (p == null) return const [];
-    final ls = step.lines;
-    return ls == null
-        ? p.lines
-        : [
-            for (final i in ls)
-              if (i < p.lines.length) p.lines[i],
-          ];
-  }
-
   /// Stage fits the rosary; Pray: one zoom (B08), the hand track (B02), centred beside the crucifix (B03).
   RosaryCamera _camera(Size body, int view, int node) {
     final plan = views[view]!.plan;
+    if (phase != 0 || (step.mode == RosaryMode.stage && view != 0)) {
+      return _fit(body, plan);
+    }
     if (step.mode == RosaryMode.stage || (view == 0 && node <= 0)) {
       // opening: in place until the Our Father (B04)
       final ys = [
@@ -265,10 +224,30 @@ class _RosaryScreenState extends State<RosaryScreen>
     return RosaryCamera(k, body.width * x - k * lineX, tr.dy);
   }
 
+  /// Zoomed out and centred: the whole bead string (both Our Fathers, ten Aves) between the card and the controls.
+  RosaryCamera _fit(Size body, ViewPlan plan) {
+    // the old and the new view share one camera, so the crossfade doesn't jump (both views' beads included)
+    final both = [plan, if (views[step.view] case final v?) v.plan];
+    final ys = [
+      for (final p in both)
+        for (final n in p.nodes) n.at.y,
+    ];
+    final y0 = ys.reduce(math.min) - 60, y1 = ys.reduce(math.max) + 60;
+    final top = cardH + 16, bottom = body.height - controlsH - 10;
+    final k = math.min(body.width / 1150, (bottom - top) / (y1 - y0));
+    return RosaryCamera(
+      k,
+      body.width / 2 - k * 560,
+      (top + bottom) / 2 - k * (y0 + y1) / 2,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final pray = step.mode == RosaryMode.pray, title = _title();
+    // cards are out while the rosary zooms out for a new view (a)
+    final pray = step.mode == RosaryMode.pray && phase == 0,
+        title = phase == 1 ? null : _title();
     return Scaffold(
       appBar: AppBar(
         title: const ScreenTitle('Rosary'),
@@ -294,8 +273,14 @@ class _RosaryScreenState extends State<RosaryScreen>
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Measure(
-                      onHeight: (h) =>
-                          h != titleH ? setState(() => titleH = h) : null,
+                      onHeight: (h) => h != titleH
+                          ? setState(() {
+                              titleH = h;
+                              if (step.title == TitleKind.mystery && !pray) {
+                                cardH = math.max(cardH, h);
+                              }
+                            })
+                          : null,
                       child: AnimatedSwitcher(
                         duration: Duration(
                           milliseconds: reveal < 4 ? 0 : 300,
@@ -354,7 +339,10 @@ class _RosaryScreenState extends State<RosaryScreen>
 
   /// The current view, and while it fades in, the previous one gliding to the new camera and fading out (B07).
   Widget _rosary(Size size) {
-    final l = views[step.view], parts = views.parts;
+    final f = from,
+        early = phase == 1 && f != null; // still the old view, zooming out
+    final view = early ? f.view : step.view, node = early ? f.node : step.node;
+    final l = views[view], parts = views.parts;
     if (l == null || parts == null) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -387,8 +375,8 @@ class _RosaryScreenState extends State<RosaryScreen>
         child: ClipRect(
           child: Stack(
             children: [
-              if (o != null && ol != null) pic(o.view, o.node, 1 - t),
-              pic(step.view, step.node, t),
+              if (!early && o != null && ol != null) pic(o.view, o.node, 1 - t),
+              pic(view, node, early ? 1.0 : t),
             ],
           ),
         ),
@@ -461,7 +449,11 @@ class _RosaryScreenState extends State<RosaryScreen>
       ],
       onChanged: (id) {
         if (id == null || id == views.preset) return;
-        setState(() => old = null);
+        setState(() {
+          old = null;
+          phase = 0;
+          _trans++;
+        });
         views.reset(preset: id).then((_) => _prepare());
       },
     ),

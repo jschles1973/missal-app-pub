@@ -99,8 +99,8 @@ List<RosaryStep> rosarySteps() {
     // announcement: Stage; decade 1 on the opening view at the medal, later ones on their own view at the bottom bead
     s.add(
       RosaryStep(
-        view: d == 1 ? 0 : d,
-        node: d == 1 ? medal : 0,
+        view: d, // every announcement shows its decade's view, hand on its first node (Jason 21:25)
+        node: 0,
         mode: RosaryMode.stage,
         title: TitleKind.mystery,
         mystery: d,

@@ -19,11 +19,11 @@ void main() {
   });
 
   test('decade 1 Our Father on the decade-1 view at its first node (the medal); announcements are Stage', () {
-    final i = s.indexWhere((x) => x.view == 1);
+    final i = s.indexWhere((x) => x.view == 1 && x.prayer == 'pater');
     expect(s[i].prayer, 'pater');
     expect(s[i].node, 0);
     expect(s[i - 1].mode, RosaryMode.stage);
-    expect(s[i - 1].view, 0);
+    expect(s[i - 1].view, 1); // announced on the decade's own view
     final d2 = s.indexWhere((x) => x.view == 2);
     expect(
       s[d2].mode,
