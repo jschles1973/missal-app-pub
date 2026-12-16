@@ -19,6 +19,7 @@ import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/round_button.dart';
 import '../../ui/widgets/screen_title.dart';
 import 'measure.dart';
+import 'mystery_chooser.dart';
 import 'prayer_box.dart';
 import 'rosary_picture.dart';
 import 'rosary_reader.dart';
@@ -45,7 +46,8 @@ class RosaryScreen extends StatefulWidget {
 class _RosaryScreenState extends State<RosaryScreen>
     with SingleTickerProviderStateMixin {
   final steps = rosarySteps();
-  late final group = groupFor(widget.day ?? DateTime.now());
+  late var group = groupFor(widget.day ?? DateTime.now());
+  bool choosing = true; // "Choose the Mysteries" comes first
   late final views = RosaryViews(
     '18',
     const RosaryLook(light: false, paperLum: 227),
@@ -302,6 +304,15 @@ class _RosaryScreenState extends State<RosaryScreen>
                   ],
                 ),
               ),
+              if (choosing && mysteries != null)
+                Positioned.fill(
+                  child: MysteryChooser(
+                    mysteries: mysteries!,
+                    group: group,
+                    onPick: (g) => setState(() => group = g),
+                    onBegin: () => setState(() => choosing = false),
+                  ),
+                ),
             ],
           );
         },

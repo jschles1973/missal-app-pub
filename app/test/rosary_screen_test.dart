@@ -23,11 +23,21 @@ void main() {
     );
     await t.pump();
     expect(find.byKey(const Key('rosary-preset')), findsOneWidget);
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await t.pump();
+    // Choose the Mysteries first (Jason 2026-12-16): pick Luminous, then Begin Rosary
+    expect(find.text('Choose the Mysteries'), findsOneWidget);
+    await t.tap(find.byKey(const Key('mysteries-luminous')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('begin-rosary')));
+    await t.pump();
+    expect(find.text('Choose the Mysteries'), findsNothing);
     for (var i = 0; i < 3; i++) {
       await t.tap(find.byTooltip('Next'));
       await t.pump();
     }
     expect(find.text('Apostles’ Creed'), findsOneWidget);
+    expect(find.text('THE LUMINOUS MYSTERIES'), findsOneWidget);
     await t.tap(find.byTooltip('Back'));
     await t.pump(const Duration(milliseconds: 400));
     expect(find.text('Sign of the Cross'), findsOneWidget);
