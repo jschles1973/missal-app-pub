@@ -63,59 +63,72 @@ class SoundPanel extends StatelessWidget {
     return ListenableBuilder(
       listenable: sound,
       builder: (context, _) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('READ ALOUD', style: head),
-              const SizedBox(height: 8),
-              SegmentedButton<ReadMode>(
-                key: const Key('read-mode'),
-                segments: const [
-                  ButtonSegment(
-                    value: ReadMode.all,
-                    label: Text('Reads everything'),
-                  ),
-                  ButtonSegment(
-                    value: ReadMode.lead,
-                    label: Text('Leads, you respond'),
-                  ),
-                ],
-                selected: {sound.mode},
-                onSelectionChanged: (v) =>
-                    sound.update((s) => s.mode = v.first),
-              ),
-              const SizedBox(height: 8),
-              Text('Voice speed', style: TextStyle(color: t.ink)),
-              Slider(
-                key: const Key('voice-speed'),
-                min: 0.5,
-                max: 1.2,
-                divisions: 14,
-                value: sound.speed,
-                label: '${(sound.speed * 100).round()}%',
-                onChanged: (v) => sound.update((s) => s.speed = v),
-              ),
-              Text('SOUNDS', style: head),
-              const SizedBox(height: 4),
-              for (final k in soundLayers) layer(k),
-              Padding(
-                padding: const EdgeInsets.only(left: 4),
-                child: DropdownButton<String>(
-                  key: const Key('music-track'),
-                  isExpanded: true,
-                  value: sound.track,
-                  items: [
-                    for (final (id, title) in sounds.music)
-                      DropdownMenuItem(value: id, child: Text(title)),
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(child: Text('READ ALOUD', style: head)),
+                    // an X to close the panel (Jason 2026-12-16)
+                    IconButton(
+                      key: const Key('sound-close'),
+                      tooltip: 'Close',
+                      icon: const Icon(Icons.close),
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
                   ],
-                  onChanged: (v) =>
-                      v == null ? null : sound.update((s) => s.track = v),
                 ),
-              ),
-            ],
+                const SizedBox(height: 8),
+                SegmentedButton<ReadMode>(
+                  key: const Key('read-mode'),
+                  segments: const [
+                    ButtonSegment(
+                      value: ReadMode.all,
+                      label: Text('Reads everything'),
+                    ),
+                    ButtonSegment(
+                      value: ReadMode.lead,
+                      label: Text('Leads, you respond'),
+                    ),
+                  ],
+                  selected: {sound.mode},
+                  onSelectionChanged: (v) =>
+                      sound.update((s) => s.mode = v.first),
+                ),
+                const SizedBox(height: 8),
+                Text('Voice speed', style: TextStyle(color: t.ink)),
+                Slider(
+                  key: const Key('voice-speed'),
+                  min: 0.5,
+                  max: 1.2,
+                  divisions: 14,
+                  value: sound.speed,
+                  label: '${(sound.speed * 100).round()}%',
+                  onChanged: (v) => sound.update((s) => s.speed = v),
+                ),
+                Text('SOUNDS', style: head),
+                const SizedBox(height: 4),
+                for (final k in soundLayers) layer(k),
+                Padding(
+                  padding: const EdgeInsets.only(left: 4),
+                  child: DropdownButton<String>(
+                    key: const Key('music-track'),
+                    isExpanded: true,
+                    value: sound.track,
+                    items: [
+                      for (final (id, title) in sounds.music)
+                        DropdownMenuItem(value: id, child: Text(title)),
+                    ],
+                    onChanged: (v) =>
+                        v == null ? null : sound.update((s) => s.track = v),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

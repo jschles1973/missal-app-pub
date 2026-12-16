@@ -10,6 +10,12 @@ import 'package:missal/ui/theme/tokens.dart';
 
 void main() {
   testWidgets('Next walks the flow; Back returns', (t) async {
+    t.view.physicalSize = const Size(
+      824,
+      1830,
+    ); // a phone, so the sound panel fits as it does there
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
     final prayers = ContentPack.open('assets/packs/core.sqlite').prayers;
     await t.pumpWidget(
       MaterialApp(
@@ -23,7 +29,9 @@ void main() {
     );
     await t.pump();
     expect(find.byKey(const Key('rosary-preset')), findsOneWidget);
-    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
     await t.pump();
     // Choose the Mysteries first (Jason 2026-12-16): pick Luminous, then Begin Rosary
     expect(find.text('Choose the Mysteries'), findsOneWidget);
@@ -38,6 +46,18 @@ void main() {
     }
     expect(find.text('Apostles’ Creed'), findsOneWidget);
     expect(find.text('THE LUMINOUS MYSTERIES'), findsOneWidget);
+    // the sound panel opens from the top bar and its X closes it
+    await t.tap(find.byKey(const Key('rosary-sound')));
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 1));
+    expect(find.byKey(const Key('sound-close')), findsOneWidget);
+    await t.tap(find.byKey(const Key('sound-close')));
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 1));
+    expect(find.byKey(const Key('sound-close')), findsNothing);
     await t.tap(find.byTooltip('Back'));
     await t.pump(const Duration(milliseconds: 400));
     expect(find.text('Sign of the Cross'), findsOneWidget);
