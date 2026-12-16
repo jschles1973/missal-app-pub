@@ -12,18 +12,25 @@ class TitleInfo {
   const TitleInfo({
     required this.group,
     required this.name,
+    this.verse,
     this.ref,
     this.fruit,
     this.picture,
   });
   final String group, name;
-  final String? ref, fruit, picture;
+  final String? verse, ref, fruit, picture;
 }
 
 class TitleBox extends StatelessWidget {
-  const TitleBox({super.key, required this.info, this.slim = false});
+  const TitleBox({
+    super.key,
+    required this.info,
+    this.slim = false,
+    this.reveal = 3,
+  });
   final TitleInfo info;
   final bool slim;
+  final int reveal; // lines shown so far while the voice reads them: 1 name + picture, 2 verse, 3 fruit (B11)
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +54,11 @@ class TitleBox extends StatelessWidget {
       height: 1.3,
       fontStyle: FontStyle.italic,
       color: t.muted,
+    );
+    Widget fade(int at, Widget w) => AnimatedOpacity(
+      opacity: reveal >= at ? 1 : 0,
+      duration: const Duration(milliseconds: 500),
+      child: w,
     );
     if (slim) {
       return RaisedSurface(
@@ -77,38 +89,50 @@ class TitleBox extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(info.name, style: name),
-                    if (info.ref != null) ...[
-                      const SizedBox(height: 8),
-                      Text(info.ref!, style: verse),
-                    ],
+                    fade(1, Text(info.name, style: name)),
+                    if (info.ref != null)
+                      fade(
+                        2,
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            info.verse == null
+                                ? info.ref!
+                                : '“${info.verse}” ${info.ref}',
+                            style: verse,
+                          ),
+                        ),
+                      ),
                   ],
                 ),
               ),
               if (info.picture != null) ...[
                 const SizedBox(width: 12),
-                MysteryFrame(asset: info.picture!),
+                fade(1, MysteryFrame(asset: info.picture!)),
               ],
             ],
           ),
           if (info.fruit != null) ...[
             const SizedBox(height: 10),
-            Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: 'FRUIT OF THE MYSTERY:  ',
-                    style: group.copyWith(fontSize: 12.5),
-                  ),
-                  TextSpan(
-                    text: info.fruit,
-                    style: TextStyle(
-                      fontFamily: t.textFont,
-                      fontSize: 17,
-                      color: t.rubric,
+            fade(
+              3,
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: 'FRUIT OF THE MYSTERY:  ',
+                      style: group.copyWith(fontSize: 12.5),
                     ),
-                  ),
-                ],
+                    TextSpan(
+                      text: info.fruit,
+                      style: TextStyle(
+                        fontFamily: t.textFont,
+                        fontSize: 17,
+                        color: t.rubric,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

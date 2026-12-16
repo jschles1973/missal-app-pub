@@ -1,4 +1,4 @@
-// Rosary read-aloud (Jason 2026-12-16, Speech A): the phone reads phrase by phrase at a slow pace with rests; in
+// Rosary read-aloud (Jason 2026-12-16, Speech A): the phone reads each part in one breath, at the chosen pace; in
 // "reads everything" it moves on by itself, in "leads, you respond" it reads the ℣ part and waits for you. Ambient
 // layers (music, rain, water, chimes) loop underneath and dip while the voice speaks. R23.
 import 'dart:async';
@@ -6,10 +6,12 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../data/rosary_sounds.dart';
-import '../../domain/rosary/lead_response.dart';
 import '../../platform/loop_player.dart';
 import '../../platform/speech.dart';
 import '../../state/rosary_sound.dart';
+
+/// One piece to say, and what to show as it starts (the title box reveals its lines as they are read, B11).
+typedef SpokenPart = (String text, VoidCallback? onStart);
 
 class RosaryReader extends ChangeNotifier {
   RosaryReader(this.sound, {Speech? speech, LoopPlayer Function()? player})
@@ -33,6 +35,9 @@ class RosaryReader extends ChangeNotifier {
   bool speaking = false;
   int _token = 0;
 
+  /// Speech-only respellings (responses.json "say"), e.g. lead -> leed.
+  Map<String, String> respell = const {};
+
   /// The phone moves on by itself only when reading everything.
   bool get autoAdvance => on && sound.mode == ReadMode.all;
 
@@ -55,11 +60,11 @@ class RosaryReader extends ChangeNotifier {
     }
   }
 
-  /// Stops whatever is being said (the user moved on, or paused).
+  /// Stops whatever is being said at once (the user moved on, or paused).
   Future<void> cancel() async {
     _token++;
-    await speech.stop();
     _speaking(false);
+    await speech.stop();
   }
 
   void _speaking(bool v) {
@@ -69,27 +74,32 @@ class RosaryReader extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Reads one step's English [lines] (or announcement text); then [next] when reading everything.
-  Future<void> read(List<LeadResponse> lines, VoidCallback next) async {
+  String _say(String t) {
+    var out = t;
+    respell.forEach((a, b) => out = out.replaceAll(a, b));
+    return out;
+  }
+
+  /// Says [parts] in order after [wait] (lets the hand and glow settle, B13); then [next] when reading everything.
+  Future<void> read(
+    List<SpokenPart> parts,
+    VoidCallback next, {
+    Duration wait = Duration.zero,
+  }) async {
     final t = ++_token;
-    final all = sound.mode == ReadMode.all;
-    final text = [
-      for (final l in lines) ...[l.leadEn, if (all || !l.split) l.respEn],
-    ].where((s) => s.isNotEmpty).join(' ');
+    if (wait > Duration.zero) await Future<void>.delayed(wait);
+    if (t != _token) return;
     _speaking(true);
-    for (final (p, rest) in phrases(text, slow: 1 / sound.speed)) {
+    for (final (text, onStart) in parts) {
       if (t != _token) return;
-      await speech.say(p, speed: sound.speed, pitch: 0.92);
-      if (t != _token) return;
-      await Future<void>.delayed(Duration(milliseconds: rest));
+      onStart?.call();
+      if (text.trim().isEmpty) continue;
+      await speech.say(_say(text), speed: sound.speed, pitch: 0.95);
     }
     if (t != _token) return;
     _speaking(false);
-    if (!on || !all) return;
-    // a breath between prayers
-    await Future<void>.delayed(
-      Duration(milliseconds: (900 / sound.speed).round()),
-    );
+    if (!on || sound.mode != ReadMode.all) return;
+    await Future<void>.delayed(const Duration(milliseconds: 500));
     if (t == _token && on) next();
   }
 

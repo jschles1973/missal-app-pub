@@ -21,12 +21,6 @@ void main() {
     expect(leadResponse('Credo', 'I believe', null).split, isFalse);
   });
 
-  test('phrases rest longer at a full stop than at a comma', () {
-    final p = phrases('Hail Mary, full of grace.');
-    expect(p.map((e) => e.$1), ['Hail Mary,', 'full of grace.']);
-    expect(p.last.$2, greaterThan(p.first.$2));
-  });
-
   for (final mode in ReadMode.values) {
     test('reading mode ${mode.name}', () async {
       final speech = StandInSpeech(msPerLetter: 0);
@@ -35,8 +29,10 @@ void main() {
         ..speed = 4;
       final r = RosaryReader(sound, speech: speech)..on = true;
       var moved = false;
-      await r.read([hail], () => moved = true);
-      await Future<void>.delayed(const Duration(milliseconds: 400));
+      await r.read([
+        (spokenText([hail], leadOnly: mode == ReadMode.lead), null),
+      ], () => moved = true);
+      await Future<void>.delayed(const Duration(milliseconds: 700));
       final said = speech.spoken.join(' ');
       expect(said.contains('Holy Mary'), mode == ReadMode.all);
       expect(moved, mode == ReadMode.all); // lead mode waits for you

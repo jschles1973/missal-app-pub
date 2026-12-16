@@ -1,6 +1,25 @@
 {
  "_": "Where the leader's part (V.) ends and the people's response (R.) begins, as prayed in a group rosary (Jason 2026-12-16). Each value is the response's first words.",
- "pater": {"la": "Panem nostrum", "en": "Give us this day"},
- "ave": {"la": "Sancta María", "en": "Holy Mary"},
- "fatima": {"la": "perduc in cælum", "en": "lead all souls"}
+ "pater": {
+  "la": "Panem nostrum",
+  "en": "Give us this day"
+ },
+ "ave": {
+  "la": "Sancta María",
+  "en": "Holy Mary"
+ },
+ "fatima": {
+  "la": "perduc in cælum",
+  "en": "and lead all souls",
+  "whole": true
+ },
+ "gloria": {
+  "la": "Sicut erat",
+  "en": "As it was"
+ },
+ "_say": "Speech-only respellings, so the phone voice says the word as prayed (Jason 2026-12-16, B14).",
+ "say": {
+  "lead all souls": "leed all souls",
+  "pray for us sinners": "pray for us, sinners"
+ }
 }

@@ -29,6 +29,11 @@ class PhoneSpeech implements Speech {
 
   Future<void> _start() => _ready ??= () async {
     await _tts.awaitSpeakCompletion(true);
+    if (Platform.isAndroid) {
+      await _tts.setQueueMode(
+        0,
+      ); // flush: a new prayer cuts the old one off (B12)
+    }
     await _tts.setLanguage('en-US');
     // mix with music from other apps instead of pausing it (Jason 2026-12-16)
     await _tts.setIosAudioCategory(IosTextToSpeechAudioCategory.playback, [

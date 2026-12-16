@@ -45,25 +45,39 @@ void main() {
     expect(groupFor(DateTime(2026, 12, 17)), MysteryGroup.luminous);
   });
 
-  test('hand track: equal steps, node always under the hand', () {
-    final ys = <double>[
-      1000,
-      900,
-      850,
-      800,
-      700,
-      600,
-      500,
-      400,
-      300,
-      200,
-      150,
-      100,
-    ];
-    for (var i = 0; i < ys.length; i++) {
-      final t = handTrack(ys, i, 100, 700);
-      expect(ys[i] * t.scale + t.dy, closeTo(t.handY, 1e-9));
-      expect(t.handY, closeTo(700 - i * 600 / 11, 1e-9));
-    }
-  });
+  test(
+    'hand track: node under the hand; the rosary moves down as the hand climbs',
+    () {
+      final ys = <double>[
+        1000,
+        900,
+        850,
+        800,
+        700,
+        600,
+        500,
+        400,
+        300,
+        200,
+        150,
+        100,
+      ];
+      final k = trackZoom(ys, 100, 700);
+      double? lastDy, lastHand;
+      for (var i = 0; i < ys.length; i++) {
+        final t = handTrack(ys, i, 100, 700, k);
+        expect(ys[i] * k + t.dy, closeTo(t.handY, 1e-9));
+        if (lastDy != null) {
+          expect(t.handY, lessThan(lastHand!)); // hand up
+          expect(t.dy, greaterThan(lastDy)); // rosary down
+        }
+        (lastDy, lastHand) = (t.dy, t.handY);
+      }
+      expect(handTrack(ys, 0, 100, 700, k).handY, 700);
+      expect(
+        handTrack(ys, 11, 100, 700, k).handY,
+        closeTo(700 - 0.7 * 600, 1e-9),
+      );
+    },
+  );
 }

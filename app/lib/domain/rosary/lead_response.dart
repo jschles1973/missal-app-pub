@@ -22,15 +22,7 @@ LeadResponse leadResponse(String la, String en, Map<String, dynamic>? marks) {
   );
 }
 
-/// Phrases to speak one by one, each with the rest after it (ms): short at a comma, longer at a full stop.
-List<(String, int)> phrases(String text, {double slow = 1}) {
-  final out = <(String, int)>[];
-  for (final m in RegExp(r'[^,;:.!?]+[,;:.!?]*').allMatches(text)) {
-    final p = m.group(0)!.trim();
-    if (p.isEmpty) continue;
-    final end = p[p.length - 1];
-    final rest = '.!?'.contains(end) ? 650 : (',;:'.contains(end) ? 300 : 150);
-    out.add((p, (rest * slow).round()));
-  }
-  return out;
-}
+/// What the voice says for these lines: everything, or only the leader's parts (the response is yours, B01).
+String spokenText(List<LeadResponse> lines, {required bool leadOnly}) => [
+  for (final l in lines) ...[l.leadEn, if (!leadOnly || !l.split) l.respEn],
+].where((s) => s.isNotEmpty).join(' ');
