@@ -1,20 +1,20 @@
-// Soft chant under the rosary (Jason 2026-12-16): one looping track, on/off and volume, dipped while the voice
-// speaks. Phones: just_audio; the Beelink: ffplay (no live volume, so a change restarts it); tests: silent.
+// One looping sound under the rosary (Jason 2026-12-16: music, rain, water, chimes, each on/off with its volume),
+// dipped while the voice speaks. Phones: just_audio; the Beelink: ffplay (no live volume, so a change restarts it); tests: silent.
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
 
-abstract class ChantPlayer {
-  factory ChantPlayer() {
-    if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) return _PhoneChant();
+abstract class LoopPlayer {
+  factory LoopPlayer() {
+    if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) return _PhoneLoop();
     if (!kIsWeb &&
         Platform.isLinux &&
         !Platform.environment.containsKey('FLUTTER_TEST')) {
-      return _LinuxChant();
+      return _LinuxLoop();
     }
-    return _SilentChant();
+    return _SilentLoop();
   }
 
   /// Plays [asset] in a loop at [volume] (0-1); calling again with new values updates it.
@@ -23,7 +23,7 @@ abstract class ChantPlayer {
   Future<void> dispose();
 }
 
-class _PhoneChant implements ChantPlayer {
+class _PhoneLoop implements LoopPlayer {
   final _p = AudioPlayer(handleInterruptions: false);
   String? _asset;
 
@@ -44,7 +44,7 @@ class _PhoneChant implements ChantPlayer {
   Future<void> dispose() => _p.dispose();
 }
 
-class _LinuxChant implements ChantPlayer {
+class _LinuxLoop implements LoopPlayer {
   Process? _p;
   String? _file;
   int? _vol;
@@ -58,7 +58,7 @@ class _LinuxChant implements ChantPlayer {
     if (_file == null) {
       final data = await rootBundle.load(asset);
       final f = File(
-        '${Directory.systemTemp.path}/missal_chant_${asset.hashCode}${asset.substring(asset.lastIndexOf('.'))}',
+        '${Directory.systemTemp.path}/missal_loop_${asset.hashCode}${asset.substring(asset.lastIndexOf('.'))}',
       );
       await f.writeAsBytes(data.buffer.asUint8List());
       _file = f.path;
@@ -85,7 +85,7 @@ class _LinuxChant implements ChantPlayer {
   Future<void> dispose() => stop();
 }
 
-class _SilentChant implements ChantPlayer {
+class _SilentLoop implements LoopPlayer {
   @override
   Future<void> play(String asset, double volume) async {}
   @override

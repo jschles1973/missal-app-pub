@@ -1,0 +1,92 @@
+{
+ "_": "Ambient sound for the rosary, picked by Jason 2026-12-16 from Pixabay (Pixabay Content License); re-encoded by Rosary tools.",
+ "default": "leberch-calm",
+ "music": [
+  {
+   "id": "andriig-christian-worship-instrumental",
+   "title": "Worship instrumental",
+   "by": "andriig",
+   "file": "assets/rosary/sound/music/andriig-christian-worship-instrumental.m4a"
+  },
+  {
+   "id": "andriig-dreamy-dreamy-music",
+   "title": "Dreamy",
+   "by": "andriig",
+   "file": "assets/rosary/sound/music/andriig-dreamy-dreamy-music.m4a"
+  },
+  {
+   "id": "atlasaudio-calm-meditation",
+   "title": "Calm meditation",
+   "by": "atlasaudio",
+   "file": "assets/rosary/sound/music/atlasaudio-calm-meditation.m4a"
+  },
+  {
+   "id": "atlasaudio-piano-relaxing",
+   "title": "Relaxing piano (short)",
+   "by": "atlasaudio",
+   "file": "assets/rosary/sound/music/atlasaudio-piano-relaxing.m4a"
+  },
+  {
+   "id": "leberch-calm",
+   "title": "Calm",
+   "by": "leberch",
+   "file": "assets/rosary/sound/music/leberch-calm.m4a"
+  },
+  {
+   "id": "leberch-meditation",
+   "title": "Meditation",
+   "by": "leberch",
+   "file": "assets/rosary/sound/music/leberch-meditation.m4a"
+  },
+  {
+   "id": "leberch-relaxing",
+   "title": "Relaxing",
+   "by": "leberch",
+   "file": "assets/rosary/sound/music/leberch-relaxing.m4a"
+  },
+  {
+   "id": "leberch-relaxing-piano",
+   "title": "Relaxing piano",
+   "by": "leberch",
+   "file": "assets/rosary/sound/music/leberch-relaxing-piano.m4a"
+  },
+  {
+   "id": "monume-guitar-solo-guitar-music",
+   "title": "Solo guitar",
+   "by": "monume",
+   "file": "assets/rosary/sound/music/monume-guitar-solo-guitar-music.m4a"
+  },
+  {
+   "id": "valeriigomeniuk-sea-breeze",
+   "title": "Sea breeze",
+   "by": "valeriigomeniuk",
+   "file": "assets/rosary/sound/music/valeriigomeniuk-sea-breeze.m4a"
+  },
+  {
+   "id": "velariomusic-relaxing-music",
+   "title": "Relaxing music",
+   "by": "velariomusic",
+   "file": "assets/rosary/sound/music/velariomusic-relaxing-music.m4a"
+  }
+ ],
+ "layers": {
+  "rain": {
+   "title": "Rain",
+   "file": "assets/rosary/sound/rain.m4a",
+   "volume": 0.7,
+   "by": "dragon-studio"
+  },
+  "water": {
+   "title": "Water",
+   "file": "assets/rosary/sound/water.m4a",
+   "volume": 0.46,
+   "by": "freesound_community"
+  },
+  "chimes": {
+   "title": "Wind chimes",
+   "file": "assets/rosary/sound/chimes.m4a",
+   "volume": 0.77,
+   "by": "freesound_community"
+  }
+ }
+}

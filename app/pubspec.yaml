@@ -68,6 +68,8 @@ flutter:
     - assets/packs/
     - assets/rosary/
     - assets/rosary/hands/
+    - assets/rosary/sound/
+    - assets/rosary/sound/music/
     - assets/rosary/mysteries/
     - assets/rosary/mysteries/joyful/
     - assets/rosary/mysteries/luminous/

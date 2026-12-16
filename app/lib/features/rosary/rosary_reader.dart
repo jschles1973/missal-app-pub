@@ -1,26 +1,34 @@
 // Rosary read-aloud (Jason 2026-12-16, Speech A): the phone reads phrase by phrase at a slow pace with rests; in
-// "reads everything" it moves on by itself, in "leads, you respond" it reads the ℣ part and waits for you. R23.
+// "reads everything" it moves on by itself, in "leads, you respond" it reads the ℣ part and waits for you. Ambient
+// layers (music, rain, water, chimes) loop underneath and dip while the voice speaks. R23.
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../../data/rosary_sounds.dart';
 import '../../domain/rosary/lead_response.dart';
-import '../../platform/chant_player.dart';
+import '../../platform/loop_player.dart';
 import '../../platform/speech.dart';
 import '../../state/rosary_sound.dart';
 
-const chantAsset = 'assets/rosary/chant/chant.mp3';
-
 class RosaryReader extends ChangeNotifier {
-  RosaryReader(this.sound, {Speech? speech, ChantPlayer? chant})
-    : speech = speech ?? Speech(),
-      chant = chant ?? ChantPlayer() {
+  RosaryReader(this.sound, {Speech? speech, LoopPlayer Function()? player})
+    : speech = speech ?? Speech() {
+    for (final k in soundLayers) {
+      _loops[k] = (player ?? LoopPlayer.new)();
+    }
     sound.addListener(_soundChanged);
-    _soundChanged();
+    RosarySounds.load()
+        .then((s) {
+          _sounds = s;
+          _soundChanged();
+        })
+        .catchError((Object _) {});
   }
   final RosarySound sound;
   final Speech speech;
-  final ChantPlayer chant;
+  final _loops = <String, LoopPlayer>{};
+  RosarySounds? _sounds;
   bool on = false; // the Read button is pressed
   bool speaking = false;
   int _token = 0;
@@ -28,13 +36,22 @@ class RosaryReader extends ChangeNotifier {
   /// The phone moves on by itself only when reading everything.
   bool get autoAdvance => on && sound.mode == ReadMode.all;
 
+  /// Each ambient layer on or off at its volume, dipped to half while the voice speaks.
   void _soundChanged() {
-    if (sound.chant) {
-      chant
-          .play(chantAsset, sound.volume * (speaking ? 0.5 : 1))
-          .catchError((Object _) {});
-    } else {
-      chant.stop();
+    final s = _sounds;
+    if (s == null) return;
+    for (final k in soundLayers) {
+      final p = _loops[k]!;
+      if (sound.on[k]!) {
+        p
+            .play(
+              s.file(k, sound.track),
+              sound.volume[k]! * (speaking ? 0.5 : 1),
+            )
+            .catchError((Object _) {});
+      } else {
+        p.stop();
+      }
     }
   }
 
@@ -48,7 +65,7 @@ class RosaryReader extends ChangeNotifier {
   void _speaking(bool v) {
     if (speaking == v) return;
     speaking = v;
-    if (sound.chant) _soundChanged(); // dip the chant under the voice
+    _soundChanged(); // dip the ambient sound under the voice
     notifyListeners();
   }
 
@@ -69,9 +86,10 @@ class RosaryReader extends ChangeNotifier {
     if (t != _token) return;
     _speaking(false);
     if (!on || !all) return;
+    // a breath between prayers
     await Future<void>.delayed(
       Duration(milliseconds: (900 / sound.speed).round()),
-    ); // a breath between prayers
+    );
     if (t == _token && on) next();
   }
 
@@ -79,7 +97,9 @@ class RosaryReader extends ChangeNotifier {
   void dispose() {
     _token++;
     speech.stop();
-    chant.dispose();
+    for (final p in _loops.values) {
+      p.dispose();
+    }
     sound.removeListener(_soundChanged);
     super.dispose();
   }
