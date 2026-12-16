@@ -1,0 +1,131 @@
+{
+ "name": "09b Sacred Heart of Jesus",
+ "cfg": {
+  "name": "09b Sacred Heart of Jesus",
+  "dir": "pink/09b/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_flaming_heart",
+   "AB": "ave_ruby",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 65,
+   "CP": 30,
+   "PB": 15,
+   "AB": 9
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.64,
+  "cc_repeat": 8,
+  "cc_body_mm": 1.783,
+  "chain_w": 20,
+  "rotate": [
+   "ave_option_black_onyx",
+   "ave_option_garnet",
+   "ave_option_ruby_red",
+   "ave_option_smoky_quartz",
+   "ave_ruby",
+   "paternoster_flaming_heart",
+   "paternoster_option_capped_ruby"
+  ]
+ },
+ "measured": {
+  "FIT": 0.8277136608598505,
+  "K": 2.0263248895539903,
+  "PB_TAIL": 89.5,
+  "FG_CX": 769.9345347313238,
+  "WCORR": 1.0,
+  "FG_PERIOD": 368.4848484848485,
+  "TRIM": [
+   0,
+   608,
+   608
+  ],
+  "L_INTRO": 2934.538760854656,
+  "EYE_L": [
+   22.826771653543307,
+   24.968503937007874
+  ],
+  "EYE_R": [
+   165.97,
+   25.91
+  ],
+  "EYE_B": [
+   91.47712418300654,
+   276.90849673202615
+  ],
+  "EYE_X": [
+   116.0,
+   5.0
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7221350078492935,
+  "ox": 619.3516483516484,
+  "oy": 37.95133437990581,
+  "eyeL": [
+   725.7971259509721,
+   111.2410940707644
+  ],
+  "eyeR": [
+   819.5816326530612,
+   111.9250392464678
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_ruby": 69.927289849942,
+  "centerpiece_default": 88.50911202894507,
+  "chain": 106.63709442026253,
+  "crucifix_default": 98.92669359382184,
+  "paternoster_flaming_heart": 86.90495721856057
+ },
+ "sizes": {
+  "ave_ruby": [
+   96,
+   130
+  ],
+  "centerpiece_default": [
+   188,
+   298
+  ],
+  "chain": [
+   37,
+   608
+  ],
+  "crucifix_default": [
+   230,
+   437
+  ],
+  "paternoster_flaming_heart": [
+   148,
+   175
+  ]
+ },
+ "chain": {
+  "body": 15.0,
+  "iscord": false,
+  "size": [
+   33,
+   608
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   91.54248366013071,
+   276.82524005486965
+  ],
+  "CX": [
+   116.12012987012987,
+   3.735042735042735
+  ],
+  "CX_centroid": [
+   115.14972488602422,
+   220.39474925326206
+  ]
+ },
+ "nohole": []
+}

@@ -454,3 +454,16 @@ Each theme gains a **material**: the look of its surfaces, kept beside the token
 | Authoring High and Solemn High overlays is detailed work | Start with Low Mass and the modern Mass; add the overlays once checked against a hand missal. |
 | Licenses not granted in time | Packs are separate, so a release can ship public-domain packs first. |
 | Android restrictions on exact alarms | Request the exact-alarm permission and fall back to a notification if it is denied. |
+
+## 16. Rosary (R23)
+
+Detail and decisions: [specs/rosary/design.md](rosary/design.md). Built 2026-12-16.
+
+| Layer | Files | Job |
+| --- | --- | --- |
+| Domain (plain Dart) | `domain/rosary/`: `spline`, `bead_pattern`, `sheet`, `geometry`, `plan`, `strand`, `intro_layout`, `ramp`, `decade_path`, `decade_view`, `decade_layout`, `rosary_steps`, `hand_track`, `lead_response` | Port of the Python renderer's layout (not-a-knot spline, size-aware spacing, zoom ramp and bead solvers, medal pose, integer pattern hash), the step list and the hand track. Matches Python within a few pixels (`test/rosary_engine_test.dart`). |
+| Data | `data/rosary_mysteries.dart`, `data/rosary_sounds.dart`; assets `assets/rosary/` | Parts and measurements per rosary (`sheet.json`, from `Rosary/pilot_B/tools/render_poc/export_app.py`), mysteries, verses and pictures, sounds (`Rosary/pilot_B/tools/sound_assets.py`), ℣/℟ marks (`responses.json`). |
+| Rendering | `features/rosary/view_render.dart`, `rosary_parts.dart`, `rosary_views.dart` | Chains warped along curves with `drawVertices` and a repeating tile; beads with colour matrices; depth blur in seven levels blended by per-curve masks; each view cached as two images (loop, strand). |
+| Screen | `features/rosary/`: `rosary_screen` (+ parts `rosary_texts`, `rosary_controls`), `rosary_picture`, `title_box`, `prayer_box`, `mystery_chooser`, `closing_prayers_screen`, `sound_panel`, `rosary_reader`, `measure` | Stage and Pray cameras, view-change choreography, hands and glow, reading and sound. |
+| Platform | `platform/speech.dart` (flutter_tts), `platform/loop_player.dart` (just_audio) | Phone voice and looping sound. |
+

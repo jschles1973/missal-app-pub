@@ -1,0 +1,92 @@
+// Rosary flow (R23, specs/rosary/requirements.md): step order, views and nodes, weekday groups, hand track.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:missal/domain/rosary/hand_track.dart';
+import 'package:missal/domain/rosary/rosary_steps.dart';
+
+void main() {
+  final s = rosarySteps();
+
+  test('opening, five decades, closing, in order', () {
+    expect(s.first.node, -1); // holder at the start
+    expect(s.last.node, -1); // ...and the end
+    expect(s.where((x) => x.prayer == 'ave').length, 3 + 50);
+    expect(s.where((x) => x.prayer == 'pater').length, 6);
+    expect(s.where((x) => x.prayer == 'fatima').length, 5);
+    expect(
+      [for (final x in s.reversed.skip(1).take(3)) x.prayer],
+      ['rosaryclose', 'salve', 'salve'],
+    );
+  });
+
+  test('decade 1 Our Father on the decade-1 view at its first node (the medal); announcements are Stage', () {
+    final i = s.indexWhere((x) => x.view == 1 && x.prayer == 'pater');
+    expect(s[i].prayer, 'pater');
+    expect(s[i].node, 0);
+    expect(s[i - 1].mode, RosaryMode.stage);
+    expect(s[i - 1].view, 1); // announced on the decade's own view
+    final d2 = s.indexWhere((x) => x.view == 2);
+    expect(
+      s[d2].mode,
+      RosaryMode.stage,
+    ); // decade 2 view appears at its announcement
+    expect(
+      s
+          .where((x) => x.view >= 1 && x.prayer == 'ave')
+          .map((x) => x.node)
+          .toSet(),
+      {for (var n = 1; n <= 10; n++) n},
+    );
+  });
+
+  test('mystery group by weekday', () {
+    expect(groupFor(DateTime(2026, 12, 14)), MysteryGroup.joyful); // Monday
+    expect(groupFor(DateTime(2026, 12, 15)), MysteryGroup.sorrowful);
+    expect(groupFor(DateTime(2026, 12, 16)), MysteryGroup.glorious);
+    expect(groupFor(DateTime(2026, 12, 17)), MysteryGroup.luminous);
+  });
+
+  test(
+    'hand track: node under the hand; the rosary moves down as the hand climbs',
+    () {
+      final ys = <double>[
+        1000,
+        900,
+        850,
+        800,
+        700,
+        600,
+        500,
+        400,
+        300,
+        200,
+        150,
+        100,
+      ];
+      final k = trackZoom(ys, 100, 700);
+      double? lastDy, lastHand;
+      for (var i = 0; i < ys.length; i++) {
+        final t = handTrack(ys, i, 100, 700, k);
+        expect(ys[i] * k + t.dy, closeTo(t.handY, 1e-9));
+        if (lastDy != null) {
+          expect(t.handY, lessThan(lastHand!)); // hand up
+          expect(t.dy, greaterThan(lastDy)); // rosary down
+        }
+        (lastDy, lastHand) = (t.dy, t.handY);
+      }
+      expect(handTrack(ys, 0, 100, 700, k).handY, 700);
+      expect(
+        handTrack(ys, 11, 100, 700, k).handY,
+        closeTo(700 - 0.7 * 600, 1e-9),
+      );
+    },
+  );
+
+  test('optional closing prayers come after the three always prayed, in their order', () {
+    final with2 = rosarySteps(optional: {'requiem', 'memorare'});
+    final ids = [for (final x in with2.reversed.skip(1).take(5)) x.prayer]
+        .reversed
+        .toList();
+    expect(ids.sublist(ids.length - 3), ['rosaryclose', 'memorare', 'requiem']);
+    expect(with2.length, s.length + 2);
+  });
+}

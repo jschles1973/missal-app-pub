@@ -31,6 +31,8 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_svg: ^2.3.2
+  flutter_tts: ^4.2.5
+  just_audio: ^0.10.6
   package_info_plus: ^10.2.2
   scrollable_positioned_list: ^0.3.8
   shared_preferences: ^2.5.6
@@ -64,6 +66,21 @@ flutter:
 
   assets:
     - assets/packs/
+    - assets/rosary/
+    - assets/rosary/hands/
+    - assets/rosary/sound/
+    - assets/rosary/sound/music/
+    - assets/rosary/mysteries/
+    - assets/rosary/mysteries/joyful/
+    - assets/rosary/mysteries/luminous/
+    - assets/rosary/mysteries/sorrowful/
+    - assets/rosary/mysteries/glorious/
+    - assets/rosary/02/
+    - assets/rosary/09b/
+    - assets/rosary/13a/
+    - assets/rosary/13b/
+    - assets/rosary/18/
+    - assets/rosary/25b/
     - assets/splash/
     - assets/themes/textures/
     - assets/themes/watermarks/

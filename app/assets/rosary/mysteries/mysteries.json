@@ -1,0 +1,150 @@
+{
+ "opening": {
+  "name": "Opening prayers",
+  "ref": "1 Cor 13:13",
+  "verse": "And now there remain faith, hope, and charity, these three: but the greatest of these is charity."
+ },
+ "groups": {
+  "joyful": {
+   "title": "The Joyful Mysteries",
+   "mysteries": [
+    {
+     "name": "The Annunciation",
+     "fruit": "Humility",
+     "ref": "Lk 1:28",
+     "verse": "Hail, full of grace, the Lord is with thee: blessed art thou among women."
+    },
+    {
+     "name": "The Visitation",
+     "fruit": "Love of neighbour",
+     "ref": "Lk 1:42",
+     "verse": "Blessed art thou among women, and blessed is the fruit of thy womb."
+    },
+    {
+     "name": "The Nativity",
+     "fruit": "Poverty of spirit",
+     "ref": "Lk 2:7",
+     "verse": "And she brought forth her firstborn son, and wrapped him up in swaddling clothes, and laid him in a manger."
+    },
+    {
+     "name": "The Presentation in the Temple",
+     "fruit": "Obedience",
+     "ref": "Lk 2:22",
+     "verse": "They carried him to Jerusalem, to present him to the Lord."
+    },
+    {
+     "name": "The Finding in the Temple",
+     "fruit": "Joy in finding Jesus",
+     "ref": "Lk 2:46",
+     "verse": "After three days, they found him in the temple, sitting in the midst of the doctors, hearing them, and asking them questions."
+    }
+   ]
+  },
+  "luminous": {
+   "title": "The Luminous Mysteries",
+   "mysteries": [
+    {
+     "name": "The Baptism of the Lord",
+     "fruit": "Openness to the Holy Spirit",
+     "ref": "Mt 3:17",
+     "verse": "This is my beloved Son, in whom I am well pleased."
+    },
+    {
+     "name": "The Wedding at Cana",
+     "fruit": "To Jesus through Mary",
+     "ref": "Jn 2:5",
+     "verse": "Whatsoever he shall say to you, do ye."
+    },
+    {
+     "name": "The Proclamation of the Kingdom",
+     "fruit": "Repentance and trust in God",
+     "ref": "Mk 1:15",
+     "verse": "The time is accomplished, and the kingdom of God is at hand: repent, and believe the gospel."
+    },
+    {
+     "name": "The Transfiguration",
+     "fruit": "Desire for holiness",
+     "ref": "Lk 9:35",
+     "verse": "This is my beloved Son; hear him."
+    },
+    {
+     "name": "The Institution of the Eucharist",
+     "fruit": "Adoration",
+     "ref": "Lk 22:19",
+     "verse": "This is my body, which is given for you. Do this for a commemoration of me."
+    }
+   ]
+  },
+  "sorrowful": {
+   "title": "The Sorrowful Mysteries",
+   "mysteries": [
+    {
+     "name": "The Agony in the Garden",
+     "fruit": "Conformity to God’s will",
+     "ref": "Mt 26:39",
+     "verse": "My Father, if it be possible, let this chalice pass from me. Nevertheless not as I will, but as thou wilt."
+    },
+    {
+     "name": "The Scourging at the Pillar",
+     "fruit": "Purity",
+     "ref": "Mk 15:15",
+     "verse": "Pilate delivered up Jesus, when he had scourged him, to be crucified."
+    },
+    {
+     "name": "The Crowning with Thorns",
+     "fruit": "Courage",
+     "ref": "Mt 27:29",
+     "verse": "And platting a crown of thorns, they put it upon his head."
+    },
+    {
+     "name": "The Carrying of the Cross",
+     "fruit": "Patience",
+     "ref": "Lk 23:26",
+     "verse": "They laid the cross on him to carry after Jesus."
+    },
+    {
+     "name": "The Crucifixion",
+     "fruit": "Perseverance",
+     "ref": "Lk 23:46",
+     "verse": "Father, into thy hands I commend my spirit."
+    }
+   ]
+  },
+  "glorious": {
+   "title": "The Glorious Mysteries",
+   "mysteries": [
+    {
+     "name": "The Resurrection",
+     "fruit": "Faith",
+     "ref": "Mk 16:6",
+     "verse": "You seek Jesus of Nazareth, who was crucified: he is risen, he is not here."
+    },
+    {
+     "name": "The Ascension",
+     "fruit": "Hope",
+     "ref": "Lk 24:51",
+     "verse": "Whilst he blessed them, he departed from them, and was carried up to heaven."
+    },
+    {
+     "name": "The Descent of the Holy Spirit",
+     "fruit": "Love of God",
+     "ref": "Acts 2:4",
+     "verse": "And they were all filled with the Holy Ghost."
+    },
+    {
+     "name": "The Assumption",
+     "fruit": "Devotion to Mary",
+     "ref": "Rev 12:1",
+     "verse": "A woman clothed with the sun, and the moon under her feet."
+    },
+    {
+     "name": "The Coronation of Mary",
+     "fruit": "Trust in Mary’s intercession",
+     "ref": "Rev 12:1",
+     "verse": "And on her head a crown of twelve stars."
+    }
+   ]
+  }
+ },
+ "_verses": "Douay-Rheims (public domain), via bible-api.com translation 'dra', 2026-12-16; NABRE can replace them once licensed."
+}

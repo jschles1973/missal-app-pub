@@ -8,6 +8,7 @@ import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/surface/raised.dart';
 import '../../ui/widgets/settings_button.dart';
 import '../../ui/widgets/screen_title.dart';
+import '../rosary/rosary_screen.dart';
 
 /// The Library (R7): shelves for reading outside of Mass.
 class LibraryScreen extends StatelessWidget {
@@ -23,7 +24,6 @@ class LibraryScreen extends StatelessWidget {
   static const _later = [
     ('Hymnal', 'Version 2'),
     ('Saints and feast days', 'Version 2'),
-    ('Rosary and devotions', 'Version 2'),
     ('Catechism', 'Later'),
   ];
 
@@ -55,6 +55,15 @@ class LibraryScreen extends StatelessWidget {
             sub: 'English, Latin, or both',
             onTap: () =>
                 open(_PrayersScreen(prayers: prayers, settings: settings)),
+          ),
+          _shelf(
+            t,
+            key: const Key('shelf-rosary'),
+            icon: Icons.blur_circular_outlined,
+            title: 'Rosary',
+            sub: 'Pray the rosary, bead by bead',
+            onTap: () =>
+                open(RosaryScreen(prayers: prayers, settings: settings)),
           ),
           for (final (title, sub) in _later)
             _shelf(

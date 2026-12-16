@@ -1,0 +1,193 @@
+// Rosary title box (boards 7-8, Jason 2026-12-15): group name, gold line, mystery name and verse reference beside the
+// mystery picture in a square gilt museum frame, the fruit on one full-width line; slim version in Pray mode. R23.
+import 'package:flutter/material.dart';
+
+import '../../ui/theme/materials.dart';
+import '../../ui/theme/tokens.dart';
+import '../../ui/widgets/surface/ornaments.dart';
+import '../../ui/widgets/surface/raised.dart';
+
+/// One mystery (or the opening / closing) as the title box shows it.
+class TitleInfo {
+  const TitleInfo({
+    required this.group,
+    required this.name,
+    this.verse,
+    this.ref,
+    this.fruit,
+    this.picture,
+  });
+  final String group, name;
+  final String? verse, ref, fruit, picture;
+}
+
+class TitleBox extends StatelessWidget {
+  const TitleBox({
+    super.key,
+    required this.info,
+    this.slim = false,
+    this.reveal = 4,
+  });
+  final TitleInfo info;
+  final bool slim;
+  final int reveal; // shown so far while read: 1 group, 2 name + picture (B18), 3 verse, 4 fruit (B11, B04a)
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final group = TextStyle(
+      fontFamily: t.textFont,
+      fontSize: 15,
+      letterSpacing: 1.2,
+      color: t.rubric,
+      fontWeight: FontWeight.w600,
+    );
+    final name = TextStyle(
+      fontFamily: t.textFont,
+      fontSize: slim ? 20 : 24,
+      height: 1.1,
+      color: t.ink,
+    );
+    final verse = TextStyle(
+      fontFamily: t.textFont,
+      fontSize: 15.5,
+      height: 1.3,
+      fontStyle: FontStyle.italic,
+      color: t.muted,
+    );
+    Widget fade(int at, Widget w) => AnimatedOpacity(
+      opacity: reveal >= at ? 1 : 0,
+      duration: const Duration(milliseconds: 500),
+      child: w,
+    );
+    if (slim) {
+      return RaisedSurface(
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(info.group.toUpperCase(), style: group),
+            const SizedBox(height: 2),
+            Text(info.name, style: name),
+          ],
+        ),
+      );
+    }
+    return RaisedSurface(
+      padding: const EdgeInsets.fromLTRB(16, 12, 14, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          fade(1, Text(info.group.toUpperCase(), style: group)),
+          const SizedBox(height: 6),
+          fade(1, const MarkedDivider()),
+          const SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    fade(2, Text(info.name, style: name)),
+                    if (info.ref != null)
+                      fade(
+                        3,
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            info.verse == null || info.verse!.isEmpty
+                                ? info.ref!
+                                : '“${info.verse}” ${info.ref}',
+                            style: verse,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              if (info.picture != null) ...[
+                const SizedBox(width: 12),
+                fade(2, MysteryFrame(asset: info.picture!)),
+              ],
+            ],
+          ),
+          if (info.fruit != null) ...[
+            const SizedBox(height: 10),
+            fade(
+              4,
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: 'FRUIT OF THE MYSTERY:  ',
+                      style: group.copyWith(fontSize: 12.5),
+                    ),
+                    TextSpan(
+                      text: info.fruit,
+                      style: TextStyle(
+                        fontFamily: t.textFont,
+                        fontSize: 17,
+                        color: t.rubric,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// The square gilt museum frame (Jason's pick, board 6): gold rim, paper mat, inner gold line, shadow.
+class MysteryFrame extends StatelessWidget {
+  const MysteryFrame({super.key, required this.asset});
+  final String asset;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens, m = context.material;
+    final rim = LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [
+        const Color(0xFFF3DC9A),
+        m.edge,
+        const Color(0xFF8A6A22),
+        const Color(0xFFE9CF86),
+      ],
+    );
+    const r = BorderRadius.all(Radius.circular(3));
+    return Container(
+      width: 104,
+      height: 124,
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(
+        gradient: rim,
+        borderRadius: r,
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x80000000),
+            blurRadius: 10,
+            offset: Offset(0, 5),
+          ),
+        ],
+      ),
+      child: Container(
+        padding: const EdgeInsets.all(6),
+        decoration: BoxDecoration(color: t.chrome, borderRadius: r),
+        child: Container(
+          padding: const EdgeInsets.all(1.2),
+          decoration: BoxDecoration(gradient: rim, borderRadius: r),
+          child: ClipRRect(
+            borderRadius: r,
+            child: Image.asset(asset, fit: BoxFit.cover),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,79 @@
+// Rosary screen (R23): opens from the Library shelf data, steps forward and back, shows one prayer at a time.
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:missal/data/content_pack.dart';
+import 'package:missal/features/rosary/rosary_screen.dart';
+import 'package:missal/state/settings.dart';
+import 'package:missal/ui/theme/materials.dart';
+import 'package:missal/ui/theme/theme.dart';
+import 'package:missal/ui/theme/tokens.dart';
+
+void main() {
+  testWidgets('Next walks the flow; Back returns', (t) async {
+    t.view.physicalSize = const Size(
+      824,
+      1830,
+    ); // a phone, so the sound panel fits as it does there
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
+    final prayers = ContentPack.open('assets/packs/core.sqlite').prayers;
+    await t.pumpWidget(
+      MaterialApp(
+        theme: buildTheme(MissalTokens.dark, ThemeMaterial.vespers),
+        home: RosaryScreen(
+          prayers: prayers,
+          settings: Settings.memory(),
+          day: DateTime(2026, 12, 15),
+        ),
+      ),
+    );
+    await t.pump();
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    await t.pump();
+    // Choose the Mysteries first (Jason 2026-12-16): pick Luminous, then Begin Rosary
+    expect(find.text('Choose the Mysteries'), findsOneWidget);
+    // Select rosary: the chooser clears, a picker and Back show (Jason 2026-12-16)
+    await t.tap(find.byKey(const Key('select-rosary')));
+    await t.pump();
+    expect(find.byKey(const Key('rosary-preset')), findsOneWidget);
+    expect(find.text('Choose the Mysteries'), findsNothing);
+    await t.tap(find.byKey(const Key('select-back')));
+    await t.pump();
+    // Closing prayers opens its own screen with a switch per optional prayer
+    await t.tap(find.byKey(const Key('closing-prayers')));
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    expect(find.byKey(const Key('closing-memorare')), findsOneWidget);
+    await t.pageBack();
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    await t.tap(find.byKey(const Key('mysteries-luminous')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('begin-rosary')));
+    await t.pump();
+    expect(find.text('Choose the Mysteries'), findsNothing);
+    for (var i = 0; i < 3; i++) {
+      await t.tap(find.byTooltip('Next'));
+      await t.pump();
+    }
+    expect(find.text('Apostles’ Creed'), findsOneWidget);
+    expect(find.text('THE LUMINOUS MYSTERIES'), findsOneWidget);
+    // the sound panel opens from the top bar and its X closes it
+    await t.tap(find.byKey(const Key('rosary-sound')));
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 1));
+    expect(find.byKey(const Key('sound-close')), findsOneWidget);
+    await t.tap(find.byKey(const Key('sound-close')));
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 1));
+    expect(find.byKey(const Key('sound-close')), findsNothing);
+    await t.tap(find.byTooltip('Back'));
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.text('Sign of the Cross'), findsOneWidget);
+  });
+}

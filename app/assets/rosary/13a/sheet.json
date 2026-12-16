@@ -1,0 +1,145 @@
+{
+ "name": "13a Our Lady of Lourdes",
+ "cfg": {
+  "name": "13a Our Lady of Lourdes",
+  "dir": "pink/13a/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_jeweled_spindle",
+   "AB": "ave_sapphire_caps",
+   "CC": "link"
+  },
+  "mm": {
+   "CX": 65,
+   "CP": 30,
+   "PB": 32,
+   "AB": 9
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.94,
+  "mm_by": {
+   "PB": "height"
+  },
+  "cc_repeat": 8,
+  "cc_body_mm": 2.555,
+  "chain_w": 26,
+  "rotate": [
+   "ave_option_sapphire",
+   "ave_option_sapphire_amethyst",
+   "ave_sapphire_caps",
+   "paternoster_jeweled_spindle",
+   "paternoster_option_amethyst",
+   "paternoster_option_ivory_pearl",
+   "paternoster_option_sapphire"
+  ]
+ },
+ "measured": {
+  "FIT": 0.7884544612229164,
+  "K": 2.159999522139202,
+  "PB_TAIL": 99.0,
+  "FG_CX": 770.906073852525,
+  "WCORR": 1.0,
+  "FG_PERIOD": 641.8285714285714,
+  "TRIM": [
+   0,
+   864,
+   864
+  ],
+  "L_INTRO": 2943.082561113793,
+  "EYE_L": [
+   23.04605263157895,
+   46.723684210526315
+  ],
+  "EYE_R": [
+   183.67320261437908,
+   48.209150326797385
+  ],
+  "EYE_B": [
+   104.54205607476635,
+   310.9158878504673
+  ],
+  "EYE_X": [
+   122.13934426229508,
+   23.25409836065574
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7332624867162593,
+  "ox": 617.0148777895855,
+  "oy": 40.738575982996814,
+  "eyeL": [
+   721.830676585193,
+   123.23060573857597
+  ],
+  "eyeR": [
+   818.5318561482615,
+   123.93988300376412
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_sapphire_caps": 100.10953898986003,
+  "centerpiece_default": 115.49250430319702,
+  "crucifix_default": 106.01556534554291,
+  "link": 155.05518133616366,
+  "paternoster_jeweled_spindle": 98.49781705378487
+ },
+ "sizes": {
+  "ave_sapphire_caps.nohole": [
+   97,
+   130
+  ],
+  "ave_sapphire_caps": [
+   97,
+   130
+  ],
+  "centerpiece_default": [
+   207,
+   328
+  ],
+  "crucifix_default": [
+   245,
+   353
+  ],
+  "link": [
+   45,
+   864
+  ],
+  "paternoster_jeweled_spindle.nohole": [
+   97,
+   232
+  ],
+  "paternoster_jeweled_spindle": [
+   97,
+   232
+  ]
+ },
+ "chain": {
+  "body": 23.0,
+  "iscord": false,
+  "size": [
+   35,
+   864
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   104.1838839645447,
+   310.876103500761
+  ],
+  "CX": [
+   122.37998647734955,
+   23.54685532332591
+  ],
+  "CX_centroid": [
+   122.02621510938678,
+   180.2171031361138
+  ]
+ },
+ "nohole": [
+  "ave_sapphire_caps",
+  "paternoster_jeweled_spindle"
+ ]
+}

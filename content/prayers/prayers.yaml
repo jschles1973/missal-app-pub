@@ -231,7 +231,7 @@ prayers:
   lines:
   - la: O mi Iesu, dimítte nobis débita nostra, líbera nos ab igne inférni, perduc in cælum omnes ánimas,
       præsértim illas quæ máxime índigent misericórdia tua. Amen.
-    en: O my Jesus, forgive us our sins, save us from the fires of hell; lead all souls to heaven, especially
+    en: O my Jesus, forgive us our sins, save us from the fires of hell, and lead all souls to heaven, especially
       those in most need of thy mercy. Amen.
 - id: pardon
   group: Rosary closing prayers
@@ -365,3 +365,14 @@ prayers:
   - la: Réquiem ætérnam dona eis, Dómine, et lux perpétua lúceat eis. Requiéscant in pace. Amen.
     en: Eternal rest grant unto them, O Lord, and let perpetual light shine upon them. May they rest in
       peace. Amen.
+- id: gertrude
+  group: Other prayers
+  en: Prayer of St Gertrude
+  la: null
+  note: For the holy souls in Purgatory. No traditional Latin text.
+  source: Traditional Catholic prayer, attributed to St Gertrude the Great; English in common use. Public domain.
+  lines:
+  - la: ''
+    en: Eternal Father, I offer thee the most precious Blood of thy divine Son, Jesus, in union with the Masses
+      said throughout the world today, for all the holy souls in Purgatory, for sinners everywhere, for sinners
+      in the universal Church, those in my own home and within my family. Amen.
