@@ -19,6 +19,8 @@ import '../../state/settings.dart';
 import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/round_button.dart';
 import '../../ui/widgets/screen_title.dart';
+import '../../ui/widgets/surface/raised.dart';
+import 'closing_prayers_screen.dart';
 import 'measure.dart';
 import 'mystery_chooser.dart';
 import 'prayer_box.dart';
@@ -30,6 +32,7 @@ import 'title_box.dart';
 import 'view_render.dart';
 
 part 'rosary_texts.dart';
+part 'rosary_controls.dart';
 
 class RosaryScreen extends StatefulWidget {
   const RosaryScreen({
@@ -48,9 +51,10 @@ class RosaryScreen extends StatefulWidget {
 
 class _RosaryScreenState extends State<RosaryScreen>
     with SingleTickerProviderStateMixin {
-  final steps = rosarySteps();
+  var steps = rosarySteps(); // rebuilt at Begin Rosary with the closing prayers switched on
   late var group = groupFor(widget.day ?? DateTime.now());
   bool choosing = true; // "Choose the Mysteries" comes first
+  bool picking = false; // Select rosary: the chooser clears to show the rosary and a picker
   late final views = RosaryViews(
     '18',
     const RosaryLook(light: false, paperLum: 227),
@@ -112,6 +116,8 @@ class _RosaryScreenState extends State<RosaryScreen>
     });
     _prepare();
   }
+
+  void _set(VoidCallback f) => setState(f);
 
   void _show(int r) =>
       setState(() => reveal = r); // title lines revealed while read
@@ -267,7 +273,6 @@ class _RosaryScreenState extends State<RosaryScreen>
       appBar: AppBar(
         title: const ScreenTitle('Rosary'),
         actions: [
-          _picker(t),
           IconButton(
             key: const Key('rosary-sound'),
             tooltip: 'Sound',
@@ -339,13 +344,23 @@ class _RosaryScreenState extends State<RosaryScreen>
                     ),
                   ),
                 ),
-              if (choosing && mysteries != null)
+              if (choosing && picking) _pickPanel(t),
+              if (choosing && !picking && mysteries != null)
                 Positioned.fill(
                   child: MysteryChooser(
                     mysteries: mysteries!,
                     group: group,
                     onPick: (g) => setState(() => group = g),
-                    onBegin: () => setState(() => choosing = false),
+                    onBegin: () => setState(() {
+                      steps = rosarySteps(optional: sound.closing);
+                      choosing = false;
+                    }),
+                    onClosing: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => ClosingPrayersScreen(sound: sound),
+                      ),
+                    ),
+                    onSelectRosary: () => setState(() => picking = true),
                   ),
                 ),
             ],
@@ -441,59 +456,4 @@ class _RosaryScreenState extends State<RosaryScreen>
       _go(1);
     }
   }
-
-  Widget _controls() => Row(
-    mainAxisAlignment: MainAxisAlignment.center,
-    children: [
-      RoundButton(
-        tip: 'Back',
-        icon: Icons.skip_previous,
-        onTap: at > 0 ? () => _go(-1) : null,
-        gap: 0,
-      ),
-      RoundButton(
-        key: const Key('read-aloud'),
-        tip: reader.on ? 'Pause reading' : 'Read aloud',
-        icon: reader.on ? Icons.pause : Icons.play_arrow,
-        onTap: _toggleRead,
-        gap: 28,
-      ),
-      RoundButton(
-        tip: 'Next',
-        icon: Icons.skip_next,
-        onTap: at < steps.length - 1 ? () => _go(1) : null,
-        gap: 28,
-      ),
-    ],
-  );
-
-  /// The bar shows the preset's number only; the menu opens wide enough for the full names (B15).
-  Widget _picker(MissalTokens t) => DropdownButtonHideUnderline(
-    child: DropdownButton<String>(
-      key: const Key('rosary-preset'),
-      value: views.preset,
-      menuWidth: 260,
-      alignment: AlignmentDirectional.centerEnd,
-      style: TextStyle(fontSize: 14, color: t.ink),
-      selectedItemBuilder: (_) => [
-        for (final id in rosaryPresets.keys) Center(child: Text(id)),
-      ],
-      items: [
-        for (final e in rosaryPresets.entries)
-          DropdownMenuItem(
-            value: e.key,
-            child: Text('${e.key}  ${e.value}', softWrap: false),
-          ),
-      ],
-      onChanged: (id) {
-        if (id == null || id == views.preset) return;
-        setState(() {
-          old = null;
-          phase = 0;
-          _trans++;
-        });
-        views.reset(preset: id).then((_) => _prepare());
-      },
-    ),
-  );
 }

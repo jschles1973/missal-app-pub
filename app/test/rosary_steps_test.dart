@@ -80,4 +80,13 @@ void main() {
       );
     },
   );
+
+  test('optional closing prayers come after the three always prayed, in their order', () {
+    final with2 = rosarySteps(optional: {'requiem', 'memorare'});
+    final ids = [for (final x in with2.reversed.skip(1).take(5)) x.prayer]
+        .reversed
+        .toList();
+    expect(ids.sublist(ids.length - 3), ['rosaryclose', 'memorare', 'requiem']);
+    expect(with2.length, s.length + 2);
+  });
 }

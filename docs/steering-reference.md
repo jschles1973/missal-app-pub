@@ -32,3 +32,9 @@ your task; add new one-line lessons here, not to the main files.
 
 ## History
 - Full project history: `Harness_Handoff_Missal.md` (568 lines; read only when asked).
+
+## Lessons from Jason (rosary, 2026-12-16)
+- Sound under spoken prayer is never sung: words clash with the user's own prayer; ambient instrumental only.
+- Don't steer the phone voice with added commas: it pauses there ("pray for us, sinners"); respell words only ("leed").
+- A local emulator APK (`flutter build apk --release --target-platform android-x64`) has version code 1 and the debug key: it needs an uninstall of the CI build first; prefer the CI build.
+

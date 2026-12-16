@@ -17,11 +17,13 @@ class MysteryChooser extends StatelessWidget {
     required this.group,
     required this.onPick,
     required this.onBegin,
+    required this.onClosing,
+    required this.onSelectRosary,
   });
   final RosaryMysteries mysteries;
   final MysteryGroup group;
   final ValueChanged<MysteryGroup> onPick;
-  final VoidCallback onBegin;
+  final VoidCallback onBegin, onClosing, onSelectRosary;
 
   static const order = [
     MysteryGroup.joyful,
@@ -100,6 +102,34 @@ class MysteryChooser extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               const MarkedDivider(),
+              const SizedBox(height: 8),
+              // the rosary's own options, normal size, in a row (Jason 2026-12-16)
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  OutlinedButton(
+                    key: const Key('opening-prayers'),
+                    onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Opening prayer choices come later.'),
+                      ),
+                    ),
+                    child: const Text('Opening prayers'),
+                  ),
+                  OutlinedButton(
+                    key: const Key('closing-prayers'),
+                    onPressed: onClosing,
+                    child: const Text('Closing prayers'),
+                  ),
+                  OutlinedButton(
+                    key: const Key('select-rosary'),
+                    onPressed: onSelectRosary,
+                    child: const Text('Select rosary'),
+                  ),
+                ],
+              ),
               const SizedBox(height: 10),
               Expanded(
                 child: SingleChildScrollView(

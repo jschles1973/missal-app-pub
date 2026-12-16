@@ -51,7 +51,8 @@ Each idea is placed in a release: **v1** (first release), **P2** (next phase), o
 | Judging the user's spoken Latin in Responses and Quizzes (no microphone there) | Not planned | Decided by Jason 2026-11-22 |
 | Singing and hymns: its own area, reached from the main menu (not under Training) | Later | Noted 2026-11-22 (Jason); to be specified separately |
 | Tithing to your parish | P2 | Agreed |
-| Rosary and similar devotions (including Psalms) | P2 | Agreed 2026-11-01 (moved from Later) |
+| Rosary (R23): praying screen, on-device rosary drawing, read-aloud, ambient sound | v1 (Build 14) | Built 2026-12-16 |
+| Other devotions (including Psalms) | P2 | Agreed 2026-11-01 (moved from Later) |
 | Catechism | Later | Agreed |
 | Other languages (for example Spanish) | Later | Agreed |
 | User accounts (only if needed, for example to sync settings) | Later | Agreed |

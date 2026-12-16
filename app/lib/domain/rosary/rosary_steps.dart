@@ -42,8 +42,16 @@ class RosaryStep {
 const _ordinal = ['First', 'Second', 'Third', 'Fourth', 'Fifth'];
 String ordinal(int n) => _ordinal[n - 1];
 
-/// The whole rosary, start to end (about 80 steps).
-List<RosaryStep> rosarySteps() {
+/// The optional closing prayers (Jason 2026-12-16), in their fixed order: core pack id and heading.
+const optionalClosing = [
+  ('memorare', 'Memorare'),
+  ('michael', 'Prayer to St Michael'),
+  ('gertrude', 'Prayer of St Gertrude'),
+  ('requiem', 'Eternal Rest, for the faithful departed'),
+];
+
+/// The whole rosary; [optional] = the optional closing prayers switched on (pack ids).
+List<RosaryStep> rosarySteps({Set<String> optional = const {}}) {
   const medal = 7; // opening view nodes: crucifix, Our Father, 3 Aves, Glory Be (chain), Our Father, medal
   final s = <RosaryStep>[
     const RosaryStep(view: 0, node: -1, mode: RosaryMode.stage),
@@ -182,6 +190,22 @@ List<RosaryStep> rosarySteps() {
       prayer: 'rosaryclose',
       label: 'Prayer after the Rosary',
     ),
+  ]);
+  for (final (id, label) in optionalClosing) {
+    if (optional.contains(id)) {
+      s.add(
+        RosaryStep(
+          view: 0,
+          node: medal,
+          mode: RosaryMode.pray,
+          title: TitleKind.closing,
+          prayer: id,
+          label: label,
+        ),
+      );
+    }
+  }
+  s.addAll(const [
     RosaryStep(
       view: 0,
       node: -1,

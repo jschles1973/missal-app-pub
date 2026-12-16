@@ -1,5 +1,5 @@
-// The rosary's sound settings (Jason 2026-12-16): read-aloud mode and voice speed; ambient layers (music, rain,
-// water, wind chimes), each on/off with its own volume, and which music track; saved. R23.
+// The rosary's settings (Jason 2026-12-16): read-aloud mode and voice speed; ambient layers (music, rain, water,
+// wind chimes), each on/off with its own volume, and which music track; optional closing prayers; saved. R23.
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -16,6 +16,8 @@ class RosarySound extends ChangeNotifier {
   final on = {for (final k in soundLayers) k: false};
   // Jason's blend (VLC levels, 2026-12-16): chimes 77 %, water 46 %, rain 70 %
   final volume = {'music': 0.6, 'rain': 0.7, 'water': 0.46, 'chimes': 0.77};
+  final closing =
+      <String>{}; // optional closing prayers switched on (core pack ids)
   SharedPreferences? _prefs;
 
   /// Reads the saved values and saves changes from now on.
@@ -28,6 +30,7 @@ class RosarySound extends ChangeNotifier {
       on[k] = p.getBool('rosarySound.$k') ?? on[k]!;
       volume[k] = p.getDouble('rosaryVolume.$k') ?? volume[k]!;
     }
+    closing.addAll(p.getStringList('rosaryClosing') ?? const []);
     notifyListeners();
   }
 
@@ -39,6 +42,7 @@ class RosarySound extends ChangeNotifier {
     p.setString('rosaryReadMode', mode.name);
     p.setDouble('rosarySpeed', speed);
     p.setString('rosaryTrack', track);
+    p.setStringList('rosaryClosing', closing.toList());
     for (final k in soundLayers) {
       p.setBool('rosarySound.$k', on[k]!);
       p.setDouble('rosaryVolume.$k', volume[k]!);

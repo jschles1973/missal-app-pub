@@ -1,6 +1,6 @@
 # Rosary: praying screen — tasks (draft)
 
-Status: **draft** for Jason · 2026-12-16 · C3b. From the approved [requirements](requirements.md) and [design](design.md).
+Status: **superseded** 2026-12-16 16:30 by Jason's single path (engine port + screen, six rosaries); all ten tasks built in Build 14 except read-aloud B (recorded voices). Original draft: for Jason · 2026-12-16 · C3b. From the approved [requirements](requirements.md) and [design](design.md).
 Scope: rosary 18 only, pre-rendered layers (B1), spotlight Medium (C2). Each task ends with its tests passing; nothing is pushed, built or opened as a PR without Jason's go.
 
 ## Terms

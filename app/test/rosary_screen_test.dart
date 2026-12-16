@@ -28,13 +28,27 @@ void main() {
       ),
     );
     await t.pump();
-    expect(find.byKey(const Key('rosary-preset')), findsOneWidget);
     await t.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 300)),
     );
     await t.pump();
     // Choose the Mysteries first (Jason 2026-12-16): pick Luminous, then Begin Rosary
     expect(find.text('Choose the Mysteries'), findsOneWidget);
+    // Select rosary: the chooser clears, a picker and Back show (Jason 2026-12-16)
+    await t.tap(find.byKey(const Key('select-rosary')));
+    await t.pump();
+    expect(find.byKey(const Key('rosary-preset')), findsOneWidget);
+    expect(find.text('Choose the Mysteries'), findsNothing);
+    await t.tap(find.byKey(const Key('select-back')));
+    await t.pump();
+    // Closing prayers opens its own screen with a switch per optional prayer
+    await t.tap(find.byKey(const Key('closing-prayers')));
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    expect(find.byKey(const Key('closing-memorare')), findsOneWidget);
+    await t.pageBack();
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
     await t.tap(find.byKey(const Key('mysteries-luminous')));
     await t.pump();
     await t.tap(find.byKey(const Key('begin-rosary')));
