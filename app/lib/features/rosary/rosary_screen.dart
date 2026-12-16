@@ -148,8 +148,7 @@ class _RosaryScreenState extends State<RosaryScreen>
     reader.on ? _read() : reader.cancel();
   }
 
-  /// This step's English for the voice: the prayer (only the ℣ parts when you respond), or the announcement,
-  /// whose title box lines appear as they are read (B11).
+  /// This step's English for the voice (℣ parts only when you respond); announcements reveal the title (B11).
   void _read({Duration wait = Duration.zero}) {
     final m = mysteries;
     final List<SpokenPart> parts;
@@ -226,8 +225,7 @@ class _RosaryScreenState extends State<RosaryScreen>
           ];
   }
 
-  /// Camera for [view] at this step's mode: Stage fits the rosary; Pray uses one zoom for every view (B08) and the
-  /// hand track (B02); beside the crucifix the rosary moves toward the centre so the hand shows (B03).
+  /// Stage fits the rosary; Pray: one zoom (B08), the hand track (B02), centred beside the crucifix (B03).
   RosaryCamera _camera(Size body, int view, int node) {
     final plan = views[view]!.plan;
     if (step.mode == RosaryMode.stage) {

@@ -27,8 +27,7 @@ class _CameraTween extends Tween<RosaryCamera> {
   RosaryCamera lerp(double t) => RosaryCamera.lerp(begin!, end!, t);
 }
 
-/// Draws one view with the hand on [node] (-1 = holder); camera and hand glide when they change, and the current
-/// node's glow flares each time [pulse] changes (a new prayer), then holds (Jason B05).
+/// One view, hand on [node] (-1 = holder); camera and hand glide; the glow flares when [pulse] changes (B05).
 class RosaryPicture extends StatefulWidget {
   const RosaryPicture({
     super.key,
