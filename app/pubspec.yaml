@@ -64,6 +64,19 @@ flutter:
 
   assets:
     - assets/packs/
+    - assets/rosary/
+    - assets/rosary/hands/
+    - assets/rosary/mysteries/
+    - assets/rosary/mysteries/joyful/
+    - assets/rosary/mysteries/luminous/
+    - assets/rosary/mysteries/sorrowful/
+    - assets/rosary/mysteries/glorious/
+    - assets/rosary/02/
+    - assets/rosary/09b/
+    - assets/rosary/13a/
+    - assets/rosary/13b/
+    - assets/rosary/18/
+    - assets/rosary/25b/
     - assets/splash/
     - assets/themes/textures/
     - assets/themes/watermarks/

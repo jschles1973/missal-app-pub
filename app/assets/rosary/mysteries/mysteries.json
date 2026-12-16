@@ -1,0 +1,128 @@
+{
+ "opening": {
+  "name": "Opening prayers",
+  "ref": "1 Cor 13:13"
+ },
+ "groups": {
+  "joyful": {
+   "title": "The Joyful Mysteries",
+   "mysteries": [
+    {
+     "name": "The Annunciation",
+     "fruit": "Humility",
+     "ref": "Lk 1:26–38"
+    },
+    {
+     "name": "The Visitation",
+     "fruit": "Love of neighbour",
+     "ref": "Lk 1:39–56"
+    },
+    {
+     "name": "The Nativity",
+     "fruit": "Poverty of spirit",
+     "ref": "Lk 2:1–20"
+    },
+    {
+     "name": "The Presentation in the Temple",
+     "fruit": "Obedience",
+     "ref": "Lk 2:22–38"
+    },
+    {
+     "name": "The Finding in the Temple",
+     "fruit": "Joy in finding Jesus",
+     "ref": "Lk 2:41–52"
+    }
+   ]
+  },
+  "luminous": {
+   "title": "The Luminous Mysteries",
+   "mysteries": [
+    {
+     "name": "The Baptism of the Lord",
+     "fruit": "Openness to the Holy Spirit",
+     "ref": "Mt 3:13–17"
+    },
+    {
+     "name": "The Wedding at Cana",
+     "fruit": "To Jesus through Mary",
+     "ref": "Jn 2:1–11"
+    },
+    {
+     "name": "The Proclamation of the Kingdom",
+     "fruit": "Repentance and trust in God",
+     "ref": "Mk 1:14–15"
+    },
+    {
+     "name": "The Transfiguration",
+     "fruit": "Desire for holiness",
+     "ref": "Lk 9:28–36"
+    },
+    {
+     "name": "The Institution of the Eucharist",
+     "fruit": "Adoration",
+     "ref": "Lk 22:14–20"
+    }
+   ]
+  },
+  "sorrowful": {
+   "title": "The Sorrowful Mysteries",
+   "mysteries": [
+    {
+     "name": "The Agony in the Garden",
+     "fruit": "Conformity to God’s will",
+     "ref": "Mt 26:36–46"
+    },
+    {
+     "name": "The Scourging at the Pillar",
+     "fruit": "Purity",
+     "ref": "Mk 15:15"
+    },
+    {
+     "name": "The Crowning with Thorns",
+     "fruit": "Courage",
+     "ref": "Mt 27:27–31"
+    },
+    {
+     "name": "The Carrying of the Cross",
+     "fruit": "Patience",
+     "ref": "Lk 23:26–32"
+    },
+    {
+     "name": "The Crucifixion",
+     "fruit": "Perseverance",
+     "ref": "Lk 23:33–46"
+    }
+   ]
+  },
+  "glorious": {
+   "title": "The Glorious Mysteries",
+   "mysteries": [
+    {
+     "name": "The Resurrection",
+     "fruit": "Faith",
+     "ref": "Mk 16:1–8"
+    },
+    {
+     "name": "The Ascension",
+     "fruit": "Hope",
+     "ref": "Lk 24:46–53"
+    },
+    {
+     "name": "The Descent of the Holy Spirit",
+     "fruit": "Love of God",
+     "ref": "Acts 2:1–13"
+    },
+    {
+     "name": "The Assumption",
+     "fruit": "Devotion to Mary",
+     "ref": "Rev 12:1"
+    },
+    {
+     "name": "The Coronation of Mary",
+     "fruit": "Trust in Mary’s intercession",
+     "ref": "Rev 12:1"
+    }
+   ]
+  }
+ }
+}

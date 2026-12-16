@@ -1,0 +1,122 @@
+{
+ "name": "18 Classic Everyday (pink key)",
+ "cfg": {
+  "name": "18 Classic Everyday (pink key)",
+  "dir": "18/parts_pink",
+  "parts": {
+   "CX": "crucifix",
+   "CP": "centerpiece_default_miraculous",
+   "PB": "paternoster_dark",
+   "AB": "ave_white",
+   "CC": "chain_cable_link"
+  },
+  "mm": {
+   "CX": 54,
+   "CP": 24,
+   "PB": 10,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.64,
+  "cc_body_mm": 1.621,
+  "chain_w": 20,
+  "rotate": []
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.8462910658540213,
+  "PB_TAIL": 55.5,
+  "FG_CX": 770.4610985216359,
+  "WCORR": 1.0,
+  "FG_PERIOD": 175.13513513513513,
+  "TRIM": [
+   1,
+   323,
+   324
+  ],
+  "L_INTRO": 2896.6192973049065,
+  "EYE_L": [
+   18.27857142857143,
+   17.87857142857143
+  ],
+  "EYE_R": [
+   208.16549295774647,
+   18.010563380281692
+  ],
+  "EYE_B": [
+   111.08484848484848,
+   226.4060606060606
+  ],
+  "EYE_X": [
+   96.671826625387,
+   20.321981424148607
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7949308755760369,
+  "ox": 604.0645161290322,
+  "oy": -10.725806451612911,
+  "eyeL": [
+   706.467820231757,
+   107.27898080622789
+  ],
+  "eyeR": [
+   837.6917007216764,
+   107.47141552908444
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_white": 218.05359777619472,
+  "centerpiece_default_miraculous": 158.81349278265253,
+  "chain_cable_link": 141.3102287309243,
+  "crucifix": 154.35649763274873,
+  "paternoster_dark": 57.70140145334306
+ },
+ "sizes": {
+  "ave_white": [
+   110,
+   108
+  ],
+  "centerpiece_default_miraculous": [
+   229,
+   248
+  ],
+  "chain_cable_link": [
+   37,
+   324
+  ],
+  "crucifix": [
+   196,
+   367
+  ],
+  "paternoster_dark": [
+   114,
+   112
+  ]
+ },
+ "chain": {
+  "body": 17.5,
+  "iscord": false,
+  "size": [
+   37,
+   322
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   111.10342032744367,
+   226.39814814814815
+  ],
+  "CX": [
+   96.75417004048583,
+   20.353118908382065
+  ],
+  "CX_centroid": [
+   97.95905104089613,
+   175.2032125118884
+  ]
+ },
+ "nohole": []
+}

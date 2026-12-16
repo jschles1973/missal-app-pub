@@ -1,0 +1,162 @@
+{
+ "name": "13b Our Lady of Guadalupe",
+ "cfg": {
+  "name": "13b Our Lady of Guadalupe",
+  "dir": "pink/13b/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_filigree",
+   "AB": "ave_pastel_floral",
+   "CC": "link"
+  },
+  "mm": {
+   "CX": 65,
+   "CP": 38,
+   "PB": 15.5,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 3.44,
+  "cc_repeat": 8,
+  "cc_body_mm": 2.781,
+  "chain_w": 20,
+  "rotate": [],
+  "ave_pattern": "multi",
+  "ave_palette": [
+   "ave_option_pastel_pink",
+   "ave_option_soft_rose",
+   "ave_option_light_blue",
+   "ave_option_cream",
+   "ave_option_rose_floral",
+   "ave_option_sky_floral"
+  ]
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.6386305165248367,
+  "PB_TAIL": 82.5,
+  "FG_CX": 770.516604023878,
+  "WCORR": 1.0,
+  "FG_PERIOD": 84.15094339622641,
+  "TRIM": [
+   0,
+   223,
+   223
+  ],
+  "L_INTRO": 2915.4580141305396,
+  "EYE_L": [
+   155.48923076923077,
+   23.2
+  ],
+  "EYE_R": [
+   155.48923076923077,
+   23.2
+  ],
+  "EYE_B": [
+   87.83428571428571,
+   278.32
+  ],
+  "EYE_X": [
+   124.82285714285715,
+   18.18285714285714
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7055214723926381,
+  "ox": 622.840490797546,
+  "oy": 86.53374233128834,
+  "eyeL": [
+   725.846625766871,
+   110.52147239263803
+  ],
+  "eyeR": [
+   839.4355828220858,
+   110.52147239263803
+  ],
+  "n_top_holes": 1.0
+ },
+ "luminance": {
+  "ave_option_cream": 214.24441323061532,
+  "ave_option_light_blue": 202.04152117888415,
+  "ave_option_pastel_pink": 203.972379020642,
+  "ave_option_rose_floral": 188.9357655052132,
+  "ave_option_sky_floral": 195.86708314530367,
+  "ave_option_soft_rose": 173.45960560828922,
+  "ave_pastel_floral": 178.29873656120066,
+  "centerpiece_default": 140.5134136035475,
+  "crucifix_default": 102.32023532793409,
+  "link": 151.5171756679204,
+  "paternoster_filigree": 112.50408093843014
+ },
+ "sizes": {
+  "ave_option_cream": [
+   105,
+   102
+  ],
+  "ave_option_light_blue": [
+   105,
+   102
+  ],
+  "ave_option_pastel_pink": [
+   105,
+   102
+  ],
+  "ave_option_rose_floral": [
+   105,
+   101
+  ],
+  "ave_option_sky_floral": [
+   105,
+   101
+  ],
+  "ave_option_soft_rose": [
+   105,
+   102
+  ],
+  "ave_pastel_floral": [
+   105,
+   104
+  ],
+  "centerpiece_default": [
+   184,
+   299
+  ],
+  "crucifix_default": [
+   247,
+   396
+  ],
+  "link": [
+   53,
+   223
+  ],
+  "paternoster_filigree": [
+   120,
+   131
+  ]
+ },
+ "chain": {
+  "body": 26.0,
+  "iscord": false,
+  "size": [
+   53,
+   223
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   87.92478216818643,
+   278.30400647007593
+  ],
+  "CX": [
+   124.91899755760858,
+   18.324150268336314
+  ],
+  "CX_centroid": [
+   123.96683673469387,
+   191.69897959183675
+  ]
+ },
+ "nohole": []
+}

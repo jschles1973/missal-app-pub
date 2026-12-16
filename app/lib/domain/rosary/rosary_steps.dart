@@ -1,0 +1,193 @@
+// The rosary's praying flow as a fixed list of steps (specs/rosary/requirements.md "Praying flow", nodes per section,
+// Jason's closing rules 2026-12-16): which prayer, which view and node, Stage or Pray, what the title box shows. R23.
+enum RosaryMode { stage, pray }
+
+enum TitleKind { none, opening, mystery, closing }
+
+enum MysteryGroup { joyful, luminous, sorrowful, glorious }
+
+/// Mondays and Saturdays Joyful, Tuesdays and Fridays Sorrowful, Wednesdays and Sundays Glorious, Thursdays Luminous.
+MysteryGroup groupFor(DateTime day) => switch (day.weekday) {
+  DateTime.monday || DateTime.saturday => MysteryGroup.joyful,
+  DateTime.tuesday || DateTime.friday => MysteryGroup.sorrowful,
+  DateTime.thursday => MysteryGroup.luminous,
+  _ => MysteryGroup.glorious,
+};
+
+class RosaryStep {
+  const RosaryStep({
+    required this.view,
+    required this.node,
+    required this.mode,
+    this.title = TitleKind.none,
+    this.mystery = 0,
+    this.prayer,
+    this.lines,
+    this.label = '',
+    this.anchor = 0.5,
+  });
+
+  final int view; // 0 = opening, 1-5 = decade views
+  final int node; // hand stop in the view, bottom to top; -1 = holder hand behind the crucifix
+  final RosaryMode mode;
+  final TitleKind title;
+  final int mystery; // 1-5 for decade steps and announcements
+  final String? prayer; // core pack prayer id
+  final List<int>? lines; // which of its lines (null = all)
+  final String label; // prayer box heading, e.g. 'Hail Mary ×3'
+  final double
+  anchor; // Stage: the rosary's centre at this fraction of the screen height
+}
+
+const _ordinal = ['First', 'Second', 'Third', 'Fourth', 'Fifth'];
+String ordinal(int n) => _ordinal[n - 1];
+
+/// The whole rosary, start to end (about 80 steps).
+List<RosaryStep> rosarySteps() {
+  const medal = 7; // opening view nodes: crucifix, Our Father, 3 Aves, Glory Be (chain), Our Father, medal
+  final s = <RosaryStep>[
+    const RosaryStep(view: 0, node: -1, mode: RosaryMode.stage),
+    const RosaryStep(
+      view: 0,
+      node: -1,
+      mode: RosaryMode.stage,
+      title: TitleKind.opening,
+    ),
+    const RosaryStep(
+      view: 0,
+      node: 0,
+      mode: RosaryMode.pray,
+      title: TitleKind.opening,
+      prayer: 'sign',
+      label: 'Sign of the Cross',
+    ),
+    const RosaryStep(
+      view: 0,
+      node: 0,
+      mode: RosaryMode.pray,
+      title: TitleKind.opening,
+      prayer: 'credo',
+      label: 'Apostles’ Creed',
+    ),
+    const RosaryStep(
+      view: 0,
+      node: 1,
+      mode: RosaryMode.pray,
+      title: TitleKind.opening,
+      prayer: 'pater',
+      label: 'Our Father',
+    ),
+    for (final (i, v) in const ['Faith', 'Hope', 'Charity'].indexed)
+      RosaryStep(
+        view: 0,
+        node: 2 + i,
+        mode: RosaryMode.pray,
+        title: TitleKind.opening,
+        prayer: 'ave',
+        label: 'Hail Mary  ×${i + 1}  ·  for $v',
+      ),
+    const RosaryStep(
+      view: 0,
+      node: 5,
+      mode: RosaryMode.pray,
+      title: TitleKind.opening,
+      prayer: 'gloria',
+      label: 'Glory Be',
+    ),
+  ];
+  for (var d = 1; d <= 5; d++) {
+    // announcement: Stage; decade 1 on the opening view at the medal, later ones on their own view at the bottom bead
+    s.add(
+      RosaryStep(
+        view: d == 1 ? 0 : d,
+        node: d == 1 ? medal : 0,
+        mode: RosaryMode.stage,
+        title: TitleKind.mystery,
+        mystery: d,
+        anchor: 2 / 3,
+      ),
+    );
+    s.add(
+      RosaryStep(
+        view: d,
+        node: 0,
+        mode: RosaryMode.pray,
+        title: TitleKind.mystery,
+        mystery: d,
+        prayer: 'pater',
+        label: 'Our Father',
+      ),
+    );
+    for (var n = 1; n <= 10; n++) {
+      s.add(
+        RosaryStep(
+          view: d,
+          node: n,
+          mode: RosaryMode.pray,
+          title: TitleKind.mystery,
+          mystery: d,
+          prayer: 'ave',
+          label: 'Hail Mary  ×$n',
+        ),
+      );
+    }
+    s.add(
+      RosaryStep(
+        view: d,
+        node: 11,
+        mode: RosaryMode.pray,
+        title: TitleKind.mystery,
+        mystery: d,
+        prayer: 'gloria',
+        label: 'Glory Be',
+      ),
+    );
+    s.add(
+      RosaryStep(
+        view: d,
+        node: 11,
+        mode: RosaryMode.pray,
+        title: TitleKind.mystery,
+        mystery: d,
+        prayer: 'fatima',
+        label: 'Fatima Prayer',
+      ),
+    );
+  }
+  // closing (mandatory): Hail Holy Queen, its versicle, the Rosary Prayer, at the medal of the opening view
+  s.addAll(const [
+    RosaryStep(
+      view: 0,
+      node: medal,
+      mode: RosaryMode.pray,
+      title: TitleKind.closing,
+      prayer: 'salve',
+      lines: [0],
+      label: 'Hail, Holy Queen',
+    ),
+    RosaryStep(
+      view: 0,
+      node: medal,
+      mode: RosaryMode.pray,
+      title: TitleKind.closing,
+      prayer: 'salve',
+      lines: [1, 2],
+      label: 'Pray for us',
+    ),
+    RosaryStep(
+      view: 0,
+      node: medal,
+      mode: RosaryMode.pray,
+      title: TitleKind.closing,
+      prayer: 'rosaryclose',
+      label: 'Prayer after the Rosary',
+    ),
+    RosaryStep(
+      view: 0,
+      node: -1,
+      mode: RosaryMode.stage,
+      title: TitleKind.closing,
+    ),
+  ]);
+  return s;
+}

@@ -1,0 +1,180 @@
+{
+ "name": "02 Fanciscan Tau",
+ "cfg": {
+  "name": "02 Fanciscan Tau",
+  "dir": "pink/02/parts_pink",
+  "parts": {
+   "CX": "crucifix_tau",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_terracotta",
+   "AB": "ave_olivewood",
+   "CC": "cord"
+  },
+  "mm": {
+   "CX": 52,
+   "CP": 20,
+   "PB": 12,
+   "AB": 12
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.24,
+  "mm_by": {
+   "AB": "height"
+  },
+  "cc_body_mm": 2.741,
+  "chain_w": 30,
+  "rotate": [
+   "ave_olivewood",
+   "ave_option_bone",
+   "ave_option_bone_unbleached",
+   "ave_option_charred_cedar",
+   "ave_option_knot1",
+   "ave_option_knot2",
+   "ave_option_olivewood",
+   "ave_option_olivewood_grain1",
+   "ave_option_olivewood_grain2",
+   "ave_option_olivewood_grain3",
+   "ave_option_olivewood_grain4",
+   "ave_option_terracotta",
+   "ave_option_walnut"
+  ],
+  "ave_variation": "subtle",
+  "ave_pattern": "multi",
+  "ave_palette": [
+   "ave_olivewood",
+   "ave_option_olivewood_grain1",
+   "ave_option_olivewood_grain2",
+   "ave_option_olivewood_grain3",
+   "ave_option_olivewood_grain4"
+  ],
+  "ave_orient": "flip4"
+ },
+ "measured": {
+  "FIT": 0.8658460927903064,
+  "K": 2.16731142882438,
+  "PB_TAIL": 62.5,
+  "FG_CX": 769.5763381297322,
+  "WCORR": 1.0,
+  "FG_PERIOD": 48.148148148148145,
+  "TRIM": [
+   0,
+   260,
+   260
+  ],
+  "L_INTRO": 2949.1800228053853,
+  "EYE_L": [
+   41.66846846846847,
+   36.43783783783784
+  ],
+  "EYE_R": [
+   222.06049822064057,
+   36.15658362989324
+  ],
+  "EYE_B": [
+   132.1487603305785,
+   309.732782369146
+  ],
+  "EYE_X": [
+   137.5,
+   5.0
+  ],
+  "iscord": true
+ },
+ "place": {
+  "scale": 0.8079625292740047,
+  "ox": 601.327868852459,
+  "oy": -38.31381733021078,
+  "eyeL": [
+   732.1552466570976,
+   110.51809322354009
+  ],
+  "eyeR": [
+   809.6623101911309,
+   110.34607539472691
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_olivewood": 116.1519974491634,
+  "ave_option_olivewood_grain1": 125.37652766082597,
+  "ave_option_olivewood_grain2": 121.43001296009089,
+  "ave_option_olivewood_grain3": 124.16526026207416,
+  "ave_option_olivewood_grain4": 124.56776835478414,
+  "centerpiece_default": 102.5406311249048,
+  "cord": 54.93552573952551,
+  "crucifix_tau": 116.63722539932326,
+  "paternoster_terracotta": 102.26617200002687
+ },
+ "sizes": {
+  "ave_olivewood.nohole": [
+   105,
+   162
+  ],
+  "ave_olivewood": [
+   105,
+   162
+  ],
+  "ave_option_olivewood_grain1": [
+   105,
+   162
+  ],
+  "ave_option_olivewood_grain2": [
+   103,
+   162
+  ],
+  "ave_option_olivewood_grain3": [
+   104,
+   162
+  ],
+  "ave_option_olivewood_grain4": [
+   103,
+   162
+  ],
+  "centerpiece_default": [
+   263,
+   338
+  ],
+  "cord": [
+   169,
+   260
+  ],
+  "crucifix_tau": [
+   268,
+   293
+  ],
+  "paternoster_terracotta.nohole": [
+   143,
+   131
+  ],
+  "paternoster_terracotta": [
+   143,
+   131
+  ]
+ },
+ "chain": {
+  "body": 162.0,
+  "iscord": true,
+  "size": [
+   169,
+   260
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   131.6859971711457,
+   309.3499449944994
+  ],
+  "CX": [
+   137.44392523364485,
+   3.1303418803418803
+  ],
+  "CX_centroid": [
+   133.22250603491833,
+   127.84794812777186
+  ]
+ },
+ "nohole": [
+  "ave_olivewood",
+  "paternoster_terracotta"
+ ]
+}

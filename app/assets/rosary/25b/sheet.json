@@ -1,0 +1,184 @@
+{
+ "name": "25b Blue and Fuchsia Glass",
+ "cfg": {
+  "name": "25b Blue and Fuchsia Glass",
+  "dir": "pink/25b/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "ave_glass_06",
+   "AB": "ave_glass_01",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 50,
+   "CP": 26,
+   "PB": 10,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.22,
+  "chain_w": 20,
+  "rotate": [],
+  "ave_pattern": "multi",
+  "ave_palette": [
+   "ave_glass_01",
+   "ave_glass_02",
+   "ave_glass_03",
+   "ave_glass_04",
+   "ave_glass_05",
+   "ave_glass_06",
+   "ave_glass_07",
+   "ave_glass_08",
+   "ave_glass_09",
+   "ave_glass_10"
+  ],
+  "ave_variation": "strong",
+  "ave_orient": "free",
+  "pater_pattern": "series",
+  "pater_palette": [
+   "ave_glass_02",
+   "ave_glass_04",
+   "ave_glass_06",
+   "ave_glass_08",
+   "ave_glass_10"
+  ]
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.861301562324379,
+  "PB_TAIL": 56.5,
+  "FG_CX": 771.3629078833382,
+  "WCORR": 1.0,
+  "FG_PERIOD": 187.82608695652175,
+  "TRIM": [
+   2,
+   216,
+   216
+  ],
+  "L_INTRO": 2935.7476524399926,
+  "EYE_L": [
+   19.757575757575758,
+   19.421212121212122
+  ],
+  "EYE_R": [
+   146.5,
+   6.0
+  ],
+  "EYE_B": [
+   75.31363636363636,
+   214.68636363636364
+  ],
+  "EYE_X": [
+   103.03693181818181,
+   17.849431818181817
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.8013937282229965,
+  "ox": 602.7073170731708,
+  "oy": 4.442508710801391,
+  "eyeL": [
+   725.9922017587523,
+   110.80399314197223
+  ],
+  "eyeR": [
+   818.4034491845518,
+   112.15925394548061
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_glass_01": 109.8617340184474,
+  "ave_glass_02": 117.74094533575712,
+  "ave_glass_03": 155.50728415887133,
+  "ave_glass_04": 98.83405354929879,
+  "ave_glass_05": 128.85094382248155,
+  "ave_glass_06": 108.34229900696057,
+  "ave_glass_07": 133.63888072405342,
+  "ave_glass_08": 159.88474561086258,
+  "ave_glass_09": 91.63944556374751,
+  "ave_glass_10": 148.85426860739278,
+  "centerpiece_default": 173.42052259171408,
+  "chain": 170.93729700049326,
+  "crucifix_default": 138.28066567145942
+ },
+ "sizes": {
+  "ave_glass_01": [
+   91,
+   92
+  ],
+  "ave_glass_02": [
+   90,
+   92
+  ],
+  "ave_glass_03": [
+   90,
+   92
+  ],
+  "ave_glass_04": [
+   90,
+   92
+  ],
+  "ave_glass_05": [
+   91,
+   92
+  ],
+  "ave_glass_06": [
+   90,
+   92
+  ],
+  "ave_glass_07": [
+   90,
+   92
+  ],
+  "ave_glass_08": [
+   90,
+   92
+  ],
+  "ave_glass_09": [
+   90,
+   92
+  ],
+  "ave_glass_10": [
+   91,
+   92
+  ],
+  "centerpiece_default": [
+   156,
+   232
+  ],
+  "chain": [
+   23,
+   216
+  ],
+  "crucifix_default": [
+   209,
+   320
+  ]
+ },
+ "chain": {
+  "body": 15.0,
+  "iscord": false,
+  "size": [
+   23,
+   214
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   75.37779554997002,
+   214.66957954850332
+  ],
+  "CX": [
+   103.16358233656811,
+   17.890117605757414
+  ],
+  "CX_centroid": [
+   104.19076208773615,
+   154.2535622798591
+  ]
+ },
+ "nohole": []
+}
