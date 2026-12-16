@@ -1,24 +1,30 @@
 // The rosary praying screen (specs/rosary requirements + design, approved): the step list drives Stage and Pray
 // modes, the camera, the hand and the texts; the picture is drawn on the phone by the rosary engine. Throwaway
 // preset picker in the top bar for this build (Jason 2026-12-16). R23.
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 
 import '../../data/rosary_mysteries.dart';
 import '../../domain/model.dart';
 import '../../domain/rosary/decade_path.dart' show botPbY;
 import '../../domain/rosary/hand_track.dart';
+import '../../domain/rosary/lead_response.dart';
 import '../../domain/rosary/rosary_steps.dart';
 import '../../domain/rosary/sheet.dart';
+import '../../state/rosary_sound.dart';
 import '../../state/settings.dart';
 import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/round_button.dart';
 import '../../ui/widgets/screen_title.dart';
 import 'prayer_box.dart';
 import 'rosary_picture.dart';
+import 'rosary_reader.dart';
 import 'rosary_views.dart';
+import 'sound_panel.dart';
 import 'title_box.dart';
 import 'view_render.dart';
 
@@ -44,6 +50,9 @@ class _RosaryScreenState extends State<RosaryScreen> {
     '18',
     const RosaryLook(light: false, paperLum: 227),
   )..addListener(_changed);
+  final sound = RosarySound();
+  late final reader = RosaryReader(sound)..addListener(_changed);
+  Map<String, dynamic>? marks; // where each group prayer's response begins
   RosaryMysteries? mysteries;
   RosaryLook? look;
   int at = 0;
@@ -58,6 +67,10 @@ class _RosaryScreenState extends State<RosaryScreen> {
     RosaryMysteries.load().then(
       (m) => mounted ? setState(() => mysteries = m) : null,
     );
+    rootBundle
+        .loadString('assets/rosary/responses.json')
+        .then((j) => marks = jsonDecode(j) as Map<String, dynamic>);
+    sound.load().catchError((Object _) {});
   }
 
   void _changed() => mounted ? setState(() {}) : null;
@@ -79,6 +92,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
   @override
   void dispose() {
     views.dispose();
+    reader.dispose();
     super.dispose();
   }
 
@@ -95,8 +109,57 @@ class _RosaryScreenState extends State<RosaryScreen> {
   void _go(int d) {
     final n = (at + d).clamp(0, steps.length - 1);
     if (n == at) return;
+    if (reader.speaking) reader.cancel();
     setState(() => at = n);
     _prepare();
+    if (reader.on) _read();
+  }
+
+  /// Read aloud on or off; on reads the current step at once.
+  void _toggleRead() {
+    setState(() => reader.on = !reader.on);
+    reader.on ? _read() : reader.cancel();
+  }
+
+  /// This step's English for the voice: the prayer (split ℣/℟), or the announcement.
+  void _read() {
+    final m = mysteries;
+    final List<LeadResponse> lines;
+    if (step.prayer != null) {
+      final mk = marks?[step.prayer] as Map<String, dynamic>?;
+      lines = [for (final l in _lines()) leadResponse(l.la, l.en, mk)];
+    } else {
+      final text = switch (step.title) {
+        TitleKind.opening when step.node < 0 && at > 0 => 'Opening prayers.',
+        TitleKind.mystery when m != null =>
+          'The ${ordinal(step.mystery)} ${m.title(group).split(' ')[1]} Mystery. '
+              '${m.mystery(group, step.mystery).name}. The fruit of the mystery: ${m.mystery(group, step.mystery).fruit}.',
+        _ => '',
+      };
+      lines = [LeadResponse('', text, '', '')];
+    }
+    if (at == steps.length - 1) reader.on = false;
+    reader.read(lines, () => _go(1));
+  }
+
+  /// Tapping the current or the next bead moves on (Jason 2026-12-16).
+  void _tapBead(Offset p, Size body) {
+    final l = views[step.view];
+    if (l == null) return;
+    final cam = _camera(body, step.view);
+    final c = (p - Offset(cam.dx, cam.dy)) / cam.scale;
+    final nodes = l.plan.nodes,
+        next = at + 1 < steps.length ? steps[at + 1] : null;
+    final near = [
+      if (step.node >= 0) nodes[step.node],
+      if (next != null && next.view == step.view && next.node >= 0)
+        nodes[next.node],
+    ];
+    if (near.any(
+      (n) => (Offset(n.at.x, n.at.y) - c).distance * cam.scale < 40,
+    )) {
+      _go(1);
+    }
   }
 
   TitleInfo? _title() {
@@ -174,7 +237,18 @@ class _RosaryScreenState extends State<RosaryScreen> {
     final t = context.tokens;
     final pray = step.mode == RosaryMode.pray, title = _title();
     return Scaffold(
-      appBar: AppBar(title: const ScreenTitle('Rosary'), actions: [_picker(t)]),
+      appBar: AppBar(
+        title: const ScreenTitle('Rosary'),
+        actions: [
+          _picker(t),
+          IconButton(
+            key: const Key('rosary-sound'),
+            tooltip: 'Sound',
+            icon: const Icon(Icons.tune),
+            onPressed: () => SoundPanel.show(context, sound),
+          ),
+        ],
+      ),
       body: LayoutBuilder(
         builder: (c, box) {
           final size = box.biggest;
@@ -214,6 +288,12 @@ class _RosaryScreenState extends State<RosaryScreen> {
                                     label: step.label,
                                     lines: _lines(),
                                     settings: widget.settings,
+                                    marks:
+                                        marks?[step.prayer]
+                                            as Map<String, dynamic>?,
+                                    onNext: reader.autoAdvance
+                                        ? null
+                                        : () => _go(1),
                                   )
                                 : const SizedBox(),
                           ),
@@ -238,7 +318,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
     }
     final body = Size(size.width, size.height);
     return GestureDetector(
-      onTap: () => _go(1),
+      onTapUp: (d) => _tapBead(d.localPosition, body),
       child: ShaderMask(
         blendMode: BlendMode.dstIn,
         shaderCallback: (r) => LinearGradient(
@@ -274,10 +354,17 @@ class _RosaryScreenState extends State<RosaryScreen> {
         gap: 0,
       ),
       RoundButton(
+        key: const Key('read-aloud'),
+        tip: reader.on ? 'Pause reading' : 'Read aloud',
+        icon: reader.on ? Icons.pause : Icons.play_arrow,
+        onTap: _toggleRead,
+        gap: 28,
+      ),
+      RoundButton(
         tip: 'Next',
         icon: Icons.skip_next,
         onTap: at < steps.length - 1 ? () => _go(1) : null,
-        gap: 40,
+        gap: 28,
       ),
     ],
   );
@@ -287,6 +374,10 @@ class _RosaryScreenState extends State<RosaryScreen> {
       key: const Key('rosary-preset'),
       value: views.preset,
       style: TextStyle(fontSize: 14, color: t.ink),
+      // the bar shows the preset's number only; the menu names them
+      selectedItemBuilder: (_) => [
+        for (final id in rosaryPresets.keys) Center(child: Text(id)),
+      ],
       items: [
         for (final e in rosaryPresets.entries)
           DropdownMenuItem(value: e.key, child: Text('${e.key} ${e.value}')),

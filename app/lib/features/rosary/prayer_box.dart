@@ -1,10 +1,12 @@
-// Rosary prayer box (Jason 2026-12-15 11:01-11:14): one prayer at a time on a feathered 80% paper ground, its name and
-// counter above, Latin/English per the setting; a new prayer fades in; a long one scrolls inside the box. R23.
+// Rosary prayer box (Jason 2026-12-15/16): one prayer at a time on a feathered 80% paper ground; Latin, a drawn gold
+// line, then English; group prayers split ℣ lead / ℟ response on their own lines; Next under the text. R23.
 import 'package:flutter/material.dart';
 
 import '../../domain/model.dart';
+import '../../domain/rosary/lead_response.dart';
 import '../../state/settings.dart';
 import '../../ui/theme/tokens.dart';
+import '../../ui/widgets/surface/ornaments.dart';
 
 class PrayerBox extends StatelessWidget {
   const PrayerBox({
@@ -12,10 +14,15 @@ class PrayerBox extends StatelessWidget {
     required this.label,
     required this.lines,
     required this.settings,
+    this.marks,
+    this.onNext,
   });
   final String label;
   final List<Line> lines;
   final Settings settings;
+  final Map<String, dynamic>?
+  marks; // where the response begins (responses.json)
+  final VoidCallback? onNext; // null while the phone reads on by itself
 
   @override
   Widget build(BuildContext context) {
@@ -23,38 +30,68 @@ class PrayerBox extends StatelessWidget {
     final hasLatin = lines.any((l) => l.la.isNotEmpty);
     final mode = hasLatin ? settings.latinMode : LatinMode.english;
     final size = (settings.textSize ?? t.textSize) * 0.9;
+    final both = mode == LatinMode.stack || mode == LatinMode.side;
     TextStyle style({bool en = false}) => TextStyle(
       fontFamily: t.textFont,
       height: 1.38,
       color: t.ink,
-      fontSize: en && mode != LatinMode.english ? size * 0.92 : size,
-      fontStyle: en && mode != LatinMode.english
-          ? FontStyle.italic
-          : FontStyle.normal,
+      fontSize: en && both ? size * 0.92 : size,
+      fontStyle: en && both ? FontStyle.italic : FontStyle.normal,
     );
-    Widget line(Line l) {
-      final who = l.who.isEmpty ? '' : '${l.who} ';
-      final la = Text('$who${l.la}', style: style()),
-          en = Text('$who${l.en}', style: style(en: true));
-      return switch (mode) {
-        _ when l.la.isEmpty => Text('$who${l.en}', style: style()),
-        LatinMode.latin => la,
-        LatinMode.english => Text('$who${l.en}', style: style()),
-        LatinMode.side => Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    final mark = TextStyle(color: t.rubric, fontWeight: FontWeight.w700);
+    Widget part(String sign, String text, TextStyle s) => Padding(
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Text.rich(
+        TextSpan(
           children: [
-            Expanded(child: la),
-            const SizedBox(width: 8),
-            Expanded(child: en),
+            if (sign.isNotEmpty) TextSpan(text: '$sign ', style: s.merge(mark)),
+            TextSpan(text: text, style: s),
           ],
         ),
-        LatinMode.stack => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [la, const SizedBox(height: 2), en],
-        ),
-      };
+      ),
+    );
+    Widget block({required bool en}) {
+      final s = style(en: en);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final l in lines)
+            ...() {
+              final r = leadResponse(l.la, l.en, marks);
+              final lead = en || l.la.isEmpty ? r.leadEn : r.leadLa;
+              final resp = en || l.la.isEmpty ? r.respEn : r.respLa;
+              return [
+                part(r.split ? '℣' : l.who, lead, s),
+                if (r.split) part('℟', resp, s),
+              ];
+            }(),
+        ],
+      );
     }
 
+    final body = switch (mode) {
+      LatinMode.latin => block(en: false),
+      LatinMode.english => block(en: true),
+      LatinMode.side => Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(child: block(en: false)),
+          const SizedBox(width: 8),
+          Expanded(child: block(en: true)),
+        ],
+      ),
+      LatinMode.stack => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          block(en: false),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 6),
+            child: MarkedDivider(),
+          ),
+          block(en: true),
+        ],
+      ),
+    };
     return CustomPaint(
       painter: _SoftPanel(t.paper),
       child: Padding(
@@ -77,10 +114,17 @@ class PrayerBox extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 4),
-                for (final l in lines)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 6),
-                    child: line(l),
+                body,
+                if (onNext != null)
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton.icon(
+                      key: const Key('prayer-next'),
+                      onPressed: onNext,
+                      iconAlignment: IconAlignment.end,
+                      icon: const Icon(Icons.chevron_right),
+                      label: const Text('Next'),
+                    ),
                   ),
               ],
             ),
