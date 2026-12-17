@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'platform/pack_files.dart';
 import 'state/settings.dart';
 import 'features/menu/main_menu_screen.dart';
+import 'ui/widgets/home_button.dart';
 import 'ui/splash/splash.dart';
 import 'ui/theme/theme.dart';
 import 'ui/theme/materials.dart';
@@ -33,6 +34,9 @@ class MissalApp extends StatelessWidget {
       listenable: settings,
       builder: (context, _) => MaterialApp(
         title: 'Missal',
+        navigatorObservers: [
+          RouteDepth.instance,
+        ], // the Home button's depth (style guide §10)
         debugShowCheckedModeBanner: false,
         theme: themeFor(settings, dark: false),
         darkTheme: themeFor(settings, dark: true),

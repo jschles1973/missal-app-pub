@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../ui/widgets/home_button.dart';
 import '../../data/content_pack.dart';
 import '../../domain/model.dart';
 import '../../state/settings.dart';
@@ -153,6 +154,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
     final t = context.tokens;
     return Scaffold(
       appBar: AppBar(
+        leading: const NavLeading(),
+        leadingWidth: NavLeading.width,
         // Clear, so the theme's top corners show as on the Missal start screen (Jason).
         backgroundColor: Colors.transparent,
         title: Column(

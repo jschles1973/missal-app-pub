@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../ui/widgets/home_button.dart';
 import '../../platform/app_version.dart';
 import '../../platform/feedback.dart';
 import '../../platform/pack_files.dart';
@@ -48,7 +49,11 @@ class SettingsScreen extends StatelessWidget {
         final s = settings;
         final size = s.textSize ?? t.textSize;
         return Scaffold(
-          appBar: AppBar(title: const ScreenTitle('Settings')),
+          appBar: AppBar(
+            leading: const NavLeading(),
+            leadingWidth: NavLeading.width,
+            title: const ScreenTitle('Settings'),
+          ),
           body: ListView(
             padding: EdgeInsets.only(
               bottom: 24 + MediaQuery.viewPaddingOf(context).bottom,

@@ -2,6 +2,7 @@
 // laid out like the Settings screen; the rosary prays the ones switched on, in this order. R23.
 import 'package:flutter/material.dart';
 
+import '../../ui/widgets/home_button.dart';
 import '../../domain/rosary/rosary_steps.dart';
 import '../../state/rosary_sound.dart';
 import '../../ui/theme/tokens.dart';
@@ -46,7 +47,11 @@ class ClosingPrayersScreen extends StatelessWidget {
       child: ThemedPanel(child: Column(children: children)),
     );
     return Scaffold(
-      appBar: AppBar(title: const ScreenTitle('Closing prayers')),
+      appBar: AppBar(
+        leading: const NavLeading(),
+        leadingWidth: NavLeading.width,
+        title: const ScreenTitle('Closing prayers'),
+      ),
       body: ListenableBuilder(
         listenable: sound,
         builder: (context, _) => ListView(

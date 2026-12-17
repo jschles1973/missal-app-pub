@@ -5,44 +5,20 @@ import 'package:flutter/material.dart';
 import '../../data/rosary_sounds.dart';
 import '../../state/rosary_sound.dart';
 import '../../ui/theme/tokens.dart';
-import 'rosary_views.dart';
 
 class SoundPanel extends StatelessWidget {
-  const SoundPanel({
-    super.key,
-    required this.sound,
-    required this.sounds,
-    required this.preset,
-    required this.onPreset,
-  });
+  const SoundPanel({super.key, required this.sound, required this.sounds});
   final RosarySound sound;
   final RosarySounds sounds;
-  final ValueNotifier<String> preset; // which rosary is drawn
-  final ValueChanged<String> onPreset;
 
-  static Future<void> show(
-    BuildContext context,
-    RosarySound sound, {
-    required String preset,
-    required ValueChanged<String> onPreset,
-  }) async {
+  static Future<void> show(BuildContext context, RosarySound sound) async {
     final sounds = await RosarySounds.load();
     if (!context.mounted) return;
-    final picked = ValueNotifier(preset);
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => SoundPanel(
-        sound: sound,
-        sounds: sounds,
-        preset: picked,
-        onPreset: (id) {
-          picked.value = id;
-          onPreset(id);
-        },
-      ),
+      builder: (_) => SoundPanel(sound: sound, sounds: sounds),
     );
-    picked.dispose();
   }
 
   @override
@@ -85,7 +61,7 @@ class SoundPanel extends StatelessWidget {
       ],
     );
     return ListenableBuilder(
-      listenable: Listenable.merge([sound, preset]),
+      listenable: sound,
       builder: (context, _) => SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -96,7 +72,7 @@ class SoundPanel extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Expanded(child: Text('ROSARY', style: head)),
+                    Expanded(child: Text('READ ALOUD', style: head)),
                     // an X to close the panel (Jason 2026-12-16)
                     IconButton(
                       key: const Key('sound-close'),
@@ -106,22 +82,6 @@ class SoundPanel extends StatelessWidget {
                     ),
                   ],
                 ),
-                // which rosary is drawn (moved here from the start screen, Jason 2026-12-16)
-                DropdownButton<String>(
-                  key: const Key('rosary-preset'),
-                  isExpanded: true,
-                  value: preset.value,
-                  items: [
-                    for (final e in rosaryPresets.entries)
-                      DropdownMenuItem(
-                        value: e.key,
-                        child: Text('${e.key}  ${e.value}', softWrap: false),
-                      ),
-                  ],
-                  onChanged: (id) => id == null ? null : onPreset(id),
-                ),
-                const SizedBox(height: 12),
-                Text('READ ALOUD', style: head),
                 const SizedBox(height: 8),
                 SegmentedButton<ReadMode>(
                   key: const Key('read-mode'),
