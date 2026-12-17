@@ -1,7 +1,6 @@
 // The Rosary's launch screen (Jason 2026-12-17, style guide §9): Choose the Mysteries (four cards in a row),
 // Choose Prayers (opening, closing), Choose the Rosary (ornamented card: drop-down, picture, ‹ ›), Begin Rosary. R23.
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../data/rosary_mysteries.dart';
 import '../../domain/rosary/rosary_steps.dart';
@@ -13,6 +12,7 @@ import '../../ui/widgets/surface/footer.dart';
 import '../../ui/widgets/surface/ornaments.dart';
 import '../../ui/widgets/surface/raised.dart';
 import 'action_button.dart';
+import 'rosary_thumb.dart';
 import 'rosary_views.dart';
 import 'title_box.dart';
 
@@ -196,96 +196,86 @@ class RosaryLaunch extends StatelessWidget {
     );
   }
 
-  /// The chosen rosary: a drop-down with every name, its picture, and ‹ › to step through them.
+  /// The chosen rosary: its picture (pinch to look closer) behind a see-through drop-down, and ‹ › at the sides.
   Widget _rosaryCard(BuildContext context) {
     final t = context.tokens, m = context.material;
     final ids = rosaryPresets.keys.toList(), i = ids.indexOf(preset);
     void step(int d) => onPreset(ids[(i + d + ids.length) % ids.length]);
+    Widget arrow(String key, String tip, IconData icon, int d) => IconButton(
+      key: Key(key),
+      tooltip: tip,
+      icon: Icon(icon, size: 34),
+      color: m.cardInk,
+      onPressed: () => step(d),
+    );
     return Stack(
       children: [
         RaisedSurface(
           padding: const EdgeInsets.fromLTRB(22, 18, 22, 14),
-          child: Column(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
-                  border: Border.all(color: m.edge),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: DropdownButtonHideUnderline(
-                  child: DropdownButton<String>(
-                    key: const Key('rosary-preset'),
-                    isExpanded: true,
-                    value: preset,
-                    style: TextStyle(
-                      fontFamily: t.textFont,
-                      fontSize: 18,
-                      color: m.cardInk,
-                    ),
-                    items: [
-                      for (final e in rosaryPresets.entries)
-                        DropdownMenuItem(
-                          value: e.key,
-                          child: Text('${e.value} (${e.key})', softWrap: false),
-                        ),
-                    ],
-                    onChanged: (id) => id == null ? null : onPreset(id),
+          child: SizedBox(
+            height: 240,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: RosaryThumb(
+                    key: ValueKey(preset),
+                    preset: preset,
+                    dark: dark,
                   ),
                 ),
-              ),
-              const SizedBox(height: 2),
-              Row(
-                children: [
-                  IconButton(
-                    key: const Key('rosary-prev'),
-                    tooltip: 'Previous rosary',
-                    icon: const Icon(Icons.chevron_left, size: 34),
-                    color: m.cardInk,
-                    onPressed: () => step(-1),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    color: m.cardLo.withValues(
+                      alpha: 0.45,
+                    ), // the rosary shows through (Jason)
+                    border: Border.all(color: m.edge),
+                    borderRadius: BorderRadius.circular(8),
                   ),
-                  Expanded(
-                    // the rosary at full size, its hand cut off below with a fade, so Begin Rosary fits (Jason)
-                    child: SizedBox(
-                      height: 190,
-                      child: ShaderMask(
-                        blendMode: BlendMode.dstIn,
-                        shaderCallback: (r) => const LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          stops: [0.9, 1],
-                          colors: [Colors.white, Colors.transparent],
-                        ).createShader(r),
-                        child: Align(
-                          alignment: Alignment.topCenter,
-                          child: Image.asset(
-                            'assets/rosary/$preset/thumb_${dark ? 'dark' : 'light'}.webp',
-                            width: 150,
-                            fit: BoxFit.fitWidth,
-                            alignment: Alignment.topCenter,
-                            gaplessPlayback: true,
-                            errorBuilder: (_, _, _) => SvgPicture.asset(
-                              'assets/rosary/icons/icon-rosary.svg',
-                              colorFilter: ColorFilter.mode(
-                                m.cardMuted,
-                                BlendMode.srcIn,
-                              ),
+                  child: DropdownButtonHideUnderline(
+                    child: DropdownButton<String>(
+                      key: const Key('rosary-preset'),
+                      isExpanded: true,
+                      value: preset,
+                      style: TextStyle(
+                        fontFamily: t.textFont,
+                        fontSize: 18,
+                        color: m.cardInk,
+                      ),
+                      items: [
+                        for (final e in rosaryPresets.entries)
+                          DropdownMenuItem(
+                            value: e.key,
+                            child: Text(
+                              '${e.value} (${e.key})',
+                              softWrap: false,
                             ),
                           ),
-                        ),
-                      ),
+                      ],
+                      onChanged: (id) => id == null ? null : onPreset(id),
                     ),
                   ),
-                  IconButton(
-                    key: const Key('rosary-next'),
-                    tooltip: 'Next rosary',
-                    icon: const Icon(Icons.chevron_right, size: 34),
-                    color: m.cardInk,
-                    onPressed: () => step(1),
+                ),
+                Align(
+                  alignment: const Alignment(-1, 0.25),
+                  child: arrow(
+                    'rosary-prev',
+                    'Previous rosary',
+                    Icons.chevron_left,
+                    -1,
                   ),
-                ],
-              ),
-            ],
+                ),
+                Align(
+                  alignment: const Alignment(1, 0.25),
+                  child: arrow(
+                    'rosary-next',
+                    'Next rosary',
+                    Icons.chevron_right,
+                    1,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
         const Positioned.fill(child: CornerOrnaments(card: true)),

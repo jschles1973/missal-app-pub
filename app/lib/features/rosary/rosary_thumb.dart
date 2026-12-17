@@ -1,0 +1,69 @@
+// The rosary's picture on the launch screen (Jason 2026-12-17): drawn ahead of time, its hand faded out below;
+// a pinch zooms in to look closer, and while zoomed one finger moves it. R23, style guide §9.
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../ui/theme/materials.dart';
+
+class RosaryThumb extends StatefulWidget {
+  const RosaryThumb({super.key, required this.preset, required this.dark});
+  final String preset;
+  final bool dark;
+
+  @override
+  State<RosaryThumb> createState() => _RosaryThumbState();
+}
+
+class _RosaryThumbState extends State<RosaryThumb> {
+  final _zoom = TransformationController();
+  var _zoomed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // one finger scrolls the page until the picture is zoomed
+    _zoom.addListener(() {
+      final z = _zoom.value.getMaxScaleOnAxis() > 1.01;
+      if (z != _zoomed) setState(() => _zoomed = z);
+    });
+  }
+
+  @override
+  void dispose() {
+    _zoom.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final m = context.material;
+    return InteractiveViewer(
+      transformationController: _zoom,
+      maxScale: 3,
+      panEnabled: _zoomed,
+      child: ShaderMask(
+        blendMode: BlendMode.dstIn,
+        shaderCallback: (r) => const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          stops: [0.9, 1],
+          colors: [Colors.white, Colors.transparent],
+        ).createShader(r),
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: Image.asset(
+            'assets/rosary/${widget.preset}/thumb_${widget.dark ? 'dark' : 'light'}.webp',
+            width: 170,
+            fit: BoxFit.fitWidth,
+            alignment: Alignment.topCenter,
+            gaplessPlayback: true,
+            errorBuilder: (_, _, _) => SvgPicture.asset(
+              'assets/rosary/icons/icon-rosary.svg',
+              colorFilter: ColorFilter.mode(m.cardMuted, BlendMode.srcIn),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
