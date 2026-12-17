@@ -32,6 +32,7 @@ class RosaryReader extends ChangeNotifier {
   final _loops = <String, LoopPlayer>{};
   RosarySounds? _sounds;
   bool on = false; // the Read button is pressed
+  bool muted = false; // paused from the notification: the sounds stop too, the settings stay
   bool speaking = false;
   int _token = 0;
 
@@ -47,7 +48,7 @@ class RosaryReader extends ChangeNotifier {
     if (s == null) return;
     for (final k in soundLayers) {
       final p = _loops[k]!;
-      if (sound.on[k]!) {
+      if (sound.on[k]! && !muted) {
         p
             .play(
               s.file(k, sound.track),

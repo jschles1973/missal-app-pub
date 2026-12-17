@@ -18,12 +18,11 @@ class MysteryChooser extends StatelessWidget {
     required this.onPick,
     required this.onBegin,
     required this.onClosing,
-    required this.onSelectRosary,
   });
   final RosaryMysteries mysteries;
   final MysteryGroup group;
   final ValueChanged<MysteryGroup> onPick;
-  final VoidCallback onBegin, onClosing, onSelectRosary;
+  final VoidCallback onBegin, onClosing;
 
   static const order = [
     MysteryGroup.joyful,
@@ -72,7 +71,11 @@ class MysteryChooser extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: t.textFont,
                       fontSize: 21,
-                      color: on ? t.rubric : t.ink,
+                      color: on
+                          ? (m.cardHi.computeLuminance() < 0.35
+                                ? m.edge
+                                : t.rubric)
+                          : m.cardInk,
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -122,11 +125,6 @@ class MysteryChooser extends StatelessWidget {
                     key: const Key('closing-prayers'),
                     onPressed: onClosing,
                     child: const Text('Closing prayers'),
-                  ),
-                  OutlinedButton(
-                    key: const Key('select-rosary'),
-                    onPressed: onSelectRosary,
-                    child: const Text('Select rosary'),
                   ),
                 ],
               ),

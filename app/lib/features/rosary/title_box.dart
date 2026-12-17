@@ -34,26 +34,31 @@ class TitleBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.tokens;
+    final t = context.tokens, m = context.material;
+    // on the theme's card colour (Season: the day's colour), use the card's own ink (Jason 2026-12-16, option A)
+    final dark = m.cardHi.computeLuminance() < 0.35;
+    final ink = m.cardInk,
+        muted = m.cardMuted,
+        accent = dark ? m.edge : t.rubric;
     final group = TextStyle(
       fontFamily: t.textFont,
       fontSize: 15,
       letterSpacing: 1.2,
-      color: t.rubric,
+      color: accent,
       fontWeight: FontWeight.w600,
     );
     final name = TextStyle(
       fontFamily: t.textFont,
       fontSize: slim ? 20 : 24,
       height: 1.1,
-      color: t.ink,
+      color: ink,
     );
     final verse = TextStyle(
       fontFamily: t.textFont,
       fontSize: 15.5,
       height: 1.3,
       fontStyle: FontStyle.italic,
-      color: t.muted,
+      color: muted,
     );
     Widget fade(int at, Widget w) => AnimatedOpacity(
       opacity: reveal >= at ? 1 : 0,
@@ -128,7 +133,7 @@ class TitleBox extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: t.textFont,
                         fontSize: 17,
-                        color: t.rubric,
+                        color: accent,
                       ),
                     ),
                   ],
