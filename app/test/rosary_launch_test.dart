@@ -50,35 +50,26 @@ void main() {
         await b.moveTo(c + Offset(20.0 + 12 * i, 0));
         await t.pump();
       }
-      await a.up();
-      await b.up();
-      await t.pump(const Duration(milliseconds: 500));
       final viewer = t.widget<InteractiveViewer>(
         find.descendant(
           of: find.byType(RosaryThumb),
           matching: find.byType(InteractiveViewer),
         ),
       );
-      expect(
-        viewer.transformationController!.value.getMaxScaleOnAxis(),
-        greaterThan(1.5),
-      );
-      expect(viewer.panEnabled, isTrue); // zoomed: one finger moves the picture
-      // a double tap goes back to the whole rosary, and another zooms in again
       double scale() =>
           viewer.transformationController!.value.getMaxScaleOnAxis();
-      Future<void> doubleTap() async {
-        await t.tapAt(c);
-        await t.pump(const Duration(milliseconds: 50));
-        await t.tapAt(c);
-        await t.pump(const Duration(milliseconds: 400));
-      }
-
-      await doubleTap();
-      expect(scale(), closeTo(1, 0.01));
-      await doubleTap();
-      expect(scale(), closeTo(2.5, 0.01));
-      await doubleTap(); // back to the whole rosary
+      expect(scale(), greaterThan(1.5)); // zoomed while the fingers are down
+      await a.up();
+      await b.up();
+      await t.pump();
+      expect(
+        scale(),
+        closeTo(1, 0.01),
+      ); // and back to the whole rosary on letting go (Jason)
+      expect(
+        viewer.panEnabled,
+        isFalse,
+      ); // so one finger always scrolls the page
       // press and hold magnifies, moving follows the finger, letting go shows the whole rosary again
       final g = await t.startGesture(c);
       await t.pump(const Duration(milliseconds: 600));
