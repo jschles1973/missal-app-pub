@@ -1,6 +1,7 @@
-// Rosary engine: draws one view's plan into two cached pictures (render_poc decades.render / stage_dx): the loop with
+// Rosary engine: draws one view's plan into cached pictures (render_poc decades.render / stage_dx): the loop with
 // chains warped along their curves (drawVertices + repeated tile), beads, medal and crucifix, blurred by depth in 7
-// levels blended by per-curve masks; and the sharp strand. Light theme: soft shadows. Task 1 (engine).
+// levels blended by per-curve masks; and the sharp strand. Light theme: soft shadows. Task 1 (engine). The loop
+// where it comes forward is kept a third time, to draw over the fingers (Jason 2026-12-17).
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -11,6 +12,8 @@ import '../../domain/rosary/plan.dart';
 import '../../domain/rosary/sheet.dart';
 import '../../domain/rosary/spline.dart';
 import 'rosary_parts.dart';
+
+part 'near_loop.dart';
 
 const _sigFar = 3.5, _levels = 7;
 
@@ -55,7 +58,9 @@ Future<ViewLayers> renderView(
     b0.dispose();
   }
   final front = await shot((c) => _drawStrand(c, plan, parts, look.light));
-  return ViewLayers(plan, back, front);
+  // the loop where it comes forward to the strand, drawn again over the fingers (Jason 2026-12-17)
+  final near = await _nearLayer(plan, parts, back, res);
+  return ViewLayers(plan, back, front, near: near?.$1, nearAt: near?.$2);
 }
 
 void _drawFlat(Canvas c, ViewPlan plan, RosaryParts parts) {

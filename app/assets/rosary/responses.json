@@ -17,9 +17,10 @@
   "la": "Sicut erat",
   "en": "As it was"
  },
- "_say": "Speech-only respellings, so the phone voice says the word as prayed (Jason 2026-12-16, B14).",
+ "_say": "Speech-only respellings, so the phone voice says the word as prayed (Jason 2026-12-16, B14); \"us sinners\" ran together as \"usinners\" (Jason 2026-12-17).",
  "say": {
   "lead all souls": "leed all souls",
-  "lead us not": "leed us not"
+  "lead us not": "leed us not",
+  "pray for us sinners": "pray for us, sinners"
  }
 }

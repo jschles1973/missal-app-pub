@@ -2,10 +2,12 @@
 // mystery picture in a square gilt museum frame, the fruit on one full-width line; slim version in Pray mode. R23.
 import 'package:flutter/material.dart';
 
+import '../../state/rosary_sound.dart';
 import '../../ui/theme/materials.dart';
 import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/surface/ornaments.dart';
 import '../../ui/widgets/surface/raised.dart';
+import 'mystery_wash.dart';
 
 /// One mystery (or the opening / closing) as the title box shows it.
 class TitleInfo {
@@ -27,9 +29,12 @@ class TitleBox extends StatelessWidget {
     required this.info,
     this.slim = false,
     this.reveal = 4,
+    this.art = MysteryArt.framed,
   });
   final TitleInfo info;
   final bool slim;
+  final MysteryArt
+  art; // framed picture, the card's own wash, or none here (full screen)
   final int reveal; // shown so far while read: 1 group, 2 name + picture (B18), 3 verse, 4 fruit (B11, B04a)
 
   @override
@@ -78,70 +83,110 @@ class TitleBox extends StatelessWidget {
         ),
       );
     }
-    return RaisedSurface(
-      padding: const EdgeInsets.fromLTRB(16, 12, 14, 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          fade(1, Text(info.group.toUpperCase(), style: group)),
-          const SizedBox(height: 6),
-          fade(1, const MarkedDivider()),
-          const SizedBox(height: 10),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    fade(2, Text(info.name, style: name)),
-                    if (info.ref != null)
-                      fade(
-                        3,
-                        Padding(
-                          padding: const EdgeInsets.only(top: 8),
-                          child: Text(
-                            info.verse == null || info.verse!.isEmpty
-                                ? info.ref!
-                                : '“${info.verse}” ${info.ref}',
-                            style: verse,
-                          ),
+    final body = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        fade(1, Text(info.group.toUpperCase(), style: group)),
+        const SizedBox(height: 6),
+        fade(1, const MarkedDivider()),
+        const SizedBox(height: 10),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  fade(2, Text(info.name, style: name)),
+                  if (info.ref != null)
+                    fade(
+                      3,
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(
+                          info.verse == null || info.verse!.isEmpty
+                              ? info.ref!
+                              : '“${info.verse}” ${info.ref}',
+                          style: verse,
                         ),
                       ),
-                  ],
-                ),
+                    ),
+                ],
               ),
-              if (info.picture != null) ...[
-                const SizedBox(width: 12),
-                fade(2, MysteryFrame(asset: info.picture!)),
-              ],
+            ),
+            if (info.picture != null && art == MysteryArt.framed) ...[
+              const SizedBox(width: 12),
+              fade(2, MysteryFrame(asset: info.picture!)),
             ],
+          ],
+        ),
+        if (info.fruit != null) ...[
+          const SizedBox(height: 10),
+          fade(
+            4,
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: 'FRUIT OF THE MYSTERY:  ',
+                    style: group.copyWith(fontSize: 12.5),
+                  ),
+                  TextSpan(
+                    text: info.fruit,
+                    style: TextStyle(
+                      fontFamily: t.textFont,
+                      fontSize: 17,
+                      color: accent,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
-          if (info.fruit != null) ...[
-            const SizedBox(height: 10),
-            fade(
-              4,
-              Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text: 'FRUIT OF THE MYSTERY:  ',
-                      style: group.copyWith(fontSize: 12.5),
-                    ),
-                    TextSpan(
-                      text: info.fruit,
-                      style: TextStyle(
-                        fontFamily: t.textFont,
-                        fontSize: 17,
-                        color: accent,
-                      ),
-                    ),
-                  ],
+        ],
+      ],
+    );
+    const pad = EdgeInsets.fromLTRB(16, 12, 14, 14);
+    final pic = info.picture;
+    if (pic == null || art != MysteryArt.card) {
+      return RaisedSurface(padding: pad, child: body);
+    }
+    // the painting fills the card (Jason 2026-12-17), under the card colour, strongest on the left where the text is
+    return RaisedSurface(
+      padding: const EdgeInsets.all(
+        4,
+      ), // inside the card's gold double border, which stays on top
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(9),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: fade(
+                2,
+                MysteryWash(
+                  asset: pic,
+                  tint: m.cardHi,
+                  tintAlpha: 0,
+                  align: const Alignment(0, -0.75),
                 ),
               ),
             ),
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      m.cardHi.withValues(alpha: 0.78),
+                      m.cardHi.withValues(alpha: 0.35),
+                      m.cardHi.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Padding(padding: pad - const EdgeInsets.all(4), child: body),
           ],
-        ],
+        ),
       ),
     );
   }

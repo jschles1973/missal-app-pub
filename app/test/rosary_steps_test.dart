@@ -13,8 +13,8 @@ void main() {
     expect(s.where((x) => x.prayer == 'pater').length, 6);
     expect(s.where((x) => x.prayer == 'fatima').length, 5);
     expect(
-      [for (final x in s.reversed.skip(1).take(3)) x.prayer],
-      ['rosaryclose', 'salve', 'salve'],
+      [for (final x in s.reversed.skip(1).take(4)) x.prayer],
+      ['sign', 'rosaryclose', 'salve', 'salve'],
     );
   });
 
@@ -83,10 +83,27 @@ void main() {
 
   test('optional closing prayers come after the three always prayed, in their order', () {
     final with2 = rosarySteps(optional: {'requiem', 'memorare'});
-    final ids = [for (final x in with2.reversed.skip(1).take(5)) x.prayer]
+    final ids = [for (final x in with2.reversed.skip(2).take(5)) x.prayer]
         .reversed
         .toList();
     expect(ids.sublist(ids.length - 3), ['rosaryclose', 'memorare', 'requiem']);
     expect(with2.length, s.length + 2);
+  });
+
+  test('optional opening prayers come after the Sign of the Cross, before the Creed, in their order', () {
+    final o = rosarySteps(opening: {'morning', 'contrition'});
+    final ids = [for (final x in o) x.prayer].whereType<String>().toList();
+    expect(ids.take(4), ['sign', 'contrition', 'morning', 'credo']);
+    expect(o.length, s.length + 2);
+    expect(o[3].node, -1); // said with the holder hand on the crucifix
+  });
+
+  test('the rosary ends with the Sign of the Cross on the crucifix, then the end screen (Jason 2026-12-17)', () {
+    final end = s[s.length - 2];
+    expect((end.prayer, end.node, end.mode), ('sign', -1, RosaryMode.pray));
+  });
+
+  test('the three opening Hail Marys carry faith, hope and charity', () {
+    expect([for (final x in s) ?x.intention], ['faith', 'hope', 'charity']);
   });
 }

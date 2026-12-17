@@ -15,7 +15,12 @@ extension _RosaryTexts on _RosaryScreenState {
       final leadOnly =
           sound.mode == ReadMode.lead &&
           mk?['whole'] != true; // Fatima Prayer: always whole (B06)
-      parts = [(spokenText(lines, leadOnly: leadOnly), null)];
+      final say = spokenText(lines, leadOnly: leadOnly);
+      final why = step.intention; // the opening Aves' intentions, aloud when switched on (Jason 2026-12-17)
+      parts = [
+        if (why != null && sound.intentions) ('For an increase in $why.', null),
+        (say, null),
+      ];
     } else if (step.title == TitleKind.mystery && m != null) {
       // the group stays; the name and picture, the verse, then the fruit appear as each is read (B11)
       final x = m.mystery(group, step.mystery);
@@ -80,4 +85,40 @@ extension _RosaryTexts on _RosaryScreenState {
               if (i < p.lines.length) p.lines[i],
           ];
   }
+
+  Widget _prayer(bool pray) => Align(
+    alignment: Alignment.topLeft,
+    child: FractionallySizedBox(
+      widthFactor: 0.6,
+      child: AnimatedOpacity(
+        opacity: pray ? 1 : 0,
+        duration: const Duration(milliseconds: 300),
+        child: pray
+            ? ValueListenableBuilder(
+                valueListenable: reader.word,
+                builder: (_, w, _) {
+                  final mk = marks?[step.prayer] as Map<String, dynamic>?;
+                  // the prayer is the last part read; the intention, when said, comes first (Jason 2026-12-17)
+                  final part = step.intention != null && sound.intentions
+                      ? 1
+                      : 0;
+                  return PrayerBox(
+                    label: step.label,
+                    lines: _lines(),
+                    settings: widget.settings,
+                    marks: mk,
+                    onNext: reader.autoAdvance ? null : () => _go(1),
+                    seeThrough: sound.art == MysteryArt.page,
+                    said: sound.highlight && w != null && w.part == part
+                        ? (start: w.start, end: w.end)
+                        : null,
+                    leadOnly:
+                        sound.mode == ReadMode.lead && mk?['whole'] != true,
+                  );
+                },
+              )
+            : const SizedBox(),
+      ),
+    ),
+  );
 }

@@ -42,3 +42,4 @@ your task; add new one-line lessons here, not to the main files.
 - UI conventions are fixed in `specs/style-guide.md` §9 (launch screens) and §10 (Home button): read them before any new screen.
 - Follow Jason's mock-up exactly: Home sits left of the back arrow, and the Mass keeps its divider between the day strip and the day card.
 - Say before driving the emulator (install, launch, taps): Jason may be using it, and an install closes the app like a crash.
+- Mock-ups must show what Jason named (the top of the painting, no borders): check the still before sending it; clip any blurred image to its box (Jason, 2026-12-17).
