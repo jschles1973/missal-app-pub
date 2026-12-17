@@ -245,17 +245,31 @@ class RosaryLaunch extends StatelessWidget {
                     onPressed: () => step(-1),
                   ),
                   Expanded(
-                    child: AspectRatio(
-                      aspectRatio: 1.7, // short enough that Begin Rosary shows without scrolling on a phone
-                      child: Image.asset(
-                        'assets/rosary/$preset/thumb_${dark ? 'dark' : 'light'}.webp',
-                        fit: BoxFit.contain,
-                        gaplessPlayback: true,
-                        errorBuilder: (_, _, _) => SvgPicture.asset(
-                          'assets/rosary/icons/icon-rosary.svg',
-                          colorFilter: ColorFilter.mode(
-                            m.cardMuted,
-                            BlendMode.srcIn,
+                    // the rosary at full size, its hand cut off below with a fade, so Begin Rosary fits (Jason)
+                    child: SizedBox(
+                      height: 172,
+                      child: ShaderMask(
+                        blendMode: BlendMode.dstIn,
+                        shaderCallback: (r) => const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: [0.78, 1],
+                          colors: [Colors.white, Colors.transparent],
+                        ).createShader(r),
+                        child: Center(
+                          child: Image.asset(
+                            'assets/rosary/$preset/thumb_${dark ? 'dark' : 'light'}.webp',
+                            width: 138,
+                            fit: BoxFit.fitWidth,
+                            alignment: Alignment.topCenter,
+                            gaplessPlayback: true,
+                            errorBuilder: (_, _, _) => SvgPicture.asset(
+                              'assets/rosary/icons/icon-rosary.svg',
+                              colorFilter: ColorFilter.mode(
+                                m.cardMuted,
+                                BlendMode.srcIn,
+                              ),
+                            ),
                           ),
                         ),
                       ),
