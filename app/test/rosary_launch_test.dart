@@ -64,6 +64,20 @@ void main() {
         greaterThan(1.5),
       );
       expect(viewer.panEnabled, isTrue); // zoomed: one finger moves the picture
+      // a double tap goes back to the whole rosary, and another zooms in again
+      double scale() =>
+          viewer.transformationController!.value.getMaxScaleOnAxis();
+      Future<void> doubleTap() async {
+        await t.tapAt(c);
+        await t.pump(const Duration(milliseconds: 50));
+        await t.tapAt(c);
+        await t.pump(const Duration(milliseconds: 400));
+      }
+
+      await doubleTap();
+      expect(scale(), closeTo(1, 0.01));
+      await doubleTap();
+      expect(scale(), closeTo(2.5, 0.01));
     },
   );
 }
