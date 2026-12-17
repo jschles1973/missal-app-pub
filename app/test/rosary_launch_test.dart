@@ -78,6 +78,21 @@ void main() {
       expect(scale(), closeTo(1, 0.01));
       await doubleTap();
       expect(scale(), closeTo(2.5, 0.01));
+      await doubleTap(); // back to the whole rosary
+      // press and hold magnifies, moving follows the finger, letting go shows the whole rosary again
+      final g = await t.startGesture(c);
+      await t.pump(const Duration(milliseconds: 600));
+      expect(scale(), closeTo(2.5, 0.01));
+      final before = viewer.transformationController!.value.getTranslation().y;
+      await g.moveBy(const Offset(0, 60));
+      await t.pump();
+      expect(
+        viewer.transformationController!.value.getTranslation().y,
+        lessThan(before),
+      ); // shows lower down
+      await g.up();
+      await t.pump();
+      expect(scale(), closeTo(1, 0.01));
     },
   );
 }

@@ -1,5 +1,5 @@
 // The rosary's picture on the launch screen (Jason 2026-12-17): drawn ahead of time, its hand faded out below;
-// a pinch or a double tap zooms in to look closer, and while zoomed one finger moves it. R23, style guide §9.
+// press and hold magnifies under the finger; a pinch or double tap zooms, and then one finger moves it. R23.
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -19,12 +19,13 @@ class _RosaryThumbState extends State<RosaryThumb> {
   var _zoomed = false;
   var _tap = Offset.zero;
 
-  /// Double tap: 2.5 times around the tapped point, or back to the whole rosary.
-  void _toggle() => _zoom.value = _zoomed
-      ? Matrix4.identity()
-      : (Matrix4.identity()
-          ..translateByDouble(-_tap.dx * 1.5, -_tap.dy * 1.5, 0, 1)
-          ..scaleByDouble(2.5, 2.5, 1, 1));
+  /// 2.5 times, keeping the point [p] under the finger where it is.
+  void _magnify(Offset p) => _zoom.value = Matrix4.identity()
+    ..translateByDouble(p.dx * -1.5, p.dy * -1.5, 0, 1)
+    ..scaleByDouble(2.5, 2.5, 1, 1);
+
+  /// Double tap: zoom in around the tapped point, or back to the whole rosary.
+  void _toggle() => _zoomed ? _zoom.value = Matrix4.identity() : _magnify(_tap);
 
   @override
   void initState() {
@@ -48,6 +49,10 @@ class _RosaryThumbState extends State<RosaryThumb> {
     return GestureDetector(
       onDoubleTapDown: (d) => _tap = d.localPosition,
       onDoubleTap: _toggle,
+      // press and hold: a magnifying glass that follows the finger; letting go shows the whole rosary (Jason)
+      onLongPressStart: (d) => _magnify(d.localPosition),
+      onLongPressMoveUpdate: (d) => _magnify(d.localPosition),
+      onLongPressEnd: (_) => _zoom.value = Matrix4.identity(),
       child: InteractiveViewer(
         transformationController: _zoom,
         maxScale: 3,
