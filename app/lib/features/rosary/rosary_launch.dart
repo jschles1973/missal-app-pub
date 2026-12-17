@@ -234,7 +234,7 @@ class RosaryLaunch extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 2),
               Row(
                 children: [
                   IconButton(
@@ -247,19 +247,20 @@ class RosaryLaunch extends StatelessWidget {
                   Expanded(
                     // the rosary at full size, its hand cut off below with a fade, so Begin Rosary fits (Jason)
                     child: SizedBox(
-                      height: 172,
+                      height: 190,
                       child: ShaderMask(
                         blendMode: BlendMode.dstIn,
                         shaderCallback: (r) => const LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          stops: [0.78, 1],
+                          stops: [0.9, 1],
                           colors: [Colors.white, Colors.transparent],
                         ).createShader(r),
-                        child: Center(
+                        child: Align(
+                          alignment: Alignment.topCenter,
                           child: Image.asset(
                             'assets/rosary/$preset/thumb_${dark ? 'dark' : 'light'}.webp',
-                            width: 138,
+                            width: 150,
                             fit: BoxFit.fitWidth,
                             alignment: Alignment.topCenter,
                             gaplessPlayback: true,
