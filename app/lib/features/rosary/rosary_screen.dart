@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../ui/widgets/home_button.dart';
 import '../../data/rosary_mysteries.dart';
 import '../../domain/model.dart';
 import '../../domain/rosary/hand_track.dart';
@@ -23,7 +24,8 @@ import '../../ui/widgets/screen_title.dart';
 import '../../ui/widgets/settings_button.dart';
 import 'closing_prayers_screen.dart';
 import 'measure.dart';
-import 'mystery_chooser.dart';
+import 'action_button.dart';
+import 'rosary_launch.dart';
 import 'prayer_box.dart';
 import 'rosary_picture.dart';
 import 'rosary_reader.dart';
@@ -262,19 +264,16 @@ class _RosaryScreenState extends State<RosaryScreen>
         title = phase == 1 ? null : _title();
     return Scaffold(
       appBar: AppBar(
+        leading: const NavLeading(),
+        leadingWidth: NavLeading.width,
         title: const ScreenTitle('Rosary'),
         actions: [
-          // the rosary's own panel (reading, sound, which rosary), then the app's Settings where it always is
+          // the rosary's own panel (reading, sound), then the app's Settings where it always is
           IconButton(
             key: const Key('rosary-sound'),
             tooltip: 'Rosary settings',
             icon: const Icon(Icons.tune),
-            onPressed: () => SoundPanel.show(
-              context,
-              sound,
-              preset: views.preset,
-              onPreset: _setPreset,
-            ),
+            onPressed: () => SoundPanel.show(context, sound),
           ),
           SettingsIconButton(settings: widget.settings),
         ],
@@ -352,10 +351,18 @@ class _RosaryScreenState extends State<RosaryScreen>
                 ),
               if (choosing && mysteries != null)
                 Positioned.fill(
-                  child: MysteryChooser(
+                  child: RosaryLaunch(
                     mysteries: mysteries!,
                     group: group,
                     onPick: (g) => setState(() => group = g),
+                    preset: views.preset,
+                    onPreset: _setPreset,
+                    dark: !(look?.light ?? false),
+                    onOpening: () => ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Opening prayer choices come later.'),
+                      ),
+                    ),
                     onBegin: () => setState(() {
                       steps = rosarySteps(optional: sound.closing);
                       choosing = false;

@@ -69,6 +69,7 @@ flutter:
     - assets/packs/
     - assets/rosary/
     - assets/rosary/hands/
+    - assets/rosary/icons/
     - assets/rosary/sound/
     - assets/rosary/sound/music/
     - assets/rosary/mysteries/

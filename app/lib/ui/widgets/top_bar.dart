@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/materials.dart';
 import '../theme/tokens.dart';
+import 'home_button.dart';
 
 /// [title] (a ScreenTitle) over a row of an optional back arrow and [actions].
 class TopBar extends StatelessWidget {
@@ -31,7 +32,7 @@ class TopBar extends StatelessWidget {
       children: [
         title,
         Row(
-          children: [if (back) const BackButton(), const Spacer(), ...actions],
+          children: [if (back) const NavLeading(), const Spacer(), ...actions],
         ),
       ],
     ),

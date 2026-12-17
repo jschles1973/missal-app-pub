@@ -14,7 +14,7 @@ const rosaryPresets = {
   '02': 'Franciscan Tau',
   '13a': 'Jeweled Sapphire',
   '09b': 'Sacred Heart',
-  '13b': 'Guadalupe (multicolour)',
+  '13b': 'Our Lady of Guadalupe',
   '25b': 'Blue and Fuchsia Glass',
 };
 

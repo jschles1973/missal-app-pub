@@ -10,6 +10,7 @@ import '../../state/settings.dart';
 import '../../ui/theme/theme.dart';
 import '../../ui/theme/materials.dart';
 import '../../ui/theme/tokens.dart';
+import '../../ui/widgets/launch.dart';
 import '../../ui/widgets/surface/footer.dart';
 import '../../ui/widgets/surface/ornaments.dart';
 import '../../ui/widgets/surface/raised.dart';
@@ -260,6 +261,8 @@ class _TodayScreenState extends State<TodayScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // a launch screen: choices under headings, gold dividers between them (Jason 2026-12-17)
+              const LaunchHeading('Choose the Date'),
               DayStrip(
                 today: _today,
                 selected: _date,
@@ -304,9 +307,8 @@ class _TodayScreenState extends State<TodayScreen> {
                   color: context.material.cardMuted,
                 ),
               ),
-              const SizedBox(height: 16),
-              const MarkedDivider(),
-              const SizedBox(height: 14),
+              const LaunchDivider(),
+              const LaunchHeading('Choose the Mass form'),
               // One slider picks the Mass: the modern Mass, or the 1962 Low, High or Solemn High (Jason).
               SlideSwitch<String>(
                 key: const Key('mass-picker'),
@@ -322,7 +324,7 @@ class _TodayScreenState extends State<TodayScreen> {
                   if (v != 'OF') s.kind = v;
                 }),
               ),
-              const SizedBox(height: 24),
+              const LaunchDivider(),
               _beginButton(t, day),
               // The foot picture keeps the bottom quarter (Jason, 2026-11-28).
               SizedBox(height: MediaQuery.sizeOf(context).height * .2),

@@ -37,6 +37,7 @@ void main() {
         await t.pump();
       }
       // switch St Michael on under Closing prayers (Jason: it was skipped in Build 14)
+      await t.ensureVisible(find.byKey(const Key('closing-prayers')));
       await t.tap(find.byKey(const Key('closing-prayers')));
       await t.pump();
       await t.pump(const Duration(seconds: 1));
@@ -50,6 +51,7 @@ void main() {
       await t.pageBack();
       await t.pump();
       await t.pump(const Duration(seconds: 1));
+      await t.ensureVisible(find.byKey(const Key('begin-rosary')));
       await t.tap(find.byKey(const Key('begin-rosary')));
       await t.pump();
       var michael = false;

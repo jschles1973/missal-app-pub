@@ -3,6 +3,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../ui/widgets/home_button.dart';
 import '../../state/settings.dart';
 import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/surface/raised.dart';
@@ -39,6 +40,8 @@ class TrainingScreen extends StatelessWidget {
     final t = context.tokens;
     return Scaffold(
       appBar: AppBar(
+        leading: const NavLeading(),
+        leadingWidth: NavLeading.width,
         title: const ScreenTitle('Training'),
         actions: [SettingsIconButton(settings: settings)],
       ),

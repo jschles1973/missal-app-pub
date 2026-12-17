@@ -177,7 +177,9 @@ void main() {
   testWidgets('Back goes Mass, then Today, then the menu', (tester) async {
     await pumpToday(tester, MissalApp(now: () => fixed, packs: packs));
     expect(find.byType(BackButton), findsOneWidget);
-    await tester.tap(find.byKey(const Key('begin-mass')));
+    await tapBegin(
+      tester,
+    ); // the launch screen's headings push it below a test screen
     await tester.pumpAndSettle();
     expect(find.byType(TodayScreen), findsNothing);
     await tester.pageBack();
@@ -222,7 +224,9 @@ void main() {
     tester,
   ) async {
     await pumpToday(tester, MissalApp(now: () => fixed, packs: packs));
-    await tester.tap(find.byKey(const Key('begin-mass')));
+    await tapBegin(
+      tester,
+    ); // the launch screen's headings push it below a test screen
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('silence-status')), findsNothing);
   });

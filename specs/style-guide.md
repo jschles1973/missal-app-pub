@@ -116,7 +116,9 @@ The app uses one line-icon set, drawn at 16 to 24 px with the same stroke weight
 - Library shelves: `icon-parts`, `icon-hymnal`, `icon-prayers`, `icon-saints`, `icon-rosary`, `icon-catechism`.
 - Library images (one per part of the Mass), for example `image-kyrie-eleison`, `image-confiteor`, `image-consecration`.
 
-Source to decide: a free icon library, our own SVGs, or PNGs you generate. Every image needs a known license before release.
+- Rosary launch screen (Jason's art, 2026-12-17, `app/assets/rosary/icons/`): `icon-prayers-opening` (praying hands and a sun), `icon-prayers-closing` (praying hands and a crescent moon), `icon-rosary` (rosary silhouette, Jason's 11.svg). All three are tinted with the theme's ink. The hands are a PNG; an SVG replaces it if one turns up.
+
+Source to decide: a free icon library, our own SVGs, or PNGs you generate. Every image needs a known license before release (the source of Jason's rosary art is still to be noted).
 
 ## 7. Terms (lexicon of the app)
 
@@ -136,13 +138,35 @@ Use these words in the interface, and don't use the ones in the last column.
 | Your posture | What you do now: stand, sit, kneel, or walk to Communion | Position (that word is for the diagram) |
 | Rail | The row of part names under the title | Tabs, index |
 | Library | Reference material outside the Mass, reached from Settings | Lexicon (the Lexicon is one shelf of the Library, "Parts of the Mass") |
-| Today | The opening screen | Main menu, home |
+| Main menu | The app's first screen (Missal, Training, Library, Settings, About, Exit); the Home button returns here (R21) | Start page |
+| Launch screen | The screen before a usage event (a Mass, a Rosary) that asks the choices needed right before it starts; it ends with a Begin button (Jason, 2026-12-17) | Start screen, setup page, Today (for the Mass's launch screen) |
 | Settings | The one screen holding every choice | Options, preferences |
 
 ## 8. Interaction rules
 
 1. Nothing inside the Mass text opens another screen.
 2. The Mass screen shows only the title bar (back, the sound button, A−/A+), the rail, the text, and the optional diagram or its corner icon.
-3. Today shows only the day, the form, Settings and Begin Mass. Every other choice lives in Settings.
+3. The Mass launch screen shows only the date, the Mass form, Settings and Begin Mass. Every other choice lives in Settings.
 4. The page itself never scrolls. Only the text area scrolls.
 5. Touch targets are at least 40 px.
+
+## 9. Launch screens (Jason, 2026-12-17)
+
+A launch screen precedes a usage event (a Mass, a Rosary) and asks only the choices needed right before it starts. Every launch screen follows one pattern:
+
+1. The standard top bar: Home (rule 10.1) then back on the left, the screen's name, the Settings gear on the right (the Rosary adds its sound slider before the gear).
+2. A series of choices, top to bottom. Each choice sits under a centred heading "Choose the …" set between two thin gold rules, "—— Choose the Date ——" (text font, 21; widget `LaunchHeading` in `app/lib/ui/widgets/launch.dart`).
+3. Choices are separated by the gold marked divider with the same space above and below every divider (`LaunchDivider`, 16 px each side). The Mass keeps its divider between the day strip and the day card.
+4. Each choice uses the app's standard controls: cards, the slide switch, raised buttons, or a card with the day card's corner ornaments holding a drop-down. A chosen card gets a gold ring, and its name turns red and underlined (gold on dark cards).
+5. A divider, then the big raised Begin button ("Begin Mass", "Begin Rosary") with the theme's marks.
+6. The theme's foot picture along the bottom, as on the Mass launch screen. The page is solid (nothing of the next screen shows through).
+7. Controls of the usage event itself (play, back, next) never appear on a launch screen.
+
+Current launch screens: Mass Selection, the Mass's launch screen (Choose the Date, Choose the Mass form, Begin Mass); Rosary (Choose the Mysteries: four cards in a row; Choose Prayers: Opening and Closing prayers buttons; Choose the Rosary: an ornamented card with a drop-down of names with their numbers, the rosary's picture and ‹ › to step through them; Begin Rosary).
+
+## 10. Home button (Jason, 2026-12-17)
+
+1. Every screen two or more levels below the main menu shows a Home button in its top bar, which returns straight to the main menu. A screen one level below the main menu has none: its back arrow already does that.
+2. A screen reached at different depths (Settings, About) follows the depth it was opened at, so the app decides from the screen's actual depth, not from a fixed list (`RouteDepth` and `NavLeading` in `app/lib/ui/widgets/home_button.dart`). Home sits first, left of the back arrow.
+3. With the planned Missal and Devotions menus (main menu > Missal > Mass Selection; main menu > Devotions > Rosaries and Chaplets > Rosary), both launch screens are two or more levels deep and show Home.
+

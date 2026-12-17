@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../ui/widgets/home_button.dart';
 import '../../platform/silence.dart';
 import '../../state/settings.dart';
 import '../../ui/theme/materials.dart';
@@ -183,7 +184,11 @@ class ScheduleScreen extends StatelessWidget {
       builder: (context, _) {
         final rules = settings.silenceRules;
         return Scaffold(
-          appBar: AppBar(title: const ScreenTitle('Mute Phone times')),
+          appBar: AppBar(
+            leading: const NavLeading(),
+            leadingWidth: NavLeading.width,
+            title: const ScreenTitle('Mute Phone times'),
+          ),
           body: ListView(
             padding: EdgeInsets.fromLTRB(
               12,

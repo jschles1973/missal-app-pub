@@ -39,3 +39,6 @@ your task; add new one-line lessons here, not to the main files.
 - A local emulator APK (`flutter build apk --release --target-platform android-x64`) has version code 1 and the debug key: it needs an uninstall of the CI build first; prefer the CI build.
 - The rosary's praying zoom is fixed (the opening's scale); never fit it to the space under a card (Jason asked three times).
 - Android kills background apps that use over 25% CPU: never draw rosary views in the background; read why an app ended with `adb shell dumpsys activity exit-info <package>`.
+- UI conventions are fixed in `specs/style-guide.md` §9 (launch screens) and §10 (Home button): read them before any new screen.
+- Follow Jason's mock-up exactly: Home sits left of the back arrow, and the Mass keeps its divider between the day strip and the day card.
+- Say before driving the emulator (install, launch, taps): Jason may be using it, and an install closes the app like a crash.

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../ui/widgets/home_button.dart';
 import '../../data/content_pack.dart';
 import '../../platform/app_version.dart';
 import '../../platform/pack_files.dart';
@@ -40,7 +41,11 @@ class AboutScreen extends StatelessWidget {
     final ordered = sources.entries.toList()
       ..sort((a, b) => a.value.name.compareTo(b.value.name));
     return Scaffold(
-      appBar: AppBar(title: const ScreenTitle('About')),
+      appBar: AppBar(
+        leading: const NavLeading(),
+        leadingWidth: NavLeading.width,
+        title: const ScreenTitle('About'),
+      ),
       body: ListView(
         padding: EdgeInsets.fromLTRB(
           16,
