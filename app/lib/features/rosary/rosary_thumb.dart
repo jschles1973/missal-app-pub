@@ -46,14 +46,14 @@ class _RosaryThumbState extends State<RosaryThumb> {
         shaderCallback: (r) => const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          stops: [0.9, 1],
+          stops: [0.95, 1],
           colors: [Colors.white, Colors.transparent],
         ).createShader(r),
         child: Align(
           alignment: Alignment.topCenter,
           child: Image.asset(
             'assets/rosary/${widget.preset}/thumb_${widget.dark ? 'dark' : 'light'}.webp',
-            width: 170,
+            width: 178, // the loop at the box's top, the crucifix at its foot (Jason)
             fit: BoxFit.fitWidth,
             alignment: Alignment.topCenter,
             gaplessPlayback: true,
