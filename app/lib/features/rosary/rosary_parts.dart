@@ -59,11 +59,14 @@ class RosaryParts {
 
 /// The two pictures of one view: the blurred loop (behind the hand) and the sharp strand (in front of the fingers).
 class ViewLayers {
-  ViewLayers(this.plan, this.back, this.front);
+  ViewLayers(this.plan, this.back, this.front, {this.near, this.nearAt});
   final ViewPlan plan;
   final ui.Image back, front;
+  final ui.Image? near; // the loop near the strand, over the fingers; drawn at [nearAt] (canvas px)
+  final Offset? nearAt;
   void dispose() {
     back.dispose();
     front.dispose();
+    near?.dispose();
   }
 }

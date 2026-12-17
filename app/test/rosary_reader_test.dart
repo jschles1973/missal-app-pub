@@ -1,4 +1,7 @@
 // Rosary read-aloud (R23, Jason 2026-12-16): ℣/℟ split, phrase rests, the two reading modes.
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:missal/data/content_pack.dart';
 import 'package:missal/domain/rosary/lead_response.dart';
@@ -63,4 +66,22 @@ void main() {
       r.dispose();
     });
   }
+
+  test('"pray for us sinners": the voice gets a comma, the screen keeps the text (Jason 2026-12-17)', () async {
+    final say =
+        (jsonDecode(
+                  File('assets/rosary/responses.json').readAsStringSync(),
+                )['say']
+                as Map)
+            .cast<String, String>();
+    final speech = StandInSpeech(msPerLetter: 0);
+    final r = RosaryReader(RosarySound()..speed = 4, speech: speech)
+      ..on = true
+      ..respell = say;
+    const shown =
+        'Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death.';
+    await r.read([(shown, null)], () {});
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    expect(speech.spoken.join(' '), contains('pray for us, sinners'));
+  });
 }

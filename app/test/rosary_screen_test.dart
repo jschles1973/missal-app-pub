@@ -61,6 +61,24 @@ void main() {
     await t.pageBack();
     await t.pump();
     await t.pump(const Duration(seconds: 1));
+    // Opening prayers opens its own screen too (Jason 2026-12-17): four optional prayers and the intentions switch
+    await t.ensureVisible(find.byKey(const Key('opening-prayers')));
+    await t.tap(find.byKey(const Key('opening-prayers')));
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    for (final id in [
+      'contrition',
+      'veni',
+      'pardon',
+      'morning',
+      'intentions',
+    ]) {
+      await t.scrollUntilVisible(find.byKey(Key('opening-$id')), 100);
+      expect(find.byKey(Key('opening-$id')), findsOneWidget);
+    }
+    await t.pageBack();
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
     await t.ensureVisible(find.byKey(const Key('mysteries-luminous')));
     await t.tap(find.byKey(const Key('mysteries-luminous')));
     await t.pump();
@@ -84,6 +102,18 @@ void main() {
     expect(find.byKey(const Key('sound-close')), findsOneWidget);
     // the rosary is chosen on the launch screen now, not in this panel (Jason 2026-12-17)
     expect(find.byKey(const Key('rosary-preset')), findsNothing);
+    // Jason's layout (2026-12-17): highlight switch, voice and its sample, the rosary's style and the mystery art
+    for (final k in ['highlight-text', 'voice', 'voice-sample']) {
+      expect(find.byKey(Key(k)), findsOneWidget);
+    }
+    await t.ensureVisible(find.byKey(const Key('mystery-art')));
+    expect(find.byKey(const Key('sound-rosary-style')), findsOneWidget);
+    await t.tap(find.byKey(const Key('highlight-text')));
+    await t.pump();
+    expect(
+      (t.widget(find.byKey(const Key('highlight-text'))) as Switch).value,
+      isFalse,
+    );
     await t.tap(find.byKey(const Key('sound-close')));
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));

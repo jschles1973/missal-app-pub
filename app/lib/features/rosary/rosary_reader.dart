@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../data/rosary_sounds.dart';
+import '../../domain/rosary/spoken_map.dart';
 import '../../platform/loop_player.dart';
 import '../../platform/speech.dart';
 import '../../state/rosary_sound.dart';
@@ -39,6 +40,10 @@ class RosaryReader extends ChangeNotifier {
   /// Speech-only respellings (responses.json "say"), e.g. lead -> leed.
   Map<String, String> respell = const {};
 
+  /// The word being said: which part of the last [read], and its range in that part's shown text (Jason 2026-12-17).
+  final word = ValueNotifier<({int part, int start, int end})?>(null);
+  String? _voice; // the voice last handed to the phone
+
   /// The phone moves on by itself only when reading everything.
   bool get autoAdvance => on && sound.mode == ReadMode.all;
 
@@ -64,6 +69,7 @@ class RosaryReader extends ChangeNotifier {
   /// Stops whatever is being said at once (the user moved on, or paused).
   Future<void> cancel() async {
     _token++;
+    word.value = null;
     _speaking(false);
     await speech.stop();
   }
@@ -73,12 +79,6 @@ class RosaryReader extends ChangeNotifier {
     speaking = v;
     _soundChanged(); // dip the ambient sound under the voice
     notifyListeners();
-  }
-
-  String _say(String t) {
-    var out = t;
-    respell.forEach((a, b) => out = out.replaceAll(a, b));
-    return out;
   }
 
   /// Says [parts] in order after [wait] (lets the hand and glow settle, B13); then [next] when reading everything.
@@ -91,11 +91,22 @@ class RosaryReader extends ChangeNotifier {
     if (wait > Duration.zero) await Future<void>.delayed(wait);
     if (t != _token) return;
     _speaking(true);
-    for (final (text, onStart) in parts) {
+    if (sound.voice != _voice) await speech.useVoice(_voice = sound.voice);
+    for (final (i, (text, onStart)) in parts.indexed) {
       if (t != _token) return;
       onStart?.call();
       if (text.trim().isEmpty) continue;
-      await speech.say(_say(text), speed: sound.speed, pitch: 0.95);
+      final m = respellMapped(text, respell);
+      speech.onWord = (a, b) {
+        if (t != _token || a >= m.back.length) return;
+        word.value = (
+          part: i,
+          start: m.back[a],
+          end: m.back[b.clamp(a, m.back.length - 1)],
+        );
+      };
+      await speech.say(m.text, speed: sound.speed, pitch: 0.95);
+      if (t == _token) word.value = null;
       if (parts.length > 1) {
         await Future<void>.delayed(
           const Duration(milliseconds: 700),
@@ -117,6 +128,7 @@ class RosaryReader extends ChangeNotifier {
       p.dispose();
     }
     sound.removeListener(_soundChanged);
+    word.dispose();
     super.dispose();
   }
 }

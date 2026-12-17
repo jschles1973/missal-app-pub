@@ -15,6 +15,7 @@ import '../../domain/rosary/lead_response.dart';
 import '../../domain/rosary/plan.dart';
 import '../../domain/rosary/rosary_steps.dart';
 import '../../domain/rosary/sheet.dart';
+import '../../domain/rosary/view_fit.dart';
 import '../../platform/media_session.dart';
 import '../../state/rosary_sound.dart';
 import '../../state/settings.dart';
@@ -22,8 +23,9 @@ import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/round_button.dart';
 import '../../ui/widgets/screen_title.dart';
 import '../../ui/widgets/settings_button.dart';
-import 'closing_prayers_screen.dart';
+import 'prayer_choices_screen.dart';
 import 'measure.dart';
+import 'mystery_wash.dart';
 import 'action_button.dart';
 import 'rosary_launch.dart';
 import 'prayer_box.dart';
@@ -108,13 +110,14 @@ class _RosaryScreenState extends State<RosaryScreen>
     _wireMedia();
   }
 
-  /// Closing-prayer switches count any time before the closing prayers begin (Jason 2026-12-16).
+  /// Prayer switches count until those prayers begin (Jason 2026-12-16); opening ones only before Begin Rosary.
   void _closingChanged() {
-    final want = rosarySteps(optional: sound.closing);
-    if ([for (final s in want) s.prayer].join() ==
-        [for (final s in steps) s.prayer].join()) {
-      return;
-    }
+    final want = rosarySteps(opening: sound.opening, optional: sound.closing);
+    String ids(List<RosaryStep> l) => [for (final s in l) s.prayer].join();
+    if (ids(want) == ids(steps)) return;
+    String head(List<RosaryStep> l) =>
+        ids(l.takeWhile((s) => s.prayer != 'credo').toList());
+    if (!choosing && head(want) != head(steps)) return; // already begun
     final closing = steps.indexWhere((s) => s.title == TitleKind.closing);
     if (closing >= 0 && at >= closing) {
       return; // already praying them: this rosary keeps its list
@@ -273,7 +276,13 @@ class _RosaryScreenState extends State<RosaryScreen>
             key: const Key('rosary-sound'),
             tooltip: 'Rosary settings',
             icon: const Icon(Icons.tune),
-            onPressed: () => SoundPanel.show(context, sound),
+            onPressed: () => SoundPanel.show(
+              context,
+              sound,
+              speech: reader.speech,
+              style: (preset: () => views.preset, set: _setPreset),
+              views: views,
+            ),
           ),
           SettingsIconButton(settings: widget.settings),
         ],
@@ -283,6 +292,17 @@ class _RosaryScreenState extends State<RosaryScreen>
           final size = box.biggest;
           return Stack(
             children: [
+              if (sound.art == MysteryArt.page && title?.picture != null)
+                Positioned(
+                  left: 12,
+                  right: 12,
+                  top: titleH + 14,
+                  bottom: controlsH + 6,
+                  child: PageWash(
+                    asset: title!.picture!,
+                    page: context.tokens.paper,
+                  ),
+                ),
               Positioned.fill(bottom: controlsH, child: _rosary(size)),
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
@@ -314,6 +334,7 @@ class _RosaryScreenState extends State<RosaryScreen>
                                 info: title,
                                 slim: pray && step.title != TitleKind.mystery,
                                 reveal: reveal,
+                                art: sound.art,
                               ),
                       ),
                     ),
@@ -358,18 +379,21 @@ class _RosaryScreenState extends State<RosaryScreen>
                     preset: views.preset,
                     onPreset: _setPreset,
                     dark: !(look?.light ?? false),
-                    onOpening: () => ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Opening prayer choices come later.'),
+                    onOpening: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => PrayerChoicesScreen.opening(sound),
                       ),
                     ),
                     onBegin: () => setState(() {
-                      steps = rosarySteps(optional: sound.closing);
+                      steps = rosarySteps(
+                        opening: sound.opening,
+                        optional: sound.closing,
+                      );
                       choosing = false;
                     }),
                     onClosing: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
-                        builder: (_) => ClosingPrayersScreen(sound: sound),
+                        builder: (_) => PrayerChoicesScreen.closing(sound),
                       ),
                     ),
                   ),
@@ -380,26 +404,6 @@ class _RosaryScreenState extends State<RosaryScreen>
       ),
     );
   }
-
-  Widget _prayer(bool pray) => Align(
-    alignment: Alignment.topLeft,
-    child: FractionallySizedBox(
-      widthFactor: 0.6,
-      child: AnimatedOpacity(
-        opacity: pray ? 1 : 0,
-        duration: const Duration(milliseconds: 300),
-        child: pray
-            ? PrayerBox(
-                label: step.label,
-                lines: _lines(),
-                settings: widget.settings,
-                marks: marks?[step.prayer] as Map<String, dynamic>?,
-                onNext: reader.autoAdvance ? null : () => _go(1),
-              )
-            : const SizedBox(),
-      ),
-    ),
-  );
 
   /// The current view, and while it fades in, the previous one gliding to the new camera and fading out (B07).
   Widget _rosary(Size size) {

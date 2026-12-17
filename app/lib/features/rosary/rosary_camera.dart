@@ -40,22 +40,32 @@ extension _RosaryCamera on _RosaryScreenState {
     return RosaryCamera(k, body.width * x - k * lineX, tr.dy);
   }
 
-  /// Zoomed out and centred: the whole bead string (both Our Fathers, ten Aves) between the card and the controls.
+  /// Zoomed out and centred: the whole rosary and the whole hand between the card and the controls (Jason 2026-12-17).
   RosaryCamera _fit(Size body, ViewPlan plan) {
-    // the old and the new view share one camera, so the crossfade doesn't jump (both views' beads included)
-    final both = [plan, if (views[step.view] case final v?) v.plan];
-    final ys = [
-      for (final p in both)
-        for (final n in p.nodes) n.at.y,
-    ];
-    final y0 = ys.reduce(math.min) - 60, y1 = ys.reduce(math.max) + 60;
-    final top = cardH + 16,
-        bottom = body.height - _RosaryScreenState.controlsH - 10;
-    final k = math.min(body.width / 1150, (bottom - top) / (y1 - y0));
-    return RosaryCamera(
-      k,
-      body.width / 2 - k * 560,
-      (top + bottom) / 2 - k * (y0 + y1) / 2,
+    // the old and the new view share one camera, so the crossfade doesn't jump (both views included)
+    var box = viewBox(plan);
+    if (views[step.view] case final v?) box = unionBox(box, viewBox(v.plan));
+    final hand = _handBox(views[step.view]?.plan ?? plan, step.node);
+    if (hand != null) box = unionBox(box, hand);
+    final f = fitInto(
+      box,
+      8,
+      cardH + 12,
+      body.width - 8,
+      body.height - _RosaryScreenState.controlsH - 8,
     );
+    return RosaryCamera(f.scale, f.dx, f.dy);
+  }
+
+  /// The pointer hand's drawn rectangle at [node] (as rosary_picture.dart places it), in canvas px.
+  Box? _handBox(ViewPlan plan, int node) {
+    final parts = views.parts;
+    if (parts == null || node < 0 || node >= plan.nodes.length) return null;
+    final h = parts.hands, img = parts['hand:pointer_P2_fingers'];
+    final n = plan.nodes[node], tip = h['tip'] as List;
+    final s = (h['point_scale'] as num).toDouble();
+    final x = n.at.x + 12 * s - (tip[0] as num) * s;
+    final y = n.at.y + n.half + (h['tip_gap'] as num) * s - (tip[1] as num) * s;
+    return (x0: x, y0: y, x1: x + img.width * s, y1: y + img.height * s);
   }
 }

@@ -20,12 +20,31 @@ abstract class Speech {
   /// [speed] 1 = the voice's normal pace; [pitch] 1 = normal.
   Future<void> say(String text, {double speed = 1, double pitch = 1});
   Future<void> stop();
+
+  /// Called with each word's range in the text being said, where the phone's voice reports it.
+  void Function(int start, int end)? onWord;
+
+  /// The phone's English voices (Jason 2026-12-17: chosen in the Rosary sound panel).
+  Future<List<VoiceInfo>> voices();
+
+  /// Use voice [name] from now on; null = the phone's default.
+  Future<void> useVoice(String? name);
+}
+
+/// One of the phone's voices: its id, language, and whether it needs the network.
+class VoiceInfo {
+  const VoiceInfo(this.name, this.locale, {this.network = false});
+  final String name, locale;
+  final bool network;
 }
 
 /// Android's and iOS's built-in voices through flutter_tts.
 class PhoneSpeech implements Speech {
   final _tts = FlutterTts();
   Future<void>? _ready;
+  List<VoiceInfo>? _voices;
+  @override
+  void Function(int start, int end)? onWord;
 
   Future<void> _start() => _ready ??= () async {
     await _tts.awaitSpeakCompletion(true);
@@ -40,7 +59,38 @@ class PhoneSpeech implements Speech {
       IosTextToSpeechAudioCategoryOptions.mixWithOthers,
       IosTextToSpeechAudioCategoryOptions.duckOthers,
     ]);
+    // Android onRangeStart / iOS willSpeakRange: the word now being said (Jason 2026-12-17, word highlight)
+    _tts.setProgressHandler((_, start, end, _) => onWord?.call(start, end));
   }();
+
+  @override
+  Future<List<VoiceInfo>> voices() async {
+    await _start();
+    return _voices ??= [
+      for (final v in (await _tts.getVoices as List?) ?? const [])
+        if (v is Map && '${v['locale']}'.toLowerCase().startsWith('en'))
+          VoiceInfo(
+            '${v['name']}',
+            '${v['locale']}',
+            network:
+                '${v['network_required']}' == '1' ||
+                '${v['name']}'.contains('network'),
+          ),
+    ];
+  }
+
+  @override
+  Future<void> useVoice(String? name) async {
+    await _start();
+    final v = (await voices()).where((v) => v.name == name).firstOrNull;
+    if (v == null) {
+      await _tts.setLanguage(
+        'en-US',
+      ); // missing or none chosen: the phone's own default
+      return;
+    }
+    await _tts.setVoice({'name': v.name, 'locale': v.locale});
+  }
 
   @override
   Future<void> say(String text, {double speed = 1, double pitch = 1}) async {
@@ -57,6 +107,12 @@ class PhoneSpeech implements Speech {
 /// The Beelink: speech-dispatcher's command line (espeak-ng voice), one process per phrase.
 class LinuxSpeech implements Speech {
   Process? _now;
+  @override
+  void Function(int start, int end)? onWord;
+  @override
+  Future<List<VoiceInfo>> voices() async => const [];
+  @override
+  Future<void> useVoice(String? name) async {}
 
   @override
   Future<void> say(String text, {double speed = 1, double pitch = 1}) async {
@@ -84,14 +140,29 @@ class LinuxSpeech implements Speech {
 
 /// No voices (tests): each phrase takes about as long as speaking it (60 ms a letter).
 class StandInSpeech implements Speech {
-  StandInSpeech({this.msPerLetter = 60});
+  StandInSpeech({this.msPerLetter = 60, this.voiceList = const []});
   final int msPerLetter;
+  final List<VoiceInfo> voiceList;
   final spoken = <String>[];
+  String? voice;
   Completer<void>? _now;
+  @override
+  void Function(int start, int end)? onWord;
+  @override
+  Future<List<VoiceInfo>> voices() async => voiceList;
+  @override
+  Future<void> useVoice(String? name) async => voice = name;
 
   @override
   Future<void> say(String text, {double speed = 1, double pitch = 1}) {
     spoken.add(text);
+    final w = RegExp(r'\S+').firstMatch(text);
+    if (w != null) {
+      onWord?.call(
+        w.start,
+        w.end,
+      ); // the first word, as a phone voice would report it
+    }
     final c = _now = Completer<void>();
     Timer(
       Duration(milliseconds: (text.length * msPerLetter / speed).round()),

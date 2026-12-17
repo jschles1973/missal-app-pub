@@ -28,8 +28,8 @@ Future<void> _thumb(String id, bool light) async {
     cx.x - (palm[0] as num) * s + (h['hold_dx'] as num),
     cx.y - (palm[1] as num) * s,
   );
-  // the rosary and the hand: x 0..1240, y 0..2000 of the canvas, drawn at 0.4
-  const crop = Rect.fromLTWH(0, 0, 1240, 2000), k = 0.4;
+  // the rosary and the hand: x 0..1240, y 0..2000 of the canvas, drawn at 0.8 (sharp under the magnifier, Jason 2026-12-17)
+  const crop = Rect.fromLTWH(0, 0, 1240, 2000), k = 0.8;
   final rec = ui.PictureRecorder(), c = Canvas(rec);
   c.scale(k);
   final q = Paint()..filterQuality = FilterQuality.high;

@@ -31,3 +31,16 @@ S ≈ under an hour of my time, M ≈ 1–2 hours, L ≈ 2–4 hours (rough). Ap
 ## Order and checkpoints
 
 Tasks 1–2 (assets) and 3–5 (logic) can go in either order; 6–8 need them. I'll show you goldens after task 7 before wiring the full screen in task 8.
+
+## Build 17 (Jason 2026-12-17, done in one pull request)
+
+- [x] 1 Opening prayers screen and intentions switch
+- [x] 2 Speech: "pray for us, sinners" (to confirm by ear)
+- [x] 3 Word highlight and its switch
+- [x] 4 Launch pictures at twice the size
+- [x] 5 Sound panel layout, voice picker, Style and Mystery art
+- [x] 6 Announcement zoom fits the whole rosary and hand
+- [x] 7 Fingers behind the loop where it comes forward
+- [x] 8 Glow timing, white glow on light themes, lens flare, rim on dark beads
+- [x] 9 Mystery art: Framed, Title card, Full screen
+- [x] 10 Closing Sign of the Cross

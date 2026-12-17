@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../domain/model.dart';
 import '../../domain/rosary/lead_response.dart';
+import '../../domain/rosary/spoken_map.dart';
 import '../../state/settings.dart';
 import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/surface/ornaments.dart';
@@ -16,7 +17,15 @@ class PrayerBox extends StatelessWidget {
     required this.settings,
     this.marks,
     this.onNext,
+    this.seeThrough = false,
+    this.said,
+    this.leadOnly = false,
   });
+  final ({int start, int end})?
+  said; // the word being read, in the spoken English (Jason 2026-12-17)
+  final bool
+  leadOnly; // the voice reads only the ℣ parts, so the ℟ parts aren't counted
+  final bool seeThrough; // full-screen mystery art: a lighter ground so the painting shows (Jason 2026-12-17)
   final String label;
   final List<Line> lines;
   final Settings settings;
@@ -39,17 +48,46 @@ class PrayerBox extends StatelessWidget {
       fontStyle: en && both ? FontStyle.italic : FontStyle.normal,
     );
     final mark = TextStyle(color: t.rubric, fontWeight: FontWeight.w700);
-    Widget part(String sign, String text, TextStyle s) => Padding(
-      padding: const EdgeInsets.only(bottom: 4),
-      child: Text.rich(
-        TextSpan(
-          children: [
-            if (sign.isNotEmpty) TextSpan(text: '$sign ', style: s.merge(mark)),
-            TextSpan(text: text, style: s),
-          ],
-        ),
-      ),
-    );
+    final box = Paint()..color = t.rubric.withValues(alpha: 0.16);
+    Widget part(String sign, String text, TextStyle s, [(int, int)? hit]) =>
+        Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Text.rich(
+            TextSpan(
+              children: [
+                if (sign.isNotEmpty)
+                  TextSpan(text: '$sign ', style: s.merge(mark)),
+                if (hit == null)
+                  TextSpan(text: text, style: s)
+                else ...[
+                  TextSpan(text: text.substring(0, hit.$1), style: s),
+                  TextSpan(
+                    text: text.substring(hit.$1, hit.$2),
+                    style: s.copyWith(background: box),
+                  ),
+                  TextSpan(text: text.substring(hit.$2), style: s),
+                ],
+              ],
+            ),
+          ),
+        );
+    // the spoken English pieces in order, to find the one holding the word being read
+    final spoken = [
+      for (final l in lines)
+        ...() {
+          final r = lineSplit(l.who, l.la, l.en, marks);
+          return [r.leadEn, if (!leadOnly || !r.split) r.respEn];
+        }().where((p) => p.isNotEmpty),
+    ];
+    final w = said;
+    final at = w == null ? null : pieceOf(spoken, w.start, w.end);
+    var piece = 0;
+    (int, int)? hitFor(String text, bool isSpoken) {
+      if (!isSpoken || text.isEmpty) return null;
+      final i = piece++;
+      return at != null && at.piece == i ? (at.start, at.end) : null;
+    }
+
     Widget block({required bool en}) {
       final s = style(en: en);
       return Column(
@@ -63,10 +101,13 @@ class PrayerBox extends StatelessWidget {
               final group = lines.any(
                 (x) => x.who == '℟',
               ); // the pack's own ℟ line follows: this is the ℣
+              final lit = en || l.la.isEmpty;
+              final hl = lit ? hitFor(lead, true) : null;
+              final hr = lit ? hitFor(resp, !leadOnly || !r.split) : null;
               return [
                 if (lead.isNotEmpty)
-                  part(r.split || group ? '℣' : l.who, lead, s),
-                if (resp.isNotEmpty) part('℟', resp, s),
+                  part(r.split || group ? '℣' : l.who, lead, s, hl),
+                if (resp.isNotEmpty) part('℟', resp, s, hr),
               ];
             }(),
         ],
@@ -97,7 +138,7 @@ class PrayerBox extends StatelessWidget {
       ),
     };
     return CustomPaint(
-      painter: _SoftPanel(t.paper),
+      painter: _SoftPanel(t.paper, seeThrough ? 0.4 : 0.8),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
         child: AnimatedSwitcher(
@@ -141,19 +182,20 @@ class PrayerBox extends StatelessWidget {
 
 /// Prayer box ground (Jason 11:07): 80% paper, fading out over a wide border; the left edge runs off screen.
 class _SoftPanel extends CustomPainter {
-  _SoftPanel(this.color);
+  _SoftPanel(this.color, this.alpha);
   final Color color;
+  final double alpha;
   static const fade = 28.0;
   @override
   void paint(Canvas c, Size s) {
     c.drawRect(
       Rect.fromLTRB(-80, -fade / 2, s.width + fade / 2, s.height + fade / 2),
       Paint()
-        ..color = color.withValues(alpha: 0.8)
+        ..color = color.withValues(alpha: alpha)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, fade / 2),
     );
   }
 
   @override
-  bool shouldRepaint(_SoftPanel o) => o.color != color;
+  bool shouldRepaint(_SoftPanel o) => o.color != color || o.alpha != alpha;
 }

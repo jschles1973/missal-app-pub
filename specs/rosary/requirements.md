@@ -121,3 +121,9 @@ Rows 8–9 repeat for mysteries 2–5. Music under the announcements is out of s
 
 - App size of the parts: PNG ~29 MB vs WebP ~6–9 MB (estimate). Your call in the Flutter build plan (step 2).
 - The decade views are not drawn yet; the key frames (boards 4–5) show the opening pendant only.
+
+## Build 17 (Jason 2026-12-17)
+
+Opening prayers, the speech fix, the word highlight, sharper launch pictures, the sound panel layout and voice
+picker, the announcement zoom, fingers behind the forward loop, the glow and lens flare, the mystery art choice and
+the closing Sign of the Cross: requirements in `build-17.md`.

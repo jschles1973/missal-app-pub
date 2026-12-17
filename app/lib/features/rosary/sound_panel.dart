@@ -1,23 +1,95 @@
-// Rosary sound settings (Jason 2026-12-16): how the phone reads and the voice's speed; ambient music, rain, water
-// and wind chimes, each on/off with its own volume, and which music track.
+// Rosary sound settings (Jason 2026-12-16, layout 2026-12-17): how the phone reads, the word highlight, the voice
+// and its speed; ambient music, rain, water and wind chimes, each on/off with its own volume, and the song; the
+// rosary's style and how the mystery's painting shows. R23.
 import 'package:flutter/material.dart';
 
 import '../../data/rosary_sounds.dart';
+import '../../platform/speech.dart';
 import '../../state/rosary_sound.dart';
 import '../../ui/theme/tokens.dart';
+import '../../ui/widgets/surface/ornaments.dart';
+import 'rosary_views.dart';
 
-class SoundPanel extends StatelessWidget {
-  const SoundPanel({super.key, required this.sound, required this.sounds});
+/// The rosary in use and how to change it (the same choice as on the launch screen).
+typedef RosaryStyle = ({String Function() preset, ValueChanged<String> set});
+
+class SoundPanel extends StatefulWidget {
+  const SoundPanel({
+    super.key,
+    required this.sound,
+    required this.sounds,
+    required this.speech,
+    required this.style,
+    required this.changes,
+  });
   final RosarySound sound;
   final RosarySounds sounds;
+  final Speech speech;
+  final RosaryStyle style;
+  final Listenable changes; // the settings and the rosary in use
 
-  static Future<void> show(BuildContext context, RosarySound sound) async {
+  static Future<void> show(
+    BuildContext context,
+    RosarySound sound, {
+    required Speech speech,
+    required RosaryStyle style,
+    required Listenable views,
+  }) async {
     final sounds = await RosarySounds.load();
     if (!context.mounted) return;
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => SoundPanel(sound: sound, sounds: sounds),
+      builder: (_) => SoundPanel(
+        sound: sound,
+        sounds: sounds,
+        speech: speech,
+        style: style,
+        changes: Listenable.merge([sound, views]),
+      ),
+    );
+  }
+
+  @override
+  State<SoundPanel> createState() => _SoundPanelState();
+}
+
+class _SoundPanelState extends State<SoundPanel> {
+  List<VoiceInfo> voices = const [];
+
+  RosarySound get sound => widget.sound;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.speech
+        .voices()
+        .then((v) => mounted ? setState(() => voices = v) : null)
+        .catchError((Object _) => null);
+  }
+
+  /// "US English · Voice 3", numbered within each language; "(needs download)" for network voices.
+  String _label(VoiceInfo v) {
+    final same = voices.where((x) => x.locale == v.locale).toList();
+    final loc = v.locale.replaceAll('_', '-').toLowerCase();
+    final lang = switch (loc) {
+      'en-us' => 'US English',
+      'en-gb' => 'UK English',
+      'en-au' => 'Australian English',
+      'en-in' => 'Indian English',
+      'en-ie' => 'Irish English',
+      'en-ca' => 'Canadian English',
+      _ => v.locale,
+    };
+    return '$lang · Voice ${same.indexOf(v) + 1}${v.network ? ' (needs download)' : ''}';
+  }
+
+  Future<void> _sample() async {
+    await widget.speech.useVoice(sound.voice);
+    await widget.speech.say(
+      'Hail Mary, full of grace, the Lord is with thee.',
+      speed: sound.speed,
+      pitch: 0.95,
     );
   }
 
@@ -31,58 +103,38 @@ class SoundPanel extends StatelessWidget {
       color: t.rubric,
       fontWeight: FontWeight.w600,
     );
-    Widget layer(String k) => Row(
+    final ink = TextStyle(color: t.ink);
+    Widget heading(String s) => Padding(
+      padding: const EdgeInsets.only(top: 4, bottom: 4),
+      child: Text(s, style: head),
+    );
+    Widget labelled(String label, Widget child) => Row(
       children: [
-        SizedBox(
-          width: 118,
-          child: Row(
-            children: [
-              Switch(
-                key: Key('sound-$k'),
-                value: sound.on[k]!,
-                onChanged: (v) => sound.update((s) => s.on[k] = v),
-              ),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(sounds.title(k), style: TextStyle(color: t.ink)),
-              ),
-            ],
-          ),
-        ),
-        Expanded(
-          child: Slider(
-            key: Key('volume-$k'),
-            value: sound.volume[k]!,
-            onChanged: sound.on[k]!
-                ? (v) => sound.update((s) => s.volume[k] = v)
-                : null,
-          ),
-        ),
+        SizedBox(width: 92, child: Text(label, style: ink)),
+        Expanded(child: child),
       ],
     );
     return ListenableBuilder(
-      listenable: sound,
+      listenable: widget.changes,
       builder: (context, _) => SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+            padding: const EdgeInsets.fromLTRB(20, 8, 12, 16),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Expanded(child: Text('READ ALOUD', style: head)),
-                    // an X to close the panel (Jason 2026-12-16)
-                    IconButton(
-                      key: const Key('sound-close'),
-                      tooltip: 'Close',
-                      icon: const Icon(Icons.close),
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                  ],
+                // the X sits in the corner, so READ ALOUD sits as close to its controls as the other headings
+                Align(
+                  alignment: Alignment.topRight,
+                  child: IconButton(
+                    key: const Key('sound-close'),
+                    tooltip: 'Close',
+                    icon: const Icon(Icons.close),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
                 ),
-                const SizedBox(height: 8),
+                heading('READ ALOUD'),
                 SegmentedButton<ReadMode>(
                   key: const Key('read-mode'),
                   segments: const [
@@ -99,34 +151,46 @@ class SoundPanel extends StatelessWidget {
                   onSelectionChanged: (v) =>
                       sound.update((s) => s.mode = v.first),
                 ),
-                const SizedBox(height: 8),
-                Text('Voice speed', style: TextStyle(color: t.ink)),
-                Slider(
-                  key: const Key('voice-speed'),
-                  min: 0.5,
-                  max: 1.2,
-                  divisions: 14,
-                  value: sound.speed,
-                  label: '${(sound.speed * 100).round()}%',
-                  onChanged: (v) => sound.update((s) => s.speed = v),
+                Row(
+                  children: [
+                    Switch(
+                      key: const Key('highlight-text'),
+                      value: sound.highlight,
+                      onChanged: (v) => sound.update((s) => s.highlight = v),
+                    ),
+                    const SizedBox(width: 10),
+                    Text('Highlight text', style: ink),
+                  ],
                 ),
-                Text('SOUNDS', style: head),
-                const SizedBox(height: 4),
-                for (final k in soundLayers) layer(k),
-                Padding(
-                  padding: const EdgeInsets.only(left: 4),
-                  child: DropdownButton<String>(
-                    key: const Key('music-track'),
-                    isExpanded: true,
-                    value: sound.track,
-                    items: [
-                      for (final (id, title) in sounds.music)
-                        DropdownMenuItem(value: id, child: Text(title)),
-                    ],
-                    onChanged: (v) =>
-                        v == null ? null : sound.update((s) => s.track = v),
+                labelled('Voice', _voicePicker(ink)),
+                labelled(
+                  'Voice speed',
+                  Slider(
+                    key: const Key('voice-speed'),
+                    min: 0.5,
+                    max: 1.2,
+                    divisions: 14,
+                    value: sound.speed,
+                    label: '${(sound.speed * 100).round()}%',
+                    onChanged: (v) => sound.update((s) => s.speed = v),
                   ),
                 ),
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 8),
+                  child: MarkedDivider(),
+                ),
+                heading('SOUNDS'),
+                for (final k in soundLayers) ...[
+                  _layer(k, ink),
+                  if (k == 'music') _song(ink),
+                ],
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 8),
+                  child: MarkedDivider(),
+                ),
+                heading('ROSARY'),
+                labelled('Style', _style()),
+                labelled('Mystery art', _art()),
               ],
             ),
           ),
@@ -134,4 +198,101 @@ class SoundPanel extends StatelessWidget {
       ),
     );
   }
+
+  Widget _voicePicker(TextStyle ink) => Row(
+    children: [
+      Expanded(
+        child: DropdownButton<String?>(
+          key: const Key('voice'),
+          isExpanded: true,
+          value: voices.any((v) => v.name == sound.voice) ? sound.voice : null,
+          items: [
+            const DropdownMenuItem(value: null, child: Text('Phone default')),
+            for (final v in voices)
+              DropdownMenuItem(
+                value: v.name,
+                child: Text(_label(v), overflow: TextOverflow.ellipsis),
+              ),
+          ],
+          onChanged: (v) => sound.update((s) => s.voice = v),
+        ),
+      ),
+      IconButton(
+        key: const Key('voice-sample'),
+        tooltip: 'Hear this voice',
+        icon: const Icon(Icons.play_circle_fill),
+        onPressed: _sample,
+      ),
+    ],
+  );
+
+  Widget _layer(String k, TextStyle ink) => Row(
+    children: [
+      Switch(
+        key: Key('sound-$k'),
+        value: sound.on[k]!,
+        onChanged: (v) => sound.update((s) => s.on[k] = v),
+      ),
+      const SizedBox(width: 10),
+      SizedBox(width: 72, child: Text(widget.sounds.title(k), style: ink)),
+      Expanded(
+        child: Slider(
+          key: Key('volume-$k'),
+          value: sound.volume[k]!,
+          onChanged: sound.on[k]!
+              ? (v) => sound.update((s) => s.volume[k] = v)
+              : null,
+        ),
+      ),
+    ],
+  );
+
+  Widget _song(TextStyle ink) => Padding(
+    padding: const EdgeInsets.only(left: 64),
+    child: Row(
+      children: [
+        Text('Song:', style: ink),
+        const SizedBox(width: 10),
+        Expanded(
+          child: DropdownButton<String>(
+            key: const Key('music-track'),
+            isExpanded: true,
+            value: sound.track,
+            items: [
+              for (final (id, title) in widget.sounds.music)
+                DropdownMenuItem(value: id, child: Text(title)),
+            ],
+            onChanged: (v) =>
+                v == null ? null : sound.update((s) => s.track = v),
+          ),
+        ),
+      ],
+    ),
+  );
+
+  Widget _style() => DropdownButton<String>(
+    key: const Key('sound-rosary-style'),
+    isExpanded: true,
+    value: widget.style.preset(),
+    items: [
+      for (final e in rosaryPresets.entries)
+        DropdownMenuItem(
+          value: e.key,
+          child: Text('${e.value} (${e.key})', softWrap: false),
+        ),
+    ],
+    onChanged: (id) => id == null ? null : widget.style.set(id),
+  );
+
+  Widget _art() => DropdownButton<MysteryArt>(
+    key: const Key('mystery-art'),
+    isExpanded: true,
+    value: sound.art,
+    items: const [
+      DropdownMenuItem(value: MysteryArt.framed, child: Text('Framed')),
+      DropdownMenuItem(value: MysteryArt.card, child: Text('Title card')),
+      DropdownMenuItem(value: MysteryArt.page, child: Text('Full screen')),
+    ],
+    onChanged: (v) => v == null ? null : sound.update((s) => s.art = v),
+  );
 }

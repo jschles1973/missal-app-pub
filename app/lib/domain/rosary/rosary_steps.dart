@@ -25,6 +25,7 @@ class RosaryStep {
     this.lines,
     this.label = '',
     this.anchor = 0.5,
+    this.intention,
   });
 
   final int view; // 0 = opening, 1-5 = decade views
@@ -37,6 +38,7 @@ class RosaryStep {
   final String label; // prayer box heading, e.g. 'Hail Mary ×3'
   final double
   anchor; // Stage: the rosary's centre at this fraction of the screen height
+  final String? intention; // the three opening Aves: faith, hope, charity (said aloud when switched on)
 }
 
 const _ordinal = ['First', 'Second', 'Third', 'Fourth', 'Fifth'];
@@ -50,8 +52,19 @@ const optionalClosing = [
   ('requiem', 'Eternal Rest, for the faithful departed'),
 ];
 
-/// The whole rosary; [optional] = the optional closing prayers switched on (pack ids).
-List<RosaryStep> rosarySteps({Set<String> optional = const {}}) {
+/// The optional opening prayers (Jason 2026-12-17, option A), said after the Sign of the Cross in this order.
+const optionalOpening = [
+  ('contrition', 'Act of Contrition'),
+  ('veni', 'Come, Holy Spirit'),
+  ('pardon', 'Pardon Prayer (Fatima)'),
+  ('morning', 'Morning Offering'),
+];
+
+/// The whole rosary; [opening] and [optional] = the optional opening and closing prayers switched on (pack ids).
+List<RosaryStep> rosarySteps({
+  Set<String> opening = const {},
+  Set<String> optional = const {},
+}) {
   const medal = 7; // opening view nodes: crucifix, Our Father, 3 Aves, Glory Be (chain), Our Father, medal
   final s = <RosaryStep>[
     const RosaryStep(view: 0, node: -1, mode: RosaryMode.stage),
@@ -69,6 +82,16 @@ List<RosaryStep> rosarySteps({Set<String> optional = const {}}) {
       prayer: 'sign',
       label: 'Sign of the Cross',
     ),
+    for (final (id, label) in optionalOpening)
+      if (opening.contains(id))
+        RosaryStep(
+          view: 0,
+          node: -1,
+          mode: RosaryMode.pray,
+          title: TitleKind.opening,
+          prayer: id,
+          label: label,
+        ),
     const RosaryStep(
       view: 0,
       node: 0,
@@ -93,6 +116,7 @@ List<RosaryStep> rosarySteps({Set<String> optional = const {}}) {
         title: TitleKind.opening,
         prayer: 'ave',
         label: 'Hail Mary  ×${i + 1}  ·  for $v',
+        intention: v.toLowerCase(),
       ),
     const RosaryStep(
       view: 0,
@@ -206,6 +230,15 @@ List<RosaryStep> rosarySteps({Set<String> optional = const {}}) {
     }
   }
   s.addAll(const [
+    // end as it began (Jason 2026-12-17): the hand back on the crucifix for the Sign of the Cross
+    RosaryStep(
+      view: 0,
+      node: -1,
+      mode: RosaryMode.pray,
+      title: TitleKind.closing,
+      prayer: 'sign',
+      label: 'Sign of the Cross',
+    ),
     RosaryStep(
       view: 0,
       node: -1,
