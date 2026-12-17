@@ -1,4 +1,4 @@
-// The rosary screen's controls: Back / Read aloud / Next, and the Select rosary picker with its Back. R23.
+// The rosary screen's controls: Back / Read aloud / Next, and switching to another rosary. R23.
 part of 'rosary_screen.dart';
 
 extension _RosaryControls on _RosaryScreenState {
@@ -27,50 +27,56 @@ extension _RosaryControls on _RosaryScreenState {
     ],
   );
 
-  /// Select rosary (Jason 2026-12-16): the rosary shows, with a picker and Back at the top.
-  Widget _pickPanel(MissalTokens t) => Positioned(
-    left: 12,
-    right: 12,
-    top: 8,
-    child: RaisedSurface(
-      padding: const EdgeInsets.fromLTRB(8, 4, 12, 4),
-      child: Row(
-        children: [
-          IconButton(
-            key: const Key('select-back'),
-            tooltip: 'Back',
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () => _set(() => picking = false),
-          ),
-          const SizedBox(width: 8),
-          Expanded(child: _picker(t)),
-        ],
-      ),
-    ),
-  );
+  /// The notification's buttons pray along with the screen's (Build 15).
+  void _wireMedia() {
+    final a = MediaSession.instance.actions;
+    a.play = () {
+      reader.muted = false;
+      if (!reader.on) _toggleRead();
+      _syncMedia();
+    };
+    a.pause = () {
+      if (reader.on) _toggleRead();
+      reader.muted = true;
+      sound.update((_) {}); // stops the sounds without changing them
+      _syncMedia();
+    };
+    a.next = () => _go(1);
+    a.previous = () => _go(-1);
+  }
 
-  Widget _picker(MissalTokens t) => DropdownButtonHideUnderline(
-    child: DropdownButton<String>(
-      key: const Key('rosary-preset'),
-      value: views.preset,
-      isExpanded: true,
-      style: TextStyle(fontFamily: t.textFont, fontSize: 18, color: t.ink),
-      items: [
-        for (final e in rosaryPresets.entries)
-          DropdownMenuItem(
-            value: e.key,
-            child: Text('${e.key}  ${e.value}', softWrap: false),
-          ),
-      ],
-      onChanged: (id) {
-        if (id == null || id == views.preset) return;
-        _set(() {
-          old = null;
-          phase = 0;
-          _trans++;
-        });
-        views.reset(preset: id).then((_) => _prepare());
-      },
-    ),
-  );
+  void _unwireMedia() {
+    final a = MediaSession.instance.actions;
+    a.play = a.pause = a.next = a.previous = null;
+    MediaSession.instance.hide();
+  }
+
+  /// The notification and lock screen (Build 15): playing while reading or any sound is on.
+  void _syncMedia() {
+    final playing =
+        (reader.on || sound.on.values.any((v) => v)) && !reader.muted;
+    final key = '$playing|${step.label}|${step.mystery}';
+    if (key == _mediaKey) return;
+    _mediaKey = key;
+    final m = mysteries;
+    final sub = m == null || step.mystery == 0
+        ? ''
+        : m.mystery(group, step.mystery).name;
+    MediaSession.instance.show(
+      playing: playing,
+      title: step.label.isEmpty ? 'Rosary' : step.label,
+      subtitle: sub,
+    );
+  }
+
+  /// Another rosary, chosen in the sound panel (Jason 2026-12-16): drop its pictures and draw the new one.
+  void _setPreset(String id) {
+    if (id == views.preset) return;
+    _set(() {
+      old = null;
+      phase = 0;
+      _trans++;
+    });
+    views.reset(preset: id).then((_) => _prepare());
+  }
 }

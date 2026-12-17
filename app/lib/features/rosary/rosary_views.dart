@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../domain/rosary/decade_layout.dart';
 import '../../domain/rosary/intro_layout.dart';
+import '../../domain/rosary/plan.dart';
 import 'rosary_parts.dart';
 import 'view_render.dart';
 
@@ -59,7 +60,9 @@ class RosaryViews extends ChangeNotifier {
       return ensure(v, keep: keep);
     }
     for (final k in _views.keys.toList()) {
-      if (k != 0 && k != v && !keep.contains(k)) _retire(_views.remove(k)!);
+      if (k != v && !keep.contains(k)) {
+        _retire(_views.remove(k)!); // only the views in use stay in memory
+      }
     }
     _views[v] = l;
     _pending.remove(v);
@@ -68,6 +71,20 @@ class RosaryViews extends ChangeNotifier {
   }
 
   RosaryParts? get parts => _parts;
+
+  /// The opening view's layout (no pictures): its size sets the praying zoom for every view.
+  ViewPlan? get opening {
+    final p = _parts;
+    if (p == null) return null;
+    if (_openingFor != p) {
+      _opening = introPlan(p.sheet, p.geometry);
+      _openingFor = p;
+    }
+    return _opening;
+  }
+
+  ViewPlan? _opening;
+  RosaryParts? _openingFor;
 
   /// A dropped view may still be fading out on screen: free it a little later.
   void _retire(ViewLayers l) =>

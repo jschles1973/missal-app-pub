@@ -1,0 +1,61 @@
+// The rosary screen's camera: Stage fits the whole rosary, Pray uses one fixed zoom and the hand track. R23.
+part of 'rosary_screen.dart';
+
+extension _RosaryCamera on _RosaryScreenState {
+  /// Stage fits the rosary; Pray: one zoom (B08), the hand track (B02), centred beside the crucifix (B03).
+  RosaryCamera _camera(Size body, int view, int node) {
+    final plan = views[view]!.plan;
+    if (phase != 0 || (step.mode == RosaryMode.stage && view != 0)) {
+      return _fit(body, plan);
+    }
+    if (step.mode == RosaryMode.stage || (view == 0 && node <= 0)) {
+      // opening: in place until the Our Father (B04)
+      final ys = [
+        for (final b in plan.beads) b.at.y,
+        for (final n in plan.nodes) n.at.y,
+        plan.crucifixCentre.y + 60,
+      ];
+      final y0 = ys.reduce(math.min) - 40, y1 = ys.reduce(math.max) + 40;
+      final room = body.height - _RosaryScreenState.controlsH;
+      final k = math.min(body.width / 1150, room / (y1 - y0));
+      final dy = math.min(
+        body.height * step.anchor - k * (y0 + y1) / 2,
+        room - k * y1,
+      );
+      return RosaryCamera(k, body.width / 2 - k * 560, dy);
+    }
+    final top = titleH + 12 + 50,
+        bottom = body.height - _RosaryScreenState.controlsH - 50;
+    final intro = views.opening ?? plan;
+    // one zoom for every view: the opening's, under its small card, whatever card is showing now (Jason 23:43)
+    final k = trackZoom(
+      [for (final n in intro.nodes) n.at.y],
+      slimH + 12 + 50,
+      bottom,
+    );
+    final ys = [for (final n in plan.nodes) n.at.y];
+    final i = node.clamp(0, ys.length - 1);
+    final tr = handTrack(ys, i, top, bottom, k);
+    final x = plan.nodes[i].kind == 'crucifix' ? 0.7 : 0.8;
+    return RosaryCamera(k, body.width * x - k * lineX, tr.dy);
+  }
+
+  /// Zoomed out and centred: the whole bead string (both Our Fathers, ten Aves) between the card and the controls.
+  RosaryCamera _fit(Size body, ViewPlan plan) {
+    // the old and the new view share one camera, so the crossfade doesn't jump (both views' beads included)
+    final both = [plan, if (views[step.view] case final v?) v.plan];
+    final ys = [
+      for (final p in both)
+        for (final n in p.nodes) n.at.y,
+    ];
+    final y0 = ys.reduce(math.min) - 60, y1 = ys.reduce(math.max) + 60;
+    final top = cardH + 16,
+        bottom = body.height - _RosaryScreenState.controlsH - 10;
+    final k = math.min(body.width / 1150, (bottom - top) / (y1 - y0));
+    return RosaryCamera(
+      k,
+      body.width / 2 - k * 560,
+      (top + bottom) / 2 - k * (y0 + y1) / 2,
+    );
+  }
+}

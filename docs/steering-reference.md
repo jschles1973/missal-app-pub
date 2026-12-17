@@ -37,4 +37,5 @@ your task; add new one-line lessons here, not to the main files.
 - Sound under spoken prayer is never sung: words clash with the user's own prayer; ambient instrumental only.
 - Don't steer the phone voice with added commas: it pauses there ("pray for us, sinners"); respell words only ("leed").
 - A local emulator APK (`flutter build apk --release --target-platform android-x64`) has version code 1 and the debug key: it needs an uninstall of the CI build first; prefer the CI build.
-
+- The rosary's praying zoom is fixed (the opening's scale); never fit it to the space under a card (Jason asked three times).
+- Android kills background apps that use over 25% CPU: never draw rosary views in the background; read why an app ended with `adb shell dumpsys activity exit-info <package>`.

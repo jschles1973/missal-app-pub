@@ -34,13 +34,9 @@ void main() {
     await t.pump();
     // Choose the Mysteries first (Jason 2026-12-16): pick Luminous, then Begin Rosary
     expect(find.text('Choose the Mysteries'), findsOneWidget);
-    // Select rosary: the chooser clears, a picker and Back show (Jason 2026-12-16)
-    await t.tap(find.byKey(const Key('select-rosary')));
-    await t.pump();
-    expect(find.byKey(const Key('rosary-preset')), findsOneWidget);
-    expect(find.text('Choose the Mysteries'), findsNothing);
-    await t.tap(find.byKey(const Key('select-back')));
-    await t.pump();
+    // the rosary can only start with Begin Rosary: no controls under the chooser (Jason 2026-12-16)
+    expect(find.byTooltip('Next'), findsNothing);
+    expect(find.byKey(const Key('select-rosary')), findsNothing);
     // Closing prayers opens its own screen with a switch per optional prayer
     await t.tap(find.byKey(const Key('closing-prayers')));
     await t.pump();
@@ -68,6 +64,10 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));
     expect(find.byKey(const Key('sound-close')), findsOneWidget);
+    expect(
+      find.byKey(const Key('rosary-preset')),
+      findsOneWidget,
+    ); // the rosary picker lives here now
     await t.tap(find.byKey(const Key('sound-close')));
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));

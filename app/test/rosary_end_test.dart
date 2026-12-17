@@ -1,4 +1,4 @@
-// Rosary screen (R23, Jason 2026-12-16): after the closing prayers, Begin Again and Exit.
+// Rosary screen (R23, Jason 2026-12-16): optional closing prayers are prayed; then Begin Again and Exit.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:missal/data/content_pack.dart';
@@ -36,13 +36,30 @@ void main() {
         );
         await t.pump();
       }
+      // switch St Michael on under Closing prayers (Jason: it was skipped in Build 14)
+      await t.tap(find.byKey(const Key('closing-prayers')));
+      await t.pump();
+      await t.pump(const Duration(seconds: 1));
+      await t.tap(
+        find.descendant(
+          of: find.byKey(const Key('closing-michael')),
+          matching: find.byType(Switch),
+        ),
+      );
+      await t.pump();
+      await t.pageBack();
+      await t.pump();
+      await t.pump(const Duration(seconds: 1));
       await t.tap(find.byKey(const Key('begin-rosary')));
       await t.pump();
+      var michael = false;
       while (find.byKey(const Key('begin-again')).evaluate().isEmpty) {
+        michael |= find.text('Prayer to St Michael').evaluate().isNotEmpty;
         await t.tap(find.byTooltip('Next'), warnIfMissed: false);
         await t.pump(const Duration(seconds: 3));
       }
       expect(find.byKey(const Key('rosary-exit')), findsOneWidget);
+      expect(michael, isTrue);
       await t.tap(find.byKey(const Key('begin-again')));
       await t.pump(const Duration(seconds: 1));
       expect(find.text('Choose the Mysteries'), findsOneWidget);

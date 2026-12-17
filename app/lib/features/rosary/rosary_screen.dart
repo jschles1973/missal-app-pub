@@ -14,12 +14,13 @@ import '../../domain/rosary/lead_response.dart';
 import '../../domain/rosary/plan.dart';
 import '../../domain/rosary/rosary_steps.dart';
 import '../../domain/rosary/sheet.dart';
+import '../../platform/media_session.dart';
 import '../../state/rosary_sound.dart';
 import '../../state/settings.dart';
 import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/round_button.dart';
 import '../../ui/widgets/screen_title.dart';
-import '../../ui/widgets/surface/raised.dart';
+import '../../ui/widgets/settings_button.dart';
 import 'closing_prayers_screen.dart';
 import 'measure.dart';
 import 'mystery_chooser.dart';
@@ -33,6 +34,7 @@ import 'view_render.dart';
 
 part 'rosary_texts.dart';
 part 'rosary_controls.dart';
+part 'rosary_camera.dart';
 
 class RosaryScreen extends StatefulWidget {
   const RosaryScreen({
@@ -50,11 +52,10 @@ class RosaryScreen extends StatefulWidget {
 }
 
 class _RosaryScreenState extends State<RosaryScreen>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   var steps = rosarySteps(); // rebuilt at Begin Rosary with the closing prayers switched on
   late var group = groupFor(widget.day ?? DateTime.now());
   bool choosing = true; // "Choose the Mysteries" comes first
-  bool picking = false; // Select rosary: the chooser clears to show the rosary and a picker
   late final views = RosaryViews(
     '18',
     const RosaryLook(light: false, paperLum: 227),
@@ -79,6 +80,7 @@ class _RosaryScreenState extends State<RosaryScreen>
   RosaryLook? look;
   int at = 0, reveal = 4;
   double titleH = 0, cardH = 250; // cardH: the full mystery card, where a zoomed-out decade view starts
+  double slimH = 90; // the small opening card: it alone sets the praying zoom (Jason: never fit the big card)
   // moving to a new view (Jason 21:25): 1 = cards out, old view zooms out to centre; 2 = crossfade, hand slides
   int phase = 0, _trans = 0;
   ({int view, int node})? from;
@@ -98,9 +100,31 @@ class _RosaryScreenState extends State<RosaryScreen>
           .cast<String, String>();
     });
     sound.load().catchError((Object _) {});
+    sound.addListener(_closingChanged);
+    WidgetsBinding.instance.addObserver(this);
+    sound.addListener(_syncMedia);
+    _wireMedia();
   }
 
-  void _changed() => mounted ? setState(() {}) : null;
+  /// Closing-prayer switches count any time before the closing prayers begin (Jason 2026-12-16).
+  void _closingChanged() {
+    final want = rosarySteps(optional: sound.closing);
+    if ([for (final s in want) s.prayer].join() ==
+        [for (final s in steps) s.prayer].join()) {
+      return;
+    }
+    final closing = steps.indexWhere((s) => s.title == TitleKind.closing);
+    if (closing >= 0 && at >= closing) {
+      return; // already praying them: this rosary keeps its list
+    }
+    setState(() => steps = want);
+  }
+
+  void _changed() {
+    if (!mounted) return;
+    setState(() {});
+    _syncMedia();
+  }
 
   /// Back to "Choose the Mysteries", the rosary at its start.
   void _restart() {
@@ -138,6 +162,10 @@ class _RosaryScreenState extends State<RosaryScreen>
 
   @override
   void dispose() {
+    sound.removeListener(_closingChanged);
+    WidgetsBinding.instance.removeObserver(this);
+    sound.removeListener(_syncMedia);
+    _unwireMedia();
     views.dispose();
     reader.dispose();
     fade.dispose();
@@ -146,6 +174,7 @@ class _RosaryScreenState extends State<RosaryScreen>
 
   /// Render the current view (and the opening, whose size sets the zoom) first, then the next step's view.
   void _prepare() {
+    if (!_active) return; // never draw in the background (Android closes apps that work hard there)
     final v = step.view;
     final nxt = steps
         .skip(at + 1)
@@ -154,9 +183,17 @@ class _RosaryScreenState extends State<RosaryScreen>
     // the view we are leaving stays while it zooms out and fades
     final hold = {nxt, ?from?.view, ?old?.view};
     views
-        .ensure(0, keep: {v, ...hold})
-        .then((_) => views.ensure(v, keep: hold))
+        .ensure(v, keep: hold)
         .then((_) => views.ensure(nxt, keep: {v, ...hold}));
+  }
+
+  bool _active = true;
+  String _mediaKey = '';
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _active = state == AppLifecycleState.resumed;
+    if (_active) _prepare();
   }
 
   void _go(int d, {bool auto = false}) {
@@ -179,6 +216,7 @@ class _RosaryScreenState extends State<RosaryScreen>
       }
     });
     _prepare();
+    _syncMedia();
     if (phase == 1) {
       _transition(_trans);
       return;
@@ -209,63 +247,16 @@ class _RosaryScreenState extends State<RosaryScreen>
 
   /// Read aloud on or off; on reads the current step at once.
   void _toggleRead() {
-    setState(() => reader.on = !reader.on);
+    setState(() {
+      reader.on = !reader.on;
+      if (reader.on) reader.muted = false;
+    });
     reader.on ? _read() : reader.cancel();
-  }
-
-  /// Stage fits the rosary; Pray: one zoom (B08), the hand track (B02), centred beside the crucifix (B03).
-  RosaryCamera _camera(Size body, int view, int node) {
-    final plan = views[view]!.plan;
-    if (phase != 0 || (step.mode == RosaryMode.stage && view != 0)) {
-      return _fit(body, plan);
-    }
-    if (step.mode == RosaryMode.stage || (view == 0 && node <= 0)) {
-      // opening: in place until the Our Father (B04)
-      final ys = [
-        for (final b in plan.beads) b.at.y,
-        for (final n in plan.nodes) n.at.y,
-        plan.crucifixCentre.y + 60,
-      ];
-      final y0 = ys.reduce(math.min) - 40, y1 = ys.reduce(math.max) + 40;
-      final room = body.height - controlsH;
-      final k = math.min(body.width / 1150, room / (y1 - y0));
-      final dy = math.min(
-        body.height * step.anchor - k * (y0 + y1) / 2,
-        room - k * y1,
-      );
-      return RosaryCamera(k, body.width / 2 - k * 560, dy);
-    }
-    final top = titleH + 12 + 50, bottom = body.height - controlsH - 50;
-    final intro = views[0]?.plan ?? plan;
-    final k = trackZoom([for (final n in intro.nodes) n.at.y], top, bottom);
-    final ys = [for (final n in plan.nodes) n.at.y];
-    final i = node.clamp(0, ys.length - 1);
-    final tr = handTrack(ys, i, top, bottom, k);
-    final x = plan.nodes[i].kind == 'crucifix' ? 0.7 : 0.8;
-    return RosaryCamera(k, body.width * x - k * lineX, tr.dy);
-  }
-
-  /// Zoomed out and centred: the whole bead string (both Our Fathers, ten Aves) between the card and the controls.
-  RosaryCamera _fit(Size body, ViewPlan plan) {
-    // the old and the new view share one camera, so the crossfade doesn't jump (both views' beads included)
-    final both = [plan, if (views[step.view] case final v?) v.plan];
-    final ys = [
-      for (final p in both)
-        for (final n in p.nodes) n.at.y,
-    ];
-    final y0 = ys.reduce(math.min) - 60, y1 = ys.reduce(math.max) + 60;
-    final top = cardH + 16, bottom = body.height - controlsH - 10;
-    final k = math.min(body.width / 1150, (bottom - top) / (y1 - y0));
-    return RosaryCamera(
-      k,
-      body.width / 2 - k * 560,
-      (top + bottom) / 2 - k * (y0 + y1) / 2,
-    );
+    _syncMedia();
   }
 
   @override
   Widget build(BuildContext context) {
-    final t = context.tokens;
     // cards are out while the rosary zooms out for a new view (a)
     final pray = step.mode == RosaryMode.pray && phase == 0,
         title = phase == 1 ? null : _title();
@@ -273,12 +264,19 @@ class _RosaryScreenState extends State<RosaryScreen>
       appBar: AppBar(
         title: const ScreenTitle('Rosary'),
         actions: [
+          // the rosary's own panel (reading, sound, which rosary), then the app's Settings where it always is
           IconButton(
             key: const Key('rosary-sound'),
-            tooltip: 'Sound',
+            tooltip: 'Rosary settings',
             icon: const Icon(Icons.tune),
-            onPressed: () => SoundPanel.show(context, sound),
+            onPressed: () => SoundPanel.show(
+              context,
+              sound,
+              preset: views.preset,
+              onPreset: _setPreset,
+            ),
           ),
+          SettingsIconButton(settings: widget.settings),
         ],
       ),
       body: LayoutBuilder(
@@ -299,6 +297,11 @@ class _RosaryScreenState extends State<RosaryScreen>
                               if (step.title == TitleKind.mystery && !pray) {
                                 cardH = math.max(cardH, h);
                               }
+                              if (pray &&
+                                  step.title == TitleKind.opening &&
+                                  h > 0) {
+                                slimH = h;
+                              }
                             })
                           : null,
                       child: AnimatedSwitcher(
@@ -317,7 +320,10 @@ class _RosaryScreenState extends State<RosaryScreen>
                     ),
                     const SizedBox(height: 10),
                     Expanded(child: _prayer(pray)),
-                    SizedBox(height: controlsH, child: _controls()),
+                    SizedBox(
+                      height: controlsH,
+                      child: choosing ? null : _controls(),
+                    ), // no controls until Begin Rosary
                   ],
                 ),
               ),
@@ -344,8 +350,7 @@ class _RosaryScreenState extends State<RosaryScreen>
                     ),
                   ),
                 ),
-              if (choosing && picking) _pickPanel(t),
-              if (choosing && !picking && mysteries != null)
+              if (choosing && mysteries != null)
                 Positioned.fill(
                   child: MysteryChooser(
                     mysteries: mysteries!,
@@ -360,7 +365,6 @@ class _RosaryScreenState extends State<RosaryScreen>
                         builder: (_) => ClosingPrayersScreen(sound: sound),
                       ),
                     ),
-                    onSelectRosary: () => setState(() => picking = true),
                   ),
                 ),
             ],
