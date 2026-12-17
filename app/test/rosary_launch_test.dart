@@ -16,7 +16,7 @@ void main() {
     loadRealFonts,
   ); // the test font wraps the headings and would misplace the button
   testWidgets(
-    'Begin Rosary fits on a 1080 x 2400 phone; a pinch zooms the rosary',
+    'Begin Rosary fits on a 1080 x 2400 phone; touching the rosary magnifies it',
     (t) async {
       t.view.physicalSize = const Size(1080, 2400);
       t.view.devicePixelRatio = 2.625;
@@ -41,49 +41,27 @@ void main() {
       await t.pump();
       final begin = t.getRect(find.byKey(const Key('begin-rosary')));
       expect(begin.bottom, lessThanOrEqualTo(2400 / 2.625 - 24));
-      // a pinch zooms the picture in, to look closer
+      // touching the picture magnifies at once; moving follows the finger; letting go shows it whole (Jason)
+      RosaryThumbState thumb() => t.state(find.byType(RosaryThumb));
       final c = t.getCenter(find.byType(RosaryThumb));
-      final a = await t.startGesture(c - const Offset(20, 0), pointer: 1);
-      final b = await t.startGesture(c + const Offset(20, 0), pointer: 2);
-      for (var i = 1; i <= 5; i++) {
-        await a.moveTo(c - Offset(20.0 + 12 * i, 0));
-        await b.moveTo(c + Offset(20.0 + 12 * i, 0));
-        await t.pump();
-      }
-      final viewer = t.widget<InteractiveViewer>(
-        find.descendant(
-          of: find.byType(RosaryThumb),
-          matching: find.byType(InteractiveViewer),
-        ),
-      );
-      double scale() =>
-          viewer.transformationController!.value.getMaxScaleOnAxis();
-      expect(scale(), greaterThan(1.5)); // zoomed while the fingers are down
-      await a.up();
-      await b.up();
-      await t.pump();
-      expect(
-        scale(),
-        closeTo(1, 0.01),
-      ); // and back to the whole rosary on letting go (Jason)
-      expect(
-        viewer.panEnabled,
-        isFalse,
-      ); // so one finger always scrolls the page
-      // press and hold magnifies, moving follows the finger, letting go shows the whole rosary again
+      final page = t.getRect(find.byKey(const Key('begin-rosary')));
       final g = await t.startGesture(c);
-      await t.pump(const Duration(milliseconds: 600));
-      expect(scale(), closeTo(2.5, 0.01));
-      final before = viewer.transformationController!.value.getTranslation().y;
-      await g.moveBy(const Offset(0, 60));
+      await t.pump();
+      expect(thumb().shift, isNotNull); // no wait
+      final y = thumb().shift!.dy;
+      await g.moveBy(const Offset(0, 40));
       await t.pump();
       expect(
-        viewer.transformationController!.value.getTranslation().y,
-        lessThan(before),
-      ); // shows lower down
+        thumb().shift!.dy,
+        closeTo(y + 40, 0.01),
+      ); // the picture moves down with the finger
+      expect(
+        t.getRect(find.byKey(const Key('begin-rosary'))),
+        page,
+      ); // the page did not scroll
       await g.up();
       await t.pump();
-      expect(scale(), closeTo(1, 0.01));
+      expect(thumb().shift, isNull);
     },
   );
 }
