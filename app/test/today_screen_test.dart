@@ -324,41 +324,49 @@ void main() {
     expect(find.text('WHAT YOU DO'), findsOneWidget);
   });
 
-  testWidgets(
-    'the title card stays put and its handle hides all but the title',
-    (tester) async {
-      final settings = Settings.memory();
-      await pumpToday(
-        tester,
-        MissalApp(now: () => fixed, packs: packs, settings: settings),
-      );
+  testWidgets('the title card collapses to just its handle (R3.2)', (
+    tester,
+  ) async {
+    final settings = Settings.memory();
+    await pumpToday(
+      tester,
+      MissalApp(now: () => fixed, packs: packs, settings: settings),
+    );
+    await tester.pump();
+    await tapBegin(tester);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('mass-title')), findsOneWidget);
+    // The card holds only the title (and the docked diagram): no day details (Jason, 2026-11-28).
+    expect(find.byKey(const Key('mass-day-line')), findsNothing);
+    expect(find.byKey(const Key('silence-status')), findsNothing);
+    final handle = find.byKey(const Key('card-handle'));
+    final clip = find.byKey(const Key('card-clip'));
+    // A finger sliding up takes the card with it, pixel for pixel.
+    final full = tester.getSize(clip).height;
+    final g = await tester.startGesture(tester.getCenter(handle));
+    var pulled = 0.0;
+    while (tester.getSize(clip).height > full / 2 && pulled < 600) {
+      await g.moveBy(const Offset(0, -40));
       await tester.pump();
-      await tapBegin(tester);
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('mass-title')), findsOneWidget);
-      // The card holds only the title (and the docked diagram): no day details (Jason, 2026-11-28).
-      expect(find.byKey(const Key('mass-day-line')), findsNothing);
-      expect(find.byKey(const Key('silence-status')), findsNothing);
-      await tester.fling(
-        find.byKey(const Key('card-handle')),
-        const Offset(0, -120),
-        800,
-      );
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('mass-title')), findsOneWidget);
-      expect(find.byKey(const Key('sound-button')), findsOneWidget);
-      await tester.fling(
-        find.byKey(const Key('card-handle')),
-        const Offset(0, 120),
-        800,
-      );
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('mass-title')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('card-handle')));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('mass-title')), findsOneWidget);
-    },
-  );
+      pulled += 40;
+    }
+    expect(tester.getSize(clip).height, lessThan(full / 2));
+    // Past half: letting go snaps it shut; the top bar and handle stay.
+    await g.up();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('mass-card')), findsNothing);
+    expect(find.byKey(const Key('mass-title')), findsNothing);
+    expect(find.byKey(const Key('sound-button')), findsOneWidget);
+    expect(handle, findsOneWidget);
+    // A hard slide down pulls the whole card back.
+    await tester.fling(handle, const Offset(0, 150), 1200);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('mass-title')), findsOneWidget);
+    // And a tap hides it again.
+    await tester.tap(handle);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('mass-card')), findsNothing);
+  });
 
   testWidgets('a screen reader hears who speaks and how (R10.4)', (
     tester,
@@ -439,8 +447,8 @@ void main() {
     await tester.tap(find.byKey(const Key('line-toggle')));
     await tester.pumpAndSettle();
     expect(handle, findsOneWidget);
-    // The key to the marks.
-    await tester.tap(find.byKey(const Key('legend')));
+    // The key to the marks, from its handle on the bottom edge (R3.20).
+    await tester.tap(find.byKey(const Key('legend-handle')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('legend-sheet')), findsOneWidget);
     await tester.dragUntilVisible(
@@ -770,9 +778,10 @@ void main() {
     await tapBegin(tester);
     await tester.pumpAndSettle();
     final screen = tester.view.physicalSize.height / 2.625;
-    for (final k in ['line-toggle', 'legend']) {
+    // A hair of tolerance: the handle's bottom edge lands exactly on the bar.
+    for (final k in ['line-toggle', 'legend-handle']) {
       final r = tester.getRect(find.byKey(Key(k)));
-      expect(r.bottom, lessThanOrEqualTo(screen - 48), reason: k);
+      expect(r.bottom, lessThanOrEqualTo(screen - 48 + 0.01), reason: k);
     }
     // The whole app stops above the bar, not only those buttons.
     expect(

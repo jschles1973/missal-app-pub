@@ -38,38 +38,41 @@ Finder _railText(String name) => find.descendant(
 );
 
 void main() {
-  testWidgets('the key opens in the screen under the buttons (R3.20)', (
+  testWidgets('the key opens from its handle on the bottom edge (R3.20)', (
     tester,
   ) async {
     await _open(tester);
-    final key = find.byKey(const Key('legend'));
-    final at = tester.getRect(key);
-    await tester.tap(key);
+    // The eye button is gone; at rest only the handle shows.
+    expect(find.byKey(const Key('legend')), findsNothing);
+    final handle = find.byKey(const Key('legend-handle'));
+    expect(handle, findsOneWidget);
+    expect(find.byKey(const Key('legend-panel')), findsNothing);
+    await tester.tap(handle);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('legend-panel')), findsOneWidget);
     expect(find.byType(BottomSheet), findsNothing);
-    // The button stays put, on top, and turns into a close mark.
-    expect(tester.getRect(key), at);
-    expect(
-      find.descendant(of: key, matching: find.byIcon(Icons.close)),
-      findsOneWidget,
-    );
-    await tester.tap(key);
+    // A finger pushing the handle down takes the panel with it.
+    final clip = find.byKey(const Key('legend-clip'));
+    final full = tester.getSize(clip).height;
+    final g = await tester.startGesture(tester.getCenter(handle));
+    var pulled = 0.0;
+    while (tester.getSize(clip).height > full / 2 && pulled < 600) {
+      await g.moveBy(const Offset(0, 40));
+      await tester.pump();
+      pulled += 40;
+    }
+    expect(tester.getSize(clip).height, lessThan(full / 2));
+    // Past half: letting go snaps it shut.
+    await g.up();
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('legend-panel')), findsNothing);
-    // The drag bar closes it too.
-    await tester.tap(key);
+    // A tap opens it and a tap closes it.
+    await tester.tap(handle);
     await tester.pumpAndSettle();
-    await tester.drag(
-      find.byKey(const Key('legend-drag')),
-      const Offset(0, 80),
-    );
+    expect(find.byKey(const Key('legend-panel')), findsOneWidget);
+    await tester.tap(handle);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('legend-panel')), findsNothing);
-    expect(
-      find.descendant(of: key, matching: find.byIcon(Icons.info_outline)),
-      findsOneWidget,
-    );
   });
 
   testWidgets('the title card shows the date and kind of Mass (R3.2)', (

@@ -39,7 +39,7 @@ Bell lines start with their bell icons (`icon-bell`): one bell for a single ring
 
 Each speaker has one fixed color, the same in every style and season, and the voice icon takes the speaker's color (color = who, shape = how; requirements R5.12): **P** priest, **S** server, **℟** people, **C** choir or cantor, **L** reader, **D** deacon, **Sd** subdeacon, and a note for Music (modern Mass hymns).
 
-The Key panel (lower right) explains the marks; there is no key line at the top of the Mass (Jason, 2026-12-06).
+The Key panel explains the marks and opens from an always-visible handle on the bottom edge of the screen; there is no key line at the top of the Mass (Jason, 2026-12-06) and no eye button for it (Jason, 2026-12-18).
 
 ## 2. Display modes (Latin Mass only)
 

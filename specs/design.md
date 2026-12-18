@@ -297,6 +297,12 @@ Line text ─▶ sentences ─▶ respelling ─▶ phone voice ─▶ voice sha
 
 Withdrawn 2026-12-13 (Jason): prayers are no longer read aloud, in Latin or English, and the app ships no voices (task M21). Removed with it: the sherpa-onnx engine and the eight voice files (about 197 MB of the 248 MB Build 10 APK), `flutter_tts`, `audioplayers`, `path_provider`, the prayer reader, reading controls, deck and voice list, the two Settings voice sections, and the pipeline's voice files, Latin word lists and English speech rules. The ℟ marks in the prayer data stay; the prayer screen shows them. Build 10's design is in git history.
 
+### 7.6 Title card and key panel by handle (R3.2, R3.20)
+
+- **One gesture for both panels** (Jason, 2026-12-18): each panel works only by its own always-visible handle — the title card's under the card, the key panel's on the bottom edge of the screen. The eye/close button and the key panel's inner drag bar are removed.
+- **How they move:** each panel is laid out at its natural height inside a `ClipRect` whose box is an `Align` with `heightFactor` driven by an `AnimationController`, anchored where it lives — the card under the top bar (`Alignment.bottomLeft`, so its content slides up behind the bar), the key panel above its handle (`Alignment.topLeft`, so it rises from behind the handle). A drag on the handle moves the controller's value 1:1 in pixels of the measured natural height; release snaps to fully open or closed by velocity, then distance; a tap toggles. At zero the panel leaves the tree, so only the handle shows and TalkBack hears nothing hidden.
+- The card's handle rides up with the collapse until it sits under the top bar; the key handle never moves — the panel grows above it. Both handles are the same 40×5 pill in a 22 px strip (`mass_panels.dart`).
+
 ## 8. Platform services (R8, R10.5)
 
 ### 8.1 Auto-silence

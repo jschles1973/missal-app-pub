@@ -61,13 +61,11 @@ void main() {
         matching: find.byType(ControlFace),
       ),
     );
-    expect(face('section-up').size, face('legend').size);
+    expect(face('section-up').size, face('line-toggle').size);
     expect(face('section-up').size.width, greaterThanOrEqualTo(48));
-    expect(
-      face('section-down').left - face('section-up').right,
-      face('legend').left - face('line-toggle').right,
-    );
-    expect(face('section-down').right, face('legend').right);
+    // One round button stays at the lower right (Jason, 2026-12-18): its own gap.
+    expect(face('section-down').left - face('section-up').right, 8);
+    expect(face('section-down').right, face('line-toggle').right);
   });
 
   testWidgets('Swatches carry each style\'s letter', (tester) async {

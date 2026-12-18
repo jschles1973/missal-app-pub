@@ -1,9 +1,9 @@
-// The Mass title card: title, form, date, rank, text size, Settings, the
-// lower-right buttons and the day card.
+// The Mass title card: title, form, date, rank, text size, Settings and the
+// lower-right buttons.
 part of 'mass_screen.dart';
 
 extension _MassTitleCard on _MassScreenState {
-  /// Lower-right buttons: reading line and key to the marks.
+  /// Lower-right buttons: the reading line; the key has its own handle now (R3.20).
   Widget _buttons(MissalTokens t) {
     final button = _roundButton;
     final s = widget.settings;
@@ -19,69 +19,7 @@ extension _MassTitleCard on _MassScreenState {
             s.readingLine ? Icons.horizontal_rule : Icons.drag_handle,
             () => s.update((x) => x.readingLine = !x.readingLine),
           ),
-          button(
-            const Key('legend'),
-            _keyOpen ? 'Close the key' : 'Key to the marks',
-            _keyOpen ? Icons.close : Icons.info_outline,
-            () => _update(() => _keyOpen = !_keyOpen),
-          ),
         ],
-      ),
-    );
-  }
-
-  /// The key to the marks, sliding up under the lower-right buttons, which stay on top (R3.20).
-  Widget _keyPanel(MissalTokens t, double h) {
-    void close() => _update(() => _keyOpen = false);
-    return Positioned(
-      left: 0,
-      right: 0,
-      bottom: 0,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 1, end: 0),
-        duration: const Duration(milliseconds: 200),
-        builder: (_, y, child) =>
-            FractionalTranslation(translation: Offset(0, y), child: child),
-        child: Material(
-          key: const Key('legend-panel'),
-          color: t.chrome,
-          elevation: 3,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxHeight: h * 0.75),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                GestureDetector(
-                  key: const Key('legend-drag'),
-                  behavior: HitTestBehavior.opaque,
-                  onTap: close,
-                  onVerticalDragEnd: (_) => close(),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    child: Center(
-                      child: Container(
-                        width: 32,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: t.muted,
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                // Room under the list for the buttons that float over the panel.
-                Flexible(
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 64),
-                    child: _scaled(_Legend(t: t)),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -166,14 +104,8 @@ extension _MassTitleCard on _MassScreenState {
     widget.settings.update((s) => s.textSize = next);
   }
 
-  /// The header: the top bar, the title (it wraps), then the docked diagram.
+  /// The header: the top bar, then the card that collapses to its handle.
   Widget _header(MissalTokens t, double size) {
-    final m = context.material;
-    final small = TextStyle(
-      fontFamily: t.uiFont,
-      fontSize: 12,
-      color: m.cardMuted,
-    );
     return KeyedSubtree(
       key: _headerKey,
       child: Material(
@@ -185,39 +117,9 @@ extension _MassTitleCard on _MassScreenState {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // The top bar and the title stay when the card is pushed up (Jason).
+              // The top bar stays when the card is hidden (Jason).
               _topBar(t, size),
-              // The title and details sit on the theme's feast card (Jason).
-              Padding(
-                padding: const EdgeInsets.fromLTRB(10, 2, 10, 0),
-                // The same corner ornaments as the Missal screen's feast card (Jason).
-                child: Stack(
-                  children: [
-                    RaisedSurface(
-                      key: const Key('mass-card'),
-                      padding: const EdgeInsets.fromLTRB(0, 10, 0, 8),
-                      child: _scaled(
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            _title(t),
-                            _dateRow(t),
-                            AnimatedSize(
-                              duration: const Duration(milliseconds: 200),
-                              curve: Curves.easeOut,
-                              alignment: Alignment.topCenter,
-                              child: !_cardOpen
-                                  ? const SizedBox(width: double.infinity)
-                                  : _details(t, small),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const Positioned.fill(child: CornerOrnaments(card: true)),
-                  ],
-                ),
-              ),
+              _cardArea(t),
               _cardHandle(t),
             ],
           ),
@@ -226,8 +128,29 @@ extension _MassTitleCard on _MassScreenState {
     );
   }
 
+  /// The title and diagram on the theme's feast card (Jason).
+  Widget _cardBody(MissalTokens t) => Padding(
+    padding: const EdgeInsets.fromLTRB(10, 2, 10, 0),
+    // The same corner ornaments as the Missal screen's feast card (Jason).
+    child: Stack(
+      children: [
+        RaisedSurface(
+          key: const Key('mass-card'),
+          padding: const EdgeInsets.fromLTRB(0, 10, 0, 8),
+          child: _scaled(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [_title(t), _dateRow(t), _details(t)],
+            ),
+          ),
+        ),
+        const Positioned.fill(child: CornerOrnaments(card: true)),
+      ],
+    ),
+  );
+
   // The docked diagram under the title (Jason, 2026-11-28: no day details on the Mass card).
-  Widget _details(MissalTokens t, TextStyle small) => Padding(
+  Widget _details(MissalTokens t) => Padding(
     padding: const EdgeInsets.fromLTRB(0, 4, 4, 0),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -304,38 +227,6 @@ extension _MassTitleCard on _MassScreenState {
         fontFamily: t.uiFont,
         fontSize: 13,
         color: context.material.cardInk,
-      ),
-    ),
-  );
-
-  /// The card's pull handle: push up to hide, pull down or tap to show (Jason).
-  Widget _cardHandle(MissalTokens t) => Semantics(
-    button: true,
-    label: _cardOpen ? 'Hide the title card' : 'Show the title card',
-    onTap: () => _update(() => _cardOpen = !_cardOpen),
-    excludeSemantics: true,
-    child: GestureDetector(
-      key: const Key('card-handle'),
-      behavior: HitTestBehavior.opaque,
-      onTap: () => _update(() => _cardOpen = !_cardOpen),
-      onVerticalDragEnd: (d) {
-        final v = d.primaryVelocity ?? 0;
-        if (v < 0 && _cardOpen) _update(() => _cardOpen = false);
-        if (v > 0 && !_cardOpen) _update(() => _cardOpen = true);
-      },
-      child: SizedBox(
-        width: double.infinity,
-        height: 22,
-        child: Center(
-          child: Container(
-            width: 40,
-            height: 5,
-            decoration: BoxDecoration(
-              color: t.muted.withValues(alpha: 0.6),
-              borderRadius: BorderRadius.circular(3),
-            ),
-          ),
-        ),
       ),
     ),
   );

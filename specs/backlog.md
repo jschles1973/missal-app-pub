@@ -119,3 +119,4 @@ Each idea is placed in a release: **v1** (first release), **P2** (next phase), o
 | 2026-11-07 | Splash design (§6.1) approved; mock-up made for review. |
 | 2026-11-15 | Listen mode (R17), Speaker mode (R18) and recording tests (R19) drafted from Jason's Q&A; listening moved from P2 into v1. |
 | 2026-12-17 | Build 18: the cantor's bead letter is C, not Ch, in the Mass text and the diagram (Jason); the Mass Key gains a Sign of the Cross entry (red ✠) at the bottom (Jason). |
+| 2026-12-18 | Both Mass panels work by one gesture (Jason): each collapses fully to just its own always-visible handle, follows the finger while held and snaps on release, tap toggles. The title card hides title, date row and diagram; the key panel opens from a handle on the bottom edge; its eye/close button and inner drag bar are removed (R3.2, R3.20). |
