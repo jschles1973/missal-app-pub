@@ -127,3 +127,8 @@ Rows 8–9 repeat for mysteries 2–5. Music under the announcements is out of s
 Opening prayers, the speech fix, the word highlight, sharper launch pictures, the sound panel layout and voice
 picker, the announcement zoom, fingers behind the forward loop, the glow and lens flare, the mystery art choice and
 the closing Sign of the Cross: requirements in `build-17.md`.
+
+## Build 19 (Jason 2026-12-17/18)
+
+The voice picker cleanup, the "us sinners" break, mystery art changing at once, the decade hand start, the glow
+on the bead, and the launch screen redesign with its expand window and AI Voice Mode: `build-19.md`.

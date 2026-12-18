@@ -26,6 +26,7 @@ class RosarySound extends ChangeNotifier {
       false; // say "for an increase in faith" etc. before the three Aves
   MysteryArt art = MysteryArt.card;
   bool highlight = true; // a box around the word being read (Jason 2026-12-17)
+  bool voiceOn = false; // AI Voice Mode: Off = silent, you move on yourself (Jason 2026-12-18); else [mode]
   String? voice; // the phone voice's name; null = the phone's default
   SharedPreferences? _prefs;
 
@@ -44,6 +45,7 @@ class RosarySound extends ChangeNotifier {
     intentions = p.getBool('rosaryIntentions') ?? intentions;
     art = MysteryArt.values.asNameMap()[p.getString('rosaryArt')] ?? art;
     highlight = p.getBool('rosaryHighlight') ?? highlight;
+    voiceOn = p.getBool('rosaryVoiceOn') ?? voiceOn;
     voice = p.getString('rosaryVoice');
     notifyListeners();
   }
@@ -61,6 +63,7 @@ class RosarySound extends ChangeNotifier {
     p.setBool('rosaryIntentions', intentions);
     p.setString('rosaryArt', art.name);
     p.setBool('rosaryHighlight', highlight);
+    p.setBool('rosaryVoiceOn', voiceOn);
     final v = voice;
     v == null ? p.remove('rosaryVoice') : p.setString('rosaryVoice', v);
     for (final k in soundLayers) {

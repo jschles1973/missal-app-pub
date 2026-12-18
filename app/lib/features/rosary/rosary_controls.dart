@@ -79,4 +79,22 @@ extension _RosaryControls on _RosaryScreenState {
     });
     views.reset(preset: id).then((_) => _prepare());
   }
+
+  /// The rosary settings panel (the slider icon, and More Settings on the launch screen, Jason 2026-12-18).
+  void _openSettings() => SoundPanel.show(
+    context,
+    sound,
+    speech: reader.speech,
+    style: (preset: () => views.preset, set: _setPreset),
+    views: views,
+  );
+
+  /// Begin Rosary: this rosary's prayers; with AI Voice Mode on, the voice starts at once (Jason 2026-12-18).
+  void _begin() {
+    _set(() {
+      steps = rosarySteps(opening: sound.opening, optional: sound.closing);
+      choosing = false;
+    });
+    if (sound.voiceOn && !reader.on) _toggleRead();
+  }
 }

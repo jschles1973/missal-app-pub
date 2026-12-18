@@ -1,14 +1,28 @@
-// The rosary's picture on the launch screen (Jason 2026-12-17): drawn ahead of time, its hand faded out below;
-// touching it magnifies at once under the finger, dragging moves it with the finger, letting go shows it whole. R23.
+// The whole rosary's picture (Jason 2026-12-17/18), now in the launch screen's expand window: drawn ahead of time,
+// its hand faded out below; press and hold magnifies under the finger, a drag moves it faster than the finger (so
+// the finger never leaves the box), letting go shows it whole; a quick sideways swipe steps to the next rosary. R23.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../ui/theme/materials.dart';
 
 class RosaryThumb extends StatefulWidget {
-  const RosaryThumb({super.key, required this.preset, required this.dark});
+  const RosaryThumb({
+    super.key,
+    required this.preset,
+    required this.dark,
+    this.width = 178,
+    this.onSwipe,
+  });
   final String preset;
   final bool dark;
+  final double width;
+  final ValueChanged<int>? onSwipe; // -1 = previous rosary, 1 = next
+
+  /// How long a press must last before it magnifies (a shorter touch can be a swipe).
+  static const hold = Duration(milliseconds: 280);
 
   /// How much the magnifier enlarges.
   static const zoom = 2.5;
@@ -20,22 +34,29 @@ class RosaryThumb extends StatefulWidget {
 class RosaryThumbState extends State<RosaryThumb> {
   /// Where the magnified picture's corner sits while a finger is down; null shows the whole rosary.
   Offset? shift;
-  Offset _from = Offset.zero, _start = Offset.zero;
+  Offset _from = Offset.zero, _start = Offset.zero, _at = Offset.zero;
   int? _finger;
+  Timer? _wait;
 
   void _down(PointerDownEvent e) {
     if (_finger != null) return; // a second finger is ignored
     _finger = e.pointer;
-    _from = e.localPosition;
-    _start = _from * (1 - RosaryThumb.zoom); // magnified around the touch
-    setState(() => shift = _start);
+    _from = _at = e.localPosition;
+    _wait = Timer(RosaryThumb.hold, () {
+      if (!mounted || _finger == null) return;
+      _from = _at;
+      _start = _at * (1 - RosaryThumb.zoom); // magnified around the touch
+      setState(() => shift = _start);
+    });
   }
 
-  /// The picture moves with the finger (Jason), and never past its edges.
+  /// The picture moves with the finger, faster by the zoom (Jason 2026-12-18), and never past its edges.
   void _move(PointerMoveEvent e) {
     if (e.pointer != _finger) return;
+    _at = e.localPosition;
+    if (shift == null) return;
     final size = context.size!, k = RosaryThumb.zoom - 1;
-    final o = _start + e.localPosition - _from;
+    final o = _start + (e.localPosition - _from) * RosaryThumb.zoom;
     setState(
       () => shift = Offset(
         o.dx.clamp(-size.width * k, 0),
@@ -46,7 +67,16 @@ class RosaryThumbState extends State<RosaryThumb> {
 
   void _end(PointerEvent e) {
     if (e.pointer != _finger) return;
+    _wait?.cancel();
+    final dx = _at.dx - _from.dx;
+    if (shift == null && dx.abs() > 40) widget.onSwipe?.call(dx < 0 ? 1 : -1);
     setState(() => shift = _finger = null);
+  }
+
+  @override
+  void dispose() {
+    _wait?.cancel();
+    super.dispose();
   }
 
   @override
@@ -54,6 +84,8 @@ class RosaryThumbState extends State<RosaryThumb> {
     final m = context.material, p = shift;
     const k = RosaryThumb.zoom;
     return Listener(
+      behavior: HitTestBehavior
+          .opaque, // the whole box answers, even before the picture loads
       // no wait: the magnifier comes on at the touch (Jason)
       onPointerDown: _down,
       onPointerMove: _move,
@@ -82,7 +114,7 @@ class RosaryThumbState extends State<RosaryThumb> {
                 alignment: Alignment.topCenter,
                 child: Image.asset(
                   'assets/rosary/${widget.preset}/thumb_${widget.dark ? 'dark' : 'light'}.webp',
-                  width: 178, // the loop at the box's top, the crucifix at its foot (Jason)
+                  width: widget.width, // the loop at the box's top, the crucifix at its foot (Jason)
                   fit: BoxFit.fitWidth,
                   alignment: Alignment.topCenter,
                   gaplessPlayback: true,

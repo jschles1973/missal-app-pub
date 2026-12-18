@@ -1,9 +1,11 @@
-// The Rosary's launch screen (Jason 2026-12-17, style guide §9): Choose the Mysteries (four cards in a row),
-// Choose Prayers (opening, closing), Choose the Rosary (ornamented card: drop-down, picture, ‹ ›), Begin Rosary. R23.
+// The Rosary's launch screen (Jason 2026-12-17/18, style guide §9), on one phone screen without scrolling: Choose
+// Mysteries and Prayers (four cards, Mystery art, Prayers: Opening / Closing), Choose the Rosary (its opening laid
+// on its side, ‹ ›, expand), Reading Options (AI Voice Mode: Off | Leader | Full), More Settings, Begin Rosary. R23.
 import 'package:flutter/material.dart';
 
 import '../../data/rosary_mysteries.dart';
 import '../../domain/rosary/rosary_steps.dart';
+import '../../state/rosary_sound.dart';
 import '../../ui/theme/materials.dart';
 import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/launch.dart';
@@ -12,7 +14,7 @@ import '../../ui/widgets/surface/footer.dart';
 import '../../ui/widgets/surface/ornaments.dart';
 import '../../ui/widgets/surface/raised.dart';
 import 'action_button.dart';
-import 'rosary_thumb.dart';
+import 'rosary_picker_window.dart';
 import 'rosary_views.dart';
 import 'title_box.dart';
 
@@ -28,7 +30,11 @@ class RosaryLaunch extends StatelessWidget {
     required this.onOpening,
     required this.onClosing,
     required this.onBegin,
+    required this.sound,
+    required this.onSettings,
   });
+  final RosarySound sound;
+  final VoidCallback onSettings;
   final RosaryMysteries mysteries;
   final MysteryGroup group;
   final ValueChanged<MysteryGroup> onPick;
@@ -50,55 +56,135 @@ class RosaryLaunch extends StatelessWidget {
     children: [
       const ThemedBackground(child: SizedBox.expand()),
       const FooterWatermark(),
-      SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const LaunchHeading('Choose the Mysteries'),
-            Row(
-              children: [
-                for (final g in order) Expanded(child: _mystery(context, g)),
-              ],
-            ),
-            const LaunchDivider(),
-            const LaunchHeading('Choose Prayers'),
-            Row(
-              children: [
-                Expanded(
-                  child: _prayers(
-                    context,
-                    'opening',
-                    'Opening prayers',
-                    onOpening,
-                  ),
+      ListenableBuilder(
+        listenable: sound,
+        builder: (context, _) => SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(14, 6, 14, 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const LaunchHeading('Choose Mysteries and Prayers'),
+              Row(
+                children: [
+                  for (final g in order) Expanded(child: _mystery(context, g)),
+                ],
+              ),
+              _labelled(context, 'Mystery art', _art(context)),
+              _labelled(
+                context,
+                'Prayers',
+                Row(
+                  children: [
+                    Expanded(
+                      child: _prayers(context, 'opening', 'Opening', onOpening),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _prayers(context, 'closing', 'Closing', onClosing),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: _prayers(
-                    context,
-                    'closing',
-                    'Closing prayers',
-                    onClosing,
-                  ),
-                ),
-              ],
-            ),
-            const LaunchDivider(),
-            const LaunchHeading('Choose the Rosary'),
-            _rosaryCard(context),
-            const LaunchDivider(),
-            ActionButton(
-              key: const Key('begin-rosary'),
-              label: 'Begin Rosary',
-              onTap: onBegin,
-            ),
-            // the foot picture keeps the bottom of the page, as on the Mass launch screen
-            SizedBox(height: MediaQuery.sizeOf(context).height * .2),
-          ],
+              ),
+              const LaunchDivider(),
+              const LaunchHeading('Choose the Rosary'),
+              _rosaryCard(context),
+              const LaunchDivider(),
+              const LaunchHeading('Reading Options'),
+              _labelled(context, 'AI Voice Mode', _voice(), labelWidth: 122),
+              const LaunchDivider(),
+              ActionButton(
+                key: const Key('rosary-more-settings'),
+                label: 'More Settings',
+                onTap: onSettings,
+              ),
+              const SizedBox(height: 10),
+              ActionButton(
+                key: const Key('begin-rosary'),
+                label: 'Begin Rosary',
+                onTap: onBegin,
+              ),
+            ],
+          ),
         ),
       ),
     ],
+  );
+
+  /// A label at the left and its control beside it (Jason's inline labels).
+  Widget _labelled(
+    BuildContext context,
+    String label,
+    Widget child, {
+    double labelWidth = 104,
+  }) {
+    final t = context.tokens;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Row(
+        children: [
+          SizedBox(
+            width: labelWidth,
+            child: Text(
+              label,
+              style: TextStyle(
+                fontFamily: t.textFont,
+                fontSize: 17,
+                color: t.ink,
+              ),
+            ),
+          ),
+          Expanded(child: child),
+        ],
+      ),
+    );
+  }
+
+  /// Where the mystery's painting shows: the same saved setting as in the rosary settings.
+  Widget _art(BuildContext context) {
+    final t = context.tokens, m = context.material;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      decoration: BoxDecoration(
+        border: Border.all(color: m.edge),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<MysteryArt>(
+          key: const Key('launch-mystery-art'),
+          isExpanded: true,
+          value: sound.art,
+          style: TextStyle(fontFamily: t.textFont, fontSize: 17, color: t.ink),
+          items: const [
+            DropdownMenuItem(value: MysteryArt.framed, child: Text('Framed')),
+            DropdownMenuItem(value: MysteryArt.card, child: Text('Title card')),
+            DropdownMenuItem(
+              value: MysteryArt.page,
+              child: Text('Full screen'),
+            ),
+          ],
+          onChanged: (v) => v == null ? null : sound.update((s) => s.art = v),
+        ),
+      ),
+    );
+  }
+
+  /// AI Voice Mode (Jason 2026-12-18): Off = silent, the forward button moves on; Leader; Full.
+  Widget _voice() => SegmentedButton<String>(
+    key: const Key('voice-mode'),
+    showSelectedIcon: false,
+    segments: const [
+      ButtonSegment(value: 'off', label: Text('Off')),
+      ButtonSegment(value: 'lead', label: Text('Leader')),
+      ButtonSegment(value: 'all', label: Text('Full')),
+    ],
+    selected: {
+      !sound.voiceOn ? 'off' : (sound.mode == ReadMode.lead ? 'lead' : 'all'),
+    },
+    onSelectionChanged: (v) => sound.update((s) {
+      s.voiceOn = v.first != 'off';
+      if (v.first == 'lead') s.mode = ReadMode.lead;
+      if (v.first == 'all') s.mode = ReadMode.all;
+    }),
   );
 
   /// A mystery group: its name over its first mystery's picture; the chosen one ringed, its name red, underlined.
@@ -196,9 +282,9 @@ class RosaryLaunch extends StatelessWidget {
     );
   }
 
-  /// The chosen rosary: its picture (pinch to look closer) behind a see-through drop-down, and ‹ › at the sides.
+  /// The chosen rosary's opening on its side (Jason 2026-12-18): crucifix, five beads, medal; ‹ › and expand.
   Widget _rosaryCard(BuildContext context) {
-    final t = context.tokens, m = context.material;
+    final m = context.material;
     final ids = rosaryPresets.keys.toList(), i = ids.indexOf(preset);
     void step(int d) => onPreset(ids[(i + d + ids.length) % ids.length]);
     Widget arrow(String key, String tip, IconData icon, int d) => IconButton(
@@ -206,79 +292,62 @@ class RosaryLaunch extends StatelessWidget {
       tooltip: tip,
       icon: Icon(icon, size: 34),
       color: m.cardInk,
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints(minWidth: 32, minHeight: 48),
       onPressed: () => step(d),
     );
     return Stack(
       children: [
         RaisedSurface(
-          padding: const EdgeInsets.fromLTRB(22, 18, 22, 14),
+          padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
           child: SizedBox(
-            height: 240,
-            child: Stack(
+            height: 80,
+            child: Row(
               children: [
-                Positioned.fill(
-                  child: RosaryThumb(
-                    key: ValueKey(preset),
-                    preset: preset,
-                    dark: dark,
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(
-                    color: m.cardLo.withValues(
-                      alpha: 0.45,
-                    ), // the rosary shows through (Jason)
-                    border: Border.all(color: m.edge),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: DropdownButtonHideUnderline(
-                    child: DropdownButton<String>(
-                      key: const Key('rosary-preset'),
-                      isExpanded: true,
-                      value: preset,
-                      style: TextStyle(
-                        fontFamily: t.textFont,
-                        fontSize: 18,
-                        color: m.cardInk,
-                      ),
-                      items: [
-                        for (final e in rosaryPresets.entries)
-                          DropdownMenuItem(
-                            value: e.key,
-                            child: Text(
-                              '${e.value} (${e.key})',
-                              softWrap: false,
-                            ),
-                          ),
-                      ],
-                      onChanged: (id) => id == null ? null : onPreset(id),
+                arrow('rosary-prev', 'Previous rosary', Icons.chevron_left, -1),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: 22),
+                    child: Image.asset(
+                      'assets/rosary/$preset/strip.webp',
+                      key: Key('rosary-strip-$preset'),
+                      fit: BoxFit.contain,
+                      gaplessPlayback: true,
                     ),
                   ),
                 ),
-                Align(
-                  alignment: const Alignment(-1, 0.25),
-                  child: arrow(
-                    'rosary-prev',
-                    'Previous rosary',
-                    Icons.chevron_left,
-                    -1,
-                  ),
-                ),
-                Align(
-                  alignment: const Alignment(1, 0.25),
-                  child: arrow(
-                    'rosary-next',
-                    'Next rosary',
-                    Icons.chevron_right,
-                    1,
-                  ),
-                ),
+                arrow('rosary-next', 'Next rosary', Icons.chevron_right, 1),
               ],
             ),
           ),
         ),
-        const Positioned.fill(child: CornerOrnaments(card: true)),
+        const Positioned.fill(
+          child: IgnorePointer(child: CornerOrnaments(card: true)),
+        ),
+        Positioned(
+          top: 6,
+          right: 6,
+          child: Material(
+            color: m.cardHi.withValues(alpha: 0.9),
+            shape: RoundedRectangleBorder(
+              side: BorderSide(color: m.edge),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: InkWell(
+              key: const Key('rosary-expand'),
+              onTap: () => RosaryPickerWindow.show(
+                context,
+                preset: preset,
+                onPreset: onPreset,
+                dark: dark,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(3),
+                child: Icon(Icons.open_in_full, size: 18, color: m.cardInk),
+              ),
+            ),
+          ),
+        ),
       ],
     );
   }

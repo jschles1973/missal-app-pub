@@ -1,4 +1,4 @@
-// Rosary launch screen (style guide §9, Jason 2026-12-17): Begin Rosary shows on a phone without scrolling.
+// Rosary launch screen (style guide §9, Jason 2026-12-17/18): it fits a phone without scrolling; the expand window.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:missal/data/content_pack.dart';
@@ -16,7 +16,7 @@ void main() {
     loadRealFonts,
   ); // the test font wraps the headings and would misplace the button
   testWidgets(
-    'Begin Rosary fits on a 1080 x 2400 phone; touching the rosary magnifies it',
+    'Begin Rosary fits on a 1080 x 2400 phone; the expand window magnifies and swipes',
     (t) async {
       t.view.physicalSize = const Size(1080, 2400);
       t.view.devicePixelRatio = 2.625;
@@ -41,27 +41,31 @@ void main() {
       await t.pump();
       final begin = t.getRect(find.byKey(const Key('begin-rosary')));
       expect(begin.bottom, lessThanOrEqualTo(2400 / 2.625 - 24));
-      // touching the picture magnifies at once; moving follows the finger; letting go shows it whole (Jason)
+      // expand window (Jason 12-18): hold magnifies, drags move it by the zoom, letting go shows it whole; swipes step
+      await t.tap(find.byKey(const Key('rosary-expand')));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 400));
       RosaryThumbState thumb() => t.state(find.byType(RosaryThumb));
       final c = t.getCenter(find.byType(RosaryThumb));
-      final page = t.getRect(find.byKey(const Key('begin-rosary')));
       final g = await t.startGesture(c);
       await t.pump();
-      expect(thumb().shift, isNotNull); // no wait
+      expect(thumb().shift, isNull); // a quick touch could still be a swipe
+      await t.pump(RosaryThumb.hold + const Duration(milliseconds: 20));
+      expect(thumb().shift, isNotNull);
       final y = thumb().shift!.dy;
-      await g.moveBy(const Offset(0, 40));
+      await g.moveBy(const Offset(0, 20));
       await t.pump();
-      expect(
-        thumb().shift!.dy,
-        closeTo(y + 40, 0.01),
-      ); // the picture moves down with the finger
-      expect(
-        t.getRect(find.byKey(const Key('begin-rosary'))),
-        page,
-      ); // the page did not scroll
+      expect(thumb().shift!.dy, closeTo(y + 20 * RosaryThumb.zoom, 0.01));
       await g.up();
       await t.pump();
       expect(thumb().shift, isNull);
+      final before = t.widget<Text>(find.byKey(const Key('picker-name'))).data;
+      await t.flingFrom(c, const Offset(-120, 0), 800);
+      await t.pump();
+      expect(
+        t.widget<Text>(find.byKey(const Key('picker-name'))).data,
+        isNot(before),
+      );
     },
   );
 }

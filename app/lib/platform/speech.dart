@@ -31,6 +31,30 @@ abstract class Speech {
   Future<void> useVoice(String? name);
 }
 
+/// The phone's English voices, once each (Jason 2026-12-17): installed only, local over network, by language.
+List<VoiceInfo> cleanVoices(List<Object?> raw) {
+  final byVoice = <String, VoiceInfo>{};
+  for (final v in raw) {
+    if (v is! Map) continue;
+    final name = '${v['name']}', locale = '${v['locale']}';
+    final features = '${v['features']}'.toLowerCase();
+    if (!locale.toLowerCase().startsWith('en')) continue;
+    if (features.contains('notinstalled')) continue; // not on the phone yet
+    final network =
+        name.endsWith('-network') || '${v['network_required']}' == '1';
+    final key = name.replaceAll(RegExp(r'-(local|network)$'), '');
+    final had = byVoice[key];
+    if (had == null || (had.network && !network)) {
+      byVoice[key] = VoiceInfo(name, locale, network: network);
+    }
+  }
+  return byVoice.values.toList()..sort(
+    (a, b) => a.locale == b.locale
+        ? a.name.compareTo(b.name)
+        : a.locale.compareTo(b.locale),
+  );
+}
+
 /// One of the phone's voices: its id, language, and whether it needs the network.
 class VoiceInfo {
   const VoiceInfo(this.name, this.locale, {this.network = false});
@@ -66,17 +90,7 @@ class PhoneSpeech implements Speech {
   @override
   Future<List<VoiceInfo>> voices() async {
     await _start();
-    return _voices ??= [
-      for (final v in (await _tts.getVoices as List?) ?? const [])
-        if (v is Map && '${v['locale']}'.toLowerCase().startsWith('en'))
-          VoiceInfo(
-            '${v['name']}',
-            '${v['locale']}',
-            network:
-                '${v['network_required']}' == '1' ||
-                '${v['name']}'.contains('network'),
-          ),
-    ];
+    return _voices ??= cleanVoices((await _tts.getVoices as List?) ?? const []);
   }
 
   @override

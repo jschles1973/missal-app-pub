@@ -68,7 +68,7 @@ class _SoundPanelState extends State<SoundPanel> {
         .catchError((Object _) => null);
   }
 
-  /// "US English · Voice 3", numbered within each language; "(needs download)" for network voices.
+  /// "US English · Voice 3", numbered within each language.
   String _label(VoiceInfo v) {
     final same = voices.where((x) => x.locale == v.locale).toList();
     final loc = v.locale.replaceAll('_', '-').toLowerCase();
@@ -81,7 +81,7 @@ class _SoundPanelState extends State<SoundPanel> {
       'en-ca' => 'Canadian English',
       _ => v.locale,
     };
-    return '$lang · Voice ${same.indexOf(v) + 1}${v.network ? ' (needs download)' : ''}';
+    return '$lang · Voice ${same.indexOf(v) + 1}';
   }
 
   Future<void> _sample() async {

@@ -35,7 +35,11 @@ extension _RosaryCamera on _RosaryScreenState {
     );
     final ys = [for (final n in plan.nodes) n.at.y];
     final i = node.clamp(0, ys.length - 1);
-    final tr = handTrack(ys, i, top, bottom, k);
+    // decades: the hand starts higher and ends where it did (Jason 2026-12-17); the zoom stays the same
+    final r = view == 0
+        ? (bottom: bottom, climb: 0.7)
+        : raisedStart(top, bottom);
+    final tr = handTrack(ys, i, top, r.bottom, k, climb: r.climb);
     final x = plan.nodes[i].kind == 'crucifix' ? 0.7 : 0.8;
     return RosaryCamera(k, body.width * x - k * lineX, tr.dy);
   }

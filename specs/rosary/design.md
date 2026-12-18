@@ -85,3 +85,7 @@ Texts: prayers come from the existing core pack (`prayer`, `prayer_line`): Hail 
 ## Build 17 (Jason 2026-12-17)
 
 Design of each Build 17 item, with its files: `build-17.md`.
+
+## Build 19 (Jason 2026-12-17/18)
+
+Design of each Build 19 item, with its files: `build-19.md`.
