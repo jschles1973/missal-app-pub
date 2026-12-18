@@ -81,7 +81,10 @@ class _Legend extends StatelessWidget {
     );
     Widget item(Widget mark, String what) => Row(
       children: [
-        SizedBox(width: 50, child: Center(child: mark)),
+        SizedBox(
+          width: 50,
+          child: FittedBox(fit: BoxFit.scaleDown, child: mark),
+        ),
         const SizedBox(width: 6),
         Expanded(child: Text(what, style: style)),
       ],

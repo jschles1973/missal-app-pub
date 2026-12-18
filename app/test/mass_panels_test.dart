@@ -9,6 +9,7 @@ import 'package:missal/platform/pack_files.dart';
 import 'package:missal/state/settings.dart';
 
 import 'support/open_today.dart';
+import 'support/real_fonts.dart';
 
 Future<Packs> _packs() async => Packs(
   ContentPack.open('assets/packs/core.sqlite'),
@@ -75,6 +76,8 @@ void main() {
   testWidgets('the whole Key fits in under half the screen, no scrolling', (
     tester,
   ) async {
+    // Measured with the app's own fonts: the test font is far taller.
+    await loadRealFonts();
     await _open(tester);
     expect(find.byKey(const Key('line-toggle')), findsOneWidget);
     await tester.tap(find.byKey(const Key('legend-handle')));
