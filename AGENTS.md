@@ -39,6 +39,7 @@ Flutter layout traps or project history; it is not needed for ordinary changes.
   `~/AI/Missal_App/shared/mailbox/` (`outbox/` = from Smalloe, `inbox/` = to Smalloe).
 - Smalloe never works in missal-app-pub-claude and never force-pushes or deletes branches or
   releases.
+- No agent changes `CLAUDE.md` or this file without Jason's approval (Jason, 2026-12-18).
 
 ## Choosing a solution
 - Built-in first: say how a typical Android or iPhone developer would do it, and lead with what

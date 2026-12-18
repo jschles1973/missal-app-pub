@@ -451,18 +451,7 @@ void main() {
     await tester.tap(find.byKey(const Key('legend-handle')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('legend-sheet')), findsOneWidget);
-    await tester.dragUntilVisible(
-      find.text('Said or sung: either is right.'),
-      find.byKey(const Key('legend-sheet')),
-      const Offset(0, -60),
-    );
     expect(find.text('Said or sung: either is right.'), findsOneWidget);
-    await tester.pumpAndSettle();
-    await tester.dragUntilVisible(
-      find.text('Sign of the Cross.'),
-      find.byKey(const Key('legend-sheet')),
-      const Offset(0, -60),
-    );
     expect(find.text('Sign of the Cross.'), findsOneWidget);
     expect(find.text('✠'), findsOneWidget);
   });

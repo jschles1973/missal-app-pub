@@ -1,4 +1,4 @@
-// The Mass title card: title, form, date, rank, text size, Settings and the
+// The Mass title card: title, form, date, text size, Settings and the
 // lower-right buttons.
 part of 'mass_screen.dart';
 
@@ -11,15 +11,21 @@ extension _MassTitleCard on _MassScreenState {
     return Positioned(
       right: 10,
       bottom: 12 + MediaQuery.viewPaddingOf(context).bottom,
-      child: Row(
-        children: [
-          button(
-            const Key('line-toggle'),
-            s.readingLine ? 'Hide the reading line' : 'Show the reading line',
-            s.readingLine ? Icons.horizontal_rule : Icons.drag_handle,
-            () => s.update((x) => x.readingLine = !x.readingLine),
-          ),
-        ],
+      // Hidden while the Key is open, so it covers neither the Key nor its handle (Jason, 2026-12-18).
+      child: AnimatedBuilder(
+        animation: _keyCtrl,
+        builder: (_, row) =>
+            _keyCtrl.value > 0.001 || _draggingKey ? const SizedBox() : row!,
+        child: Row(
+          children: [
+            button(
+              const Key('line-toggle'),
+              s.readingLine ? 'Hide the reading line' : 'Show the reading line',
+              s.readingLine ? Icons.horizontal_rule : Icons.drag_handle,
+              () => s.update((x) => x.readingLine = !x.readingLine),
+            ),
+          ],
+        ),
       ),
     );
   }

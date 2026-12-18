@@ -244,7 +244,7 @@ No virtualenv is set up by the repo; CI uses the system Python. [Verified in fil
 ### Accounts and services (setup steps only)
 
 1. **GitHub**: repo `jschles1973/Missal_App` is private. The harness needs push access
-   to feature branches only; Jason merges. Repo secrets `BETA_KEYSTORE_BASE64` and
+   to feature branches only; any agent merges once CI is green and another agent has reviewed it (AGENTS.md, Merges and peers). Repo secrets `BETA_KEYSTORE_BASE64` and
    `BETA_KEYSTORE_PASSWORD` already exist. [Verified in files/logs]
 2. **Release `lectionary-texts`**: Jason uploads `usccb-readings.json` to it through the
    GitHub web page. CI downloads it. [Inferred from context]
@@ -298,7 +298,7 @@ On a phone: install the APK from the `latest-build` release.
 ### Process gate
 
 Jason gives the go, the agent pushes one branch and opens one PR, CI goes green, Jason
-tests, Jason merges. [Inferred from context]
+tests, then any agent merges after another agent's review (AGENTS.md, Merges and peers).
 
 ---
 
@@ -359,7 +359,7 @@ request on `jschles1973/Missal_App`.
 - **Decision cards** for every choice that changes the goal (for example "Run Divinum
   Officium's own engine" vs "Rewrite their rules in Python"; Jason chose Python).
   [Verified in files/logs]
-- **One PR per change, green CI, Jason merges.** The agent watches CI and reports "green and
+- **One PR per change, green CI, another agent reviews, any agent merges.** The agent watches CI and reports "green and
   ready to merge". [Verified in files/logs]
 - **Coordinator relays.** Bug reports and ideas from Jason in the project chat were passed to
   the thread that owned the work. [Verified in files/logs]

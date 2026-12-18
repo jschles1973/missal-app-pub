@@ -45,4 +45,4 @@ your task; add new one-line lessons here, not to the main files.
 - Mock-ups must show what Jason named (the top of the painting, no borders): check the still before sending it; clip any blurred image to its box (Jason, 2026-12-17).
 
 ## Lessons from Jason (merges, 2026-12-18)
-- Don't wait for Jason's yes on a merge: with CI green and another agent's review, open it yourself and report the build number and APK link; agents coordinate in `~/AI/Missal_App/shared/mailbox/`.
+- Don't wait for Jason's yes on a merge: with CI green and another agent's review, merge it yourself and report the build number and APK link; agents coordinate in `~/AI/Missal_App/shared/mailbox/`.
