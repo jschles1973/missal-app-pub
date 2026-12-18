@@ -30,6 +30,7 @@ import '../../ui/widgets/round_button.dart';
 part 'mass_rows.dart';
 part 'mass_diagram.dart';
 part 'mass_marks.dart';
+part 'mass_panels.dart';
 part 'mass_title_card.dart';
 part 'mass_widgets.dart';
 
@@ -67,7 +68,7 @@ class MassScreen extends StatefulWidget {
   State<MassScreen> createState() => _MassScreenState();
 }
 
-class _MassScreenState extends State<MassScreen> {
+class _MassScreenState extends State<MassScreen> with TickerProviderStateMixin {
   final _list = ItemScrollController();
   final _positions = ItemPositionsListener.create();
   final _railKeys = <int, GlobalKey>{};
@@ -80,10 +81,18 @@ class _MassScreenState extends State<MassScreen> {
   var _skipped = <int>{}; // parts a pick leaves out (no rail chip)
   var _postureAt = <int>{}; // heads whose posture tag shows: where it changes
   int _current = -1;
-  bool _keyOpen = false; // the key panel (R3.20)
   bool _collapsed = false; // silent runs shown as one line (R3.17)
   final _headerKey = GlobalKey();
-  bool _cardOpen = true; // the title card, shown or pushed up (Jason)
+
+  /// The two panels driven by their handles: 1 open, 0 hidden (R3.2, R3.20).
+  late final AnimationController _cardCtrl;
+  late final AnimationController _keyCtrl;
+  bool _draggingCard = false;
+  bool _draggingKey = false;
+  double? _cardH; // the card's natural height while laid out
+  double? _keyH; // the key panel's natural height while laid out
+  final _cardKey = GlobalKey();
+  final _keyPanelKey = GlobalKey();
 
   /// Where the reading line is (Settings keeps it between Masses).
   double get _line => widget.settings.lineAt;
@@ -95,6 +104,14 @@ class _MassScreenState extends State<MassScreen> {
   @override
   void initState() {
     super.initState();
+    _cardCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 200),
+    )..value = 1.0;
+    _keyCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 200),
+    );
     _build();
     _positions.itemPositions.addListener(_onScroll);
     widget.settings.addListener(_onSettings);
@@ -207,6 +224,8 @@ class _MassScreenState extends State<MassScreen> {
   void dispose() {
     _positions.itemPositions.removeListener(_onScroll);
     widget.settings.removeListener(_onSettings);
+    _cardCtrl.dispose();
+    _keyCtrl.dispose();
     if (_wake) WakelockPlus.disable().catchError((_) {});
     super.dispose();
   }
@@ -403,7 +422,7 @@ class _MassScreenState extends State<MassScreen> {
                           ),
                         ),
                       _sectionJumps(),
-                      if (_keyOpen) _keyPanel(t, h),
+                      _keyPanel(t, h),
                       _buttons(t),
                     ],
                   );

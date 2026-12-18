@@ -8,7 +8,8 @@ Mass and the modern Mass comes from `lib/domain/`, not from this folder.
 | `mass_screen.dart` | The screen's state: building the rows, scrolling, the current line, settings changes. The other files are `part`s of it. |
 | `mass_rows.dart` | The parts rail and every row of the text: headings, lines, bells, rubrics, choices, collapsed silent prayers; the current block's look. |
 | `mass_diagram.dart` | The sanctuary diagram in the title card, and the reading line's handles. |
-| `mass_title_card.dart` | The title card with its date row, its pull handle, the text size and Settings buttons, the up and down buttons, the lower-right buttons and the key panel. |
+| `mass_title_card.dart` | The title card with its date row, the text size and Settings buttons, the up and down buttons and the lower-right buttons. |
+| `mass_panels.dart` | Both collapsible panels by their handles: the title card's and the key panel's clip, drag and snap (R3.2, R3.20). |
 | `mass_widgets.dart` | Small widgets: rail chips, the posture tag, the reading line, the key to the marks, a choice's chips. |
 
 The part files hold `extension`s on the screen's state class, so they share its fields. An
@@ -36,9 +37,10 @@ extension may not call `setState`, so they call `_update` instead.
 - **Collapse silent prayers (R3.17).** With the Settings switch on, each run of silent lines, with
   the rubrics between them, shows as one line "The priest prays silently." (`domain/silent_runs.dart`);
   bells and spoken lines split a run, and up and down treat the run as one block.
-- **Key to the marks (R3.20).** The (i) button opens the key as a panel that slides up inside the
-  screen, under the lower-right buttons, which stay on top and unmoved; the (i) becomes a close
-  mark. The button or the panel's drag bar closes it.
+- **Key to the marks (R3.20).** A handle always sits on the bottom edge of the screen; pulling it
+  up slides the key panel open above it, pushing it down closes the panel, and a tap toggles.
+  The panel follows the finger while held and snaps when let go; at rest only the handle shows.
+  There is no eye button — the lower-right row keeps just the reading line toggle.
 - **Rail and diagram.** Both follow the last row of any kind (heading, note, choice or line) at the
   reading line, so they change as soon as a part's heading scrolls onto it. Tapping a part on the
   rail puts its first line on the reading line.
@@ -52,8 +54,10 @@ extension may not call `setState`, so they call `_update` instead.
   (`RaisedSurface`, with the style's card corners), which never scrolls with the Mass. Under the
   title one narrow regular row gives the date and kind of Mass, e.g. "Tuesday, Jan 19, 2027 ·
   Modern Mass" (R3.2); the rank and silence status are left out (Jason, 2026-11-28). The diagram
-  shows only here, when the Settings switch is on (R2.5). Its pull handle hides the docked
-  diagram (push up) and brings it back (pull down or tap); the title stays. The buttons, the lower-right ones
+  shows only here, when the Settings switch is on (R2.5). Its pull handle hides the whole card —
+  title, date row and diagram — to just itself under the top bar (slide up), and brings it back
+  (slide down or tap); both panels follow the finger while held and snap on release
+  (`mass_panels.dart`). The buttons, the lower-right one
   and every choice's options wear the theme's material (`ControlFace`, `OptionChip`).
 - **Text size (Jason).** A−/A+ also scale the labels around the text: the rail, the choice
   options, the title card, the day card, the key panel (`_scaled`, a text scaler of the

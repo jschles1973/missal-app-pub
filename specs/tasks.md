@@ -377,6 +377,13 @@ Jason's go, 2026-12-13: back out every voice feature to shrink the app (about 24
 - [x] **21.2 Light audit** (Jason's option B): unused files, packages and pictures; a size report; a phone-only APK beside the emulator one. Build 12. Found: no unreachable Dart files, unused packages or pictures; removed the pipeline's onnx packages, SlideSwitch's track height (only the prayer controls set it) and the committed Python byte code. CI now publishes `missal-build-N.apk` (phones, arm64) and `missal-build-N-emulator.apk` (x86-64), each with the same version code.
 - [x] **21.3 Try it on the phone**: prayers open and read as text; Settings has no voice sections; the APK is about 51 MB. *Needs you.*
 
+## M22. Both panels work by their handle (Jason, 2026-12-18)
+
+Jason's go, 2026-12-18: the title card and the key panel each collapse fully to just their own always-visible handle; both follow the finger while held and snap open or closed on release; a tap toggles; the key's eye/close button goes (R3.2, R3.20).
+
+- [x] **22.1 One gesture for both panels** (R3.2, R3.20). The card hides its title, date row and diagram to just the handle under the top bar; the key opens from a handle on the bottom edge; `mass_panels.dart` holds both handles and their drag logic; the eye button and the panel's inner drag bar are removed. **Done when** tests show the whole card gone but the top bar kept, the key opened and closed by its handle with slide and tap, no legend button, and the lower-right row still matching the up/down buttons.
+- [ ] **22.2 Try it on the emulator**: slide the title card up by its handle and back down, then tap it; pull the key open from the bottom handle and push it shut; each ends at just its handle and the Mass gets the room. *Needs you.*
+
 ## Rosary (R23)
 
 Tasks and their state: [specs/rosary/tasks.md](rosary/tasks.md). Built in one pull request (Build 14): engine port, praying screen, read-aloud, sounds, Choose the Mysteries, closing prayers.
