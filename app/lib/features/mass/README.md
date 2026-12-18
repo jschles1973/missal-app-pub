@@ -9,7 +9,7 @@ Mass and the modern Mass comes from `lib/domain/`, not from this folder.
 | `mass_rows.dart` | The parts rail and every row of the text: headings, lines, bells, rubrics, choices, collapsed silent prayers; the current block's look. |
 | `mass_diagram.dart` | The sanctuary diagram in the title card, and the reading line's handles. |
 | `mass_title_card.dart` | The title card with its date row, the text size and Settings buttons, the up and down buttons and the lower-right buttons. |
-| `mass_panels.dart` | Both collapsible panels by their handles: the title card's and the key panel's clip, drag and snap (R3.2, R3.20). |
+| `mass_panels.dart` | Both collapsible panels by their handles: the title card's and the key panel's clip, drag and snap, and double tap to close (R3.2, R3.20). |
 | `mass_widgets.dart` | Small widgets: rail chips, the posture tag, the reading line, the key to the marks, a choice's chips. |
 
 The part files hold `extension`s on the screen's state class, so they share its fields. An
@@ -39,6 +39,8 @@ extension may not call `setState`, so they call `_update` instead.
   bells and spoken lines split a run, and up and down treat the run as one block.
 - **Key to the marks (R3.20).** A handle always sits on the bottom edge of the screen; pulling it
   up slides the key panel open above it, pushing it down closes the panel, and a tap toggles.
+  A double tap anywhere on the open key or the title card closes it. The key fits without
+  scrolling, short entries two to a line, and the reading-line button hides while it is open.
   The panel follows the finger while held and snaps when let go; at rest only the handle shows.
   There is no eye button — the lower-right row keeps just the reading line toggle.
 - **Rail and diagram.** Both follow the last row of any kind (heading, note, choice or line) at the

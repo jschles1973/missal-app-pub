@@ -1,6 +1,6 @@
 // The Mass screen's two collapsible panels and their handles: each follows a
 // finger while held, snaps open or closed on release, and at rest leaves only
-// its handle showing (R3.2, R3.20).
+// its handle showing; a double tap closes either (R3.2, R3.20).
 part of 'mass_screen.dart';
 
 extension _MassPanels on _MassScreenState {
@@ -14,7 +14,10 @@ extension _MassPanels on _MassScreenState {
         child: Align(
           alignment: Alignment.bottomLeft,
           heightFactor: _cardCtrl.value,
-          child: KeyedSubtree(key: _cardKey, child: _cardBody(t)),
+          child: KeyedSubtree(
+            key: _cardKey,
+            child: _closeOnDoubleTap(true, _cardBody(t)),
+          ),
         ),
       );
     },
@@ -64,7 +67,7 @@ extension _MassPanels on _MassScreenState {
                 heightFactor: _keyCtrl.value,
                 child: KeyedSubtree(
                   key: _keyPanelKey,
-                  child: _legendBody(t, h),
+                  child: _closeOnDoubleTap(false, _legendBody(t, h)),
                 ),
               ),
             );
@@ -75,7 +78,7 @@ extension _MassPanels on _MassScreenState {
     ),
   );
 
-  /// The key list itself, capped at three quarters of the text area's height.
+  /// The key itself; it fits without scrolling, so the cap is only a guard for huge text sizes.
   Widget _legendBody(MissalTokens t, double h) => Material(
     key: const Key('legend-panel'),
     color: t.chrome,
@@ -83,18 +86,7 @@ extension _MassPanels on _MassScreenState {
     borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
     child: ConstrainedBox(
       constraints: BoxConstraints(maxHeight: h * 0.75),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Room under the list for the floating button and the handle.
-          Flexible(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 86),
-              child: _scaled(_Legend(t: t)),
-            ),
-          ),
-        ],
-      ),
+      child: SingleChildScrollView(child: _scaled(_Legend(t: t))),
     ),
   );
 
@@ -108,20 +100,38 @@ extension _MassPanels on _MassScreenState {
         label: open ? 'Close the key' : 'Key to the marks',
         excludeSemantics: true,
         onTap: () => _tapPanel(false),
-        child: GestureDetector(
-          key: const Key('legend-handle'),
-          behavior: HitTestBehavior.opaque,
-          onTap: () => _tapPanel(false),
-          onVerticalDragStart: (_) => _startPanel(false),
-          onVerticalDragUpdate: (d) => _movePanel(_keyCtrl, d, false),
-          onVerticalDragEnd: (d) => _endPanel(d, false),
-          child: _pill(t),
+        // Only the pill catches touches, so a scroll along the bottom edge stays a scroll (review of PR 27).
+        child: SizedBox(
+          width: double.infinity,
+          height: 22,
+          child: Center(
+            child: GestureDetector(
+              key: const Key('legend-handle'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _tapPanel(false),
+              onVerticalDragStart: (_) => _startPanel(false),
+              onVerticalDragUpdate: (d) => _movePanel(_keyCtrl, d, false),
+              onVerticalDragEnd: (d) => _endPanel(d, false),
+              child: SizedBox(width: 96, child: _pill(t)),
+            ),
+          ),
         ),
       );
     },
   );
 
-  /// The 40×5 pill both handles show.
+  /// A double tap anywhere on a panel closes it, as a tap on its handle does (Jason, 2026-12-18).
+  Widget _closeOnDoubleTap(bool card, Widget child) => GestureDetector(
+    key: Key(card ? 'card-double-tap' : 'legend-double-tap'),
+    behavior: HitTestBehavior.opaque,
+    onDoubleTap: () {
+      final c = card ? _cardCtrl : _keyCtrl;
+      if (c.value >= 0.5) _tapPanel(card);
+    },
+    child: child,
+  );
+
+  /// The 40×5 pill both handles show, as wide as its parent allows.
   Widget _pill(MissalTokens t) => SizedBox(
     width: double.infinity,
     height: 22,

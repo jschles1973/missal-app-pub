@@ -78,6 +78,10 @@ jobs:
         run: |
           pip install -r requirements.txt
           make test packs
+      # Keeps Gradle's downloads between runs, so Maven Central's rate limit (HTTP 429) stops failing builds.
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
       - uses: subosito/flutter-action@v2
         with:
           channel: stable

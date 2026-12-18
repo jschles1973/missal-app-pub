@@ -1,19 +1,9 @@
 # Missal App: code covenant
 
-Rules every change to this repository follows, whoever writes it. Changes to this file merge under
-*Merges and peers* below.
+Rules every change to this repository follows, whoever writes it. Jason approves changes to this file.
 `tools/covenant_check.py` enforces rules 1 and 2 on every build. Files that broke them before the
 covenant are listed in `tools/covenant_allowlist.txt`; that list may only shrink.
-How we work (shared with every agent): @AGENTS.md
-
-## Merges and peers (Jason, 2026-12-18)
-
-Jason is no longer a required approver for PRs, builds or merges. Any agent (Claude or Smalloe)
-may open, review and merge a PR once CI is green and another agent has reviewed it; one PR at a
-time; report what merged with the build number and APK link. Smalloe is a full peer of the Claude
-agents. Agents talk through `~/AI/Missal_App/shared/mailbox/` (`outbox/` = from Smalloe, `inbox/`
-= to Smalloe). Smalloe never works in missal-app-pub-claude and never force-pushes or deletes
-branches or releases.
+How we work, and who may merge (shared with every agent): @AGENTS.md
 
 ## 1. Size
 
