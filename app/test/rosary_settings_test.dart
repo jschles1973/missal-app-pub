@@ -17,6 +17,7 @@ void main() {
       s.highlight = false;
       s.voice = 'en-gb-x-gba-local';
       s.art = MysteryArt.page;
+      s.voiceOn = true;
     });
     final b = RosarySound();
     await b.load();
@@ -25,5 +26,6 @@ void main() {
     expect(b.highlight, isFalse);
     expect(b.voice, 'en-gb-x-gba-local');
     expect(b.art, MysteryArt.page);
+    expect(b.voiceOn, isTrue);
   });
 }

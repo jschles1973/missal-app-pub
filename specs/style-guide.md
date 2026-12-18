@@ -162,7 +162,7 @@ A launch screen precedes a usage event (a Mass, a Rosary) and asks only the choi
 6. The theme's foot picture along the bottom, as on the Mass launch screen. The page is solid (nothing of the next screen shows through).
 7. Controls of the usage event itself (play, back, next) never appear on a launch screen.
 
-Current launch screens: Mass Selection, the Mass's launch screen (Choose the Date, Choose the Mass form, Begin Mass); Rosary (Choose the Mysteries: four cards in a row; Choose Prayers: Opening and Closing prayers buttons, each opening a list of saved switches; Choose the Rosary: an ornamented card with a drop-down of names with their numbers, the rosary's picture behind it (the drop-down is see-through; touching it magnifies at once, dragging moves the picture with the finger, letting go shows the whole rosary; a drag on the picture never scrolls the page) and ‹ › to step through them; Begin Rosary).
+Current launch screens: Mass Selection, the Mass's launch screen (Choose the Date, Choose the Mass form, Begin Mass); Rosary, fitting one phone screen without scrolling (Jason 2026-12-18): Choose Mysteries and Prayers (four cards in a row; Mystery art: Framed, Title card or Full screen; Prayers: Opening and Closing buttons, each opening a list of saved switches); Choose the Rosary (its opening laid on its side: crucifix, five beads, medal; ‹ › to step through the rosaries; an expand button in the corner opens a near-square window with a drop-down of names, the whole rosary with large ‹ › and swipes, press and hold to magnify, and the name below); Reading Options (AI Voice Mode: Off, Leader, Full); More Settings (the rosary settings); Begin Rosary.
 
 ## 10. Home button (Jason, 2026-12-17)
 

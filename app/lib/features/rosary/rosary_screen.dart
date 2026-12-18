@@ -104,17 +104,17 @@ class _RosaryScreenState extends State<RosaryScreen>
           .cast<String, String>();
     });
     sound.load().catchError((Object _) {});
-    sound.addListener(_closingChanged);
+    sound.addListener(_settingsChanged);
     WidgetsBinding.instance.addObserver(this);
     sound.addListener(_syncMedia);
     _wireMedia();
   }
 
-  /// Prayer switches count until those prayers begin (Jason 2026-12-16); opening ones only before Begin Rosary.
-  void _closingChanged() {
+  /// Settings show at once (mystery art, Jason 12-17); prayer switches count until those prayers begin (12-16).
+  void _settingsChanged() {
     final want = rosarySteps(opening: sound.opening, optional: sound.closing);
     String ids(List<RosaryStep> l) => [for (final s in l) s.prayer].join();
-    if (ids(want) == ids(steps)) return;
+    if (ids(want) == ids(steps)) return setState(() {});
     String head(List<RosaryStep> l) =>
         ids(l.takeWhile((s) => s.prayer != 'credo').toList());
     if (!choosing && head(want) != head(steps)) return; // already begun
@@ -167,7 +167,7 @@ class _RosaryScreenState extends State<RosaryScreen>
 
   @override
   void dispose() {
-    sound.removeListener(_closingChanged);
+    sound.removeListener(_settingsChanged);
     WidgetsBinding.instance.removeObserver(this);
     sound.removeListener(_syncMedia);
     _unwireMedia();
@@ -276,13 +276,7 @@ class _RosaryScreenState extends State<RosaryScreen>
             key: const Key('rosary-sound'),
             tooltip: 'Rosary settings',
             icon: const Icon(Icons.tune),
-            onPressed: () => SoundPanel.show(
-              context,
-              sound,
-              speech: reader.speech,
-              style: (preset: () => views.preset, set: _setPreset),
-              views: views,
-            ),
+            onPressed: _openSettings,
           ),
           SettingsIconButton(settings: widget.settings),
         ],
@@ -373,6 +367,8 @@ class _RosaryScreenState extends State<RosaryScreen>
               if (choosing && mysteries != null)
                 Positioned.fill(
                   child: RosaryLaunch(
+                    sound: sound,
+                    onSettings: _openSettings,
                     mysteries: mysteries!,
                     group: group,
                     onPick: (g) => setState(() => group = g),
@@ -384,13 +380,7 @@ class _RosaryScreenState extends State<RosaryScreen>
                         builder: (_) => PrayerChoicesScreen.opening(sound),
                       ),
                     ),
-                    onBegin: () => setState(() {
-                      steps = rosarySteps(
-                        opening: sound.opening,
-                        optional: sound.closing,
-                      );
-                      choosing = false;
-                    }),
+                    onBegin: _begin,
                     onClosing: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) => PrayerChoicesScreen.closing(sound),

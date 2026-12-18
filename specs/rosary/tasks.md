@@ -44,3 +44,12 @@ Tasks 1–2 (assets) and 3–5 (logic) can go in either order; 6–8 need them. 
 - [x] 8 Glow timing, white glow on light themes, lens flare, rim on dark beads
 - [x] 9 Mystery art: Framed, Title card, Full screen
 - [x] 10 Closing Sign of the Cross
+
+## Build 19 (Jason 2026-12-18, one pull request)
+
+- [x] 1 Voice picker: one entry per voice, installed only
+- [x] 2 "us sinners": no added pause, read as written
+- [x] 3 Mystery art changes show at once
+- [x] 4 Decades: the hand starts higher, ends where it did
+- [x] 5 Glow and flare on the bead, not the finger
+- [x] 6 Launch screen redesign, expand window, AI Voice Mode

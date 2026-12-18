@@ -106,4 +106,24 @@ void main() {
   test('the three opening Hail Marys carry faith, hope and charity', () {
     expect([for (final x in s) ?x.intention], ['faith', 'hope', 'charity']);
   });
+
+  test(
+    'decades: the hand starts higher and ends where it did (Jason 2026-12-17)',
+    () {
+      const top = 200.0, bottom = 800.0;
+      final r = raisedStart(top, bottom);
+      final ys = [for (var n = 0; n < 12; n++) 1000.0 - 80 * n];
+      const k = 0.5;
+      final oldStart = handTrack(ys, 0, top, bottom, k).handY;
+      final oldEnd = handTrack(ys, 11, top, bottom, k).handY;
+      expect(
+        handTrack(ys, 0, top, r.bottom, k, climb: r.climb).handY,
+        lessThan(oldStart - 50),
+      );
+      expect(
+        handTrack(ys, 11, top, r.bottom, k, climb: r.climb).handY,
+        closeTo(oldEnd, 1e-9),
+      );
+    },
+  );
 }

@@ -33,17 +33,18 @@ void main() {
     );
     await t.pump();
     // Choose the Mysteries first (Jason 2026-12-16): pick Luminous, then Begin Rosary
-    expect(find.text('Choose the Mysteries'), findsOneWidget);
+    expect(find.text('Choose Mysteries and Prayers'), findsOneWidget);
     // the rosary can only start with Begin Rosary: no controls under the chooser (Jason 2026-12-16)
     expect(find.byTooltip('Next'), findsNothing);
     expect(find.byKey(const Key('select-rosary')), findsNothing);
-    // the launch screen (Jason 2026-12-17): the rosary is chosen on the page, by name or with ‹ ›
-    expect(find.byKey(const Key('rosary-preset')), findsOneWidget);
+    // the launch screen (Jason 2026-12-18): the rosary's opening on its side, ‹ › step through the rosaries
+    expect(find.byKey(const Key('rosary-preset')), findsNothing);
     expect(find.byKey(const Key('rosary-next')), findsOneWidget);
-    // the launch screen (Jason 2026-12-17): ‹ › steps to the next rosary, shown by name in the drop-down
-    String shown() => (t.widget(
-      find.byKey(const Key('rosary-preset')),
-    ) as DropdownButton<String>).value!;
+    expect(find.byKey(const Key('rosary-expand')), findsOneWidget);
+    expect(find.byKey(const Key('rosary-more-settings')), findsOneWidget);
+    expect(find.byKey(const Key('voice-mode')), findsOneWidget);
+    String shown() =>
+        '${t.widget(find.byWidgetPredicate((w) => w is Image && '${w.key}'.contains('rosary-strip-'))).key}';
     final first = shown();
     await t.ensureVisible(find.byKey(const Key('rosary-next')));
     await t.tap(find.byKey(const Key('rosary-next')));
@@ -85,7 +86,7 @@ void main() {
     await t.ensureVisible(find.byKey(const Key('begin-rosary')));
     await t.tap(find.byKey(const Key('begin-rosary')));
     await t.pump();
-    expect(find.text('Choose the Mysteries'), findsNothing);
+    expect(find.text('Choose Mysteries and Prayers'), findsNothing);
     for (var i = 0; i < 3; i++) {
       await t.tap(find.byTooltip('Next'));
       await t.pump();

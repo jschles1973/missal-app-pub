@@ -67,7 +67,7 @@ void main() {
     });
   }
 
-  test('"pray for us sinners": the voice gets a comma, the screen keeps the text (Jason 2026-12-17)', () async {
+  test('"pray for us sinners" is read as written, with no added pause (Jason 2026-12-17)', () async {
     final say =
         (jsonDecode(
                   File('assets/rosary/responses.json').readAsStringSync(),
@@ -82,6 +82,6 @@ void main() {
         'Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death.';
     await r.read([(shown, null)], () {});
     await Future<void>.delayed(const Duration(milliseconds: 300));
-    expect(speech.spoken.join(' '), contains('pray for us, sinners'));
+    expect(speech.spoken.join(' '), contains('pray for us sinners, now'));
   });
 }

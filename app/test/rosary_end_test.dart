@@ -64,7 +64,7 @@ void main() {
       expect(michael, isTrue);
       await t.tap(find.byKey(const Key('begin-again')));
       await t.pump(const Duration(seconds: 1));
-      expect(find.text('Choose the Mysteries'), findsOneWidget);
+      expect(find.text('Choose Mysteries and Prayers'), findsOneWidget);
     },
   );
 }

@@ -6,6 +6,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../../domain/rosary/plan.dart';
+import '../../domain/rosary/spline.dart';
 import '../../domain/rosary/sheet.dart';
 import 'rosary_parts.dart';
 
@@ -97,6 +98,14 @@ double flareAt(double t) {
       : 1 - Curves.easeOut.transform((t - rise) / (1 - rise));
 }
 
+/// Where the glow sits and how big: on the new node from the start, never on the gliding finger (Jason 2026-12-17).
+(Offset, double) glowSpot(Node n, Pt crucifix) => switch (n.kind) {
+  'crucifix' => (Offset(crucifix.x, crucifix.y), 120.0),
+  'medal' => (Offset(n.at.x, n.at.y), n.half * 1.6 + 30),
+  'chain' => (Offset(n.at.x, n.at.y), 45.0),
+  _ => (Offset(n.at.x, n.at.y), n.half * 2.2 + 18),
+};
+
 class _Painter extends CustomPainter {
   _Painter(
     this.l,
@@ -125,7 +134,7 @@ class _Painter extends CustomPainter {
     c.scale(cam.scale);
     c.drawImage(l.back, Offset.zero, q);
     final n = node, point = 1 - hold;
-    final g = _glowAt(n, hand);
+    final g = _glowAt(n);
     if (point > 0) _pool(c, g.$1, g.$2, point);
     // holder (compose_final.holding): palm on the crucifix, slid right, fully behind it
     final palm = h['palm'] as List,
@@ -158,19 +167,7 @@ class _Painter extends CustomPainter {
     c.restore();
   }
 
-  /// Where the glow sits and how big: on the crucifix, else riding with the gliding [hand] to the next bead.
-  (Offset, double) _glowAt(Node n, Offset hand) {
-    final at = Offset(hand.dx, hand.dy - n.half);
-    return switch (n.kind) {
-      'crucifix' => (
-        Offset(l.plan.crucifixCentre.x, l.plan.crucifixCentre.y),
-        120.0,
-      ),
-      'medal' => (at, n.half * 1.6 + 30),
-      'chain' => (at, 45.0),
-      _ => (at, n.half * 2.2 + 18),
-    };
-  }
+  (Offset, double) _glowAt(Node n) => glowSpot(n, l.plan.crucifixCentre);
 
   void _hand(Canvas c, ui.Image img, Offset at, double s, double a) {
     final src = Offset.zero & Size(img.width.toDouble(), img.height.toDouble()),

@@ -20,3 +20,15 @@
 /// The common zoom: the opening view's nodes just span the track (Jason B08: decades as zoomed as the opening).
 double trackZoom(List<double> introYs, double topStop, double bottomStop) =>
     (bottomStop - topStop) / (introYs.first - introYs.last);
+
+/// Decades: the hand starts [raise] of the track higher but ends where it did (Jason 2026-12-17); new bottom, climb.
+({double bottom, double climb}) raisedStart(
+  double topStop,
+  double bottomStop, {
+  double raise = 0.15,
+  double climb = 0.7,
+}) {
+  final end = bottomStop - climb * (bottomStop - topStop);
+  final b = bottomStop - raise * (bottomStop - topStop);
+  return (bottom: b, climb: (b - end) / (b - topStop));
+}
