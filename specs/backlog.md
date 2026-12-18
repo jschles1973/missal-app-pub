@@ -118,3 +118,4 @@ Each idea is placed in a release: **v1** (first release), **P2** (next phase), o
 | 2026-11-07 | R16 approved (all nine). Splash design drafted (design §6.1). |
 | 2026-11-07 | Splash design (§6.1) approved; mock-up made for review. |
 | 2026-11-15 | Listen mode (R17), Speaker mode (R18) and recording tests (R19) drafted from Jason's Q&A; listening moved from P2 into v1. |
+| 2026-12-17 | Build 18: the cantor's bead letter is C, not Ch, in the Mass text and the diagram (Jason); the Mass Key gains a Sign of the Cross entry (red ✠) at the bottom (Jason). |

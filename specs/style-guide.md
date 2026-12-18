@@ -37,7 +37,7 @@ Every line starts with two marks, inline, before its first word: no column of sp
 
 Bell lines start with their bell icons (`icon-bell`): one bell for a single ring, three bells for three rings. The label after them is short and says *when*, not *what*: "Elevation of the Host", "At the genuflection", "Sanctus", "Domine, non sum dignus". The words "the bell rings" are never used, because the icon says it.
 
-Each speaker has one fixed color, the same in every style and season, and the voice icon takes the speaker's color (color = who, shape = how; requirements R5.12): **P** priest, **S** server, **℟** people, **Ch** choir or cantor, **L** reader, **D** deacon, **Sd** subdeacon, and a note for Music (modern Mass hymns).
+Each speaker has one fixed color, the same in every style and season, and the voice icon takes the speaker's color (color = who, shape = how; requirements R5.12): **P** priest, **S** server, **℟** people, **C** choir or cantor, **L** reader, **D** deacon, **Sd** subdeacon, and a note for Music (modern Mass hymns).
 
 The Key panel (lower right) explains the marks; there is no key line at the top of the Mass (Jason, 2026-12-06).
 
