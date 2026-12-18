@@ -71,122 +71,120 @@ class _Legend extends StatelessWidget {
   const _Legend({required this.t});
   final MissalTokens t;
 
-  @override
-  Widget build(BuildContext context) {
-    final style = TextStyle(
-      fontFamily: t.uiFont,
-      fontSize: 14,
-      height: 1.2,
-      color: t.ink,
-    );
-    Widget item(Widget mark, String what) => Row(
+  TextStyle get _style =>
+      TextStyle(fontFamily: t.uiFont, fontSize: 14, height: 1.2, color: t.ink);
+
+  Widget _item(Widget mark, String what) => Row(
+    children: [
+      SizedBox(
+        width: 50,
+        child: FittedBox(fit: BoxFit.scaleDown, child: mark),
+      ),
+      const SizedBox(width: 6),
+      Expanded(child: Text(what, style: _style)),
+    ],
+  );
+
+  Widget _line(List<Widget> items) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 3),
+    child: Row(
       children: [
-        SizedBox(
-          width: 50,
-          child: FittedBox(fit: BoxFit.scaleDown, child: mark),
-        ),
-        const SizedBox(width: 6),
-        Expanded(child: Text(what, style: style)),
+        for (final (i, w) in items.indexed) ...[
+          if (i > 0) const SizedBox(width: 10),
+          Expanded(child: w),
+        ],
       ],
-    );
-    Widget line(List<Widget> items) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Row(
+    ),
+  );
+
+  Widget _glyph(String name, Color c) => MissalIcon(name, size: 20, color: c);
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    child: Padding(
+      key: const Key('legend-sheet'),
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 4),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final (i, w) in items.indexed) ...[
-            if (i > 0) const SizedBox(width: 10),
-            Expanded(child: w),
-          ],
+          Text(
+            'Key',
+            style: TextStyle(
+              fontFamily: t.uiFont,
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: t.ink,
+            ),
+          ),
+          const SizedBox(height: 2),
+          ..._entries(),
         ],
       ),
-    );
-    Widget glyph(String name, Color c) => MissalIcon(name, size: 20, color: c);
-    // Two short items to a line, so the whole key fits without scrolling (Jason, 2026-12-18).
-    return SafeArea(
-      child: Padding(
-        key: const Key('legend-sheet'),
-        padding: const EdgeInsets.fromLTRB(14, 10, 14, 4),
-        child: Column(
+    ),
+  );
+
+  /// Two short entries to a line, so the whole key fits without scrolling (Jason, 2026-12-18).
+  List<Widget> _entries() => [
+    _line([
+      _item(
+        const SpeakerBead('℟', height: 22),
+        'Everyone says or sings this. The words are in color.',
+      ),
+      _item(
+        const Row(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Key',
-              style: TextStyle(
-                fontFamily: t.uiFont,
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
-                color: t.ink,
-              ),
-            ),
-            const SizedBox(height: 2),
-            line([
-              item(
-                const SpeakerBead('℟', height: 22),
-                'Everyone says or sings this. The words are in color.',
-              ),
-              item(
-                const Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SpeakerBead('P', height: 15),
-                    SpeakerBead('S', height: 15),
-                    SpeakerBead('L', height: 15),
-                  ],
-                ),
-                'Priest, server, reader (also D deacon, C cantor or choir).',
-              ),
-            ]),
-            line([
-              item(glyph('aloud', t.muted), 'Said aloud.'),
-              item(glyph('silent', t.silent), 'Said silently by the priest.'),
-            ]),
-            line([
-              item(glyph('sung', t.accent), 'Sung.'),
-              item(
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    glyph('aloud', t.muted),
-                    Text('/', style: TextStyle(color: t.muted)),
-                    glyph('sung', t.accent),
-                  ],
-                ),
-                'Said or sung: either is right.',
-              ),
-            ]),
-            line([
-              item(glyph('bell', t.rubric), 'A bell rings.'),
-              item(
-                Text(
-                  '✠',
-                  style: TextStyle(
-                    fontFamily: t.uiFont,
-                    fontSize: 20,
-                    color: t.rubric,
-                  ),
-                ),
-                'Sign of the Cross.',
-              ),
-            ]),
-            line([
-              item(
-                Text('Red', style: style.copyWith(color: t.rubric)),
-                'What to do: stand, sit, kneel, and what is happening.',
-              ),
-            ]),
-            line([
-              item(
-                Container(width: 40, height: 2, color: t.accent),
-                'The reading line: the line on it is where you are. Slide it '
-                'by the handle at either end.',
-              ),
-            ]),
+            SpeakerBead('P', height: 15),
+            SpeakerBead('S', height: 15),
+            SpeakerBead('L', height: 15),
           ],
         ),
+        'Priest, server, reader (also D deacon, C cantor or choir).',
       ),
-    );
-  }
+    ]),
+    _line([
+      _item(_glyph('aloud', t.muted), 'Said aloud.'),
+      _item(_glyph('silent', t.silent), 'Said silently by the priest.'),
+    ]),
+    _line([
+      _item(_glyph('sung', t.accent), 'Sung.'),
+      _item(
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _glyph('aloud', t.muted),
+            Text('/', style: TextStyle(color: t.muted)),
+            _glyph('sung', t.accent),
+          ],
+        ),
+        'Said or sung: either is right.',
+      ),
+    ]),
+    _line([
+      _item(_glyph('bell', t.rubric), 'A bell rings.'),
+      _item(
+        Text(
+          '✠',
+          style: TextStyle(fontFamily: t.uiFont, fontSize: 20, color: t.rubric),
+        ),
+        'Sign of the Cross.',
+      ),
+    ]),
+    _line([
+      _item(
+        Text('Red', style: _style.copyWith(color: t.rubric)),
+        'What to do: stand, sit, kneel, and what is happening.',
+      ),
+    ]),
+    _line([
+      _item(
+        Container(width: 40, height: 2, color: t.accent),
+        'The reading line: the line on it is where you are. Slide it '
+        'by the handle at either end.',
+      ),
+    ]),
+  ];
 }
 
 /// A choice's options as chips (R3.13); options without text yet are muted italics.
