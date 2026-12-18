@@ -449,6 +449,14 @@ void main() {
       const Offset(0, -60),
     );
     expect(find.text('Said or sung: either is right.'), findsOneWidget);
+    await tester.pumpAndSettle();
+    await tester.dragUntilVisible(
+      find.text('Sign of the Cross.'),
+      find.byKey(const Key('legend-sheet')),
+      const Offset(0, -60),
+    );
+    expect(find.text('Sign of the Cross.'), findsOneWidget);
+    expect(find.text('✠'), findsOneWidget);
   });
 
   testWidgets('Settings open from the Mass and apply at once', (tester) async {

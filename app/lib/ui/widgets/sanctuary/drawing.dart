@@ -146,11 +146,13 @@ String sanctuarySvg(
     out.write(_pip(m.d, 'D', speakerColor('D', t), t.chrome));
   }
   if (p.l case final l?) {
+    // The cantor's bead shows one letter C, not Ch (Jason); its color still comes from 'Ch'.
+    final amboPsalm = pos == 'ambo-psalm';
     out.write(
       _pip(
         l,
-        pos == 'ambo-psalm' ? 'Ch' : 'L',
-        speakerColor(pos == 'ambo-psalm' ? 'Ch' : 'L', t),
+        amboPsalm ? 'C' : 'L',
+        speakerColor(amboPsalm ? 'Ch' : 'L', t),
         t.chrome,
       ),
     );
@@ -163,12 +165,14 @@ String sanctuarySvg(
 
 /// A speaker's bead for the text: the diagram's bead and letter, without the facing arrow.
 String speakerBeadSvg(String who, MissalTokens t) {
-  final size = who.length > 1 ? 10.5 : 13.0;
+  // The cantor's bead shows one letter C, not Ch (Jason); the code keeps 'Ch'.
+  final shown = who == 'Ch' ? 'C' : who;
+  final size = shown.length > 1 ? 10.5 : 13.0;
   const c = 16.5;
   return '<svg xmlns="http://www.w3.org/2000/svg" '
       'viewBox="0 0 ${_n(speakerBeadWidth)} ${_n(speakerBeadHeight)}">'
       '${_bead('speaker$who', c, c, _r, speakerColor(who, t), t.chrome)}'
-      '${who == 'M' ? _note : _letter(who, c, size)}</svg>';
+      '${who == 'M' ? _note : _letter(shown, c, size)}</svg>';
 }
 
 // Music's bead shows a note instead of a letter (R5.12).

@@ -114,7 +114,7 @@ class _Legend extends StatelessWidget {
                 SpeakerBead('L', height: 24),
               ],
             ),
-            'Priest, server, reader (also D deacon, Ch cantor or choir).',
+            'Priest, server, reader (also D deacon, C cantor or choir).',
           ),
           row(glyph('aloud', t.muted), 'Said aloud.'),
           row(glyph('silent', t.silent), 'Said silently by the priest.'),
@@ -139,6 +139,17 @@ class _Legend extends StatelessWidget {
             Container(width: 56, height: 2, color: t.accent),
             'The reading line: the line on it is where you are. Slide it by '
             'the handle at either end.',
+          ),
+          row(
+            Text(
+              '✠',
+              style: TextStyle(
+                fontFamily: t.uiFont,
+                fontSize: 20,
+                color: t.rubric,
+              ),
+            ),
+            'Sign of the Cross.',
           ),
         ],
       ),

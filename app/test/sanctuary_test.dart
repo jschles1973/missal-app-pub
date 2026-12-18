@@ -4,6 +4,7 @@ import 'package:missal/ui/theme/materials.dart';
 import 'package:missal/domain/model.dart';
 import 'package:missal/ui/theme/tokens.dart';
 import 'package:missal/ui/widgets/sanctuary.dart';
+import 'package:missal/ui/widgets/sanctuary/drawing.dart' show speakerBeadSvg;
 
 const _tlm = [
   'foot',
@@ -35,9 +36,17 @@ void main() {
 
   test('the cantor, not a reader, leads the psalm (Jason)', () {
     final psalm = sanctuarySvg(t, 'OF', 'ambo-psalm');
-    expect(psalm, contains('>Ch<'));
+    expect(psalm, contains('>C<'));
     expect(psalm, isNot(contains('>L<')));
     expect(sanctuarySvg(t, 'OF', 'ambo'), contains('>L<'));
+  });
+
+  test("the cantor's text bead shows one letter C (Jason)", () {
+    final bead = speakerBeadSvg('Ch', t);
+    expect(bead, contains('>C<'));
+    expect(bead, isNot(contains('>Ch<')));
+    // The reader keeps its own letter.
+    expect(speakerBeadSvg('L', t), contains('>L<'));
   });
 
   test('every view uses one frame and one pip size (Jason)', () {
