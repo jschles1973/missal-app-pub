@@ -91,6 +91,24 @@ void main() {
     expect(w.avePart(ave(4, 7)), 'b');
   });
 
+  test(
+    'double chain (27a): connectors on the strand, the loop and the pendant',
+    () {
+      final sh = _sheet('27a');
+      final intro = introPlan(sh, _geo);
+      expect(intro.strandRuns, hasLength(1));
+      final cn = intro.strand.where((s) => s.kind == 'CN').map((s) => s.image);
+      expect(cn.where((n) => n == 'connector_triangle'), hasLength(2));
+      expect(cn.where((n) => n == 'connector_ex'), hasLength(2));
+      final r = intro.strandRuns.single;
+      expect(r.gate!.contains(0), isTrue); // cut where a connector sits
+      expect(r.centre!.reduce((a, b) => a < b ? a : b), lessThan(r.twinS / 2));
+      final d2 = decadePlan(sh, _geo, 2);
+      expect(d2.beads.where((s) => s.kind == 'CN').length, greaterThan(8));
+      expect(d2.chains.every((c) => c.centre != null), isTrue);
+    },
+  );
+
   test('spline passes through its knots', () {
     final c = Curve.through([
       pt(0, 0),

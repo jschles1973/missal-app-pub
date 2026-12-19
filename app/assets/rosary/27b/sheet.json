@@ -1,0 +1,208 @@
+{
+ "name": "27b Christmas",
+ "cfg": {
+  "name": "27b Christmas",
+  "dir": "pink/27b/double",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_ruby",
+   "AB": "ave_emerald",
+   "CC": "chain_twin"
+  },
+  "mm": {
+   "CX": 50,
+   "CP": 24,
+   "PB": 10,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 10.89,
+  "chain_w": 98,
+  "rotate": [
+   "ave_as_paternoster_ruby",
+   "ave_emerald",
+   "paternoster_ruby"
+  ],
+  "construction": "double_chain",
+  "connectors": {
+   "ex": "connector_ex",
+   "triangle": "connector_triangle",
+   "short": "connector_short_single",
+   "long": "connector_long_single"
+  },
+  "note_construction": "Jason 2026-12-19, option B: one twin-chain tile on the single strand line; Ex ring between each Pater and its Aves, Triangle ring at crucifix and centerpiece, short single chain centerpiece to accessory medal; transparent between the chains and inside every connector",
+  "accessory": "medal_accessory",
+  "double_chain_v4": {
+   "locked": "2026-12-19 08:37 Jason (\"beautiful, lock it for all 5\")",
+   "renderer": "pilot_B/tools/render_poc/double_chain_poc.py (v4)",
+   "ave_px": 32.2,
+   "mm_px_medals": 5.75,
+   "chain_width_px": 9.2,
+   "chain_spacing_px": 33.5,
+   "nub": "tips on the chains outer edges",
+   "links": "from connector_long_single, same scale as the Ex/Triangle",
+   "ex_arms": "half slack, then 30% shorter (15% each end)",
+   "triangle_arms": "half slack, then 30% off the arm end",
+   "taper": "0.7 chain period, smoothstep, each chain on its own offset line",
+   "ex_bends": "warped along the strand",
+   "runs": "whole chain periods, start at a link join"
+  },
+  "ave_pattern": "fixed",
+  "decade_sequence": [
+   "ave_emerald",
+   "ave_emerald",
+   "ave_emerald",
+   "ave_emerald",
+   "ave_as_paternoster_ruby",
+   "ave_as_paternoster_ruby",
+   "ave_emerald",
+   "ave_emerald",
+   "ave_emerald",
+   "ave_emerald"
+  ],
+  "intro_sequence_aves": [
+   "ave_emerald",
+   "ave_emerald",
+   "ave_emerald"
+  ],
+  "note_pattern": "Jason 2026-12-19 09:05: fixed bead colour pattern per decade (Ave 1..10) and for the 3 intro Aves (crucifix to medal). Jason 09:35: the pattern is named 'fixed': the 10 decade Aves and 3 intro Aves are hand-picked; ave_variation and ave_orient still apply (rotate, flip/mirror, hue)",
+  "mm_by": {
+   "AB": "height",
+   "PB": "height"
+  },
+  "double": {
+   "S": 74.88000000000001,
+   "CW": 20.571428571428577,
+   "NUB": 11.72571428571429,
+   "LP": 71.5,
+   "taper": 50.05,
+   "tile_w": 98,
+   "ppm": 9.0,
+   "connector_ex": {
+    "ring_row": 29.819865319865315,
+    "E": 29.56964285714286,
+    "h": 62,
+    "w": 65
+   },
+   "connector_triangle": {
+    "ring_row": 23.854100106496276,
+    "E": 34.98987463837994,
+    "h": 78,
+    "w": 72
+   }
+  }
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.8887220331894994,
+  "PB_TAIL": 58.5,
+  "FG_CX": 771.121998945058,
+  "WCORR": 1.0,
+  "FG_PERIOD": 145.97916666666666,
+  "TRIM": [
+   0,
+   139,
+   143
+  ],
+  "L_INTRO": 2915.1339416000756,
+  "EYE_L": [
+   21.824324324324323,
+   24.20945945945946
+  ],
+  "EYE_R": [
+   169.66666666666666,
+   24.244897959183675
+  ],
+  "EYE_B": [
+   94.6774193548387,
+   214.4731182795699
+  ],
+  "EYE_X": [
+   116.60096153846153,
+   19.533653846153847
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.8131997642899234,
+  "ox": 600.2280494991161,
+  "oy": -14.781968179139653,
+  "eyeL": [
+   716.5156157925751,
+   97.43959929286977
+  ],
+  "eyeR": [
+   826.8264943875131,
+   112.87056067378587
+  ],
+  "n_top_holes": 8.0
+ },
+ "luminance": {
+  "ave_as_paternoster_ruby": 91.12753629405003,
+  "ave_emerald": 81.02274068945304,
+  "centerpiece_default": 139.84398999921973,
+  "chain_twin": 155.81648723196014,
+  "connector_ex": 157.18605725073553,
+  "connector_triangle": 155.0243777744245,
+  "crucifix_default": 98.50444060449145,
+  "paternoster_ruby": 89.1415166067236
+ },
+ "sizes": {
+  "ave_as_paternoster_ruby": [
+   83,
+   70
+  ],
+  "ave_emerald": [
+   86,
+   70
+  ],
+  "centerpiece_default": [
+   192,
+   237
+  ],
+  "chain_twin": [
+   98,
+   143
+  ],
+  "connector_ex": [
+   65,
+   62
+  ],
+  "connector_triangle": [
+   72,
+   78
+  ],
+  "crucifix_default": [
+   237,
+   315
+  ],
+  "paternoster_ruby": [
+   84,
+   76
+  ]
+ },
+ "chain": {
+  "body": 28.0,
+  "iscord": false,
+  "size": [
+   96,
+   139
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   94.60543889845096,
+   214.39457831325305
+  ],
+  "CX": [
+   116.64693388859968,
+   19.611529411764703
+  ],
+  "CX_centroid": [
+   120.88980950905993,
+   168.11851479015021
+  ]
+ },
+ "nohole": []
+}
