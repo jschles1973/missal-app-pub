@@ -113,6 +113,10 @@ class MissalTokens extends ThemeExtension<MissalTokens> {
           spreadRadius: 2,
         );
 
+  /// Background behind the word being read: faint on paper, a much stronger red on dark styles (Jason 2026-12-19).
+  Color get spokenBox =>
+      _dark ? rubric.withValues(alpha: 0.5) : rubric.withValues(alpha: 0.16);
+
   /// Background behind cards and sheets.
   final Color page;
 

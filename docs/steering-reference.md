@@ -46,3 +46,7 @@ your task; add new one-line lessons here, not to the main files.
 
 ## Lessons from Jason (merges, 2026-12-18)
 - Don't wait for Jason's yes on a merge: with CI green and another agent's review, merge it yourself and report the build number and APK link; agents coordinate in `~/AI/Missal_App/shared/mailbox/`.
+
+## Lessons from Jason (rosary voice, 2026-12-19)
+- How the voice reads is fixed only in `responses.json`'s `say` map ("pray for uh sinners", ". Amen" -> ", Amen"); never change the prayer text on screen — readers must see the official wording (with C1).
+- The 2026-12-16 no-added-comma rule has one exception Jason asked for: a comma before "Amen", where the full stop made the voice stop dead.
