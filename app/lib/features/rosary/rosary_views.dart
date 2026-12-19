@@ -8,8 +8,7 @@ import '../../domain/rosary/plan.dart';
 import 'rosary_parts.dart';
 import 'view_render.dart';
 
-/// Every standard rosary (Jason 2026-12-19: all sheets in one release; the seasonal double-chain 27a-e follow).
-/// 18 first: the default.
+/// Every standard rosary, 18 (the default) first; the seasonal double-chain 27a-e follow (Jason 2026-12-19).
 const rosaryPresets = {
   '18': 'Classic Everyday',
   '01': 'Dominican Habit',

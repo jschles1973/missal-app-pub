@@ -64,10 +64,7 @@ class BeadPattern {
     for (final v in (_cfg[k] as List?) ?? const []) v as String,
   ];
 
-  /// The Ave part for [key] (mono, multi, by_decade or fixed).
-  /// fixed (Jason 2026-12-19): the ten decade Aves and the three intro Aves are hand-picked, in prayer order
-  /// (decade_sequence: Ave 1..10, the same in every decade; intro_sequence_aves: crucifix to medal). Any pattern may
-  /// also hand-pick the intro Aves with intro_sequence_aves. Variation and orientation still apply.
+  /// The Ave part for [key]; fixed = hand-picked decade_sequence and intro_sequence_aves (Jason 2026-12-19).
   String avePart(BeadKey key, {int groups = 5, int per = 10}) {
     final pat = (_cfg['ave_pattern'] as String?) ?? 'mono';
     final intro = _list('intro_sequence_aves');
@@ -128,8 +125,7 @@ class BeadPattern {
 
   static bool isKnot(String name) => name.contains('knot');
 
-  /// Our Father part for decade [d] (0 = the first, by the crucifix).
-  /// fixed (Jason 2026-12-19): pater_palette lists every Our Father in order, d = 0 (by the crucifix) .. 5.
+  /// Our Father part for decade [d] (0 = the first, by the crucifix); fixed = pater_palette in that order.
   String paterPart(int d) {
     final pat = (_cfg['pater_pattern'] as String?) ?? 'mono';
     final pal = _list('pater_palette').isEmpty
