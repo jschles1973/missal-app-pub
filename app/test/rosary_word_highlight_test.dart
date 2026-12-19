@@ -55,6 +55,70 @@ void main() {
     ]);
   });
 
+  test(
+    '". Amen" -> ", Amen" keeps every spoken letter pointing at the shown text',
+    () {
+      const shown = 'world without end. Amen.';
+      final m = respellMapped(shown, {'. Amen': ', Amen'});
+      expect(m.text, 'world without end, Amen.');
+      final a = m.text.indexOf('Amen');
+      expect(shown.substring(m.back[a], m.back[a + 4]), 'Amen');
+    },
+  );
+
+  Future<Paint?> boxedWord(WidgetTester t, MissalTokens tokens) async {
+    final ave = ContentPack.open('assets/packs/core.sqlite').prayers
+        .firstWhere((p) => p.id == 'ave');
+    const marks = {'la': 'Sancta María', 'en': 'Holy Mary'};
+    final en = ave.lines.map((l) => l.en).join(' ');
+    final i = en.indexOf('Holy');
+    await t.pumpWidget(
+      MaterialApp(
+        theme: buildTheme(tokens, ThemeMaterial.vespers),
+        home: Scaffold(
+          body: PrayerBox(
+            label: 'Hail Mary',
+            lines: ave.lines,
+            settings: Settings.memory(),
+            marks: marks,
+            said: (start: i, end: i + 4),
+          ),
+        ),
+      ),
+    );
+    await t.pump(
+      const Duration(milliseconds: 300),
+    ); // let any switcher transition settle, then read the painted span
+    Paint? found;
+    for (final rt in t.widgetList<RichText>(find.byType(RichText))) {
+      rt.text.visitChildren((s) {
+        if (s is TextSpan && s.style?.background != null) {
+          found = s.style!.background;
+        }
+        return true;
+      });
+    }
+    return found;
+  }
+
+  testWidgets(
+    'the box behind the word is a much stronger red on a dark theme (Jason 2026-12-19)',
+    (t) async {
+      final light = await boxedWord(t, MissalTokens.light);
+      final dark = await boxedWord(t, MissalTokens.dark);
+      expect(light, isNotNull);
+      expect(dark, isNotNull);
+      expect(
+        dark!.color.a,
+        greaterThan(light!.color.a),
+      ); // the faint wash all but vanishes on dark paper
+      expect(
+        light.color.a,
+        closeTo(0.16, 0.01),
+      ); // the light themes keep their faint wash
+    },
+  );
+
   testWidgets(
     'the prayer box puts a box behind the word being read, in the English',
     (t) async {

@@ -17,9 +17,11 @@
   "la": "Sicut erat",
   "en": "As it was"
  },
- "_say": "Speech-only respellings, so the phone voice says the word as prayed (Jason 2026-12-16, B14). No added pause after \"us\": the voice reads \"us sinners\" as it will (Jason 2026-12-17).",
+ "_say": "Speech-only respellings, so the phone voice says the word as prayed (Jason 2026-12-16, B14). The engine swallows \"us\" in \"pray for us sinners\", so the voice says \"uh\" instead; every prayer's \". Amen\" is read \", Amen\". Speech only: the screen keeps the official wording (Jason 2026-12-19, with C1).",
  "say": {
   "lead all souls": "leed all souls",
-  "lead us not": "leed us not"
+  "lead us not": "leed us not",
+  "pray for us sinners": "pray for uh sinners",
+  ". Amen": ", Amen"
  }
 }

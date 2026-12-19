@@ -67,21 +67,39 @@ void main() {
     });
   }
 
-  test('"pray for us sinners" is read as written, with no added pause (Jason 2026-12-17)', () async {
-    final say =
-        (jsonDecode(
-                  File('assets/rosary/responses.json').readAsStringSync(),
-                )['say']
-                as Map)
-            .cast<String, String>();
+  Map<String, String> say() =>
+      (jsonDecode(
+                File('assets/rosary/responses.json').readAsStringSync(),
+              )['say']
+              as Map)
+          .cast<String, String>();
+
+  test('"us" is swallowed by the engine, so the voice says "uh"; the screen keeps "us" (Jason 2026-12-19)', () async {
     final speech = StandInSpeech(msPerLetter: 0);
     final r = RosaryReader(RosarySound()..speed = 4, speech: speech)
       ..on = true
-      ..respell = say;
+      ..respell = say();
     const shown =
         'Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death.';
     await r.read([(shown, null)], () {});
     await Future<void>.delayed(const Duration(milliseconds: 300));
-    expect(speech.spoken.join(' '), contains('pray for us sinners, now'));
+    expect(speech.spoken.join(' '), contains('pray for uh sinners, now'));
+    expect(
+      shown,
+      contains('pray for us sinners'),
+    ); // the shown text is untouched
+  });
+
+  test('every prayer reads ". Amen" as ", Amen", speech only (Jason 2026-12-19)', () async {
+    final speech = StandInSpeech(msPerLetter: 0);
+    final r = RosaryReader(RosarySound()..speed = 4, speech: speech)
+      ..on = true
+      ..respell = say();
+    const shown =
+        'As it was in the beginning, is now, and ever shall be, world without end. Amen.';
+    await r.read([(shown, null)], () {});
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    expect(speech.spoken.join(' '), contains('world without end, Amen.'));
+    expect(shown, contains('. Amen.')); // the shown text is untouched
   });
 }
