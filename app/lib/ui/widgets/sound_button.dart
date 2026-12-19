@@ -32,8 +32,14 @@ class _SoundButtonState extends State<SoundButton> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     widget.settings.addListener(_onSettings);
     _refresh();
-    // A scheduled time can start or end while the screen is open.
-    _timer = Timer.periodic(const Duration(seconds: 20), (_) => _refresh());
+    // A scheduled time can start or end while the screen is open; in the background it waits for the return.
+    _timer = Timer.periodic(const Duration(seconds: 20), (_) {
+      final away = switch (WidgetsBinding.instance.lifecycleState) {
+        AppLifecycleState.hidden || AppLifecycleState.paused => true,
+        _ => false,
+      };
+      if (!away) _refresh();
+    });
   }
 
   @override

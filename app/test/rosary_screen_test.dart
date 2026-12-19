@@ -7,6 +7,7 @@ import 'package:missal/state/settings.dart';
 import 'package:missal/ui/theme/materials.dart';
 import 'package:missal/ui/theme/theme.dart';
 import 'package:missal/ui/theme/tokens.dart';
+import 'package:missal/ui/widgets/surface/slide_switch.dart';
 
 void main() {
   testWidgets('Next walks the flow; Back returns', (t) async {
@@ -114,6 +115,23 @@ void main() {
     expect(
       (t.widget(find.byKey(const Key('highlight-text'))) as Switch).value,
       isFalse,
+    );
+    // "When the screen locks:" Pause, then Keep praying (Jason 2026-12-19)
+    await t.ensureVisible(find.byKey(const Key('lock-choice')));
+    expect(find.text('When the screen locks:'), findsOneWidget);
+    expect(
+      (t.widget(
+        find.byKey(const Key('lock-choice')),
+      ) as SlideSwitch<bool>).selected,
+      isFalse,
+    );
+    await t.tap(find.text('Keep praying'));
+    await t.pump();
+    expect(
+      (t.widget(
+        find.byKey(const Key('lock-choice')),
+      ) as SlideSwitch<bool>).selected,
+      isTrue,
     );
     await t.tap(find.byKey(const Key('sound-close')));
     await t.pump(const Duration(seconds: 1));

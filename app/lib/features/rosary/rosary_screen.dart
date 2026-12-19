@@ -17,6 +17,7 @@ import '../../domain/rosary/rosary_steps.dart';
 import '../../domain/rosary/sheet.dart';
 import '../../domain/rosary/view_fit.dart';
 import '../../platform/media_session.dart';
+import '../../platform/screen_state.dart';
 import '../../state/rosary_sound.dart';
 import '../../state/settings.dart';
 import '../../ui/theme/tokens.dart';
@@ -193,12 +194,23 @@ class _RosaryScreenState extends State<RosaryScreen>
   }
 
   bool _active = true;
+  AppLifecycleState _last = AppLifecycleState.resumed;
+  bool _wasReading = false; // reading when muted: unmuting reads on
   String _mediaKey = '';
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _active = state == AppLifecycleState.resumed;
-    if (_active) _prepare();
+    if (_active) {
+      MediaSession.instance.reopen();
+      _prepare();
+    }
+    // inactive -> hidden is leaving the app; paused -> hidden is coming back
+    if (state == AppLifecycleState.hidden &&
+        _last == AppLifecycleState.inactive) {
+      _leftApp();
+    }
+    _last = state;
   }
 
   void _go(int d, {bool auto = false}) {
@@ -271,6 +283,7 @@ class _RosaryScreenState extends State<RosaryScreen>
         leadingWidth: NavLeading.width,
         title: const ScreenTitle('Rosary'),
         actions: [
+          if (!choosing) _muteButton(),
           // the rosary's own panel (reading, sound), then the app's Settings where it always is
           IconButton(
             key: const Key('rosary-sound'),
