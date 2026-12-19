@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'bead_pattern.dart';
+import 'double_chain.dart';
 import 'geometry.dart';
 import 'plan.dart';
 import 'sheet.dart';
@@ -43,11 +44,12 @@ ViewPlan introPlan(RosarySheet sh, RosaryGeometry g) {
       keys[i] = paterOf(d);
     }
   }
-  final beads = <Sprite>[];
+  final beads = <Sprite>[], items = <(double, String)>[];
   var acc = 0.0;
   for (var i = 0; i < kinds.length; i++) {
     acc += w[i];
     final sv = acc * L / sum, j = c.index(sv), kz = k(sv);
+    items.add((sv, kinds[i]));
     beads.add(
       loopBead(sh, kinds[i], keys[i]!, c.p(j), c.t(j), kz * fit, z(sv)),
     );
@@ -64,6 +66,13 @@ ViewPlan introPlan(RosarySheet sh, RosaryGeometry g) {
     if (i > 0) al[i] = al[i - 1] + c.step / kk[i - 1] / f;
   }
   final run = ChainRun(c, kk, zz, al, -1, f);
+  final dd = DoubleSpec.of(sh);
+  if (dd != null) {
+    // double chain: Triangles at both medal eyes, an Ex beside each Our Father
+    final sp = connectorSpans(dd, sh, run, items, true, true);
+    applyDouble(run, dd, sp);
+    beads.addAll(connectorSprites(dd, sh, run, sp));
+  }
   return _withStrand(
     sh,
     [run],
@@ -126,6 +135,7 @@ ViewPlan _withStrand(
     sc,
   );
   final cpEye = sh.mpt(sh.fgEyes, 'CP'), cxEye = sh.mpt(sh.fgEyes, 'CX');
+  final strandRuns = <ChainRun>[];
   final cp = b.hang('CP', cpEye, 0), cx = b.hang('CX', cxEye, 1080);
   final chain = b.chain(0, 1080);
   final cxc = sh.mpt(sh.fgEyes, 'CX_centroid');
@@ -148,6 +158,23 @@ ViewPlan _withStrand(
       'medal',
     ),
   );
+  final dd = DoubleSpec.of(sh);
+  if (dd != null) {
+    final t = strandRun(
+      dd,
+      sh,
+      b.to(0, 0),
+      b.to(0, 1080),
+      sh.tileScaleFg * sc,
+      [(198, 'PB'), (396, 'AB'), (540, 'AB'), (684, 'AB'), (882, 'PB')],
+      sc,
+      0,
+      startTri: true,
+      endTri: true,
+    );
+    b.sprites.addAll(t.sprites);
+    strandRuns.add(t.run);
+  }
   final plan = ViewPlan(
     chains: runs,
     beads: beads,
@@ -159,5 +186,6 @@ ViewPlan _withStrand(
     crucifixCentre: cruc,
   );
   plan.strandFixed.addAll([cp, cx]);
+  plan.strandRuns.addAll(strandRuns);
   return plan;
 }

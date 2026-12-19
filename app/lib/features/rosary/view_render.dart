@@ -14,6 +14,7 @@ import '../../domain/rosary/spline.dart';
 import 'rosary_parts.dart';
 
 part 'near_loop.dart';
+part 'twin_chain.dart';
 
 const _sigFar = 3.5, _levels = 7;
 
@@ -107,6 +108,7 @@ void _placed(Canvas c, Placed f, ui.Image img, [Paint? paint]) {
 
 /// The chain texture bent along the curve: across = offset / k (sigma picks the side), along = the run's tile rows.
 void _chain(Canvas c, ChainRun r, ui.Image tile) {
+  if (r.centre != null) return _twin(c, r, tile);
   const every = 4; // vertices every 2 px of curve
   final cv = r.curve, pos = <Offset>[], tex = <Offset>[];
   final hw0 = tile.width / 2 * r.tileScale;
@@ -377,47 +379,52 @@ void _drawStrand(Canvas c, ViewPlan plan, RosaryParts parts, bool light) {
     for (final f in plan.strandFixed) {
       _placed(c, f, parts[f.image], p);
     }
+    for (final r in plan.strandRuns) {
+      _twin(c, r, parts.tile);
+    }
     final ch = plan.strandChain, t = parts.tile;
-    c.save();
-    c.translate(ch.x, ch.y0);
-    c.scale(ch.scale);
-    final rect = Rect.fromLTWH(
-      -t.width / 2,
-      0,
-      t.width.toDouble(),
-      (ch.y1 - ch.y0) / ch.scale,
-    );
-    final m = Float64List.fromList([
-      1,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      -t.width / 2,
-      -ch.phase,
-      0,
-      1,
-    ]);
-    final paint = p ?? (Paint()..filterQuality = FilterQuality.medium);
-    c.drawRect(
-      rect,
-      Paint.from(paint)
-        ..shader = ImageShader(
-          t,
-          TileMode.clamp,
-          TileMode.repeated,
-          m,
-          filterQuality: FilterQuality.medium,
-        ),
-    );
-    c.restore();
+    if (plan.strandRuns.isEmpty) {
+      c.save();
+      c.translate(ch.x, ch.y0);
+      c.scale(ch.scale);
+      final rect = Rect.fromLTWH(
+        -t.width / 2,
+        0,
+        t.width.toDouble(),
+        (ch.y1 - ch.y0) / ch.scale,
+      );
+      final m = Float64List.fromList([
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -t.width / 2,
+        -ch.phase,
+        0,
+        1,
+      ]);
+      final paint = p ?? (Paint()..filterQuality = FilterQuality.medium);
+      c.drawRect(
+        rect,
+        Paint.from(paint)
+          ..shader = ImageShader(
+            t,
+            TileMode.clamp,
+            TileMode.repeated,
+            m,
+            filterQuality: FilterQuality.medium,
+          ),
+      );
+      c.restore();
+    }
     for (final s in plan.strand) {
       drawSprite(c, s, parts[s.image], paint: p);
     }
