@@ -1,0 +1,128 @@
+{
+ "name": "21 Garden of Mary",
+ "cfg": {
+  "name": "21 Garden of Mary",
+  "dir": "pink/21/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_scarlet_rose",
+   "AB": "ave_emerald_green",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 52,
+   "CP": 28,
+   "PB": 12,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.22,
+  "chain_w": 20,
+  "rotate": [
+   "ave_emerald_green",
+   "ave_option_blush_pearl",
+   "ave_option_dewdrop",
+   "ave_option_jade_leaf",
+   "paternoster_option_golden_rosebud"
+  ],
+  "cc_repeat": 8
+ },
+ "measured": {
+  "FIT": 0.7839707356920906,
+  "K": 2.3335436859320517,
+  "PB_TAIL": 64.40445859872611,
+  "FG_CX": 770.9439774191569,
+  "WCORR": 1.0,
+  "FG_PERIOD": 244.44444444444446,
+  "TRIM": [
+   3,
+   440,
+   440
+  ],
+  "L_INTRO": 2927.618849147814,
+  "EYE_L": [
+   23.583333333333332,
+   24.558333333333334
+  ],
+  "EYE_R": [
+   142.32231404958677,
+   25.322314049586776
+  ],
+  "EYE_B": [
+   82.32978723404256,
+   206.0212765957447
+  ],
+  "EYE_X": [
+   77.9041095890411,
+   17.054794520547944
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7876712328767124,
+  "ox": 605.5890410958904,
+  "oy": 20.958904109589042,
+  "eyeL": [
+   718.2359352115103,
+   117.28762815542345
+  ],
+  "eyeR": [
+   825.4490202878446,
+   117.9521414947113
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_emerald_green": 88.67689571602318,
+  "centerpiece_default": 155.5720881282685,
+  "chain": 150.8005006426721,
+  "crucifix_default": 139.1771836824436,
+  "paternoster_scarlet_rose": 85.45942029121024
+ },
+ "sizes": {
+  "ave_emerald_green": [
+   121,
+   200
+  ],
+  "centerpiece_default": [
+   166,
+   220
+  ],
+  "chain": [
+   39,
+   440
+  ],
+  "crucifix_default": [
+   158,
+   249
+  ],
+  "paternoster_scarlet_rose": [
+   157,
+   148
+  ]
+ },
+ "chain": {
+  "body": 19.0,
+  "iscord": false,
+  "size": [
+   36,
+   437
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   82.45818033455733,
+   206.03851359665313
+  ],
+  "CX": [
+   78.15217825160464,
+   17.181288915036525
+  ],
+  "CX_centroid": [
+   78.3917503625329,
+   127.89209946828508
+  ]
+ },
+ "nohole": []
+}

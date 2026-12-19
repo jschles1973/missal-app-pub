@@ -1,0 +1,148 @@
+{
+ "name": "22 Joan of Arc Medieval",
+ "cfg": {
+  "name": "22 Joan of Arc Medieval",
+  "dir": "pink/22/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_smooth_rock_crystal",
+   "AB": "ave_labradorite",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 32,
+   "CP": 28,
+   "PB": 11,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.0,
+  "chain_w": 18,
+  "rotate": [
+   "paternoster_option_faceted_rock_crystal",
+   "paternoster_smooth_rock_crystal"
+  ],
+  "cc_repeat": 8,
+  "ave_pattern": "multi",
+  "ave_palette": [
+   "ave_labradorite",
+   "ave_option_blue_flash",
+   "ave_option_dark_faceted",
+   "ave_option_silver_gray"
+  ],
+  "note_pattern": "Jason 2026-12-19: 22 Joan of Arc default is random beads"
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 2.024738654657347,
+  "PB_TAIL": 88.14285714285714,
+  "FG_CX": 770.2715769982512,
+  "WCORR": 1.0,
+  "FG_PERIOD": 227.3684210526316,
+  "TRIM": [
+   0,
+   240,
+   240
+  ],
+  "L_INTRO": 2868.7328965239676,
+  "EYE_L": [
+   23.229007633587788,
+   27.366412213740457
+  ],
+  "EYE_R": [
+   248.77692307692308,
+   30.66923076923077
+  ],
+  "EYE_B": [
+   135.7027027027027,
+   184.04504504504504
+  ],
+  "EYE_X": [
+   88.25,
+   13.0625
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.8717624763108023,
+  "ox": 587.9298799747315,
+  "oy": 10.439039797852175,
+  "eyeL": [
+   646.767468375884,
+   125.33308167573146
+  ],
+  "eyeR": [
+   895.3795184951218,
+   128.93819751526635
+  ],
+  "n_top_holes": 3.0
+ },
+ "luminance": {
+  "ave_labradorite": 131.47326433905988,
+  "ave_option_blue_flash": 130.62254224915438,
+  "ave_option_dark_faceted": 109.08947361472349,
+  "ave_option_silver_gray": 153.22074480342906,
+  "centerpiece_default": 116.29643649680328,
+  "chain": 140.44164990374844,
+  "crucifix_default": 120.32639546979655,
+  "paternoster_smooth_rock_crystal": 159.49200190497535
+ },
+ "sizes": {
+  "ave_labradorite": [
+   60,
+   59
+  ],
+  "ave_option_blue_flash": [
+   60,
+   57
+  ],
+  "ave_option_dark_faceted": [
+   60,
+   60
+  ],
+  "ave_option_silver_gray": [
+   60,
+   58
+  ],
+  "centerpiece_default": [
+   272,
+   199
+  ],
+  "chain": [
+   21,
+   240
+  ],
+  "crucifix_default": [
+   173,
+   216
+  ],
+  "paternoster_smooth_rock_crystal": [
+   63,
+   95
+  ]
+ },
+ "chain": {
+  "body": 10.0,
+  "iscord": false,
+  "size": [
+   19,
+   240
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   135.85147115508158,
+   184.2490791896869
+  ],
+  "CX": [
+   88.43837535014005,
+   13.213235294117647
+  ],
+  "CX_centroid": [
+   86.42599854756718,
+   97.6309368191721
+  ]
+ },
+ "nohole": []
+}

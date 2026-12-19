@@ -77,12 +77,51 @@ flutter:
     - assets/rosary/mysteries/luminous/
     - assets/rosary/mysteries/sorrowful/
     - assets/rosary/mysteries/glorious/
+    - assets/rosary/01/
     - assets/rosary/02/
+    - assets/rosary/02b/
+    - assets/rosary/03/
+    - assets/rosary/04/
+    - assets/rosary/05/
+    - assets/rosary/06/
+    - assets/rosary/07/
+    - assets/rosary/08/
+    - assets/rosary/09a/
     - assets/rosary/09b/
+    - assets/rosary/10/
+    - assets/rosary/11/
+    - assets/rosary/12/
     - assets/rosary/13a/
     - assets/rosary/13b/
+    - assets/rosary/13c/
+    - assets/rosary/13d/
+    - assets/rosary/14/
+    - assets/rosary/15/
+    - assets/rosary/16a/
+    - assets/rosary/16b/
+    - assets/rosary/17/
     - assets/rosary/18/
+    - assets/rosary/19/
+    - assets/rosary/19a/
+    - assets/rosary/20a/
+    - assets/rosary/20b/
+    - assets/rosary/20c/
+    - assets/rosary/20d/
+    - assets/rosary/21/
+    - assets/rosary/22/
+    - assets/rosary/23/
+    - assets/rosary/23b/
+    - assets/rosary/24a/
+    - assets/rosary/24b/
+    - assets/rosary/24c/
+    - assets/rosary/25a/
     - assets/rosary/25b/
+    - assets/rosary/26/
+    - assets/rosary/28/
+    - assets/rosary/29/
+    - assets/rosary/30/
+    - assets/rosary/S1/
+    - assets/rosary/S2/
     - assets/splash/
     - assets/themes/textures/
     - assets/themes/watermarks/

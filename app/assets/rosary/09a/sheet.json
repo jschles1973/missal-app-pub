@@ -1,0 +1,132 @@
+{
+ "name": "09a Immaculate Heart of Mary",
+ "cfg": {
+  "name": "09a Immaculate Heart of Mary",
+  "dir": "pink/09a/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_pearl_caps",
+   "AB": "ave_blush_rose",
+   "CC": "chain_cable_link"
+  },
+  "mm": {
+   "CX": 67,
+   "CP": 32,
+   "PB": 11,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2,
+  "cc_repeat": 8,
+  "cc_body_mm": 0.737,
+  "chain_w": 20,
+  "rotate": [
+   "ave_blush_rose",
+   "ave_option_blush_rose",
+   "ave_option_celestial_blue",
+   "ave_option_ivory_pearl",
+   "ave_option_lavender",
+   "paternoster_option_ivory_pearl",
+   "paternoster_option_silver_rosebud",
+   "paternoster_pearl_caps"
+  ]
+ },
+ "measured": {
+  "FIT": 0.660673560635106,
+  "K": 2.486598643487082,
+  "PB_TAIL": 104.25,
+  "FG_CX": 769.9134725614315,
+  "WCORR": 1.0,
+  "FG_PERIOD": 175.13513513513513,
+  "TRIM": [
+   1,
+   323,
+   324
+  ],
+  "L_INTRO": 2930.298081369285,
+  "EYE_L": [
+   33.74703557312253,
+   26.806324110671937
+  ],
+  "EYE_R": [
+   201.1893203883495,
+   30.54854368932039
+  ],
+  "EYE_B": [
+   111.17725752508362,
+   325.0
+  ],
+  "EYE_X": [
+   117.5,
+   4.0
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.70732957457714,
+  "ox": 622.4607893388006,
+  "oy": 53.97488467452588,
+  "eyeL": [
+   725.2903419491836,
+   110.81588928754485
+  ],
+  "eyeR": [
+   823.9956859730053,
+   113.12532034853922
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "chain_cable_link": 141.3102287309243,
+  "ave_blush_rose": 195.6497204318073,
+  "centerpiece_default": 145.86017263613462,
+  "crucifix_default": 137.38697760152735,
+  "paternoster_pearl_caps": 174.58334356978816
+ },
+ "sizes": {
+  "ave_blush_rose": [
+   88,
+   169
+  ],
+  "centerpiece_default": [
+   225,
+   344
+  ],
+  "chain_cable_link": [
+   37,
+   324
+  ],
+  "crucifix_default": [
+   237,
+   378
+  ],
+  "paternoster_pearl_caps": [
+   114,
+   209
+  ]
+ },
+ "chain": {
+  "body": 17.5,
+  "iscord": false,
+  "size": [
+   37,
+   322
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   110.93234941564279,
+   324.8608502869066
+  ],
+  "CX": [
+   117.55952380952381,
+   2.5074626865671643
+  ],
+  "CX_centroid": [
+   117.85762908248243,
+   174.84980809616917
+  ]
+ },
+ "nohole": []
+}

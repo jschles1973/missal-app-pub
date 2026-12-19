@@ -1,0 +1,133 @@
+{
+ "name": "19 Terra Catacombe",
+ "cfg": {
+  "name": "19 Terra Catacombe",
+  "dir": "pink/19/parts_pink",
+  "parts": {
+   "CX": "crucifix",
+   "CP": "centerpiece",
+   "PB": "paternoster_chi_rho",
+   "AB": "ave_olive_pit",
+   "CC": "link"
+  },
+  "mm": {
+   "CX": 54,
+   "CP": 28,
+   "PB": 16,
+   "AB": 12
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 3,
+  "cc_repeat": 8,
+  "mm_by": {
+   "AB": "height"
+  },
+  "cc_body_mm": 2.222,
+  "chain_w": 20,
+  "rotate": [
+   "ave_olive_pit",
+   "ave_option_date_seed",
+   "ave_option_desert_jasper",
+   "ave_option_raw_olive_pit",
+   "ave_option_red_sandalwood",
+   "paternoster_chi_rho"
+  ]
+ },
+ "measured": {
+  "FIT": 0.8535497704117926,
+  "K": 2.1155470169397432,
+  "PB_TAIL": 72.21428571428571,
+  "FG_CX": 770.9269838785413,
+  "WCORR": 1.0,
+  "FG_PERIOD": 278.2608695652174,
+  "TRIM": [
+   0,
+   960,
+   960
+  ],
+  "L_INTRO": 2921.157234206271,
+  "EYE_L": [
+   20.975103734439834,
+   20.390041493775932
+  ],
+  "EYE_R": [
+   191.3294573643411,
+   21.100775193798448
+  ],
+  "EYE_B": [
+   107.44859813084112,
+   297.43457943925233
+  ],
+  "EYE_X": [
+   110.3225806451613,
+   20.612903225806452
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7774647887323943,
+  "ox": 607.7323943661972,
+  "oy": 21.91830985915493,
+  "eyeL": [
+   717.661823573017,
+   107.44455151964418
+  ],
+  "eyeR": [
+   822.8372306125913,
+   108.00145935856101
+  ],
+  "n_top_holes": 4.0
+ },
+ "luminance": {
+  "ave_olive_pit": 70.48861973094445,
+  "centerpiece": 107.03206308023361,
+  "crucifix": 89.30876194405616,
+  "link": 104.26541165129572,
+  "paternoster_chi_rho": 85.14306510882325
+ },
+ "sizes": {
+  "ave_olive_pit": [
+   97,
+   144
+  ],
+  "centerpiece": [
+   213,
+   318
+  ],
+  "crucifix": [
+   223,
+   373
+  ],
+  "link": [
+   71,
+   960
+  ],
+  "paternoster_chi_rho": [
+   168,
+   137
+  ]
+ },
+ "chain": {
+  "body": 41.0,
+  "iscord": false,
+  "size": [
+   69,
+   960
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   107.24389375806379,
+   297.34461152882204
+  ],
+  "CX": [
+   110.46439628482972,
+   20.77212093414364
+  ],
+  "CX_centroid": [
+   111.06061206953532,
+   176.92173970520193
+  ]
+ },
+ "nohole": []
+}

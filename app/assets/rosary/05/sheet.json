@@ -1,0 +1,125 @@
+{
+ "name": "05 Holy Land Pilgrim",
+ "cfg": {
+  "name": "05 Holy Land Pilgrim",
+  "dir": "pink/05/parts_pink",
+  "parts": {
+   "CX": "crucifix_olivewood",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_olivewood",
+   "AB": "ave_jerusalem_stone",
+   "CC": "cord"
+  },
+  "mm": {
+   "CX": 54,
+   "CP": 28,
+   "PB": 12,
+   "AB": 8
+  },
+  "cc_axis": null,
+  "cc_width_mm": 2.44,
+  "cc_body_mm": 1.778,
+  "chain_w": 30,
+  "rotate": [
+   "ave_option_knot1",
+   "ave_option_knot2"
+  ]
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.828386360708831,
+  "PB_TAIL": 67.5,
+  "FG_CX": 770.6299729751863,
+  "WCORR": 1.0,
+  "FG_PERIOD": 195.75757575757575,
+  "TRIM": [
+   0,
+   646,
+   646
+  ],
+  "L_INTRO": 2935.4249335736486,
+  "EYE_L": [
+   17.883116883116884,
+   21.766233766233768
+  ],
+  "EYE_R": [
+   116.85074626865672,
+   22.074626865671643
+  ],
+  "EYE_B": [
+   66.45977011494253,
+   184.32183908045977
+  ],
+  "EYE_X": [
+   86.79527559055119,
+   26.070866141732285
+  ],
+  "iscord": true
+ },
+ "place": {
+  "scale": 0.7872219053051911,
+  "ox": 605.6833998859099,
+  "oy": 17.065031374786088,
+  "eyeL": [
+   723.3990985936741,
+   116.6681202943714
+  ],
+  "eyeR": [
+   820.9628407376408,
+   116.98335563599917
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_jerusalem_stone": 153.44987706878632,
+  "centerpiece_default": 117.65486496282817,
+  "cord": 144.7289129998558,
+  "crucifix_olivewood": 107.57301639358208,
+  "paternoster_olivewood": 110.58718650516346
+ },
+ "sizes": {
+  "ave_jerusalem_stone": [
+   57,
+   55
+  ],
+  "centerpiece_default": [
+   135,
+   201
+  ],
+  "cord": [
+   101,
+   646
+  ],
+  "crucifix_olivewood": [
+   177,
+   289
+  ],
+  "paternoster_olivewood": [
+   70,
+   70
+  ]
+ },
+ "chain": {
+  "body": 99.0,
+  "iscord": true,
+  "size": [
+   101,
+   646
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   66.62470099458642,
+   184.4197061803445
+  ],
+  "CX": [
+   86.95895927185805,
+   26.254213879023624
+  ],
+  "CX_centroid": [
+   87.62534948741845,
+   146.9620482551517
+  ]
+ },
+ "nohole": []
+}

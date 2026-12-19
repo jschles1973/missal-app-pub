@@ -1,0 +1,199 @@
+{
+ "name": "26 World Mission",
+ "cfg": {
+  "name": "26 World Mission",
+  "dir": "pink/26/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_alt_fulton_sheen",
+   "PB": "paternoster_green",
+   "AB": "ave_pearl_green",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 50,
+   "CP": 24,
+   "PB": 10,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.22,
+  "chain_w": 20,
+  "rotate": [
+   "paternoster_blue",
+   "paternoster_green",
+   "paternoster_option_yellow_small",
+   "paternoster_red",
+   "paternoster_white",
+   "paternoster_yellow"
+  ],
+  "ave_pattern": "by_decade",
+  "ave_palette": [
+   "ave_pearl_green",
+   "ave_pearl_red",
+   "ave_pearl_white",
+   "ave_pearl_blue",
+   "ave_pearl_yellow"
+  ],
+  "ave_palette_gem": [
+   "ave_gem_green",
+   "ave_gem_red",
+   "ave_gem_white",
+   "ave_gem_blue",
+   "ave_gem_yellow"
+  ],
+  "pater_pattern": "fixed",
+  "pater_palette": [
+   "paternoster_green",
+   "paternoster_yellow",
+   "paternoster_green",
+   "paternoster_red",
+   "paternoster_white",
+   "paternoster_blue"
+  ],
+  "note_intro": "Jason 2026-12-19: decades green, red, white, blue, yellow (by_decade); Our Fathers O0 by the crucifix green, O1 by the medal yellow, between decades green, red, white, blue (pater fixed); intro Aves red, white, blue",
+  "intro_sequence_aves": [
+   "ave_pearl_red",
+   "ave_pearl_white",
+   "ave_pearl_blue"
+  ],
+  "note_cp": "Jason 2026-12-19: default centrepiece = the Fulton J. Sheen image"
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.8721736508893578,
+  "PB_TAIL": 91.56122448979592,
+  "FG_CX": 770.7274094767379,
+  "WCORR": 1.0,
+  "FG_PERIOD": 361.42857142857144,
+  "TRIM": [
+   2,
+   251,
+   253
+  ],
+  "L_INTRO": 2949.9360864216783,
+  "EYE_L": [
+   18.26382978723404,
+   31.685106382978724
+  ],
+  "EYE_R": [
+   128.86206896551724,
+   38.06896551724138
+  ],
+  "EYE_B": [
+   85.92817679558011,
+   205.8011049723757
+  ],
+  "EYE_X": [
+   73.87058823529412,
+   10.352941176470589
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.8060747663551402,
+  "ox": 601.7242990654206,
+  "oy": -9.789719626168221,
+  "eyeL": [
+   717.667759123779,
+   118.93786738275469
+  ],
+  "eyeR": [
+   804.0687257807158,
+   123.99903122863003
+  ],
+  "n_top_holes": 7.0
+ },
+ "luminance": {
+  "ave_pearl_blue": 104.14277002774315,
+  "ave_pearl_green": 90.70274577004474,
+  "ave_pearl_red": 92.0285283087945,
+  "ave_pearl_white": 218.61280395297,
+  "ave_pearl_yellow": 162.64353110333417,
+  "centerpiece_alt_fulton_sheen": 124.30995939165703,
+  "chain": 169.59717332516965,
+  "crucifix_default": 145.08613561087586,
+  "paternoster_blue": 114.95684583656569,
+  "paternoster_green": 93.74522587663428,
+  "paternoster_red": 96.80116178990353,
+  "paternoster_white": 198.5252842730546,
+  "paternoster_yellow": 135.93713788158945
+ },
+ "sizes": {
+  "ave_pearl_blue": [
+   60,
+   58
+  ],
+  "ave_pearl_green": [
+   60,
+   59
+  ],
+  "ave_pearl_red": [
+   60,
+   59
+  ],
+  "ave_pearl_white": [
+   60,
+   57
+  ],
+  "ave_pearl_yellow": [
+   60,
+   60
+  ],
+  "centerpiece_alt_fulton_sheen": [
+   168,
+   221
+  ],
+  "chain": [
+   14,
+   253
+  ],
+  "crucifix_default": [
+   151,
+   265
+  ],
+  "paternoster_blue": [
+   102,
+   170
+  ],
+  "paternoster_green": [
+   103,
+   170
+  ],
+  "paternoster_red": [
+   104,
+   170
+  ],
+  "paternoster_white": [
+   98,
+   170
+  ],
+  "paternoster_yellow": [
+   110,
+   170
+  ]
+ },
+ "chain": {
+  "body": 10.0,
+  "iscord": false,
+  "size": [
+   14,
+   249
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   85.92514718250631,
+   205.63513729246486
+  ],
+  "CX": [
+   73.91846675796813,
+   10.499114652501106
+  ],
+  "CX_centroid": [
+   74.45418818773861,
+   122.97417471367618
+  ]
+ },
+ "nohole": []
+}

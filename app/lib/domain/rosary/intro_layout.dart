@@ -91,7 +91,7 @@ Sprite loopBead(
     if (!BeadPattern.isKnot(name)) {
       (o, v) = (p.orientation(key), p.variation(key));
     }
-  } else if ({'series', 'multi'}.contains(sh.cfg['pater_pattern'])) {
+  } else if ({'series', 'multi', 'fixed'}.contains(sh.cfg['pater_pattern'])) {
     name = p.paterPart(key.d);
     f = sh.bgPx('PB', name) * zoom;
   }

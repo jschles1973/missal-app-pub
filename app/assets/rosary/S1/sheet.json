@@ -1,0 +1,126 @@
+{
+ "name": "S1 The Holy Face",
+ "cfg": {
+  "name": "S1 The Holy Face",
+  "dir": "pink/S1/parts_pink",
+  "parts": {
+   "CX": "crucifix_holy_face",
+   "CP": "centerpiece_veronica",
+   "PB": "paternoster_jerusalem_cross",
+   "AB": "ave_red_jasper",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 56,
+   "CP": 28,
+   "PB": 12,
+   "AB": 10
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.44,
+  "mm_by": {},
+  "cc_repeat": 8,
+  "cc_body_mm": 1.759,
+  "chain_w": 26,
+  "rotate": [
+   "paternoster_jerusalem_cross"
+  ]
+ },
+ "measured": {
+  "FIT": 0.9955984410594922,
+  "K": 1.8075976232924345,
+  "PB_TAIL": 87.47260273972603,
+  "FG_CX": 769.9370013621327,
+  "WCORR": 1.0,
+  "FG_PERIOD": 351.0,
+  "TRIM": [
+   0,
+   216,
+   216
+  ],
+  "L_INTRO": 2925.2992191286157,
+  "EYE_L": [
+   14.761904761904763,
+   20.904761904761905
+  ],
+  "EYE_R": [
+   125.40425531914893,
+   20.085106382978722
+  ],
+  "EYE_B": [
+   70.94117647058823,
+   189.88235294117646
+  ],
+  "EYE_X": [
+   97.21481481481482,
+   24.103703703703705
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7748455923638405,
+  "ox": 608.2824256035935,
+  "oy": 22.16451431779899,
+  "eyeL": [
+   717.0210620159359,
+   115.11049629035922
+  ],
+  "eyeR": [
+   823.7382667865543,
+   114.34404730586651
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_red_jasper": 88.45639744592042,
+  "centerpiece_veronica": 112.23322079280163,
+  "chain": 123.31394689352928,
+  "crucifix_holy_face": 97.47783059281805,
+  "paternoster_jerusalem_cross": 80.71693458564756
+ },
+ "sizes": {
+  "ave_red_jasper": [
+   57,
+   55
+  ],
+  "centerpiece_veronica": [
+   143,
+   203
+  ],
+  "chain": [
+   25,
+   216
+  ],
+  "crucifix_holy_face": [
+   195,
+   313
+  ],
+  "paternoster_jerusalem_cross": [
+   73,
+   100
+  ]
+ },
+ "chain": {
+  "body": 11.0,
+  "iscord": false,
+  "size": [
+   16,
+   216
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   71.0657455208017,
+   189.98773773773775
+  ],
+  "CX": [
+   97.3827935767471,
+   24.262223340040244
+  ],
+  "CX_centroid": [
+   97.70263448493453,
+   158.16528632276385
+  ]
+ },
+ "nohole": []
+}

@@ -1,0 +1,123 @@
+{
+ "name": "07 Benedictan Collection",
+ "cfg": {
+  "name": "07 Benedictan Collection",
+  "dir": "pink/07/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default_jubilee",
+   "PB": "paternoster_fluted_melon",
+   "AB": "ave_ebony",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 59,
+   "CP": 28,
+   "PB": 11,
+   "AB": 9
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.5,
+  "cc_repeat": 8,
+  "cc_body_mm": 1.842,
+  "chain_w": 26,
+  "rotate": []
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.7806451612903227,
+  "PB_TAIL": 63.46261682242991,
+  "FG_CX": 770.8833024423434,
+  "WCORR": 1.0,
+  "FG_PERIOD": 299.0,
+  "TRIM": [
+   0,
+   184,
+   184
+  ],
+  "L_INTRO": 2910.238953175087,
+  "EYE_L": [
+   20.933333333333334,
+   18.626666666666665
+  ],
+  "EYE_R": [
+   146.05333333333334,
+   18.626666666666665
+  ],
+  "EYE_B": [
+   84.57142857142857,
+   183.87301587301587
+  ],
+  "EYE_X": [
+   76.11235955056179,
+   20.915730337078653
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7666666666666667,
+  "ox": 610.0,
+  "oy": 21.39999999999999,
+  "eyeL": [
+   708.7650666666667,
+   113.22826666666666
+  ],
+  "eyeR": [
+   830.7813008130081,
+   113.21300813008129
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_ebony": 44.19690686608752,
+  "centerpiece_default_jubilee": 97.88168663662454,
+  "chain": 114.538593395513,
+  "crucifix_default": 106.51309311467912,
+  "paternoster_fluted_melon": 122.83322404552338
+ },
+ "sizes": {
+  "ave_ebony": [
+   77,
+   76
+  ],
+  "centerpiece_default_jubilee": [
+   169,
+   198
+  ],
+  "chain": [
+   19,
+   184
+  ],
+  "crucifix_default": [
+   152,
+   250
+  ],
+  "paternoster_fluted_melon": [
+   107,
+   108
+  ]
+ },
+ "chain": {
+  "body": 14.0,
+  "iscord": false,
+  "size": [
+   16,
+   184
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   84.83313399778515,
+   183.81224489795918
+  ],
+  "CX": [
+   76.3530862406615,
+   21.247976853109662
+  ],
+  "CX_centroid": [
+   75.93728427222403,
+   127.23822859003582
+  ]
+ },
+ "nohole": []
+}

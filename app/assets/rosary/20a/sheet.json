@@ -1,0 +1,128 @@
+{
+ "name": "20a African Congo Catholic",
+ "cfg": {
+  "name": "20a African Congo Catholic",
+  "dir": "pink/20a/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default_madonna",
+   "PB": "paternoster_wood_barrel",
+   "AB": "ave_honey_wood",
+   "CC": "cord_braided"
+  },
+  "mm": {
+   "CX": 59,
+   "CP": 28,
+   "PB": 12,
+   "AB": 9
+  },
+  "cc_axis": "h",
+  "cc_width_mm": 4.44,
+  "cc_body_mm": 3.111,
+  "chain_w": 40,
+  "rotate": [
+   "ave_option_knot1",
+   "ave_option_knot2",
+   "paternoster_option_brass_barrel",
+   "paternoster_option_grooved_dark_wood",
+   "paternoster_wood_barrel"
+  ]
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.7419354838709677,
+  "PB_TAIL": 91.18421052631578,
+  "FG_CX": 771.1218829091563,
+  "WCORR": 0.96875,
+  "FG_PERIOD": 370.1694915254237,
+  "TRIM": [
+   0,
+   546,
+   546
+  ],
+  "L_INTRO": 2916.674290536268,
+  "EYE_L": [
+   26.643410852713178,
+   24.007751937984494
+  ],
+  "EYE_R": [
+   183.57692307692307,
+   23.76923076923077
+  ],
+  "EYE_B": [
+   106.16541353383458,
+   242.33834586466165
+  ],
+  "EYE_X": [
+   110.0,
+   5.0
+  ],
+  "iscord": true
+ },
+ "place": {
+  "scale": 0.75,
+  "ox": 613.5,
+  "oy": 23.0,
+  "eyeL": [
+   713.0685483870968,
+   112.36491935483872
+  ],
+  "eyeR": [
+   826.922619047619,
+   112.17857142857142
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_honey_wood": 100.17139912394548,
+  "centerpiece_default_madonna": 91.61977906557559,
+  "cord_braided": 46.81789977312228,
+  "crucifix_default": 94.01203036824279,
+  "paternoster_wood_barrel": 60.02660605644804
+ },
+ "sizes": {
+  "ave_honey_wood": [
+   105,
+   99
+  ],
+  "centerpiece_default_madonna": [
+   212,
+   261
+  ],
+  "cord_braided": [
+   62,
+   546
+  ],
+  "crucifix_default": [
+   220,
+   384
+  ],
+  "paternoster_wood_barrel": [
+   114,
+   164
+  ]
+ },
+ "chain": {
+  "body": 59.0,
+  "iscord": true,
+  "size": [
+   62,
+   546
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   106.17235772357725,
+   242.69396051103368
+  ],
+  "CX": [
+   110.0,
+   3.615819209039548
+  ],
+  "CX_centroid": [
+   110.2765471220939,
+   179.99929918644688
+  ]
+ },
+ "nohole": []
+}

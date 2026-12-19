@@ -42,7 +42,10 @@ class RosaryParts {
     final names = [...sheet.sizeNames, 'chain_tile'];
     final images = <String, ui.Image>{};
     for (final n in names.toSet()) {
-      images[n] = await _decode(b, 'assets/rosary/$id/$n.png');
+      images[n] = await _decode(
+        b,
+        'assets/rosary/$id/$n.webp',
+      ); // WebP q90 (Jason 2026-12-19)
     }
     for (final h in ['holder_H2', 'pointer_P2_fingers', 'pointer_P2_thumb']) {
       images['hand:$h'] = await _decode(b, 'assets/rosary/hands/$h.png');

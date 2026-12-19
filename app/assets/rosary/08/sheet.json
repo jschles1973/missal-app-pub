@@ -1,0 +1,123 @@
+{
+ "name": "08 Loreto Pressed Rose Petal",
+ "cfg": {
+  "name": "08 Loreto Pressed Rose Petal",
+  "dir": "pink/08/parts_pink",
+  "parts": {
+   "CX": "cross_default",
+   "CP": "centerpiece",
+   "PB": "paternoster_engraved_brass",
+   "AB": "ave_rose_petal",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 52,
+   "CP": 28,
+   "PB": 11,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2,
+  "cc_repeat": 8,
+  "cc_body_mm": 1.143,
+  "chain_w": 20,
+  "rotate": []
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.8273439511531246,
+  "PB_TAIL": 61.625,
+  "FG_CX": 770.442020085254,
+  "WCORR": 1.0,
+  "FG_PERIOD": 264.0,
+  "TRIM": [
+   0,
+   528,
+   528
+  ],
+  "L_INTRO": 2912.212628809954,
+  "EYE_L": [
+   21.458333333333332,
+   22.785714285714285
+  ],
+  "EYE_R": [
+   166.90740740740742,
+   18.95925925925926
+  ],
+  "EYE_B": [
+   93.12396694214875,
+   226.54545454545453
+  ],
+  "EYE_X": [
+   109.05555555555556,
+   20.041666666666668
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7867730900798175,
+  "ox": 605.7776510832383,
+  "oy": 19.469783352337515,
+  "eyeL": [
+   712.8044469783352,
+   113.33095781071836
+  ],
+  "eyeR": [
+   831.1420202099634,
+   110.2878150434475
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_rose_petal": 102.82059084758811,
+  "centerpiece": 106.34973684033801,
+  "chain": 120.03573845278267,
+  "cross_default": 114.44033834224172,
+  "paternoster_engraved_brass": 97.86797465313839
+ },
+ "sizes": {
+  "ave_rose_petal": [
+   71,
+   70
+  ],
+  "centerpiece": [
+   187,
+   244
+  ],
+  "chain": [
+   42,
+   528
+  ],
+  "cross_default": [
+   222,
+   334
+  ],
+  "paternoster_engraved_brass": [
+   108,
+   105
+  ]
+ },
+ "chain": {
+  "body": 24.0,
+  "iscord": false,
+  "size": [
+   40,
+   528
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   93.12400433067822,
+   226.5425254678986
+  ],
+  "CX": [
+   109.0806556787264,
+   20.307303807303807
+  ],
+  "CX_centroid": [
+   110.20835608956854,
+   158.00741853267795
+  ]
+ },
+ "nohole": []
+}

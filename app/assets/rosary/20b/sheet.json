@@ -1,0 +1,126 @@
+{
+ "name": "20b Philippine Filigree Pearl",
+ "cfg": {
+  "name": "20b Philippine Filigree Pearl",
+  "dir": "pink/20b/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_pearl_caps",
+   "AB": "ave_openwork_filigree",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 65,
+   "CP": 30,
+   "PB": 13,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.5,
+  "cc_repeat": 8,
+  "cc_body_mm": 1.778,
+  "eye_y": {
+   "crucifix_default": 6
+  },
+  "chain_w": 26,
+  "rotate": []
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.6763395869887974,
+  "PB_TAIL": 81.31858407079646,
+  "FG_CX": 770.5477358221037,
+  "WCORR": 1.0,
+  "FG_PERIOD": 495.52941176470586,
+  "TRIM": [
+   0,
+   646,
+   648
+  ],
+  "L_INTRO": 2927.2597275507733,
+  "EYE_L": [
+   28.989583333333332,
+   26.411458333333332
+  ],
+  "EYE_R": [
+   174.16931216931218,
+   24.3015873015873
+  ],
+  "EYE_B": [
+   101.79084967320262,
+   260.98039215686276
+  ],
+  "EYE_X": [
+   109.0,
+   6.0
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7217573221757322,
+  "ox": 619.4309623430962,
+  "oy": 42.311715481171554,
+  "eyeL": [
+   719.5587307498521,
+   113.91306490832218
+  ],
+  "eyeR": [
+   822.5901268727223,
+   112.38426238358753
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_openwork_filigree": 134.01204834098863,
+  "centerpiece_default": 132.50212594891028,
+  "chain": 140.4073837048466,
+  "crucifix_default": 145.89092077556856,
+  "paternoster_pearl_caps": 168.89074530710988
+ },
+ "sizes": {
+  "ave_openwork_filigree": [
+   116,
+   124
+  ],
+  "centerpiece_default": [
+   203,
+   274
+  ],
+  "chain": [
+   36,
+   648
+  ],
+  "crucifix_default": [
+   218,
+   335
+  ],
+  "paternoster_pearl_caps": [
+   113,
+   131
+  ]
+ },
+ "chain": {
+  "body": 16.0,
+  "iscord": false,
+  "size": [
+   34,
+   646
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   101.85823529411765,
+   260.8405712902445
+  ],
+  "CX": [
+   109.0,
+   5.999999999999999
+  ],
+  "CX_centroid": [
+   108.61241466612415,
+   172.12649758126497
+  ]
+ },
+ "nohole": []
+}

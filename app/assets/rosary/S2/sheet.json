@@ -1,0 +1,126 @@
+{
+ "name": "S2 Four Mysteries Colored",
+ "cfg": {
+  "name": "S2 Four Mysteries Colored",
+  "dir": "pink/S2/parts_pink",
+  "parts": {
+   "CX": "cross_option",
+   "CP": "centerpiece_four_quadrant",
+   "PB": "paternoster_numbered_barrel",
+   "AB": "ave_frosted_white",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 56,
+   "CP": 22,
+   "PB": 10,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2,
+  "mm_by": {},
+  "cc_repeat": 8,
+  "cc_body_mm": 2.444,
+  "chain_w": 20,
+  "rotate": [
+   "paternoster_numbered_barrel"
+  ]
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.8516240845306648,
+  "PB_TAIL": 53.536764705882355,
+  "FG_CX": 771.6998790183201,
+  "WCORR": 1.0,
+  "FG_PERIOD": 228.57142857142858,
+  "TRIM": [
+   0,
+   160,
+   160
+  ],
+  "L_INTRO": 2911.5988887672966,
+  "EYE_L": [
+   52.8,
+   21.900000000000002
+  ],
+  "EYE_R": [
+   123.19999999999999,
+   21.900000000000002
+  ],
+  "EYE_B": [
+   88.5,
+   213.0
+  ],
+  "EYE_X": [
+   83.67149758454106,
+   24.420289855072465
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7972270363951474,
+  "ox": 603.582322357019,
+  "oy": -15.017331022530342,
+  "eyeL": [
+   712.8024263431543,
+   106.9584055459272
+  ],
+  "eyeR": [
+   827.6031195840554,
+   106.9584055459272
+  ],
+  "n_top_holes": 0.0
+ },
+ "luminance": {
+  "ave_frosted_white": 222.39830896182255,
+  "centerpiece_four_quadrant": 156.75814066144184,
+  "chain": 135.4399067832472,
+  "cross_option": 173.3604005550009,
+  "paternoster_numbered_barrel": 140.59751558812667
+ },
+ "sizes": {
+  "ave_frosted_white": [
+   119,
+   120
+  ],
+  "centerpiece_four_quadrant": [
+   176,
+   219
+  ],
+  "chain": [
+   17,
+   160
+  ],
+  "cross_option": [
+   171,
+   278
+  ],
+  "paternoster_numbered_barrel": [
+   136,
+   121
+  ]
+ },
+ "chain": {
+  "body": 11.0,
+  "iscord": false,
+  "size": [
+   14,
+   160
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   88.0,
+   212.36363636363635
+  ],
+  "CX": [
+   83.98846856126224,
+   24.56845094109245
+  ],
+  "CX_centroid": [
+   85.23235100723295,
+   138.96634586645945
+  ]
+ },
+ "nohole": []
+}

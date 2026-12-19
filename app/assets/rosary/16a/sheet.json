@@ -1,0 +1,126 @@
+{
+ "name": "16a Miraculous Medal A",
+ "cfg": {
+  "name": "16a Miraculous Medal A",
+  "dir": "pink/16a/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default_miraculous",
+   "PB": "paternoster_wood_spacers",
+   "AB": "ave_natural_wood",
+   "CC": "cord"
+  },
+  "mm": {
+   "CX": 59,
+   "CP": 28,
+   "PB": 13,
+   "AB": 8
+  },
+  "cc_axis": null,
+  "cc_width_mm": 4,
+  "cc_body_mm": 2.286,
+  "chain_w": 26,
+  "rotate": [
+   "ave_option_knot1",
+   "ave_option_knot2",
+   "paternoster_wood_spacers"
+  ]
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.7630150111785372,
+  "PB_TAIL": 90.5,
+  "FG_CX": 770.7476265822785,
+  "WCORR": 1.0,
+  "FG_PERIOD": 162.7826086956522,
+  "TRIM": [
+   0,
+   576,
+   576
+  ],
+  "L_INTRO": 2930.4512395609277,
+  "EYE_L": [
+   18.815,
+   27.13
+  ],
+  "EYE_R": [
+   164.4927536231884,
+   26.41062801932367
+  ],
+  "EYE_B": [
+   89.3224043715847,
+   258.1748633879781
+  ],
+  "EYE_X": [
+   116.5911330049261,
+   18.99014778325123
+  ],
+  "iscord": true
+ },
+ "place": {
+  "scale": 0.759075907590759,
+  "ox": 611.5940594059406,
+  "oy": 21.36963696369638,
+  "eyeL": [
+   722.4881488148815,
+   113.64106410641065
+  ],
+  "eyeR": [
+   822.2217149858698,
+   113.14964131143654
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_natural_wood": 94.55288998263315,
+  "centerpiece_default_miraculous": 129.22899538368586,
+  "cord": 60.36618609999812,
+  "crucifix_default": 112.34685642744704,
+  "paternoster_wood_spacers": 90.977293382632
+ },
+ "sizes": {
+  "ave_natural_wood": [
+   105,
+   108
+  ],
+  "centerpiece_default_miraculous": [
+   186,
+   279
+  ],
+  "cord": [
+   94,
+   576
+  ],
+  "crucifix_default": [
+   232,
+   395
+  ],
+  "paternoster_wood_spacers": [
+   144,
+   188
+  ]
+ },
+ "chain": {
+  "body": 92.0,
+  "iscord": true,
+  "size": [
+   94,
+   576
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   89.39649681528662,
+   257.8796633303003
+  ],
+  "CX": [
+   116.59326836685328,
+   19.082212780645783
+  ],
+  "CX_centroid": [
+   116.99027276373847,
+   188.55187859339483
+  ]
+ },
+ "nohole": []
+}

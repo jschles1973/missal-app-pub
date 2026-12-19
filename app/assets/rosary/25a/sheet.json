@@ -1,0 +1,185 @@
+{
+ "name": "25a Rainbow Clay",
+ "cfg": {
+  "name": "25a Rainbow Clay",
+  "dir": "pink/25a/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "ave_clay_06",
+   "AB": "ave_clay_01",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 50,
+   "CP": 26,
+   "PB": 10,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.22,
+  "chain_w": 20,
+  "rotate": [],
+  "cc_repeat": 8,
+  "ave_pattern": "multi",
+  "ave_palette": [
+   "ave_clay_01",
+   "ave_clay_02",
+   "ave_clay_03",
+   "ave_clay_04",
+   "ave_clay_05",
+   "ave_clay_06",
+   "ave_clay_07",
+   "ave_clay_08",
+   "ave_clay_09",
+   "ave_clay_10"
+  ],
+  "ave_variation": "strong",
+  "ave_orient": "free",
+  "pater_pattern": "series",
+  "pater_palette": [
+   "ave_clay_02",
+   "ave_clay_04",
+   "ave_clay_06",
+   "ave_clay_08",
+   "ave_clay_10"
+  ]
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.8569880013456435,
+  "PB_TAIL": 59.611111111111114,
+  "FG_CX": 770.8682108066438,
+  "WCORR": 1.0,
+  "FG_PERIOD": 214.11764705882354,
+  "TRIM": [
+   1,
+   182,
+   182
+  ],
+  "L_INTRO": 2957.548704929503,
+  "EYE_L": [
+   20.31055900621118,
+   23.801242236024844
+  ],
+  "EYE_R": [
+   127.50354609929079,
+   22.361702127659573
+  ],
+  "EYE_B": [
+   71.8,
+   223.84
+  ],
+  "EYE_X": [
+   99.28980891719745,
+   17.78980891719745
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7995365005793743,
+  "ox": 603.0973348783314,
+  "oy": 7.850521436848197,
+  "eyeL": [
+   728.6245654692931,
+   141.90614136732327
+  ],
+  "eyeR": [
+   814.8270752693473,
+   112.77692857671163
+  ],
+  "n_top_holes": 6.0
+ },
+ "luminance": {
+  "ave_clay_01": 159.71421602569723,
+  "ave_clay_02": 174.09480296140845,
+  "ave_clay_03": 160.7066369451775,
+  "ave_clay_04": 158.10392700769629,
+  "ave_clay_05": 157.89441628952048,
+  "ave_clay_06": 160.05767556525677,
+  "ave_clay_07": 173.11470779128945,
+  "ave_clay_08": 194.12169782310963,
+  "ave_clay_09": 130.02677125871875,
+  "ave_clay_10": 184.90099052455483,
+  "centerpiece_default": 158.99856725481186,
+  "chain": 165.0902192071748,
+  "crucifix_default": 157.4077871698762
+ },
+ "sizes": {
+  "ave_clay_01": [
+   83,
+   83
+  ],
+  "ave_clay_02": [
+   81,
+   83
+  ],
+  "ave_clay_03": [
+   83,
+   83
+  ],
+  "ave_clay_04": [
+   83,
+   82
+  ],
+  "ave_clay_05": [
+   83,
+   83
+  ],
+  "ave_clay_06": [
+   83,
+   83
+  ],
+  "ave_clay_07": [
+   82,
+   83
+  ],
+  "ave_clay_08": [
+   83,
+   83
+  ],
+  "ave_clay_09": [
+   82,
+   83
+  ],
+  "ave_clay_10": [
+   82,
+   83
+  ],
+  "centerpiece_default": [
+   148,
+   237
+  ],
+  "chain": [
+   17,
+   182
+  ],
+  "crucifix_default": [
+   200,
+   326
+  ]
+ },
+ "chain": {
+  "body": 10.0,
+  "iscord": false,
+  "size": [
+   17,
+   181
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   71.76986301369863,
+   223.67128205128205
+  ],
+  "CX": [
+   99.50331125827815,
+   17.897615894039735
+  ],
+  "CX_centroid": [
+   100.41812696578728,
+   149.15450285640927
+  ]
+ },
+ "nohole": []
+}

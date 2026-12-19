@@ -64,9 +64,18 @@ class BeadPattern {
     for (final v in (_cfg[k] as List?) ?? const []) v as String,
   ];
 
-  /// The Ave part for [key] (mono, multi or by_decade).
+  /// The Ave part for [key]; fixed = hand-picked decade_sequence and intro_sequence_aves (Jason 2026-12-19).
   String avePart(BeadKey key, {int groups = 5, int per = 10}) {
     final pat = (_cfg['ave_pattern'] as String?) ?? 'mono';
+    final intro = _list('intro_sequence_aves');
+    if (key.g == 'P' && key.n >= 1 && key.n <= intro.length) {
+      return intro[key.n - 1];
+    }
+    if (pat == 'fixed') {
+      final dec = _list('decade_sequence');
+      if (key.g == 'A' && dec.isNotEmpty) return dec[(key.n - 1) % dec.length];
+      return mainAve;
+    }
     final pal = _list('ave_palette').isEmpty ? [mainAve] : _list('ave_palette');
     if (pat == 'mono' || pal.length == 1) return pal.first;
     if (pat == 'by_decade') {
@@ -116,12 +125,13 @@ class BeadPattern {
 
   static bool isKnot(String name) => name.contains('knot');
 
-  /// Our Father part for decade [d] (0 = the first, by the crucifix).
+  /// Our Father part for decade [d] (0 = the first, by the crucifix); fixed = pater_palette in that order.
   String paterPart(int d) {
     final pat = (_cfg['pater_pattern'] as String?) ?? 'mono';
     final pal = _list('pater_palette').isEmpty
         ? [mainPater]
         : _list('pater_palette');
+    if (pat == 'fixed') return pal[d.clamp(0, pal.length - 1)];
     if (pat != 'series' && pat != 'multi') return mainPater;
     if (pal.length == 1) return pal.first;
     if (pat == 'series') return pal[(d - 1 < 0 ? 0 : d - 1) % pal.length];

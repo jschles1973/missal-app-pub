@@ -1,0 +1,124 @@
+{
+ "name": "24a Aparecida Earth and Pearl",
+ "cfg": {
+  "name": "24a Aparecida Earth and Pearl",
+  "dir": "pink/24a/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_cream_opalescent",
+   "AB": "ave_burgundy_marble",
+   "CC": "cord"
+  },
+  "mm": {
+   "CX": 50,
+   "CP": 26,
+   "PB": 11,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.89,
+  "chain_w": 26,
+  "rotate": [
+   "paternoster_cream_opalescent"
+  ],
+  "cc_body_mm": 2.4
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.868898711558356,
+  "PB_TAIL": 71.73529411764706,
+  "FG_CX": 770.6328957528958,
+  "WCORR": 0.9523809523809523,
+  "FG_PERIOD": 141.8181818181818,
+  "TRIM": [
+   0,
+   120,
+   120
+  ],
+  "L_INTRO": 2932.154561462923,
+  "EYE_L": [
+   16.582010582010582,
+   20.862433862433864
+  ],
+  "EYE_R": [
+   121.524064171123,
+   20.67914438502674
+  ],
+  "EYE_B": [
+   69.52592592592593,
+   185.38518518518518
+  ],
+  "EYE_X": [
+   87.74647887323944,
+   18.215962441314552
+  ],
+  "iscord": true
+ },
+ "place": {
+  "scale": 0.8046647230320699,
+  "ox": 602.0204081632653,
+  "oy": 4.072886297376101,
+  "eyeL": [
+   720.7679300291545,
+   114.57434402332362
+  ],
+  "eyeR": [
+   819.7144023323615,
+   114.50507288629738
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_burgundy_marble": 95.74206441613413,
+  "centerpiece_default": 167.20149350962305,
+  "cord": 205.9197080970963,
+  "crucifix_default": 192.34928148185546,
+  "paternoster_cream_opalescent": 195.51322243737008
+ },
+ "sizes": {
+  "ave_burgundy_marble": [
+   65,
+   64
+  ],
+  "centerpiece_default": [
+   139,
+   200
+  ],
+  "cord": [
+   22,
+   120
+  ],
+  "crucifix_default": [
+   173,
+   262
+  ],
+  "paternoster_cream_opalescent": [
+   68,
+   80
+  ]
+ },
+ "chain": {
+  "body": 22.0,
+  "iscord": true,
+  "size": [
+   22,
+   120
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   69.67466183753417,
+   185.39800226547212
+  ],
+  "CX": [
+   87.95438270715609,
+   18.47148441627047
+  ],
+  "CX_centroid": [
+   86.01596054933984,
+   132.49822365979108
+  ]
+ },
+ "nohole": []
+}

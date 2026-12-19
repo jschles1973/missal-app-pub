@@ -1,0 +1,123 @@
+{
+ "name": "17 Murano Cobalt Sterling Heirloom",
+ "cfg": {
+  "name": "17 Murano Cobalt Sterling Heirloom",
+  "dir": "pink/17/parts_pink",
+  "parts": {
+   "CX": "cross_default",
+   "CP": "centerpiece_default_quatrefoil",
+   "PB": "paternoster_filigree",
+   "AB": "ave_cobalt",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 58,
+   "CP": 28,
+   "PB": 15,
+   "AB": 10
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.44,
+  "cc_repeat": 8,
+  "cc_body_mm": 1.473,
+  "chain_w": 26,
+  "rotate": []
+ },
+ "measured": {
+  "FIT": 0.97218411224039,
+  "K": 1.8174567588360846,
+  "PB_TAIL": 95.0625,
+  "FG_CX": 770.6340431738623,
+  "WCORR": 1.0,
+  "FG_PERIOD": 131.0097087378641,
+  "TRIM": [
+   0,
+   519,
+   519
+  ],
+  "L_INTRO": 2989.4974655036394,
+  "EYE_L": [
+   42.4375,
+   32.66875
+  ],
+  "EYE_R": [
+   160.79710144927537,
+   32.5
+  ],
+  "EYE_B": [
+   100.57083333333334,
+   211.83333333333334
+  ],
+  "EYE_X": [
+   104.91,
+   15.335
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7607497243660419,
+  "ox": 611.2425578831312,
+  "oy": 21.207276736493938,
+  "eyeL": [
+   722.733355949453,
+   122.49622593503521
+  ],
+  "eyeR": [
+   824.234924942753,
+   176.67526079212962
+  ],
+  "n_top_holes": 7.0
+ },
+ "luminance": {
+  "ave_cobalt": 79.19497870973343,
+  "centerpiece_default_quatrefoil": 132.8289072729925,
+  "chain": 145.01129225920542,
+  "cross_default": 173.31722897452983,
+  "paternoster_filigree": 146.75617267981463
+ },
+ "sizes": {
+  "ave_cobalt": [
+   97,
+   101
+  ],
+  "centerpiece_default_quatrefoil": [
+   203,
+   229
+  ],
+  "chain": [
+   103,
+   519
+  ],
+  "cross_default": [
+   212,
+   381
+  ],
+  "paternoster_filigree": [
+   120,
+   145
+  ]
+ },
+ "chain": {
+  "body": 39.0,
+  "iscord": false,
+  "size": [
+   103,
+   519
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   100.57531272126505,
+   211.75644667223617
+  ],
+  "CX": [
+   104.99627805145047,
+   15.400960895213771
+  ],
+  "CX_centroid": [
+   105.83991147178163,
+   187.56521051799547
+  ]
+ },
+ "nohole": []
+}

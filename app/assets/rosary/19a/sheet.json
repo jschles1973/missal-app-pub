@@ -1,0 +1,133 @@
+{
+ "name": "19a Terra Sancta Jerusalem Pilgrim",
+ "cfg": {
+  "name": "19a Terra Sancta Jerusalem Pilgrim",
+  "dir": "pink/19a/parts_pink",
+  "parts": {
+   "CX": "cross_default",
+   "CP": "centerpiece",
+   "PB": "paternoster_mother_of_pearl",
+   "AB": "ave_olive_pit",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 54,
+   "CP": 28,
+   "PB": 16,
+   "AB": 12
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 3,
+  "cc_repeat": 8,
+  "mm_by": {
+   "AB": "height"
+  },
+  "cc_body_mm": 1.615,
+  "chain_w": 20,
+  "rotate": [
+   "ave_olive_pit",
+   "ave_option_date_seed",
+   "ave_option_desert_jasper",
+   "ave_option_raw_olive_pit",
+   "ave_option_red_sandalwood",
+   "paternoster_mother_of_pearl"
+  ]
+ },
+ "measured": {
+  "FIT": 0.846739244565458,
+  "K": 2.161792740212658,
+  "PB_TAIL": 80.77868852459017,
+  "FG_CX": 769.8899078795855,
+  "WCORR": 1.0,
+  "FG_PERIOD": 282.5531914893617,
+  "TRIM": [
+   0,
+   664,
+   664
+  ],
+  "L_INTRO": 2922.827619105976,
+  "EYE_L": [
+   22.872448979591837,
+   30.714285714285715
+  ],
+  "EYE_R": [
+   192.88082901554404,
+   30.917098445595855
+  ],
+  "EYE_B": [
+   108.19858156028369,
+   286.8723404255319
+  ],
+  "EYE_X": [
+   145.8987341772152,
+   33.87763713080169
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7881210736721873,
+  "ox": 605.4945745288406,
+  "oy": 20.128498001142205,
+  "eyeL": [
+   716.1824850085666,
+   114.69686964591662
+  ],
+  "eyeR": [
+   825.724375186968,
+   114.92194936226917
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_olive_pit": 75.71392407403783,
+  "centerpiece": 103.95854710656523,
+  "chain": 97.96499746759116,
+  "cross_default": 94.72997840436629,
+  "paternoster_mother_of_pearl": 202.64810963668003
+ },
+ "sizes": {
+  "ave_olive_pit": [
+   90,
+   141
+  ],
+  "centerpiece": [
+   218,
+   308
+  ],
+  "chain": [
+   52,
+   664
+  ],
+  "cross_default": [
+   291,
+   333
+  ],
+  "paternoster_mother_of_pearl": [
+   122,
+   114
+  ]
+ },
+ "chain": {
+  "body": 28.0,
+  "iscord": false,
+  "size": [
+   47,
+   664
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   108.07830418162864,
+   286.86941580756013
+  ],
+  "CX": [
+   146.03077975376198,
+   34.0082902670112
+  ],
+  "CX_centroid": [
+   145.72945063337374,
+   183.24762173559344
+  ]
+ },
+ "nohole": []
+}

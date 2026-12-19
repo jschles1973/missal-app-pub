@@ -1,0 +1,148 @@
+{
+ "name": "14 Alpine Brass Paracord",
+ "cfg": {
+  "name": "14 Alpine Brass Paracord",
+  "dir": "pink/14/parts_pink",
+  "parts": {
+   "CX": "cross_default",
+   "CP": "centerpiece_default_hex",
+   "PB": "paternoster_hex_double",
+   "AB": "ave_knurled",
+   "CC": "paracord"
+  },
+  "mm": {
+   "CX": 60,
+   "CP": 24,
+   "PB": 16,
+   "AB": 9
+  },
+  "cc_axis": null,
+  "cc_width_mm": 6,
+  "cc_body_mm": 2.866,
+  "chain_w": 30,
+  "rotate": [
+   "ave_knurled",
+   "ave_option_blackened_steel",
+   "ave_option_flat_dark_earth",
+   "ave_option_olive_drab",
+   "ave_option_titanium",
+   "paternoster_hex",
+   "paternoster_hex_double",
+   "ave_option_knot1",
+   "ave_option_knot2"
+  ],
+  "eyes": {
+   "centerpiece_default_hex": {
+    "L": [
+     50,
+     27.5
+    ],
+    "R": [
+     137.5,
+     27.5
+    ],
+    "B": [
+     97.5,
+     160
+    ]
+   }
+  }
+ },
+ "measured": {
+  "FIT": 0.9468593692841423,
+  "K": 1.8784931746505134,
+  "PB_TAIL": 114.95454545454545,
+  "FG_CX": 770.5208974314654,
+  "WCORR": 0.9565217391304348,
+  "FG_PERIOD": 189.47368421052633,
+  "TRIM": [
+   0,
+   600,
+   600
+  ],
+  "L_INTRO": 2955.4544086115957,
+  "EYE_L": [
+   50.0,
+   27.5
+  ],
+  "EYE_R": [
+   137.5,
+   27.5
+  ],
+  "EYE_B": [
+   97.5,
+   160.0
+  ],
+  "EYE_X": [
+   93.0,
+   5.0
+  ],
+  "iscord": true
+ },
+ "place": {
+  "scale": 0.7658157602663707,
+  "ox": 610.1786903440621,
+  "oy": -14.511653718090997,
+  "eyeL": [
+   728.5282718900921,
+   119.73377928427874
+  ],
+  "eyeR": [
+   806.7656657767645,
+   119.73377928427874
+  ],
+  "n_top_holes": 1.0
+ },
+ "luminance": {
+  "ave_knurled": 107.60495239010393,
+  "centerpiece_default_hex": 106.20570291867169,
+  "cross_default": 106.551889679938,
+  "paracord": 62.00342311259197,
+  "paternoster_hex_double": 110.69320371832906
+ },
+ "sizes": {
+  "ave_knurled": [
+   88,
+   101
+  ],
+  "centerpiece_default_hex": [
+   192,
+   185
+  ],
+  "cross_default": [
+   188,
+   332
+  ],
+  "paracord": [
+   96,
+   600
+  ],
+  "paternoster_hex_double": [
+   110,
+   155
+  ]
+ },
+ "chain": {
+  "body": 95.0,
+  "iscord": true,
+  "size": [
+   96,
+   600
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   97.5,
+   159.87654320987653
+  ],
+  "CX": [
+   93.07843137254902,
+   3.074074074074074
+  ],
+  "CX_centroid": [
+   93.59420521850488,
+   161.38818632943813
+  ]
+ },
+ "nohole": []
+}
