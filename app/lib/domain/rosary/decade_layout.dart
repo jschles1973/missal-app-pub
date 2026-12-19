@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'bead_pattern.dart';
 import 'decade_path.dart';
 import 'decade_view.dart';
+import 'double_chain.dart';
 import 'geometry.dart';
 import 'intro_layout.dart';
 import 'plan.dart';
@@ -51,9 +52,14 @@ void _branch(
         (up ? overlap : -overlap) /
         dp.sc; // the curve starts OVERLAP px inside the strand
     final phase = (j0 % period) / period * sh.tileH, sigma = up ? -1.0 : 1.0;
-    runs.add(_run(c, r, sigma, phase, fBg, (u) => r.z(u)));
+    final run = _run(c, r, sigma, phase, fBg, (u) => r.z(u));
+    runs.add(run);
     final seq = dp.sequence(d, up);
-    if (seq.isEmpty) return;
+    final dd = DoubleSpec.of(sh);
+    if (seq.isEmpty) {
+      if (dd != null) _double(dd, sh, run, const [], beads);
+      return;
+    }
     final keys = _keys(d, up);
     final placed = placeBeads(
       seq,
@@ -64,6 +70,14 @@ void _branch(
       dp.mmPx,
       dp.bgPitch,
     );
+    if (dd != null) {
+      // double chain: an Ex beside each Our Father (the strand's end one too), a Triangle at the medal eye
+      final jk = (up ? topPb(d) : botPb(d)) ? 'PB' : 'AB';
+      _double(dd, sh, run, [
+        (jk == 'PB' ? -(sh.pbTail * dp.sc - overlap) : 0.0, jk),
+        for (var i = 0; i < seq.length; i++) (r.s(placed.u[i]), seq[i]),
+      ], beads);
+    }
     for (var i = 0; i < seq.length; i++) {
       final uv = placed.u[i], j = c.index(r.s(uv));
       beads.add(
@@ -94,7 +108,8 @@ List<Placed> _pendant(
   final bigK = sh.zoomK;
   final c = Curve.through(v.pend), r = Ramp(c.len, bigK, k0: v.medalK);
   double zp(double u) => math.min(pendZ, r.z(u));
-  runs.add(_run(c, r, 1, 0, fBg, zp));
+  final prun = _run(c, r, 1, 0, fBg, zp);
+  runs.add(prun);
   var pu = placeBeads(
     pendSeq,
     r.u,
@@ -123,6 +138,18 @@ List<Placed> _pendant(
       loopBead(sh, kind, key, c.p(j), c.t(j), r.k(uv) * sh.fit, zp(uv)),
     );
   }
+  final dd = DoubleSpec.of(sh);
+  if (dd != null) {
+    // double chain: Triangles at the medal's bottom eye and at the crucifix eye
+    _double(
+      dd,
+      sh,
+      prun,
+      [for (var i = 0; i < pendSeq.length; i++) (r.s(pu.u[i]), pendSeq[i])],
+      beads,
+      start: true,
+    );
+  }
   final cx = sh.part('CX'), end = c.p(c.length - 1);
   return [
     Placed(
@@ -146,6 +173,19 @@ List<Placed> _pendant(
       math.min(pendZ, 1 - (v.medalK - 1) / math.max(bigK - 1, 1e-6)),
     ),
   ];
+}
+
+void _double(
+  DoubleSpec dd,
+  RosarySheet sh,
+  ChainRun run,
+  List<(double, String)> items,
+  List<Sprite> beads, {
+  bool start = false,
+}) {
+  final sp = connectorSpans(dd, sh, run, items, start, true);
+  applyDouble(run, dd, sp);
+  beads.addAll(connectorSprites(dd, sh, run, sp));
 }
 
 ChainRun _run(
@@ -197,10 +237,29 @@ ViewPlan _strand(
     (x, y) => pt(lineX + x * dp.sc, dp.a1y + (y - ave1) * dp.sc),
     dp.sc,
   );
-  final chain = b.chain(
-    topPb(d) ? 99 - sh.pbTail : 198,
-    botPb(d) ? botPbY + sh.pbTail : frameD1,
-  );
+  final double y0 = topPb(d) ? 99 - sh.pbTail : 198.0,
+      y1 = (botPb(d) ? botPbY + sh.pbTail : frameD1).toDouble();
+  final chain = b.chain(y0, y1);
+  final dd = DoubleSpec.of(sh);
+  ChainRun? srun;
+  if (dd != null) {
+    final t = strandRun(
+      dd,
+      sh,
+      b.to(0, y0),
+      b.to(0, y1),
+      sh.tileScaleFg * dp.sc,
+      [
+        if (topPb(d)) (99 - y0, 'PB'),
+        for (var n = 10; n >= 1; n--) (297 + 144.0 * (10 - n) - y0, 'AB'),
+        if (botPb(d)) (botPbY - y0, 'PB'),
+      ],
+      dp.sc,
+      (y0 / sh.tileScaleFg) % sh.tileH,
+    );
+    b.sprites.addAll(t.sprites);
+    srun = t.run;
+  }
   // nodes bottom to top: bottom Our Father (decade 1: the medal), Aves 1-10, top Our Father (decade 5: the chain)
   if (d == 1) {
     final cp = sh.part('CP'), m = v.medal.m;
@@ -223,7 +282,7 @@ ViewPlan _strand(
   } else {
     b.nodes.add(Node(b.to(0, 247), 0, 'chain'));
   }
-  return ViewPlan(
+  final plan = ViewPlan(
     chains: runs,
     beads: beads,
     fixed: fixed,
@@ -233,4 +292,6 @@ ViewPlan _strand(
     beadLen: math.max(dp.lenAB, dp.lenPB) * sh.fit,
     crucifixCentre: pt(fixed[0].tx, fixed[0].ty),
   );
+  if (srun != null) plan.strandRuns.add(srun);
+  return plan;
 }

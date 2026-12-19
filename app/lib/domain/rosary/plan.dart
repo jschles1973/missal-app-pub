@@ -22,6 +22,12 @@ class ChainRun {
   sigma; // which side of the tile faces the curve's normal (decades.warp_curve)
   final double tileScale; // canvas px per tile px at zoom 1
   final Float64List? widen; // cord width match near the strand (decades WCORR)
+  // double chain (Jason 2026-12-19): each chain's centre (tile px from the line) and where chain is drawn at all
+  Float64List? centre;
+  Uint8List? gate;
+  double twinS = 0,
+      chainHalf =
+          0; // tile px: centre spacing of the two chains, half a chain's width
 }
 
 /// One part image drawn centred at [at]: [scale] canvas px per part px, cord turn [turn] (radians).
@@ -86,6 +92,8 @@ class ViewPlan {
   final List<Placed> fixed;
   final StraightChain strandChain;
   final List<Placed> strandFixed = [];
+  final List<ChainRun> strandRuns =
+      []; // double chain: the sharp strand's chains (else strandChain)
   final List<Sprite> strand;
   final List<Node> nodes;
   final double beadLen; // longest background bead at zoom 1: sizes the depth masks along each curve

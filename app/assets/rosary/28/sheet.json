@@ -39,7 +39,7 @@
    "ave_option_blue_gray_mottled"
   ],
   "ave_variation": "subtle",
-  "pater_pattern": "series",
+  "pater_pattern": "fixed",
   "pater_palette": [
    "paternoster_cobalt_mosaic",
    "paternoster_option_indigo_mosaic",
@@ -52,7 +52,8 @@
    "medal_miraculous",
    "medal_bronze_rose"
   ],
-  "note_mm": "Jason 2026-12-19: Aves too big in the foreground (the caps make them 1.5x long): AB 9 -> 7 mm"
+  "note_mm": "Jason 2026-12-19: Aves too big in the foreground (the caps make them 1.5x long): AB 9 -> 7 mm",
+  "note_pater": "Jason 2026-12-19: Paters alternate (fixed order), as 23b and 29"
  },
  "measured": {
   "FIT": 0.9806423189521704,
