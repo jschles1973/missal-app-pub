@@ -48,6 +48,49 @@ void main() {
     expect(g.variation(ave(2, 5)), isNull);
   });
 
+  test('fixed patterns: hand-picked decade and intro Aves, Our Fathers in order (Jason 2026-12-19)', () {
+    final p = BeadPattern({
+      'name': '27c Lent',
+      'parts': {'AB': 'ave_black', 'PB': 'paternoster_black'},
+      'ave_pattern': 'fixed',
+      'decade_sequence': [
+        for (var i = 0; i < 10; i++)
+          i == 4 || i == 5 ? 'ave_option_violet' : 'ave_black',
+      ],
+      'intro_sequence_aves': ['ave_black', 'ave_option_violet', 'ave_black'],
+      'pater_pattern': 'fixed',
+      'pater_palette': ['p0', 'p1', 'p2', 'p3', 'p4', 'p5'],
+    });
+    expect(
+      [for (var n = 1; n <= 10; n++) p.avePart(ave(3, n))],
+      [
+        ...List.filled(4, 'ave_black'),
+        'ave_option_violet',
+        'ave_option_violet',
+        ...List.filled(4, 'ave_black'),
+      ],
+    );
+    expect(
+      [for (var n = 1; n <= 3; n++) p.avePart(introAve(n))],
+      ['ave_black', 'ave_option_violet', 'ave_black'],
+    );
+    expect(
+      [for (var d = 0; d <= 5; d++) p.paterPart(d)],
+      [
+        'p0', 'p1', 'p2', 'p3', 'p4', 'p5', //
+      ],
+    );
+    final w = BeadPattern({
+      'name': '26 World Mission',
+      'parts': {'AB': 'g', 'PB': 'pg'},
+      'ave_pattern': 'by_decade',
+      'ave_palette': ['g', 'r', 'w', 'b', 'y'],
+      'intro_sequence_aves': ['r', 'w', 'b'],
+    });
+    expect(w.avePart(introAve(1)), 'r');
+    expect(w.avePart(ave(4, 7)), 'b');
+  });
+
   test('spline passes through its knots', () {
     final c = Curve.through([
       pt(0, 0),
