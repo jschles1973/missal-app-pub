@@ -48,7 +48,7 @@ class PrayerBox extends StatelessWidget {
       fontStyle: en && both ? FontStyle.italic : FontStyle.normal,
     );
     final mark = TextStyle(color: t.rubric, fontWeight: FontWeight.w700);
-    final box = Paint()..color = t.rubric.withValues(alpha: 0.16);
+    final box = Paint()..color = t.spokenBox;
     Widget part(String sign, String text, TextStyle s, [(int, int)? hit]) =>
         Padding(
           padding: const EdgeInsets.only(bottom: 4),
