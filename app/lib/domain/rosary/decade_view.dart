@@ -170,7 +170,9 @@ ViewKnots _middle(
     cen = add(cen, c.p(i));
   }
   cen = mul(cen, 1 / c.length);
-  final turns = d >= 2 && d <= 4; // Jason 2026-12-19: the medal follows the loop in decades 2-4
+  final turns =
+      d >= 2 &&
+      d <= 4; // Jason 2026-12-19: the medal follows the loop in decades 2-4
   Pose pose(double sv) {
     final j = c.index(sv);
     return dp.eyesAt(
