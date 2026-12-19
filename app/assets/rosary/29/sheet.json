@@ -13,7 +13,7 @@
   "mm": {
    "CX": 55,
    "CP": 28,
-   "PB": 17,
+   "PB": 21,
    "AB": 11
   },
   "cc_axis": "v",
@@ -53,11 +53,11 @@
    "AB": "height",
    "PB": "height"
   },
-  "note_mm": "Jason 2026-12-19: beads hid the chain; long capped beads are sized by LENGTH now: Ave 11 mm long, Pater 17 mm long"
+  "note_mm": "Jason 2026-12-19: beads hid the chain; long capped beads are sized by LENGTH now: Ave 11 mm long, Pater 17 mm long; Jason: Paters +25% -> 21 mm long"
  },
  "measured": {
-  "FIT": 0.9133226667502319,
-  "K": 1.9649169471030412,
+  "FIT": 0.896044318931132,
+  "K": 2.0028062766042747,
   "PB_TAIL": 74.5,
   "FG_CX": 771.5751926868614,
   "WCORR": 1.0,
