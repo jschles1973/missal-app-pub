@@ -1,0 +1,125 @@
+{
+ "name": "11 Machined Aluminum Everyday",
+ "cfg": {
+  "name": "11 Machined Aluminum Everyday",
+  "dir": "pink/11/parts_pink",
+  "parts": {
+   "CX": "cross_default",
+   "CP": "centerpiece_default_miraculous",
+   "PB": "paternoster_fluted_aluminum_long",
+   "AB": "ave_silicone",
+   "CC": "cord"
+  },
+  "mm": {
+   "CX": 54,
+   "CP": 28,
+   "PB": 11,
+   "AB": 7
+  },
+  "cc_axis": null,
+  "cc_width_mm": 5,
+  "cc_body_mm": 2.348,
+  "chain_w": 30,
+  "rotate": [
+   "ave_option_knot1",
+   "ave_option_knot2"
+  ]
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.8159554052819156,
+  "PB_TAIL": 79.5,
+  "FG_CX": 770.1211538780176,
+  "WCORR": 1.0,
+  "FG_PERIOD": 157.57575757575756,
+  "TRIM": [
+   0,
+   520,
+   520
+  ],
+  "L_INTRO": 2952.9183908780187,
+  "EYE_L": [
+   28.51685393258427,
+   24.10112359550562
+  ],
+  "EYE_R": [
+   145.63636363636363,
+   24.234848484848484
+  ],
+  "EYE_B": [
+   89.6606334841629,
+   293.9457013574661
+  ],
+  "EYE_X": [
+   94.67213114754098,
+   23.733606557377048
+  ],
+  "iscord": true
+ },
+ "place": {
+  "scale": 0.7818696883852692,
+  "ox": 606.8073654390935,
+  "oy": 20.722379603399432,
+  "eyeL": [
+   732.4917473834201,
+   109.98193414869976
+  ],
+  "eyeR": [
+   805.8733306353703,
+   110.02063941723999
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_silicone": 96.88762294049349,
+  "centerpiece_default_miraculous": 148.49566857579214,
+  "cord": 47.562490069356876,
+  "cross_default": 163.77909049927766,
+  "paternoster_fluted_aluminum_long": 154.14711625964577
+ },
+ "sizes": {
+  "ave_silicone": [
+   155,
+   166
+  ],
+  "centerpiece_default_miraculous": [
+   176,
+   315
+  ],
+  "cord": [
+   101,
+   520
+  ],
+  "cross_default": [
+   194,
+   327
+  ],
+  "paternoster_fluted_aluminum_long": [
+   157,
+   213
+  ]
+ },
+ "chain": {
+  "body": 99.0,
+  "iscord": true,
+  "size": [
+   101,
+   520
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   89.59686965028125,
+   293.76724137931035
+  ],
+  "CX": [
+   94.85826210826211,
+   23.89073169628725
+  ],
+  "CX_centroid": [
+   96.74671591052167,
+   160.63982037184707
+  ]
+ },
+ "nohole": []
+}

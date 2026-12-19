@@ -1,0 +1,127 @@
+{
+ "name": "04 Irish Penal Monastic",
+ "cfg": {
+  "name": "04 Irish Penal Monastic",
+  "dir": "pink/04/parts_pink",
+  "parts": {
+   "CX": "cross_default",
+   "CP": "centerpiece_default_triquetra",
+   "PB": "paternoster_bronze_disc",
+   "AB": "ave_connemara",
+   "CC": "cord"
+  },
+  "mm": {
+   "CX": 58,
+   "CP": 27,
+   "PB": 11,
+   "AB": 8
+  },
+  "cc_axis": null,
+  "cc_width_mm": 1.94,
+  "cx_drop_mm": 6,
+  "cc_body_mm": 2.222,
+  "chain_w": 30,
+  "rotate": [
+   "ave_option_knot1",
+   "ave_option_knot2",
+   "paternoster_bronze_disc"
+  ]
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.7620457890723369,
+  "PB_TAIL": 84.5,
+  "FG_CX": 770.6277086253779,
+  "WCORR": 1.0434782608695652,
+  "FG_PERIOD": 212.07920792079207,
+  "TRIM": [
+   0,
+   714,
+   714
+  ],
+  "L_INTRO": 2941.3700504252665,
+  "EYE_L": [
+   25.660714285714285,
+   15.976190476190476
+  ],
+  "EYE_R": [
+   115.34782608695652,
+   19.63768115942029
+  ],
+  "EYE_B": [
+   70.6029411764706,
+   173.58823529411765
+  ],
+  "EYE_X": [
+   86.0,
+   5.0
+  ],
+  "iscord": true
+ },
+ "place": {
+  "scale": 0.7586586036283672,
+  "ox": 611.6816932380428,
+  "oy": 13.064870808136334,
+  "eyeL": [
+   727.6150608570229,
+   110.60280669397696
+  ],
+  "eyeR": [
+   814.700021431034,
+   114.09505129471398
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_connemara": 103.6419602399328,
+  "centerpiece_default_triquetra": 84.93706439019174,
+  "cord": 74.96782862952412,
+  "cross_default": 80.47724788542644,
+  "paternoster_bronze_disc": 78.73283042658191
+ },
+ "sizes": {
+  "ave_connemara": [
+   74,
+   72
+  ],
+  "centerpiece_default_triquetra": [
+   144,
+   190
+  ],
+  "cord": [
+   103,
+   714
+  ],
+  "cross_default": [
+   176,
+   284
+  ],
+  "paternoster_bronze_disc": [
+   74,
+   123
+  ]
+ },
+ "chain": {
+  "body": 101.0,
+  "iscord": true,
+  "size": [
+   103,
+   714
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   70.6593572778828,
+   173.68903202719628
+  ],
+  "CX": [
+   85.27554179566563,
+   2.720306513409962
+  ],
+  "CX_centroid": [
+   87.57308962584264,
+   144.8508347283174
+  ]
+ },
+ "nohole": []
+}

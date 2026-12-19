@@ -141,6 +141,7 @@ void main() {
         await _strip(id);
       }
     },
+    timeout: const Timeout(Duration(minutes: 30)), // 45 rosaries (2026-12-19)
     skip: Platform.environment['STRIPS'] == null
         ? 'tool: set STRIPS=1 to redraw the strips'
         : false,
@@ -153,6 +154,7 @@ void main() {
         await _thumb(id, false);
       }
     },
+    timeout: const Timeout(Duration(minutes: 30)),
     skip: Platform.environment['THUMBS'] == null
         ? 'tool: set THUMBS=1 to redraw the pictures'
         : false,

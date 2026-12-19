@@ -1,0 +1,122 @@
+{
+ "name": "24c Aparecida Royal Blue and Gold",
+ "cfg": {
+  "name": "24c Aparecida Royal Blue and Gold",
+  "dir": "pink/24c/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_blue_white_marble",
+   "AB": "ave_polished_gold",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 52,
+   "CP": 30,
+   "PB": 11,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.22,
+  "chain_w": 20,
+  "rotate": [],
+  "cc_repeat": 8
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.784610963431281,
+  "PB_TAIL": 69.5,
+  "FG_CX": 772.17421928874,
+  "WCORR": 1.0,
+  "FG_PERIOD": 120.0,
+  "TRIM": [
+   0,
+   120,
+   120
+  ],
+  "L_INTRO": 2925.8567894005673,
+  "EYE_L": [
+   13.837209302325581,
+   18.697674418604652
+  ],
+  "EYE_R": [
+   118.49264705882354,
+   18.99264705882353
+  ],
+  "EYE_B": [
+   67.02564102564102,
+   193.27350427350427
+  ],
+  "EYE_X": [
+   81.5,
+   5.0
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7683741648106904,
+  "ox": 609.641425389755,
+  "oy": 35.83518930957684,
+  "eyeL": [
+   717.3977278112117,
+   113.93143155001658
+  ],
+  "eyeR": [
+   822.9243618297071,
+   114.38297712866199
+  ],
+  "n_top_holes": 9.0
+ },
+ "luminance": {
+  "ave_polished_gold": 160.7990091052723,
+  "centerpiece_default": 160.57519848891,
+  "chain": 172.7266826923077,
+  "crucifix_default": 137.0491920885824,
+  "paternoster_blue_white_marble": 137.01798045602604
+ },
+ "sizes": {
+  "ave_polished_gold": [
+   45,
+   44
+  ],
+  "centerpiece_default": [
+   135,
+   206
+  ],
+  "chain": [
+   23,
+   120
+  ],
+  "crucifix_default": [
+   163,
+   263
+  ],
+  "paternoster_blue_white_marble": [
+   59,
+   69
+  ]
+ },
+ "chain": {
+  "body": 14.0,
+  "iscord": false,
+  "size": [
+   20,
+   120
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   67.14950524150093,
+   193.37362449154355
+  ],
+  "CX": [
+   81.78103448275863,
+   2.8098290598290596
+  ],
+  "CX_centroid": [
+   81.29878737666641,
+   120.77954357158997
+  ]
+ },
+ "nohole": []
+}

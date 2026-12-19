@@ -1,0 +1,132 @@
+{
+ "name": "20c Goan Coral and Gold",
+ "cfg": {
+  "name": "20c Goan Coral and Gold",
+  "dir": "pink/20c/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_openwork",
+   "AB": "ave_coral",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 78,
+   "CP": 40,
+   "PB": 12,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2,
+  "cc_repeat": 8,
+  "cc_body_mm": 2.444,
+  "chain_w": 20,
+  "rotate": [
+   "ave_coral",
+   "ave_option_coral_red",
+   "ave_option_deep_garnet",
+   "ave_option_ivory",
+   "ave_option_warm_salmon",
+   "paternoster_openwork",
+   "paternoster_option_gold_floral",
+   "paternoster_option_ivory_gold_caps"
+  ]
+ },
+ "measured": {
+  "FIT": 0.5957754637613945,
+  "K": 2.6765244695681116,
+  "PB_TAIL": 83.5,
+  "FG_CX": 770.4873256337183,
+  "WCORR": 1.0,
+  "FG_PERIOD": 147.2,
+  "TRIM": [
+   3,
+   182,
+   184
+  ],
+  "L_INTRO": 2912.004783917888,
+  "EYE_L": [
+   22.4,
+   44.46153846153846
+  ],
+  "EYE_R": [
+   199.69948186528498,
+   43.80829015544042
+  ],
+  "EYE_B": [
+   109.61926605504587,
+   314.6192660550459
+  ],
+  "EYE_X": [
+   138.2054054054054,
+   25.232432432432432
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.6865671641791045,
+  "ox": 626.8208955223881,
+  "oy": 95.0,
+  "eyeL": [
+   706.7814498933902,
+   121.7638592750533
+  ],
+  "eyeR": [
+   837.5970149253732,
+   121.26511279220337
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_coral": 97.00242933898518,
+  "centerpiece_default": 120.08053891345287,
+  "chain": 128.55202448872527,
+  "crucifix_default": 124.24361777790548,
+  "paternoster_openwork": 126.89118320814298
+ },
+ "sizes": {
+  "ave_coral": [
+   82,
+   174
+  ],
+  "centerpiece_default": [
+   221,
+   334
+  ],
+  "chain": [
+   184,
+   27
+  ],
+  "crucifix_default": [
+   270,
+   427
+  ],
+  "paternoster_openwork": [
+   127,
+   227
+  ]
+ },
+ "chain": {
+  "body": 11.0,
+  "iscord": false,
+  "size": [
+   25,
+   179
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   109.66391576550939,
+   314.6164674634794
+  ],
+  "CX": [
+   138.43146718146718,
+   25.419080405191515
+  ],
+  "CX_centroid": [
+   135.37361294188136,
+   218.46406231276214
+  ]
+ },
+ "nohole": []
+}

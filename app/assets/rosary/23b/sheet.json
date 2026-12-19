@@ -1,0 +1,180 @@
+{
+ "name": "23b Rockhounder",
+ "cfg": {
+  "name": "23b Rockhounder",
+  "dir": "pink/23b/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_waterworn",
+   "AB": "ave_rose_quartz_rounded",
+   "CC": "chain_antique_bronze"
+  },
+  "mm": {
+   "CX": 50,
+   "CP": 24,
+   "PB": 14,
+   "AB": 10
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.22,
+  "chain_w": 20,
+  "rotate": [
+   "ave_option_angular",
+   "ave_option_asymmetric",
+   "ave_option_broad",
+   "ave_option_elongated",
+   "ave_option_flat_pebble",
+   "paternoster_broad_nugget",
+   "paternoster_waterworn"
+  ],
+  "ave_pattern": "multi",
+  "ave_palette": [
+   "ave_rose_quartz_rounded",
+   "ave_option_elongated",
+   "ave_option_broad",
+   "ave_option_asymmetric",
+   "ave_option_flat_pebble",
+   "ave_option_angular"
+  ],
+  "ave_variation": "strong",
+  "ave_orient": "free",
+  "pater_pattern": "fixed",
+  "pater_palette": [
+   "paternoster_waterworn",
+   "paternoster_broad_nugget",
+   "paternoster_waterworn",
+   "paternoster_broad_nugget",
+   "paternoster_waterworn",
+   "paternoster_broad_nugget"
+  ],
+  "note_pater": "Jason 2026-12-19: Paters alternate 1,2,1,2 from the crucifix (pater fixed)"
+ },
+ "measured": {
+  "FIT": 0.9747841178375318,
+  "K": 1.9398660474224112,
+  "PB_TAIL": 64.5,
+  "FG_CX": 770.5754775107825,
+  "WCORR": 1.0,
+  "FG_PERIOD": 125.51724137931035,
+  "TRIM": [
+   1,
+   182,
+   182
+  ],
+  "L_INTRO": 2919.732880248285,
+  "EYE_L": [
+   18.323404255319147,
+   18.24255319148936
+  ],
+  "EYE_R": [
+   129.36283185840708,
+   18.06637168141593
+  ],
+  "EYE_B": [
+   75.18791946308725,
+   158.751677852349
+  ],
+  "EYE_X": [
+   71.14655172413794,
+   17.79310344827586
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.8141592920353983,
+  "ox": 600.0265486725664,
+  "oy": -14.91150442477877,
+  "eyeL": [
+   714.3906304684766,
+   113.23808809559523
+  ],
+  "eyeR": [
+   825.6895388368412,
+   113.004619417123
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_option_angular": 205.0293996362809,
+  "ave_option_asymmetric": 201.29814328506126,
+  "ave_option_broad": 213.5824497470045,
+  "ave_option_elongated": 203.84280410349368,
+  "ave_option_flat_pebble": 214.0072702925701,
+  "ave_rose_quartz_rounded": 208.06993761984677,
+  "centerpiece_default": 82.88760426598105,
+  "chain_antique_bronze": 96.72168852464476,
+  "crucifix_default": 104.15862644304755,
+  "paternoster_broad_nugget": 158.8153133245643,
+  "paternoster_waterworn": 162.61929326418704
+ },
+ "sizes": {
+  "ave_option_angular": [
+   98,
+   75
+  ],
+  "ave_option_asymmetric": [
+   98,
+   69
+  ],
+  "ave_option_broad": [
+   98,
+   56
+  ],
+  "ave_option_elongated": [
+   73,
+   98
+  ],
+  "ave_option_flat_pebble": [
+   98,
+   46
+  ],
+  "ave_rose_quartz_rounded": [
+   98,
+   93
+  ],
+  "centerpiece_default": [
+   149,
+   176
+  ],
+  "chain_antique_bronze": [
+   29,
+   182
+  ],
+  "crucifix_default": [
+   145,
+   274
+  ],
+  "paternoster_broad_nugget": [
+   174,
+   144
+  ],
+  "paternoster_waterworn": [
+   119,
+   171
+  ]
+ },
+ "chain": {
+  "body": 18.5,
+  "iscord": false,
+  "size": [
+   29,
+   181
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   75.03510153434988,
+   158.87465631570433
+  ],
+  "CX": [
+   71.28535641385892,
+   18.007360672975818
+  ],
+  "CX_centroid": [
+   72.09223885733952,
+   135.15367406642574
+  ]
+ },
+ "nohole": []
+}

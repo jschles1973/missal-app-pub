@@ -1,0 +1,127 @@
+{
+ "name": "01 Dominican Traditional",
+ "cfg": {
+  "name": "01 Dominican Traditional",
+  "dir": "pink/01/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_grooved_bog_oak",
+   "AB": "ave_boxwood",
+   "CC": "cord"
+  },
+  "mm": {
+   "CX": 59,
+   "CP": 22,
+   "PB": 12,
+   "AB": 9
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.44,
+  "cc_body_mm": 2.187,
+  "chain_w": 30,
+  "rotate": [
+   "ave_option_knot1",
+   "paternoster_dominican_shield",
+   "paternoster_grooved_bog_oak",
+   "ave_option_knot2"
+  ]
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.7905928996215532,
+  "PB_TAIL": 89.5,
+  "FG_CX": 770.0541993357757,
+  "WCORR": 0.9583333333333334,
+  "FG_PERIOD": 121.22448979591837,
+  "TRIM": [
+   0,
+   594,
+   594
+  ],
+  "L_INTRO": 2958.564283833229,
+  "EYE_L": [
+   21.491935483870968,
+   25.782258064516128
+  ],
+  "EYE_R": [
+   132.73809523809524,
+   26.00793650793651
+  ],
+  "EYE_B": [
+   82.2,
+   229.8761904761905
+  ],
+  "EYE_X": [
+   74.5,
+   4.0
+  ],
+  "iscord": true
+ },
+ "place": {
+  "scale": 0.770949720670391,
+  "ox": 609.1005586592179,
+  "oy": -18.32960893854748,
+  "eyeL": [
+   733.9844010737866,
+   110.78945077269101
+  ],
+  "eyeR": [
+   802.0307262569833,
+   110.90083798882681
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_boxwood": 125.95395584238858,
+  "centerpiece_default": 101.35339425816207,
+  "cord": 136.75714132384618,
+  "crucifix_default": 70.54143555474224,
+  "paternoster_grooved_bog_oak": 49.8674214503083
+ },
+ "sizes": {
+  "ave_boxwood": [
+   70,
+   70
+  ],
+  "centerpiece_default": [
+   159,
+   249
+  ],
+  "cord": [
+   152,
+   594
+  ],
+  "crucifix_default": [
+   149,
+   248
+  ],
+  "paternoster_grooved_bog_oak": [
+   354,
+   533
+  ]
+ },
+ "chain": {
+  "body": 147.0,
+  "iscord": true,
+  "size": [
+   152,
+   594
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   82.35384615384615,
+   229.96223776223775
+  ],
+  "CX": [
+   74.73354231974922,
+   1.8681732580037664
+  ],
+  "CX_centroid": [
+   74.00406733702407,
+   120.03479832787255
+  ]
+ },
+ "nohole": []
+}

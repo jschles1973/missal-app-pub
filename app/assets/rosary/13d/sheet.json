@@ -1,0 +1,126 @@
+{
+ "name": "13d Our Lady of La Salette",
+ "cfg": {
+  "name": "13d Our Lady of La Salette",
+  "dir": "pink/13d/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_rosebud",
+   "AB": "ave_amber",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 67,
+   "CP": 40,
+   "PB": 15,
+   "AB": 10
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 3,
+  "cc_repeat": 8,
+  "cc_body_mm": 2.444,
+  "chain_w": 20,
+  "rotate": [
+   "paternoster_option_dusty_rose",
+   "paternoster_rosebud"
+  ]
+ },
+ "measured": {
+  "FIT": 0.8862867564217048,
+  "K": 1.8172829533583774,
+  "PB_TAIL": 80.5,
+  "FG_CX": 769.9285714285714,
+  "WCORR": 1.0,
+  "FG_PERIOD": 266.6666666666667,
+  "TRIM": [
+   0,
+   640,
+   640
+  ],
+  "L_INTRO": 2926.301214686639,
+  "EYE_L": [
+   41.15963855421687,
+   47.2289156626506
+  ],
+  "EYE_R": [
+   199.33962264150944,
+   47.15408805031446
+  ],
+  "EYE_B": [
+   119.63243243243244,
+   330.2162162162162
+  ],
+  "EYE_X": [
+   134.5625,
+   16.3625
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.6934673366834171,
+  "ox": 625.3718592964824,
+  "oy": 95.0,
+  "eyeL": [
+   714.6371688953241,
+   121.22834511540755
+  ],
+  "eyeR": [
+   827.7740477535607,
+   121.08914394457494
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_amber": 110.78716075041393,
+  "centerpiece_default": 130.71629406864574,
+  "chain": 120.02945806653473,
+  "crucifix_default": 105.17218448969138,
+  "paternoster_rosebud": 111.46901916745671
+ },
+ "sizes": {
+  "ave_amber": [
+   99,
+   113
+  ],
+  "centerpiece_default": [
+   242,
+   349
+  ],
+  "chain": [
+   53,
+   640
+  ],
+  "crucifix_default": [
+   265,
+   425
+  ],
+  "paternoster_rosebud": [
+   110,
+   113
+  ]
+ },
+ "chain": {
+  "body": 33.0,
+  "iscord": false,
+  "size": [
+   48,
+   640
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   119.57397073170732,
+   330.3015447154471
+  ],
+  "CX": [
+   134.72894367576035,
+   16.428974758111284
+  ],
+  "CX_centroid": [
+   134.7444257073262,
+   202.86914465055276
+  ]
+ },
+ "nohole": []
+}

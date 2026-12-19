@@ -1,0 +1,125 @@
+{
+ "name": "06 Camino de Santiago Wayfarer",
+ "cfg": {
+  "name": "06 Camino de Santiago Wayfarer",
+  "dir": "pink/06/parts_pink",
+  "parts": {
+   "CX": "cross_scallop_default",
+   "CP": "centerpiece_default_st_james",
+   "PB": "paternoster_scallop",
+   "AB": "ave_jet",
+   "CC": "cord"
+  },
+  "mm": {
+   "CX": 59,
+   "CP": 25,
+   "PB": 12,
+   "AB": 8
+  },
+  "cc_axis": null,
+  "cc_width_mm": 2.24,
+  "cc_body_mm": 1.977,
+  "chain_w": 30,
+  "rotate": [
+   "ave_option_knot1",
+   "ave_option_knot2"
+  ]
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.8077615850663173,
+  "PB_TAIL": 57.5,
+  "FG_CX": 770.967855470985,
+  "WCORR": 0.9583333333333334,
+  "FG_PERIOD": 158.70967741935485,
+  "TRIM": [
+   0,
+   492,
+   492
+  ],
+  "L_INTRO": 2940.9334088575088,
+  "EYE_L": [
+   18.67543859649123,
+   22.62280701754386
+  ],
+  "EYE_R": [
+   136.96644295302013,
+   21.469798657718123
+  ],
+  "EYE_B": [
+   78.20245398773007,
+   218.6073619631902
+  ],
+  "EYE_X": [
+   97.56462585034014,
+   27.081632653061224
+  ],
+  "iscord": true
+ },
+ "place": {
+  "scale": 0.7783417935702199,
+  "ox": 607.5482233502538,
+  "oy": -0.7360406091370493,
+  "eyeL": [
+   727.0750885930466,
+   111.72700571465057
+  ],
+  "eyeR": [
+   813.8652002256063,
+   110.85448392554993
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_jet": 40.12237561180626,
+  "centerpiece_default_st_james": 94.27832705570495,
+  "cord": 78.16560403689365,
+  "cross_scallop_default": 102.60941941689144,
+  "paternoster_scallop": 101.742245165932
+ },
+ "sizes": {
+  "ave_jet": [
+   91,
+   89
+  ],
+  "centerpiece_default_st_james": [
+   157,
+   238
+  ],
+  "cord": [
+   96,
+   492
+  ],
+  "cross_scallop_default": [
+   197,
+   323
+  ],
+  "paternoster_scallop": [
+   89,
+   85
+  ]
+ },
+ "chain": {
+  "body": 93.0,
+  "iscord": true,
+  "size": [
+   96,
+   492
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   78.18386432790405,
+   218.5537012509198
+  ],
+  "CX": [
+   97.909902326569,
+   27.28470226775312
+  ],
+  "CX_centroid": [
+   98.40791841631673,
+   166.12404661924757
+  ]
+ },
+ "nohole": []
+}

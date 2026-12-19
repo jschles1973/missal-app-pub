@@ -1,0 +1,127 @@
+{
+ "name": "30 Vintage WWII Combat",
+ "cfg": {
+  "name": "30 Vintage WWII Combat",
+  "dir": "pink/30/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_metal",
+   "AB": "ave_metal",
+   "CC": "chain_oval_link"
+  },
+  "mm": {
+   "CX": 50,
+   "CP": 22,
+   "PB": 10,
+   "AB": 7
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.22,
+  "chain_w": 20,
+  "rotate": [],
+  "cc_options": [
+   "chain_oval_link",
+   "chain_ball"
+  ],
+  "ave_variation": "strong",
+  "note_variation": "Jason 2026-12-19: WWII high variation"
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.8976680226895088,
+  "PB_TAIL": 56.5,
+  "FG_CX": 770.619909000111,
+  "WCORR": 1.0,
+  "FG_PERIOD": 164.7058823529412,
+  "TRIM": [
+   1,
+   280,
+   280
+  ],
+  "L_INTRO": 2960.820806955618,
+  "EYE_L": [
+   20.74468085106383,
+   16.079787234042552
+  ],
+  "EYE_R": [
+   113.08474576271186,
+   16.327683615819208
+  ],
+  "EYE_B": [
+   68.11413043478261,
+   219.5054347826087
+  ],
+  "EYE_X": [
+   93.26457399103138,
+   18.663677130044842
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.8170515097690941,
+  "ox": 599.4191829484903,
+  "oy": -24.289520426287737,
+  "eyeL": [
+   738.5796514209592,
+   105.86423179396093
+  ],
+  "eyeR": [
+   801.9629840142096,
+   106.00731793960924
+  ],
+  "n_top_holes": 3.0
+ },
+ "luminance": {
+  "ave_metal": 133.05639844822556,
+  "centerpiece_default": 108.03438670982037,
+  "chain_oval_link": 110.51676862368161,
+  "crucifix_default": 103.69953845326597,
+  "paternoster_metal": 120.16627733686722
+ },
+ "sizes": {
+  "ave_metal": [
+   66,
+   65
+  ],
+  "centerpiece_default": [
+   136,
+   236
+  ],
+  "chain_oval_link": [
+   34,
+   280
+  ],
+  "crucifix_default": [
+   184,
+   339
+  ],
+  "paternoster_metal": [
+   88,
+   87
+  ]
+ },
+ "chain": {
+  "body": 16.0,
+  "iscord": false,
+  "size": [
+   34,
+   279
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   67.97790773229369,
+   219.42349420127195
+  ],
+  "CX": [
+   93.43540009738679,
+   18.879950495049503
+  ],
+  "CX_centroid": [
+   92.5643121921495,
+   171.2474483318946
+  ]
+ },
+ "nohole": []
+}

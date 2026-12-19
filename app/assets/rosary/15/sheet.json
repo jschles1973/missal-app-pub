@@ -1,0 +1,128 @@
+{
+ "name": "15 St Michael",
+ "cfg": {
+  "name": "15 St Michael",
+  "dir": "pink/15/parts_pink",
+  "parts": {
+   "CX": "crucifix_default_sword",
+   "CP": "centerpiece_default_victorious",
+   "PB": "paternoster_wood_spacers",
+   "AB": "ave_dark_wood",
+   "CC": "paracord_camo"
+  },
+  "mm": {
+   "CX": 59,
+   "CP": 28,
+   "PB": 12,
+   "AB": 8
+  },
+  "cc_axis": null,
+  "cc_width_mm": 6,
+  "cc_body_mm": 2.707,
+  "chain_w": 26,
+  "rotate": [
+   "paternoster_wood_spacers",
+   "ave_option_knot1",
+   "ave_option_knot2",
+   "ave_option_knot3",
+   "ave_option_knot4"
+  ]
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.7601105383429878,
+  "PB_TAIL": 78.5,
+  "FG_CX": 769.977789570926,
+  "WCORR": 1.05,
+  "FG_PERIOD": 181.67088607594937,
+  "TRIM": [
+   0,
+   552,
+   552
+  ],
+  "L_INTRO": 2976.898584882516,
+  "EYE_L": [
+   28.994318181818183,
+   115.3655303030303
+  ],
+  "EYE_R": [
+   162.11793611793613,
+   25.044226044226043
+  ],
+  "EYE_B": [
+   95.79069767441861,
+   253.25116279069766
+  ],
+  "EYE_X": [
+   112.01986754966887,
+   18.642384105960264
+  ],
+  "iscord": true
+ },
+ "place": {
+  "scale": 0.7578253706754531,
+  "ox": 611.8566721581549,
+  "oy": 22.2487644151565,
+  "eyeL": [
+   724.4560673775492,
+   174.9100141516941
+  ],
+  "eyeR": [
+   817.7527409193067,
+   112.20239379760093
+  ],
+  "n_top_holes": 3.0
+ },
+ "luminance": {
+  "ave_dark_wood": 65.0225324125805,
+  "centerpiece_default_victorious": 124.88578127689848,
+  "crucifix_default_sword": 115.40989791330975,
+  "paracord_camo": 83.8840028193828,
+  "paternoster_wood_spacers": 111.38646808942248
+ },
+ "sizes": {
+  "ave_dark_wood": [
+   105,
+   108
+  ],
+  "centerpiece_default_victorious": [
+   192,
+   273
+  ],
+  "crucifix_default_sword": [
+   222,
+   417
+  ],
+  "paracord_camo": [
+   81,
+   552
+  ],
+  "paternoster_wood_spacers": [
+   108,
+   135
+  ]
+ },
+ "chain": {
+  "body": 79.0,
+  "iscord": true,
+  "size": [
+   81,
+   552
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   95.748078169862,
+   253.2276867030965
+  ],
+  "CX": [
+   112.04807970804612,
+   18.7959618412522
+  ],
+  "CX_centroid": [
+   110.8529440061574,
+   201.33302867038677
+  ]
+ },
+ "nohole": []
+}

@@ -1,0 +1,143 @@
+{
+ "name": "10 Crusader Cross",
+ "cfg": {
+  "name": "10 Crusader Cross",
+  "dir": "pink/10/parts_pink",
+  "parts": {
+   "CX": "cross_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_metal_sphere",
+   "AB": "ave_metal_barrel",
+   "CC": "paracord"
+  },
+  "mm": {
+   "CX": 59,
+   "CP": 28,
+   "PB": 15,
+   "AB": 9
+  },
+  "cc_axis": null,
+  "cc_width_mm": 6,
+  "cc_body_mm": 2.506,
+  "chain_w": 30,
+  "rotate": [
+   "ave_metal_barrel",
+   "ave_option_antique_brass",
+   "ave_option_gunmetal",
+   "ave_option_knot2",
+   "ave_option_knot3",
+   "ave_option_matte_black",
+   "ave_option_polished_silver",
+   "ave_option_knot1",
+   "ave_option_knot4"
+  ]
+ },
+ "measured": {
+  "FIT": 0.8409654063105046,
+  "K": 2.126834774206742,
+  "PB_TAIL": 80.5,
+  "FG_CX": 769.9909429577224,
+  "WCORR": 1.0,
+  "FG_PERIOD": 125.53846153846153,
+  "TRIM": [
+   0,
+   272,
+   272
+  ],
+  "L_INTRO": 2922.8979321173147,
+  "EYE_L": [
+   22.57046979865772,
+   26.91946308724832
+  ],
+  "EYE_R": [
+   180.67361111111111,
+   27.041666666666668
+  ],
+  "EYE_B": [
+   102.61748633879782,
+   262.73770491803276
+  ],
+  "EYE_X": [
+   111.55217391304348,
+   33.76521739130435
+  ],
+  "iscord": true
+ },
+ "place": {
+  "scale": 0.7700892857142857,
+  "ox": 609.28125,
+  "oy": 20.301339285714292,
+  "eyeL": [
+   716.3942522321429,
+   113.25111607142858
+  ],
+  "eyeR": [
+   824.3626575630252,
+   113.36565876350541
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_metal_barrel": 149.6137366615775,
+  "centerpiece_default": 103.17434942560378,
+  "cross_default": 110.52056191096116,
+  "paracord": 59.385342010489225,
+  "paternoster_metal_sphere": 103.87793587996771
+ },
+ "sizes": {
+  "ave_metal_barrel.nohole": [
+   85,
+   114
+  ],
+  "ave_metal_barrel": [
+   85,
+   114
+  ],
+  "centerpiece_default": [
+   205,
+   284
+  ],
+  "cross_default": [
+   220,
+   349
+  ],
+  "paracord": [
+   65,
+   272
+  ],
+  "paternoster_metal_sphere.nohole": [
+   114,
+   116
+  ],
+  "paternoster_metal_sphere": [
+   114,
+   116
+  ]
+ },
+ "chain": {
+  "body": 65.0,
+  "iscord": true,
+  "size": [
+   65,
+   272
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   102.4762033740907,
+   262.7857142857143
+  ],
+  "CX": [
+   111.74528856654813,
+   33.911904686191576
+  ],
+  "CX_centroid": [
+   110.39226588760091,
+   181.86865831055823
+  ]
+ },
+ "nohole": [
+  "ave_metal_barrel",
+  "paternoster_metal_sphere"
+ ]
+}

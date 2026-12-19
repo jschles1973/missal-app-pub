@@ -1,0 +1,122 @@
+{
+ "name": "24b Aparecida Aqua and Silver",
+ "cfg": {
+  "name": "24b Aparecida Aqua and Silver",
+  "dir": "pink/24b/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_clear_carved_rose",
+   "AB": "ave_aqua_cats_eye",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 50,
+   "CP": 30,
+   "PB": 12,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.22,
+  "chain_w": 20,
+  "rotate": [],
+  "cc_repeat": 8
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.8221496818206826,
+  "PB_TAIL": 71.5,
+  "FG_CX": 770.4008388256441,
+  "WCORR": 1.0,
+  "FG_PERIOD": 66.66666666666667,
+  "TRIM": [
+   3,
+   90,
+   90
+  ],
+  "L_INTRO": 2997.6248826027504,
+  "EYE_L": [
+   23.229166666666668,
+   43.5
+  ],
+  "EYE_R": [
+   76.29411764705883,
+   44.1764705882353
+  ],
+  "EYE_B": [
+   76.93167701863354,
+   219.3975155279503
+  ],
+  "EYE_X": [
+   86.04761904761905,
+   13.952380952380953
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7845366685616828,
+  "ox": 606.2472996020466,
+  "oy": 35.375213189312106,
+  "eyeL": [
+   722.1776796256614,
+   134.61910176236498
+  ],
+  "eyeR": [
+   770.4462094104271,
+   135.14981774403907
+  ],
+  "n_top_holes": 3.0
+ },
+ "luminance": {
+  "ave_aqua_cats_eye": 188.9243304017921,
+  "centerpiece_default": 178.90178743511584,
+  "chain": 178.20156118234257,
+  "crucifix_default": 193.68541834424792,
+  "paternoster_clear_carved_rose": 215.08030947127222
+ },
+ "sizes": {
+  "ave_aqua_cats_eye": [
+   74,
+   74
+  ],
+  "centerpiece_default": [
+   153,
+   233
+  ],
+  "chain": [
+   27,
+   90
+  ],
+  "crucifix_default": [
+   182,
+   258
+  ],
+  "paternoster_clear_carved_rose": [
+   105,
+   117
+  ]
+ },
+ "chain": {
+  "body": 14.0,
+  "iscord": false,
+  "size": [
+   27,
+   87
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   77.17231638418079,
+   219.4602709190672
+  ],
+  "CX": [
+   86.28515438294617,
+   14.15959595959596
+  ],
+  "CX_centroid": [
+   87.74860428762841,
+   124.49955337204109
+  ]
+ },
+ "nohole": []
+}

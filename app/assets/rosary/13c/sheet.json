@@ -1,0 +1,128 @@
+{
+ "name": "13c Our Lady of F\u00e1tima",
+ "cfg": {
+  "name": "13c Our Lady of F\u00e1tima",
+  "dir": "pink/13c/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_fatima_crown",
+   "AB": "ave_white_cobalt",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 59,
+   "CP": 34,
+   "PB": 15.5,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.44,
+  "cc_repeat": 8,
+  "cc_body_mm": 0.903,
+  "chain_w": 26,
+  "rotate": [
+   "paternoster_fatima_crown",
+   "paternoster_option_gold_crown",
+   "paternoster_option_ivory_pearl",
+   "paternoster_option_silver_crown"
+  ]
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.7112446825000431,
+  "PB_TAIL": 72.5,
+  "FG_CX": 769.14770755886,
+  "WCORR": 1.0,
+  "FG_PERIOD": 376.0,
+  "TRIM": [
+   0,
+   376,
+   376
+  ],
+  "L_INTRO": 2917.1652543422124,
+  "EYE_L": [
+   26.09731543624161,
+   30.187919463087248
+  ],
+  "EYE_R": [
+   205.0600706713781,
+   30.72791519434629
+  ],
+  "EYE_B": [
+   114.29203539823008,
+   326.9778761061947
+  ],
+  "EYE_X": [
+   115.2877358490566,
+   19.882075471698112
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7367859049652963,
+  "ox": 616.2749599572878,
+  "oy": 63.31820608649226,
+  "eyeL": [
+   714.2292107252065,
+   114.39883928138066
+  ],
+  "eyeR": [
+   829.8691938067273,
+   114.7827015483182
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_white_cobalt": 180.69016201506918,
+  "centerpiece_default": 165.52651516105672,
+  "chain": 157.93623118180756,
+  "crucifix_default": 158.4446319870665,
+  "paternoster_fatima_crown": 146.83284402967723
+ },
+ "sizes": {
+  "ave_white_cobalt": [
+   101,
+   124
+  ],
+  "centerpiece_default": [
+   228,
+   349
+  ],
+  "chain": [
+   31,
+   376
+  ],
+  "crucifix_default": [
+   224,
+   420
+  ],
+  "paternoster_fatima_crown": [
+   130,
+   129
+  ]
+ },
+ "chain": {
+  "body": 7.0,
+  "iscord": false,
+  "size": [
+   26,
+   376
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   114.28972375690606,
+   326.7692557686058
+  ],
+  "CX": [
+   115.39760287573446,
+   20.058939416141587
+  ],
+  "CX_centroid": [
+   113.25381841323717,
+   199.48642341960118
+  ]
+ },
+ "nohole": []
+}

@@ -1,0 +1,167 @@
+{
+ "name": "23 Flemish Memento Mori",
+ "cfg": {
+  "name": "23 Flemish Memento Mori",
+  "dir": "pink/23/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_golden_amber",
+   "AB": "ave_bone_skull",
+   "CC": "cord"
+  },
+  "mm": {
+   "CX": 50,
+   "CP": 28,
+   "PB": 14,
+   "AB": 10
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 1.78,
+  "chain_w": 16,
+  "rotate": [
+   "ave_bone_skull",
+   "ave_option_skull_elongated",
+   "ave_option_skull_weathered"
+  ],
+  "ave_pattern": "multi",
+  "ave_variation": "subtle",
+  "ave_palette": [
+   "ave_bone_skull",
+   "ave_option_skull_rounded",
+   "ave_option_skull_elongated",
+   "ave_option_skull_broad",
+   "ave_option_skull_asymmetric",
+   "ave_option_skull_weathered",
+   "ave_option_skull_angular"
+  ],
+  "ave_orient": "clock12"
+ },
+ "measured": {
+  "FIT": 0.784458577962006,
+  "K": 2.3727212814218572,
+  "PB_TAIL": 65.5,
+  "FG_CX": 772.2806631703604,
+  "WCORR": 0.8666666666666667,
+  "FG_PERIOD": 381.7142857142857,
+  "TRIM": [
+   1,
+   165,
+   167
+  ],
+  "L_INTRO": 2914.780590226515,
+  "EYE_L": [
+   22.5,
+   23.5
+  ],
+  "EYE_R": [
+   169.693094629156,
+   22.524296675191817
+  ],
+  "EYE_B": [
+   100.93272171253822,
+   230.9908256880734
+  ],
+  "EYE_X": [
+   79.67241379310344,
+   24.192118226600986
+  ],
+  "iscord": true
+ },
+ "place": {
+  "scale": 0.8013937282229965,
+  "ox": 602.7073170731708,
+  "oy": 14.860627177700351,
+  "eyeL": [
+   708.8728091347125,
+   113.81963155723676
+  ],
+  "eyeR": [
+   826.1077258280889,
+   112.9889077960547
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_bone_skull": 151.2542112880808,
+  "ave_option_skull_angular": 157.19760689763527,
+  "ave_option_skull_asymmetric": 152.55680276855617,
+  "ave_option_skull_broad": 153.07000988609133,
+  "ave_option_skull_elongated": 155.73136113197052,
+  "ave_option_skull_rounded": 153.74816563641394,
+  "ave_option_skull_weathered": 152.35167967491097,
+  "centerpiece_default": 57.567511141200185,
+  "cord": 63.79951191637756,
+  "crucifix_default": 53.22316266618764,
+  "paternoster_golden_amber": 110.77262623220264
+ },
+ "sizes": {
+  "ave_bone_skull": [
+   158,
+   206
+  ],
+  "ave_option_skull_angular": [
+   179,
+   206
+  ],
+  "ave_option_skull_asymmetric": [
+   196,
+   206
+  ],
+  "ave_option_skull_broad": [
+   206,
+   179
+  ],
+  "ave_option_skull_elongated": [
+   135,
+   206
+  ],
+  "ave_option_skull_rounded": [
+   206,
+   200
+  ],
+  "ave_option_skull_weathered": [
+   180,
+   206
+  ],
+  "centerpiece_default": [
+   199,
+   253
+  ],
+  "cord": [
+   10,
+   167
+  ],
+  "crucifix_default": [
+   164,
+   286
+  ],
+  "paternoster_golden_amber": [
+   189,
+   161
+  ]
+ },
+ "chain": {
+  "body": 7.0,
+  "iscord": true,
+  "size": [
+   8,
+   164
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   100.95208217140731,
+   230.88806115493233
+  ],
+  "CX": [
+   79.80420204257415,
+   24.362962962962964
+  ],
+  "CX_centroid": [
+   81.04270859123545,
+   148.98081208219855
+  ]
+ },
+ "nohole": []
+}

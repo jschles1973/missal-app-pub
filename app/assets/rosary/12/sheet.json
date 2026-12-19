@@ -1,0 +1,124 @@
+{
+ "name": "12 Carbon Fiber Titanium Minimalist",
+ "cfg": {
+  "name": "12 Carbon Fiber Titanium Minimalist",
+  "dir": "pink/12/parts_pink",
+  "parts": {
+   "CX": "cross_default",
+   "CP": "centerpiece_default_am",
+   "PB": "paternoster_titanium",
+   "AB": "ave_carbon",
+   "CC": "cable"
+  },
+  "mm": {
+   "CX": 57,
+   "CP": 28,
+   "PB": 11,
+   "AB": 10.5
+  },
+  "cc_axis": null,
+  "cc_width_mm": 2.5,
+  "cc_body_mm": 1.716,
+  "chain_w": 20,
+  "rotate": [
+   "paternoster_titanium"
+  ]
+ },
+ "measured": {
+  "FIT": 0.9471825581490158,
+  "K": 1.8841256609694839,
+  "PB_TAIL": 72.5,
+  "FG_CX": 771.0718325492891,
+  "WCORR": 0.9375,
+  "FG_PERIOD": 125.5813953488372,
+  "TRIM": [
+   0,
+   540,
+   540
+  ],
+  "L_INTRO": 2935.7308468423557,
+  "EYE_L": [
+   22.337349397590362,
+   33.873493975903614
+  ],
+  "EYE_R": [
+   167.51176470588234,
+   33.8235294117647
+  ],
+  "EYE_B": [
+   91.26315789473684,
+   276.89473684210526
+  ],
+  "EYE_X": [
+   84.66883116883118,
+   23.935064935064936
+  ],
+  "iscord": true
+ },
+ "place": {
+  "scale": 0.7683741648106904,
+  "ox": 609.641425389755,
+  "oy": 28.15144766146993,
+  "eyeL": [
+   724.569948723261,
+   117.70575438959963
+  ],
+  "eyeR": [
+   822.6746289464289,
+   117.64650878117614
+  ],
+  "n_top_holes": 2.0
+ },
+ "luminance": {
+  "ave_carbon": 58.13543875007674,
+  "cable": 113.17925366098625,
+  "centerpiece_default_am": 130.8390482311697,
+  "cross_default": 61.66942243083626,
+  "paternoster_titanium": 146.76875199417358
+ },
+ "sizes": {
+  "ave_carbon": [
+   81,
+   83
+  ],
+  "cable": [
+   88,
+   540
+  ],
+  "centerpiece_default_am": [
+   191,
+   287
+  ],
+  "cross_default": [
+   174,
+   309
+  ],
+  "paternoster_titanium": [
+   98,
+   122
+  ]
+ },
+ "chain": {
+  "body": 86.0,
+  "iscord": true,
+  "size": [
+   88,
+   540
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   91.25156641604009,
+   276.6301169590643
+  ],
+  "CX": [
+   84.98823529411766,
+   24.07141224709283
+  ],
+  "CX_centroid": [
+   86.28261403250356,
+   150.78514263269014
+  ]
+ },
+ "nohole": []
+}

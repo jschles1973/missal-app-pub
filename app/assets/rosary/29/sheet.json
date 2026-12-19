@@ -1,0 +1,185 @@
+{
+ "name": "29 Pastel Crystal",
+ "cfg": {
+  "name": "29 Pastel Crystal",
+  "dir": "pink/29/parts_pink",
+  "parts": {
+   "CX": "crucifix_default",
+   "CP": "centerpiece_default",
+   "PB": "paternoster_blue_violet",
+   "AB": "ave_blush_rose",
+   "CC": "chain"
+  },
+  "mm": {
+   "CX": 55,
+   "CP": 28,
+   "PB": 17,
+   "AB": 11
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 2.22,
+  "chain_w": 20,
+  "rotate": [
+   "ave_blush_rose",
+   "ave_option_champagne",
+   "ave_option_clear_aurora",
+   "ave_option_dusty_amethyst",
+   "ave_option_slate_blue",
+   "ave_option_smoky_sage",
+   "paternoster_blue_violet",
+   "paternoster_option_champagne_aurora"
+  ],
+  "ave_pattern": "multi",
+  "ave_palette": [
+   "ave_blush_rose",
+   "ave_option_dusty_amethyst",
+   "ave_option_slate_blue",
+   "ave_option_champagne",
+   "ave_option_smoky_sage",
+   "ave_option_clear_aurora"
+  ],
+  "ave_variation": "strong",
+  "pater_pattern": "fixed",
+  "pater_palette": [
+   "paternoster_blue_violet",
+   "paternoster_option_champagne_aurora",
+   "paternoster_blue_violet",
+   "paternoster_option_champagne_aurora",
+   "paternoster_blue_violet",
+   "paternoster_option_champagne_aurora"
+  ],
+  "note_variation": "Jason 2026-12-19: high variability",
+  "mm_by": {
+   "AB": "height",
+   "PB": "height"
+  },
+  "note_mm": "Jason 2026-12-19: beads hid the chain; long capped beads are sized by LENGTH now: Ave 11 mm long, Pater 17 mm long"
+ },
+ "measured": {
+  "FIT": 0.9133226667502319,
+  "K": 1.9649169471030412,
+  "PB_TAIL": 74.5,
+  "FG_CX": 771.5751926868614,
+  "WCORR": 1.0,
+  "FG_PERIOD": 140.74074074074073,
+  "TRIM": [
+   2,
+   188,
+   190
+  ],
+  "L_INTRO": 2936.5892456020165,
+  "EYE_L": [
+   29.070234113712374,
+   34.78260869565217
+  ],
+  "EYE_R": [
+   189.20415224913495,
+   34.937716262975776
+  ],
+  "EYE_B": [
+   101.54054054054055,
+   309.14054054054054
+  ],
+  "EYE_X": [
+   131.1003861003861,
+   22.235521235521237
+  ],
+  "iscord": false
+ },
+ "place": {
+  "scale": 0.7726763717805151,
+  "ox": 608.7379619260919,
+  "oy": 23.913773796192615,
+  "eyeL": [
+   727.9847551664461,
+   115.64275170518172
+  ],
+  "eyeR": [
+   823.1556550951848,
+   115.74863315987089
+  ],
+  "n_top_holes": 4.0
+ },
+ "luminance": {
+  "ave_blush_rose": 138.8100523287071,
+  "ave_option_champagne": 140.7003753003893,
+  "ave_option_clear_aurora": 158.3441411476274,
+  "ave_option_dusty_amethyst": 118.21367954962102,
+  "ave_option_slate_blue": 114.63352703947642,
+  "ave_option_smoky_sage": 127.04836525890187,
+  "centerpiece_default": 117.11884396073594,
+  "chain": 124.55774960300764,
+  "crucifix_default": 122.12786926158292,
+  "paternoster_blue_violet": 105.51640736705106,
+  "paternoster_option_champagne_aurora": 123.06480061157802
+ },
+ "sizes": {
+  "ave_blush_rose": [
+   65,
+   115
+  ],
+  "ave_option_champagne": [
+   64,
+   115
+  ],
+  "ave_option_clear_aurora": [
+   62,
+   115
+  ],
+  "ave_option_dusty_amethyst": [
+   64,
+   115
+  ],
+  "ave_option_slate_blue": [
+   65,
+   115
+  ],
+  "ave_option_smoky_sage": [
+   63,
+   115
+  ],
+  "centerpiece_default": [
+   212,
+   327
+  ],
+  "chain": [
+   29,
+   190
+  ],
+  "crucifix_default": [
+   268,
+   406
+  ],
+  "paternoster_blue_violet": [
+   80,
+   200
+  ],
+  "paternoster_option_champagne_aurora": [
+   77,
+   198
+  ]
+ },
+ "chain": {
+  "body": 10.0,
+  "iscord": false,
+  "size": [
+   27,
+   186
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   101.12840383166504,
+   308.91301169590645
+  ],
+  "CX": [
+   131.16254285979056,
+   22.340148964391386
+  ],
+  "CX_centroid": [
+   133.0796292264145,
+   192.43264176179665
+  ]
+ },
+ "nohole": []
+}

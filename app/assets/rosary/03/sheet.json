@@ -1,0 +1,142 @@
+{
+ "name": "03 Cistercian Scriptorium Paternoster",
+ "cfg": {
+  "name": "03 Cistercian Scriptorium Paternoster",
+  "dir": "pink/03/parts_pink",
+  "parts": {
+   "CX": "cross_plain",
+   "CP": "centerpiece_bone_ring",
+   "PB": "paternoster_horn_barrel",
+   "AB": "ave_bone",
+   "CC": "cord"
+  },
+  "mm": {
+   "CX": 58,
+   "CP": 34,
+   "PB": 11,
+   "AB": 8
+  },
+  "cc_axis": "v",
+  "cc_width_mm": 1.94,
+  "cc_body_mm": 1.385,
+  "chain_w": 30,
+  "rotate": [
+   "ave_option_knot1",
+   "ave_option_knot2",
+   "paternoster_horn_barrel"
+  ],
+  "eyes": {
+   "centerpiece_bone_ring": {
+    "L": [
+     72,
+     90
+    ],
+    "R": [
+     179,
+     94
+    ],
+    "B": [
+     123,
+     274
+    ]
+   }
+  }
+ },
+ "measured": {
+  "FIT": 1.0,
+  "K": 1.803692341205729,
+  "PB_TAIL": 83.5,
+  "FG_CX": 770.1753675794122,
+  "WCORR": 0.9583333333333334,
+  "FG_PERIOD": 81.55339805825243,
+  "TRIM": [
+   0,
+   280,
+   280
+  ],
+  "L_INTRO": 2950.574147560721,
+  "EYE_L": [
+   72.0,
+   90.0
+  ],
+  "EYE_R": [
+   179.0,
+   94.0
+  ],
+  "EYE_B": [
+   123.0,
+   274.0
+  ],
+  "EYE_X": [
+   107.0,
+   6.0
+  ],
+  "iscord": true
+ },
+ "place": {
+  "scale": 0.7765897580191333,
+  "ox": 607.9161508159821,
+  "oy": -19.935284186831737,
+  "eyeL": [
+   735.2493812281812,
+   107.3567113709593
+  ],
+  "eyeR": [
+   810.2555813965071,
+   110.1606814707098
+  ],
+  "n_top_holes": 1.0
+ },
+ "luminance": {
+  "ave_bone": 199.03535322138748,
+  "centerpiece_bone_ring": 190.40517773247072,
+  "cord": 163.01515723680586,
+  "cross_plain": 34.26423466286025,
+  "paternoster_horn_barrel": 50.66596075690319
+ },
+ "sizes": {
+  "ave_bone": [
+   99,
+   100
+  ],
+  "centerpiece_bone_ring": [
+   251,
+   339
+  ],
+  "cord": [
+   105,
+   280
+  ],
+  "cross_plain": [
+   214,
+   288
+  ],
+  "paternoster_horn_barrel": [
+   114,
+   164
+  ]
+ },
+ "chain": {
+  "body": 103.0,
+  "iscord": true,
+  "size": [
+   105,
+   280
+  ]
+ },
+ "fg_eyes": {
+  "CP": [
+   123.0,
+   274.5244121553004
+  ],
+  "CX": [
+   107.2757731958763,
+   3.862068965517241
+  ],
+  "CX_centroid": [
+   106.8028327583076,
+   128.01786816778645
+  ]
+ },
+ "nohole": []
+}
