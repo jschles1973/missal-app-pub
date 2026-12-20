@@ -94,14 +94,38 @@ void main() {
     }
     expect(find.text('Apostles’ Creed'), findsOneWidget);
     expect(find.text('THE LUMINOUS MYSTERIES'), findsOneWidget);
-    // the sound panel opens from the top bar and its X closes it
+    // Rosary Settings opens as its own page from the top bar (Jason 2026-12-20); back returns
     await t.tap(find.byKey(const Key('rosary-sound')));
     await t.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 200)),
     );
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));
-    expect(find.byKey(const Key('sound-close')), findsOneWidget);
+    expect(find.text('Rosary Settings'), findsOneWidget);
+    expect(
+      find.byKey(const Key('open-settings')),
+      findsOneWidget,
+    ); // the gear to the app's Settings
+    expect(find.text('READING AND VOICE OPTIONS'), findsOneWidget);
+    // the launch screen's AI Voice Mode, with a red line saying what the choice does (Jason 2026-12-20)
+    expect(
+      find.text('No AI voice reading, user advances prayers.'),
+      findsOneWidget,
+    );
+    await t.tap(find.text('Leader'));
+    await t.pump();
+    expect(
+      find.text('AI reader leads, user responds and advances prayers.'),
+      findsOneWidget,
+    );
+    await t.tap(find.text('Full'));
+    await t.pump();
+    expect(
+      find.text('AI reads all and auto advances prayers.'),
+      findsOneWidget,
+    );
+    await t.tap(find.text('Off'));
+    await t.pump();
     // the rosary is chosen on the launch screen now, not in this panel (Jason 2026-12-17)
     expect(find.byKey(const Key('rosary-preset')), findsNothing);
     // Jason's layout (2026-12-17): highlight switch, voice and its sample, the rosary's style and the mystery art
@@ -133,10 +157,10 @@ void main() {
       ) as SlideSwitch<bool>).selected,
       isTrue,
     );
-    await t.tap(find.byKey(const Key('sound-close')));
+    await t.pageBack();
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));
-    expect(find.byKey(const Key('sound-close')), findsNothing);
+    expect(find.text('Rosary Settings'), findsNothing);
     await t.tap(find.byTooltip('Back'));
     await t.pump(const Duration(milliseconds: 400));
     expect(find.text('Sign of the Cross'), findsOneWidget);

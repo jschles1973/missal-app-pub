@@ -1,0 +1,60 @@
+// AI Voice Mode Off (Jason 2026-12-20): the first screen shows only Next, and Play stays greyed out and unresponsive.
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:missal/data/content_pack.dart';
+import 'package:missal/features/rosary/rosary_screen.dart';
+import 'package:missal/state/settings.dart';
+import 'package:missal/ui/theme/materials.dart';
+import 'package:missal/ui/theme/theme.dart';
+import 'package:missal/ui/theme/tokens.dart';
+import 'package:missal/ui/widgets/round_button.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  // Off is the default, and the other rosary tests begin silent; one widget test per file (the mysteries load once)
+  for (final mode in ['Off']) {
+    testWidgets('AI Voice Mode $mode: one Next button first; Play disabled', (
+      t,
+    ) async {
+      SharedPreferences.setMockInitialValues({});
+      t.view.physicalSize = const Size(824, 1830);
+      t.view.devicePixelRatio = 2;
+      addTearDown(t.view.reset);
+      final prayers = ContentPack.open('assets/packs/core.sqlite').prayers;
+      await t.pumpWidget(
+        MaterialApp(
+          theme: buildTheme(MissalTokens.dark, ThemeMaterial.vespers),
+          home: RosaryScreen(
+            prayers: prayers,
+            settings: Settings.memory(),
+            day: DateTime(2026, 12, 15),
+          ),
+        ),
+      );
+      for (
+        var i = 0;
+        i < 30 && find.byKey(const Key('begin-rosary')).evaluate().isEmpty;
+        i++
+      ) {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 200)),
+        );
+        await t.pump();
+      }
+      await t.tap(find.text(mode));
+      await t.pump();
+      await t.ensureVisible(find.byKey(const Key('begin-rosary')));
+      await t.tap(find.byKey(const Key('begin-rosary')));
+      await t.pump();
+      expect(find.byTooltip('Next'), findsOneWidget);
+      expect(find.byTooltip('Read aloud'), findsNothing);
+      await t.tap(find.byTooltip('Next'));
+      await t.pump(const Duration(seconds: 2));
+      final play = t.widget<RoundButton>(find.byKey(const Key('read-aloud')));
+      expect(play.onTap, isNull);
+      expect(find.byTooltip('Back'), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 5));
+    });
+  }
+}

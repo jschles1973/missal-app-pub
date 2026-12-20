@@ -2,30 +2,41 @@
 part of 'rosary_screen.dart';
 
 extension _RosaryControls on _RosaryScreenState {
-  Widget _controls() => Row(
-    mainAxisAlignment: MainAxisAlignment.center,
-    children: [
-      RoundButton(
-        tip: 'Back',
-        icon: Icons.skip_previous,
-        onTap: at > 0 ? () => _go(-1) : null,
-        gap: 0,
-      ),
-      RoundButton(
-        key: const Key('read-aloud'),
-        tip: reader.on ? 'Pause reading' : 'Read aloud',
-        icon: reader.on ? Icons.pause : Icons.play_arrow,
-        onTap: _toggleRead,
-        gap: 28,
-      ),
-      RoundButton(
-        tip: 'Next',
-        icon: Icons.skip_next,
-        onTap: at < steps.length - 1 ? () => _go(1) : null,
-        gap: 28,
-      ),
-    ],
-  );
+  /// Back, Play, Next; voice Off greys Play out; the first screen shows only Play (or Next) (Jason 2026-12-20).
+  Widget _controls() {
+    final silent = !sound.voiceOn;
+    final back = RoundButton(
+      tip: 'Back',
+      icon: Icons.skip_previous,
+      onTap: at > 0 ? () => _go(-1) : null,
+      gap: 0,
+    );
+    final play = RoundButton(
+      key: const Key('read-aloud'),
+      tip: reader.on ? 'Pause reading' : 'Read aloud',
+      icon: reader.on ? Icons.pause : Icons.play_arrow,
+      onTap: silent ? null : _toggleRead,
+      gap: 0,
+    );
+    final next = RoundButton(
+      tip: 'Next',
+      icon: Icons.skip_next,
+      onTap: at < steps.length - 1 ? () => _go(1) : null,
+      gap: 0,
+    );
+    Widget gap(Widget b) =>
+        Padding(padding: const EdgeInsets.only(left: 28), child: b);
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: at == 0 && !reader.on
+          ? [silent ? next : play]
+          : [
+              back,
+              gap(Opacity(opacity: silent ? 0.4 : 1, child: play)),
+              gap(next),
+            ],
+    );
+  }
 
   /// The notification's buttons pray along with the screen's (Build 15).
   void _wireMedia() {
@@ -52,7 +63,7 @@ extension _RosaryControls on _RosaryScreenState {
   /// Unmute: the sounds come back, and the voice and its forward motion if it was reading.
   void _unmute() {
     _set(() => reader.muted = false);
-    if (_wasReading && !reader.on) {
+    if (_wasReading && !reader.on && sound.voiceOn) {
       _toggleRead();
     } else {
       sound.update((_) {}); // the sounds start again
@@ -117,14 +128,14 @@ extension _RosaryControls on _RosaryScreenState {
     speech: reader.speech,
     style: (preset: () => views.preset, set: _setPreset),
     views: views,
+    settings: widget.settings,
   );
 
-  /// Begin Rosary: this rosary's prayers; with AI Voice Mode on, the voice starts at once (Jason 2026-12-18).
+  /// Begin Rosary: this rosary's prayers; the voice starts with Play on the first screen (Jason 2026-12-20).
   void _begin() {
     _set(() {
       steps = rosarySteps(opening: sound.opening, optional: sound.closing);
       choosing = false;
     });
-    if (sound.voiceOn && !reader.on) _toggleRead();
   }
 }

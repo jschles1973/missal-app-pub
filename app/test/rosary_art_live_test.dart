@@ -60,17 +60,15 @@ void main() {
       await t.scrollUntilVisible(
         find.byKey(const Key('mystery-art')),
         200,
-        scrollable: find
-            .descendant(
-              of: find.byType(BottomSheet),
-              matching: find.byType(Scrollable),
-            )
-            .first,
+        scrollable: find.byType(Scrollable).last,
       );
       await t.tap(find.byKey(const Key('mystery-art')));
       await t.pump();
       await t.pump(const Duration(seconds: 1));
       await t.tap(find.text('Title card').last, warnIfMissed: false);
+      await t.pump(const Duration(seconds: 1));
+      await t
+          .pageBack(); // Rosary Settings is its own page now (Jason 2026-12-20)
       await t.pump(const Duration(seconds: 1));
       expect(
         find.byType(MysteryFrame),

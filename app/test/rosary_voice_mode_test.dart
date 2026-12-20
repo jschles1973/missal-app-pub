@@ -1,4 +1,4 @@
-// AI Voice Mode on the launch screen (Jason 2026-12-18): Off begins silent; Leader or Full begins reading at once.
+// AI Voice Mode Full (Jason 2026-12-20): the first screen shows only Play; pressing it reads and brings Back and Next.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:missal/data/content_pack.dart';
@@ -11,9 +11,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   // Off is the default, and the other rosary tests begin silent; one widget test per file (the mysteries load once)
-  for (final (mode, reads) in [('Full', true)]) {
+  for (final mode in ['Full']) {
     testWidgets(
-      'AI Voice Mode $mode: Begin Rosary ${reads ? 'reads at once' : 'stays silent'}',
+      'AI Voice Mode $mode: one Play button first, then Back and Next',
       (t) async {
         SharedPreferences.setMockInitialValues({});
         t.view.physicalSize = const Size(824, 1830);
@@ -45,10 +45,14 @@ void main() {
         await t.ensureVisible(find.byKey(const Key('begin-rosary')));
         await t.tap(find.byKey(const Key('begin-rosary')));
         await t.pump();
-        expect(
-          find.byTooltip(reads ? 'Pause reading' : 'Read aloud'),
-          findsOneWidget,
-        );
+        expect(find.byTooltip('Read aloud'), findsOneWidget);
+        expect(find.byTooltip('Next'), findsNothing);
+        expect(find.byTooltip('Back'), findsNothing);
+        await t.tap(find.byKey(const Key('read-aloud')));
+        await t.pump();
+        expect(find.byTooltip('Pause reading'), findsOneWidget);
+        expect(find.byTooltip('Next'), findsOneWidget);
+        expect(find.byTooltip('Back'), findsOneWidget);
         await t.pumpWidget(
           const SizedBox(),
         ); // the reader stops with the screen
