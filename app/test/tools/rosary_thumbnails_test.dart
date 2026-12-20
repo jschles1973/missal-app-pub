@@ -1,5 +1,5 @@
 // Tool, not a test: draws each rosary's launch-screen pictures with the app's own parts: the whole rosary (opening
-// view, cupped hand) into thumb_{light,dark}.png, and the opening row on its side into strip.png; then to WebP.
+// view, cupped hand) into thumb_{light,dark}.png, and the opening row on its side into strip.png; then to WebP q90.
 // Run: THUMBS=1 flutter test test/tools/rosary_thumbnails_test.dart
 import 'dart:io';
 import 'dart:math' as math;
@@ -60,18 +60,19 @@ Future<void> _strip(String id) async {
   double k(String kind) => sh.fgPx(kind, sh.part(kind));
   // each piece lies on its side: its height runs along the chain
   double len(String kind) => img(kind).height * k(kind);
-  final gap = len('AB') * 0.25, glory = len('PB') * 1.2;
+  // the three Aves centred between the two Our Fathers (Jason 2026-12-20)
+  final gap = len('AB') * 0.25, side = (gap + len('PB') * 1.2) / 2;
   final run = <(String?, double)>[
     ('CX', 0),
     (null, gap),
     ('PB', 0),
-    (null, gap),
+    (null, side),
     ('AB', 0),
     (null, gap),
     ('AB', 0),
     (null, gap),
     ('AB', 0),
-    (null, glory),
+    (null, side),
     ('PB', 0),
     (null, gap),
     ('CP', 0),

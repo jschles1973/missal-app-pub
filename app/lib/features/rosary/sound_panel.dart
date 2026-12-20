@@ -124,9 +124,12 @@ class _SoundPanelState extends State<SoundPanel> {
       padding: const EdgeInsets.only(top: 4, bottom: 4),
       child: Text(s, style: head),
     );
-    Widget labelled(String label, Widget child) => Row(
+    Widget labelled(String label, Widget child, {double width = 92}) => Row(
       children: [
-        SizedBox(width: 92, child: Text(label, style: ink)),
+        SizedBox(
+          width: width,
+          child: Text(label, style: ink),
+        ),
         Expanded(child: child),
       ],
     );
@@ -144,6 +147,7 @@ class _SoundPanelState extends State<SoundPanel> {
                 labelled(
                   'AI Voice Mode',
                   VoiceModeSwitch(sound: sound, note: true),
+                  width: 122, // one line, as on the launch screen
                 ),
                 const SizedBox(height: 6),
                 Row(

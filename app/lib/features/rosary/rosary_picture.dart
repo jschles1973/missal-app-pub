@@ -10,6 +10,9 @@ import '../../domain/rosary/spline.dart';
 import '../../domain/rosary/sheet.dart';
 import 'rosary_parts.dart';
 
+/// Which part a picture draws: everything, all but the light (it goes over the prayer box), or only the light.
+enum PictureLayer { all, under, light }
+
 /// Canvas px -> screen px.
 class RosaryCamera {
   const RosaryCamera(this.scale, this.dx, this.dy);
@@ -28,7 +31,7 @@ class _CameraTween extends Tween<RosaryCamera> {
   RosaryCamera lerp(double t) => RosaryCamera.lerp(begin!, end!, t);
 }
 
-/// One view, hand on [node] (-1 = holder); camera and hand glide; the glow flares when [pulse] changes (B05).
+/// One view (or two crossfading) under ONE hand on [node] (-1 = holder); camera and hand glide; glow flares on [pulse].
 class RosaryPicture extends StatefulWidget {
   const RosaryPicture({
     super.key,
@@ -40,7 +43,14 @@ class RosaryPicture extends StatefulWidget {
     required this.pulse,
     this.hands = true,
     this.glide = const Duration(milliseconds: 650),
+    this.from,
+    this.mix = 1,
+    this.layer = PictureLayer.all,
   });
+  final PictureLayer layer; // the light over the prayer box (Jason 2026-12-20)
+  final ViewLayers?
+  from; // the view fading out under the one hand (Jason 2026-12-20)
+  final double mix; // 0 = only [from], 1 = only [layers]
   final bool
   hands; // false: the full-screen viewer, the rosary alone (Jason 2026-12-19)
   final Duration glide; // how long the camera takes to reach a new place
@@ -65,29 +75,29 @@ class _RosaryPictureState extends State<RosaryPicture> {
       curve: Curves.easeInOut,
       builder: (_, cam, _) => TweenAnimationBuilder<Offset>(
         tween: Tween(end: Offset(n.at.x, n.at.y + n.half)),
-        duration: const Duration(milliseconds: 450),
+        // a longer glide while the views crossfade: the hand travels to the new view's bead
+        duration: Duration(milliseconds: widget.from == null ? 450 : 850),
         curve: Curves.easeInOut,
-        // holder and pointer crossfade in place (Jason B04c)
+        // holder and pointer swap at once, so it reads as one hand (Jason 2026-12-20)
         builder: (_, hand, _) => TweenAnimationBuilder<double>(
-          tween: Tween(end: widget.node < 0 ? 1.0 : 0.0),
-          duration: const Duration(milliseconds: 550),
-          builder: (_, hold, _) => TweenAnimationBuilder<double>(
-            key: ValueKey(widget.pulse),
-            tween: Tween(begin: 0, end: 1),
-            duration: const Duration(milliseconds: 450 + 1100),
-            builder: (_, t, _) => CustomPaint(
-              size: Size.infinite,
-              painter: _Painter(
-                widget.layers,
-                widget.parts,
-                cam,
-                n,
-                hand,
-                widget.dark,
-                flareAt(t),
-                hold,
-                widget.hands,
-              ),
+          key: ValueKey(widget.pulse),
+          tween: Tween(begin: 0, end: 1),
+          duration: const Duration(milliseconds: 450 + 1100),
+          builder: (_, t, _) => CustomPaint(
+            size: Size.infinite,
+            painter: _Painter(
+              widget.layers,
+              widget.parts,
+              cam,
+              n,
+              hand,
+              widget.dark,
+              flareAt(t),
+              widget.node < 0 ? 1 : 0,
+              widget.hands,
+              widget.from,
+              widget.mix,
+              widget.layer,
             ),
           ),
         ),
@@ -108,7 +118,10 @@ double flareAt(double t) {
 (Offset, double) glowSpot(Node n, Pt crucifix) => switch (n.kind) {
   'crucifix' => (Offset(crucifix.x, crucifix.y), 120.0),
   'medal' => (Offset(n.at.x, n.at.y), n.half * 1.6 + 30),
-  'chain' => (Offset(n.at.x, n.at.y), 45.0),
+  'chain' => (
+    Offset(n.at.x, n.at.y),
+    60.0,
+  ), // the Glory Be: a bead's light (Jason 2026-12-20)
   _ => (Offset(n.at.x, n.at.y), n.half * 2.2 + 18),
 };
 
@@ -123,6 +136,9 @@ class _Painter extends CustomPainter {
     this.flare,
     this.hold,
     this.hands,
+    this.from,
+    this.mix,
+    this.layer,
   );
   final ViewLayers l;
   final RosaryParts parts;
@@ -133,14 +149,23 @@ class _Painter extends CustomPainter {
   final double flare; // 1 at a new prayer, easing to 0
   final double hold; // 1 = holder hand, 0 = pointer hand
   final bool hands; // false: only the glow is drawn, no hand
+  final ViewLayers? from; // crossfading out
+  final double mix; // the current view's share of the crossfade
+  final PictureLayer layer;
 
   @override
   void paint(Canvas c, Size size) {
-    final h = parts.hands, q = Paint()..filterQuality = FilterQuality.medium;
+    final h = parts.hands;
     c.save();
     c.translate(cam.dx, cam.dy);
     c.scale(cam.scale);
-    c.drawImage(l.back, Offset.zero, q);
+    if (layer == PictureLayer.light) {
+      _light(c);
+      return c.restore();
+    }
+    final f = from;
+    if (f != null && mix < 1) _img(c, f.back, 1 - mix);
+    _img(c, l.back, f == null ? 1 : mix);
     final n = node, point = 1 - hold;
     final g = _glowAt(n);
     if (point > 0) _pool(c, g.$1, g.$2, point);
@@ -162,20 +187,46 @@ class _Painter extends CustomPainter {
     if (point > 0 && hands) {
       _hand(c, parts['hand:pointer_P2_fingers'], at, s, point);
     }
-    if (l.near case final near?) {
-      // the loop where it comes forward: in front of the fingers, behind the thumb (Jason 2026-12-17)
-      c.save();
-      c.translate(l.nearAt!.dx, l.nearAt!.dy);
-      c.scale(l.back.width > 0 ? canvasW / l.back.width : 1);
-      c.drawImage(near, Offset.zero, q);
-      c.restore();
+    if (f != null && mix < 1) _near(c, f, 1 - mix);
+    _near(c, l, f == null ? 1 : mix);
+    if (f != null && mix < 1) _img(c, f.front, 1 - mix);
+    _img(c, l.front, f == null ? 1 : mix);
+    if (point > 0 && hands) {
+      _hand(c, parts['hand:pointer_P2_thumb'], at, s, point);
     }
-    c.drawImage(l.front, Offset.zero, q);
-    if (point > 0) {
-      _shine(c, g.$1, g.$2, point, n.half);
-      if (hands) _hand(c, parts['hand:pointer_P2_thumb'], at, s, point);
-      _lensFlare(c, g.$1, g.$2, point);
-    }
+    if (layer == PictureLayer.all) _light(c);
+    c.restore();
+  }
+
+  /// The current piece's shine and lens flare, over the thumb (and, on the praying screen, over the prayer box).
+  void _light(Canvas c) {
+    final point = 1 - hold;
+    if (point <= 0) return;
+    final g = _glowAt(node);
+    _shine(c, g.$1, g.$2, point, node.half);
+    _lensFlare(c, g.$1, g.$2, point);
+  }
+
+  /// One layer at opacity [a] (the crossfade between two views).
+  void _img(Canvas c, ui.Image img, double a) {
+    if (a <= 0) return;
+    c.drawImage(
+      img,
+      Offset.zero,
+      Paint()
+        ..filterQuality = FilterQuality.medium
+        ..color = Color.fromRGBO(0, 0, 0, a.clamp(0.0, 1.0)),
+    );
+  }
+
+  /// The loop where it comes forward: in front of the fingers, behind the thumb (Jason 2026-12-17).
+  void _near(Canvas c, ViewLayers v, double a) {
+    final near = v.near;
+    if (near == null || a <= 0) return;
+    c.save();
+    c.translate(v.nearAt!.dx, v.nearAt!.dy);
+    c.scale(v.back.width > 0 ? canvasW / v.back.width : 1);
+    _img(c, near, a);
     c.restore();
   }
 
@@ -263,8 +314,7 @@ class _Painter extends CustomPainter {
         ..blendMode = BlendMode.screen
         ..shader = ui.Gradient.radial(p, r, [col(a), col(0)]),
     );
-    if (half <= 0) return;
-    final rim = (0.35 + 0.35 * flare) * k, edge = half / r;
+    final rim = (0.35 + 0.35 * flare) * k, edge = (half > 0 ? half : 18) / r;
     c.drawCircle(
       p,
       r,
@@ -334,5 +384,8 @@ class _Painter extends CustomPainter {
       o.dark != dark ||
       o.flare != flare ||
       o.hold != hold ||
-      o.hands != hands;
+      o.hands != hands ||
+      o.from != from ||
+      o.mix != mix ||
+      o.layer != layer;
 }

@@ -1,5 +1,7 @@
 // The rosary screen's engine: the six presets of this build (throwaway picker), loading a preset's parts and rendering
 // its views on demand, kept in a small cache (current, next, opening). Task 1 (engine) / R23.
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../../domain/rosary/decade_layout.dart';
@@ -70,6 +72,7 @@ class RosaryViews extends ChangeNotifier {
   final _views = <int, ViewLayers>{};
   final _pending = <int, Future<ViewLayers>>{};
   int _gen = 0;
+  bool _closed = false; // the screen left while a view was still drawing
 
   ViewLayers? operator [](int v) => _views[v];
 
@@ -89,6 +92,9 @@ class RosaryViews extends ChangeNotifier {
   Future<ViewLayers> ensure(int v, {Set<int> keep = const {}}) {
     final ready = _views[v];
     if (ready != null) return SynchronousFuture(ready);
+    if (_closed) {
+      return Completer<ViewLayers>().future; // never: nothing to draw on
+    }
     return _pending[v] ??= _render(v, _gen, keep);
   }
 
@@ -99,6 +105,10 @@ class RosaryViews extends ChangeNotifier {
         ? introPlan(p.sheet, p.geometry)
         : decadePlan(p.sheet, p.geometry, v);
     final l = await renderView(plan, p, look);
+    if (_closed) {
+      l.dispose();
+      return l;
+    }
     if (gen != _gen) {
       l.dispose();
       return ensure(v, keep: keep);
@@ -136,6 +146,7 @@ class RosaryViews extends ChangeNotifier {
 
   @override
   void dispose() {
+    _closed = true;
     for (final l in _views.values) {
       l.dispose();
     }

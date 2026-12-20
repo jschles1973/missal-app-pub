@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:missal/data/content_pack.dart';
 import 'package:missal/features/rosary/rosary_screen.dart';
+import 'package:missal/features/rosary/title_box.dart';
 import 'package:missal/state/settings.dart';
 import 'package:missal/ui/theme/materials.dart';
 import 'package:missal/ui/theme/theme.dart';
@@ -53,6 +54,16 @@ void main() {
       final play = t.widget<RoundButton>(find.byKey(const Key('read-aloud')));
       expect(play.onTap, isNull);
       expect(find.byTooltip('Back'), findsOneWidget);
+      // the title card appears at once, never fading in, with the voice Off
+      final card = t.widget<AnimatedSwitcher>(
+        find
+            .ancestor(
+              of: find.byType(TitleBox),
+              matching: find.byType(AnimatedSwitcher),
+            )
+            .first,
+      );
+      expect(card.duration, Duration.zero);
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 5));
     });

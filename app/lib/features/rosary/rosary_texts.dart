@@ -90,34 +90,37 @@ extension _RosaryTexts on _RosaryScreenState {
     alignment: Alignment.topLeft,
     child: FractionallySizedBox(
       widthFactor: 0.6,
-      child: AnimatedOpacity(
-        opacity: pray ? 1 : 0,
-        duration: const Duration(milliseconds: 300),
-        child: pray
-            ? ValueListenableBuilder(
-                valueListenable: reader.word,
-                builder: (_, w, _) {
-                  final mk = marks?[step.prayer] as Map<String, dynamic>?;
-                  // the prayer is the last part read; the intention, when said, comes first (Jason 2026-12-17)
-                  final part = step.intention != null && sound.intentions
-                      ? 1
-                      : 0;
-                  return PrayerBox(
-                    label: step.label,
-                    lines: _lines(),
-                    settings: widget.settings,
-                    marks: mk,
-                    onNext: reader.autoAdvance ? null : () => _go(1),
-                    seeThrough: sound.art == MysteryArt.page,
-                    said: sound.highlight && w != null && w.part == part
-                        ? (start: w.start, end: w.end)
-                        : null,
-                    leadOnly:
-                        sound.mode == ReadMode.lead && mk?['whole'] != true,
-                  );
-                },
-              )
-            : const SizedBox(),
+      child: Measure(
+        onHeight: _boxHeight,
+        child: AnimatedOpacity(
+          opacity: pray ? 1 : 0,
+          duration: const Duration(milliseconds: 300),
+          child: pray
+              ? ValueListenableBuilder(
+                  valueListenable: reader.word,
+                  builder: (_, w, _) {
+                    final mk = marks?[step.prayer] as Map<String, dynamic>?;
+                    // the prayer is the last part read; the intention, when said, comes first (Jason 2026-12-17)
+                    final part = step.intention != null && sound.intentions
+                        ? 1
+                        : 0;
+                    return PrayerBox(
+                      label: step.label,
+                      lines: _lines(),
+                      settings: widget.settings,
+                      marks: mk,
+                      onNext: reader.autoAdvance ? null : () => _go(1),
+                      seeThrough: sound.art == MysteryArt.page,
+                      said: sound.highlight && w != null && w.part == part
+                          ? (start: w.start, end: w.end)
+                          : null,
+                      leadOnly:
+                          sound.mode == ReadMode.lead && mk?['whole'] != true,
+                    );
+                  },
+                )
+              : const SizedBox(),
+        ),
       ),
     ),
   );

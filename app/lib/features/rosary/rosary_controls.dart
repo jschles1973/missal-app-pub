@@ -30,11 +30,7 @@ extension _RosaryControls on _RosaryScreenState {
       mainAxisAlignment: MainAxisAlignment.center,
       children: at == 0 && !reader.on
           ? [silent ? next : play]
-          : [
-              back,
-              gap(Opacity(opacity: silent ? 0.4 : 1, child: play)),
-              gap(next),
-            ],
+          : [back, gap(play), gap(next)],
     );
   }
 
@@ -136,6 +132,67 @@ extension _RosaryControls on _RosaryScreenState {
     _set(() {
       steps = rosarySteps(opening: sound.opening, optional: sound.closing);
       choosing = false;
+      saved = null;
     });
+    RosaryProgressStore.clear();
   }
+
+  /// Continue Previous Rosary (Jason 2026-12-20): back to the step it stopped on, that prayer from its start.
+  void _continue() {
+    final p = saved;
+    if (p == null) return;
+    _set(() {
+      group = p.group;
+      steps = rosarySteps(opening: {...p.opening}, optional: {...p.closing});
+      at = p.at.clamp(0, steps.length - 1);
+      choosing = false;
+      saved = null;
+    });
+    _prepare();
+    _syncMedia();
+  }
+
+  /// Saved at each step so the rosary can be continued; a finished rosary leaves nothing to continue.
+  void _saveProgress() => at >= steps.length - 1
+      ? RosaryProgressStore.clear()
+      : RosaryProgressStore.save((
+          group: group,
+          at: at,
+          opening: sound.opening.toList(),
+          closing: sound.closing.toList(),
+        ));
+
+  /// The end (Jason 2026-12-16/20): pick the mysteries, Begin Again? goes straight into them; or Exit.
+  Widget _endChoices() => Center(
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (mysteries case final m?) ...[
+            MysteryCards(
+              mysteries: m,
+              group: group,
+              onPick: (g) => _set(() => group = g),
+            ),
+            const SizedBox(height: 20),
+          ],
+          ActionButton(
+            key: const Key('begin-again'),
+            label: 'Begin Again?',
+            onTap: () {
+              _restart();
+              _begin();
+            },
+          ),
+          const SizedBox(height: 20),
+          ActionButton(
+            key: const Key('rosary-exit'),
+            label: 'Exit',
+            onTap: () => Navigator.of(context).pop(),
+          ),
+        ],
+      ),
+    ),
+  );
 }
