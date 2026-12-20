@@ -65,7 +65,7 @@ List<RosaryStep> rosarySteps({
   Set<String> opening = const {},
   Set<String> optional = const {},
 }) {
-  const medal = 7; // opening view nodes: crucifix, Our Father, 3 Aves, Glory Be (chain), Our Father, medal
+  const medal = 7; // opening view nodes: crucifix, Our Father, 3 Aves, chain, Glory Be bead, medal
   final s = <RosaryStep>[
     const RosaryStep(view: 0, node: -1, mode: RosaryMode.stage),
     const RosaryStep(
@@ -120,7 +120,7 @@ List<RosaryStep> rosarySteps({
       ),
     const RosaryStep(
       view: 0,
-      node: 5,
+      node: 6, // the second Our Father bead; the first decade's Our Father is on the medal (Jason 2026-12-20)
       mode: RosaryMode.pray,
       title: TitleKind.opening,
       prayer: 'gloria',
