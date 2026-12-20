@@ -1,6 +1,7 @@
 // Rosary prayer box (Jason 2026-12-15/16): one prayer at a time on a feathered 80% paper ground; Latin, a drawn gold
 // line, then English; group prayers split ℣ lead / ℟ response on their own lines; Next under the text. R23.
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import '../../domain/model.dart';
 import '../../domain/rosary/lead_response.dart';
@@ -49,28 +50,35 @@ class PrayerBox extends StatelessWidget {
     );
     final mark = TextStyle(color: t.rubric, fontWeight: FontWeight.w700);
     final box = Paint()..color = t.spokenBox;
-    Widget part(String sign, String text, TextStyle s, [(int, int)? hit]) =>
-        Padding(
-          padding: const EdgeInsets.only(bottom: 4),
-          child: Text.rich(
-            TextSpan(
-              children: [
-                if (sign.isNotEmpty)
-                  TextSpan(text: '$sign ', style: s.merge(mark)),
-                if (hit == null)
-                  TextSpan(text: text, style: s)
-                else ...[
-                  TextSpan(text: text.substring(0, hit.$1), style: s),
-                  TextSpan(
-                    text: text.substring(hit.$1, hit.$2),
-                    style: s.copyWith(background: box),
-                  ),
-                  TextSpan(text: text.substring(hit.$2), style: s),
-                ],
-              ],
-            ),
-          ),
-        );
+    Widget part(String sign, String text, TextStyle s, [(int, int)? hit]) {
+      final skip = sign.isEmpty
+          ? 0
+          : sign.length + 1; // the ℣ / ℟ and its space come first
+      final line = Text.rich(
+        TextSpan(
+          children: [
+            if (sign.isNotEmpty) TextSpan(text: '$sign ', style: s.merge(mark)),
+            if (hit == null)
+              TextSpan(text: text, style: s)
+            else ...[
+              TextSpan(text: text.substring(0, hit.$1), style: s),
+              TextSpan(
+                text: text.substring(hit.$1, hit.$2),
+                style: s.copyWith(background: box),
+              ),
+              TextSpan(text: text.substring(hit.$2), style: s),
+            ],
+          ],
+        ),
+      );
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 4),
+        child: hit == null
+            ? line
+            : FollowWord(start: skip + hit.$1, end: skip + hit.$2, child: line),
+      );
+    }
+
     // the spoken English pieces in order, to find the one holding the word being read
     final spoken = [
       for (final l in lines)
@@ -178,6 +186,54 @@ class PrayerBox extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Scrolls the prayer so the word being read stays in sight, with a line to spare below (Jason 2026-12-19).
+class FollowWord extends StatefulWidget {
+  const FollowWord({
+    super.key,
+    required this.start,
+    required this.end,
+    required this.child,
+  });
+  final int start, end; // the word, in the paragraph's text
+  final Widget child;
+
+  @override
+  State<FollowWord> createState() => _FollowWordState();
+}
+
+class _FollowWordState extends State<FollowWord> {
+  @override
+  void initState() {
+    super.initState();
+    _follow();
+  }
+
+  @override
+  void didUpdateWidget(FollowWord old) {
+    super.didUpdateWidget(old);
+    if (old.start != widget.start) _follow();
+  }
+
+  void _follow() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted) return;
+    final p = context.findRenderObject();
+    if (p is! RenderParagraph || !p.hasSize) return;
+    final boxes = p.getBoxesForSelection(
+      TextSelection(baseOffset: widget.start, extentOffset: widget.end),
+    );
+    if (boxes.isEmpty) return;
+    final word = boxes.first.toRect();
+    p.showOnScreen(
+      rect: Rect.fromLTRB(0, word.top, p.size.width, word.bottom + word.height),
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOut,
+    );
+  });
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// Prayer box ground (Jason 11:07): 80% paper, fading out over a wide border; the left edge runs off screen.

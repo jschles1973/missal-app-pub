@@ -8,6 +8,7 @@ import '../../platform/speech.dart';
 import '../../state/rosary_sound.dart';
 import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/surface/ornaments.dart';
+import '../../ui/widgets/surface/slide_switch.dart';
 import 'rosary_views.dart';
 
 /// The rosary in use and how to change it (the same choice as on the launch screen).
@@ -189,6 +190,23 @@ class _SoundPanelState extends State<SoundPanel> {
                   child: MarkedDivider(),
                 ),
                 heading('ROSARY'),
+                Row(
+                  children: [
+                    Text('When the screen locks:', style: ink),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: SlideSwitch<bool>(
+                        key: const Key('lock-choice'),
+                        choices: const [
+                          (false, 'Pause'),
+                          (true, 'Keep praying'),
+                        ],
+                        selected: sound.keepOnLock,
+                        onChanged: (v) => sound.update((s) => s.keepOnLock = v),
+                      ),
+                    ),
+                  ],
+                ),
                 labelled('Style', _style()),
                 labelled('Mystery art', _art()),
               ],

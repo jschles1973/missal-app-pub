@@ -29,6 +29,7 @@ environment:
 # versions available, run `flutter pub outdated`.
 dependencies:
   audio_service: ^0.18.19
+  audio_session: ^0.2.4
   flutter:
     sdk: flutter
   flutter_svg: ^2.3.2

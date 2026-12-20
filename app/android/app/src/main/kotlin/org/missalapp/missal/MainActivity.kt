@@ -4,13 +4,24 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.PowerManager
 import android.provider.Settings
+import com.ryanheise.audioservice.AudioService
 import com.ryanheise.audioservice.AudioServiceActivity
+import com.ryanheise.audioservice.AudioServicePlugin
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 // AudioServiceActivity: the rosary's media notification shares this engine (R23, Build 15).
 class MainActivity : AudioServiceActivity() {
+    // Closed by the user (swiped away): end the media service and the app's Dart side, so nothing keeps running.
+    override fun onDestroy() {
+        super.onDestroy()
+        if (!isFinishing) return
+        stopService(Intent(this, AudioService::class.java))
+        AudioServicePlugin.disposeFlutterEngine()
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "missal/platform")
@@ -37,6 +48,8 @@ class MainActivity : AudioServiceActivity() {
                                    else @Suppress("DEPRECATION") info.versionCode.toLong()
                         result.success(code.toString())
                     }
+                    // Leaving the app pauses the rosary; a locked screen does not (R23.9, Build 26).
+                    "screenOn" -> result.success((getSystemService(POWER_SERVICE) as PowerManager).isInteractive)
                     else -> result.notImplemented()
                 }
             }

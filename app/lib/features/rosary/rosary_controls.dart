@@ -31,18 +31,48 @@ extension _RosaryControls on _RosaryScreenState {
   void _wireMedia() {
     final a = MediaSession.instance.actions;
     a.play = () {
-      reader.muted = false;
-      if (!reader.on) _toggleRead();
-      _syncMedia();
+      _wasReading = true; // the notification's Play always reads
+      _unmute();
     };
-    a.pause = () {
-      if (reader.on) _toggleRead();
-      reader.muted = true;
-      sound.update((_) {}); // stops the sounds without changing them
-      _syncMedia();
-    };
+    a.pause = _hush;
     a.next = () => _go(1);
     a.previous = () => _go(-1);
+  }
+
+  /// Mute (Jason 2026-12-19): the voice and the sounds stop and the rosary stays on its bead until unmuted.
+  void _hush() {
+    if (reader.muted) return;
+    _wasReading = reader.on;
+    if (reader.on) _toggleRead();
+    reader.muted = true;
+    sound.update((_) {}); // stops the sounds without changing them
+    _syncMedia();
+  }
+
+  /// Unmute: the sounds come back, and the voice and its forward motion if it was reading.
+  void _unmute() {
+    _set(() => reader.muted = false);
+    if (_wasReading && !reader.on) {
+      _toggleRead();
+    } else {
+      sound.update((_) {}); // the sounds start again
+    }
+    _syncMedia();
+  }
+
+  /// The mute button at the top: its icon says what a press will do (Jason 2026-12-19).
+  Widget _muteButton() => IconButton(
+    key: const Key('rosary-mute'),
+    tooltip: reader.muted ? 'Unmute and carry on' : 'Mute and pause',
+    icon: Icon(reader.muted ? Icons.volume_up : Icons.volume_off),
+    onPressed: reader.muted ? _unmute : _hush,
+  );
+
+  /// Leaving the app always mutes; locking the screen mutes only when set to Pause (Jason 2026-12-19).
+  Future<void> _leftApp() async {
+    if (!(reader.on || sound.on.values.any((v) => v)) || reader.muted) return;
+    if (sound.keepOnLock && !await screenIsOn()) return;
+    if (mounted) _hush();
   }
 
   void _unwireMedia() {
