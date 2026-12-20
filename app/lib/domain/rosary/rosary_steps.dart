@@ -60,6 +60,23 @@ const optionalOpening = [
   ('morning', 'Morning Offering'),
 ];
 
+/// The optional prayers a step list was built with, so a saved place stays on the same list (R23.16).
+({List<String> opening, List<String> closing}) optionalIn(
+  List<RosaryStep> steps,
+) {
+  final ids = {for (final s in steps) s.prayer};
+  return (
+    opening: [
+      for (final (id, _) in optionalOpening)
+        if (ids.contains(id)) id,
+    ],
+    closing: [
+      for (final (id, _) in optionalClosing)
+        if (ids.contains(id)) id,
+    ],
+  );
+}
+
 /// The whole rosary; [opening] and [optional] = the optional opening and closing prayers switched on (pack ids).
 List<RosaryStep> rosarySteps({
   Set<String> opening = const {},

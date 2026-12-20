@@ -78,6 +78,10 @@ void main() {
     }
     final label = said(t);
     await close(t); // the app is closed mid-rosary
+    final prefs = (await t.runAsync(SharedPreferences.getInstance))!;
+    await t.runAsync(
+      () => prefs.setStringList('rosaryOpening', ['contrition']),
+    ); // the settings change before Continue
     await open(t);
     final go = find.byKey(const Key('continue-rosary'));
     expect(go, findsOneWidget);
@@ -91,6 +95,14 @@ void main() {
     await settle(t);
     expect(find.byKey(const Key('begin-rosary')), findsNothing);
     expect(said(t), label);
+    await t.tap(find.byTooltip('Next'));
+    await settle(t);
+    expect(prefs.getStringList('rosaryProgress'), [
+      'sorrowful',
+      '4',
+      '',
+      '',
+    ]); // still the list it began with, not today's settings
     await close(t);
     await open(t); // Begin Rosary instead: fresh, and the saved place is gone
     await t.ensureVisible(find.byKey(const Key('begin-rosary')));

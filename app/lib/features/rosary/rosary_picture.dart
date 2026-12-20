@@ -203,7 +203,7 @@ class _Painter extends CustomPainter {
     final point = 1 - hold;
     if (point <= 0) return;
     final g = _glowAt(node);
-    _shine(c, g.$1, g.$2, point, node.half);
+    _shine(c, g.$1, g.$2, point, node.kind == 'chain' ? 18 : node.half);
     _lensFlare(c, g.$1, g.$2, point);
   }
 
@@ -314,7 +314,8 @@ class _Painter extends CustomPainter {
         ..blendMode = BlendMode.screen
         ..shader = ui.Gradient.radial(p, r, [col(a), col(0)]),
     );
-    final rim = (0.35 + 0.35 * flare) * k, edge = (half > 0 ? half : 18) / r;
+    if (half <= 0) return; // the crucifix: glow only, no ring
+    final rim = (0.35 + 0.35 * flare) * k, edge = half / r;
     c.drawCircle(
       p,
       r,

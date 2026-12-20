@@ -153,14 +153,19 @@ extension _RosaryControls on _RosaryScreenState {
   }
 
   /// Saved at each step so the rosary can be continued; a finished rosary leaves nothing to continue.
-  void _saveProgress() => at >= steps.length - 1
-      ? RosaryProgressStore.clear()
-      : RosaryProgressStore.save((
-          group: group,
-          at: at,
-          opening: sound.opening.toList(),
-          closing: sound.closing.toList(),
-        ));
+  void _saveProgress() {
+    if (at >= steps.length - 1) {
+      RosaryProgressStore.clear();
+      return;
+    }
+    final o = optionalIn(steps); // the list being prayed, not today's settings
+    RosaryProgressStore.save((
+      group: group,
+      at: at,
+      opening: o.opening,
+      closing: o.closing,
+    ));
+  }
 
   /// The end (Jason 2026-12-16/20): pick the mysteries, Begin Again? goes straight into them; or Exit.
   Widget _endChoices() => Center(
