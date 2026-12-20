@@ -52,6 +52,10 @@ void main() {
     await t.ensureVisible(find.byKey(const Key('begin-rosary')));
     await t.tap(find.byKey(const Key('begin-rosary')));
     await t.pump();
+    await t.tap(
+      find.byKey(const Key('read-aloud')),
+    ); // the first screen's one button
+    await t.pump();
     expect(find.byTooltip('Pause reading'), findsOneWidget);
 
     void lock() {

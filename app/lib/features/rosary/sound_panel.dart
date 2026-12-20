@@ -1,15 +1,21 @@
-// Rosary sound settings (Jason 2026-12-16, layout 2026-12-17): how the phone reads, the word highlight, the voice
-// and its speed; ambient music, rain, water and wind chimes, each on/off with its own volume, and the song; the
-// rosary's style and how the mystery's painting shows. R23.
+// Rosary Settings, its own page (Jason 2026-12-20): AI Voice Mode as on the launch screen, the word highlight, the
+// voice and its speed; ambient music, rain, water and wind chimes with volumes and the song; the screen lock, the
+// rosary's style and how the mystery's painting shows. R23, R23.14.
 import 'package:flutter/material.dart';
 
 import '../../data/rosary_sounds.dart';
 import '../../platform/speech.dart';
 import '../../state/rosary_sound.dart';
+import '../../state/settings.dart';
 import '../../ui/theme/tokens.dart';
+import '../../ui/widgets/home_button.dart';
+import '../../ui/widgets/screen_title.dart';
+import '../../ui/widgets/settings_button.dart';
 import '../../ui/widgets/surface/ornaments.dart';
 import '../../ui/widgets/surface/slide_switch.dart';
+import 'rosary_viewer_screen.dart';
 import 'rosary_views.dart';
+import 'voice_mode.dart';
 
 /// The rosary in use and how to change it (the same choice as on the launch screen).
 typedef RosaryStyle = ({String Function() preset, ValueChanged<String> set});
@@ -35,18 +41,27 @@ class SoundPanel extends StatefulWidget {
     required Speech speech,
     required RosaryStyle style,
     required Listenable views,
+    required Settings settings,
   }) async {
     final sounds = await RosarySounds.load();
     if (!context.mounted) return;
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => SoundPanel(
-        sound: sound,
-        sounds: sounds,
-        speech: speech,
-        style: style,
-        changes: Listenable.merge([sound, views]),
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(
+            leading: const NavLeading(),
+            leadingWidth: NavLeading.width,
+            title: const ScreenTitle('Rosary Settings'),
+            actions: [SettingsIconButton(settings: settings)],
+          ),
+          body: SoundPanel(
+            sound: sound,
+            sounds: sounds,
+            speech: speech,
+            style: style,
+            changes: Listenable.merge([sound, views]),
+          ),
+        ),
       ),
     );
   }
@@ -125,33 +140,12 @@ class _SoundPanelState extends State<SoundPanel> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // the X sits in the corner, so READ ALOUD sits as close to its controls as the other headings
-                Align(
-                  alignment: Alignment.topRight,
-                  child: IconButton(
-                    key: const Key('sound-close'),
-                    tooltip: 'Close',
-                    icon: const Icon(Icons.close),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
+                heading('READING AND VOICE OPTIONS'),
+                labelled(
+                  'AI Voice Mode',
+                  VoiceModeSwitch(sound: sound, note: true),
                 ),
-                heading('READ ALOUD'),
-                SegmentedButton<ReadMode>(
-                  key: const Key('read-mode'),
-                  segments: const [
-                    ButtonSegment(
-                      value: ReadMode.all,
-                      label: Text('Reads everything'),
-                    ),
-                    ButtonSegment(
-                      value: ReadMode.lead,
-                      label: Text('Leads, you respond'),
-                    ),
-                  ],
-                  selected: {sound.mode},
-                  onSelectionChanged: (v) =>
-                      sound.update((s) => s.mode = v.first),
-                ),
+                const SizedBox(height: 6),
                 Row(
                   children: [
                     Switch(
@@ -207,7 +201,24 @@ class _SoundPanelState extends State<SoundPanel> {
                     ),
                   ],
                 ),
-                labelled('Style', _style()),
+                labelled(
+                  'Style',
+                  Row(
+                    children: [
+                      Expanded(child: _style()),
+                      IconButton(
+                        key: const Key('sound-full-screen'),
+                        tooltip: 'See it full screen',
+                        icon: const Icon(Icons.fullscreen),
+                        onPressed: () => RosaryViewerScreen.open(
+                          context,
+                          widget.style.preset(),
+                          onPreset: widget.style.set,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
                 labelled('Mystery art', _art()),
               ],
             ),

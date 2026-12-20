@@ -17,6 +17,7 @@ import 'action_button.dart';
 import 'rosary_picker_window.dart';
 import 'rosary_views.dart';
 import 'title_box.dart';
+import 'voice_mode.dart';
 
 class RosaryLaunch extends StatelessWidget {
   const RosaryLaunch({
@@ -90,7 +91,12 @@ class RosaryLaunch extends StatelessWidget {
               _rosaryCard(context),
               const LaunchDivider(),
               const LaunchHeading('Reading Options'),
-              _labelled(context, 'AI Voice Mode', _voice(), labelWidth: 122),
+              _labelled(
+                context,
+                'AI Voice Mode',
+                VoiceModeSwitch(sound: sound),
+                labelWidth: 122,
+              ),
               const LaunchDivider(),
               ActionButton(
                 key: const Key('rosary-more-settings'),
@@ -167,25 +173,6 @@ class RosaryLaunch extends StatelessWidget {
       ),
     );
   }
-
-  /// AI Voice Mode (Jason 2026-12-18): Off = silent, the forward button moves on; Leader; Full.
-  Widget _voice() => SegmentedButton<String>(
-    key: const Key('voice-mode'),
-    showSelectedIcon: false,
-    segments: const [
-      ButtonSegment(value: 'off', label: Text('Off')),
-      ButtonSegment(value: 'lead', label: Text('Leader')),
-      ButtonSegment(value: 'all', label: Text('Full')),
-    ],
-    selected: {
-      !sound.voiceOn ? 'off' : (sound.mode == ReadMode.lead ? 'lead' : 'all'),
-    },
-    onSelectionChanged: (v) => sound.update((s) {
-      s.voiceOn = v.first != 'off';
-      if (v.first == 'lead') s.mode = ReadMode.lead;
-      if (v.first == 'all') s.mode = ReadMode.all;
-    }),
-  );
 
   /// A mystery group: its name over its first mystery's picture; the chosen one ringed, its name red, underlined.
   Widget _mystery(BuildContext context, MysteryGroup g) {

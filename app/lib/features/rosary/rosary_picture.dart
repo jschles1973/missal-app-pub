@@ -38,7 +38,12 @@ class RosaryPicture extends StatefulWidget {
     required this.node,
     required this.dark,
     required this.pulse,
+    this.hands = true,
+    this.glide = const Duration(milliseconds: 650),
   });
+  final bool
+  hands; // false: the full-screen viewer, the rosary alone (Jason 2026-12-19)
+  final Duration glide; // how long the camera takes to reach a new place
   final ViewLayers layers;
   final RosaryParts parts;
   final RosaryCamera camera;
@@ -56,7 +61,7 @@ class _RosaryPictureState extends State<RosaryPicture> {
     final n = nodes[widget.node < 0 ? 0 : widget.node];
     return TweenAnimationBuilder<RosaryCamera>(
       tween: _CameraTween(end: widget.camera),
-      duration: const Duration(milliseconds: 650),
+      duration: widget.glide,
       curve: Curves.easeInOut,
       builder: (_, cam, _) => TweenAnimationBuilder<Offset>(
         tween: Tween(end: Offset(n.at.x, n.at.y + n.half)),
@@ -81,6 +86,7 @@ class _RosaryPictureState extends State<RosaryPicture> {
                 widget.dark,
                 flareAt(t),
                 hold,
+                widget.hands,
               ),
             ),
           ),
@@ -116,6 +122,7 @@ class _Painter extends CustomPainter {
     this.dark,
     this.flare,
     this.hold,
+    this.hands,
   );
   final ViewLayers l;
   final RosaryParts parts;
@@ -125,6 +132,7 @@ class _Painter extends CustomPainter {
   final bool dark;
   final double flare; // 1 at a new prayer, easing to 0
   final double hold; // 1 = holder hand, 0 = pointer hand
+  final bool hands; // false: only the glow is drawn, no hand
 
   @override
   void paint(Canvas c, Size size) {
@@ -144,12 +152,16 @@ class _Painter extends CustomPainter {
       cx.x - (palm[0] as num) * hs + (h['hold_dx'] as num),
       cx.y - (palm[1] as num) * hs,
     );
-    if (hold > 0) _hand(c, parts['hand:holder_H2'], holdAt, hs, hold);
+    if (hold > 0 && hands) {
+      _hand(c, parts['hand:holder_H2'], holdAt, hs, hold);
+    }
     // pointer (compose_final.pointing): thumb tip just below the bead, fingers behind, thumb in front
     final tip = h['tip'] as List, s = (h['point_scale'] as num).toDouble();
     final t = Offset(hand.dx + 12 * s, hand.dy + (h['tip_gap'] as num) * s);
     final at = Offset(t.dx - (tip[0] as num) * s, t.dy - (tip[1] as num) * s);
-    if (point > 0) _hand(c, parts['hand:pointer_P2_fingers'], at, s, point);
+    if (point > 0 && hands) {
+      _hand(c, parts['hand:pointer_P2_fingers'], at, s, point);
+    }
     if (l.near case final near?) {
       // the loop where it comes forward: in front of the fingers, behind the thumb (Jason 2026-12-17)
       c.save();
@@ -161,7 +173,7 @@ class _Painter extends CustomPainter {
     c.drawImage(l.front, Offset.zero, q);
     if (point > 0) {
       _shine(c, g.$1, g.$2, point, n.half);
-      _hand(c, parts['hand:pointer_P2_thumb'], at, s, point);
+      if (hands) _hand(c, parts['hand:pointer_P2_thumb'], at, s, point);
       _lensFlare(c, g.$1, g.$2, point);
     }
     c.restore();
@@ -321,5 +333,6 @@ class _Painter extends CustomPainter {
       o.node != node ||
       o.dark != dark ||
       o.flare != flare ||
-      o.hold != hold;
+      o.hold != hold ||
+      o.hands != hands;
 }

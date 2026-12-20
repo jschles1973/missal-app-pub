@@ -53,17 +53,20 @@ void main() {
     await t.ensureVisible(find.byKey(const Key('begin-rosary')));
     await t.tap(find.byKey(const Key('begin-rosary')));
     await t.pump();
+    await t.tap(
+      find.byKey(const Key('read-aloud')),
+    ); // the first screen's one button
+    await t.pump();
     expect(find.byTooltip('Pause reading'), findsOneWidget);
     // Back works only past the first prayer: it shows whether the rosary moved on
-    bool movedOn() =>
-        t
-            .widget<RoundButton>(
-              find.byWidgetPredicate(
-                (w) => w is RoundButton && w.tip == 'Back',
-              ),
-            )
-            .onTap !=
-        null;
+    bool movedOn() {
+      final b = find.byWidgetPredicate(
+        (w) => w is RoundButton && w.tip == 'Back',
+      );
+      // Back is hidden on the first screen while paused (Jason 2026-12-20)
+      return b.evaluate().isNotEmpty && t.widget<RoundButton>(b).onTap != null;
+    }
+
     void leave() {
       for (final s in [AppLifecycleState.inactive, AppLifecycleState.hidden]) {
         t.binding.handleAppLifecycleStateChanged(s);

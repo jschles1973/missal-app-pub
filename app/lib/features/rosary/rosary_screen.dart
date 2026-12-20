@@ -113,6 +113,9 @@ class _RosaryScreenState extends State<RosaryScreen>
 
   /// Settings show at once (mystery art, Jason 12-17); prayer switches count until those prayers begin (12-16).
   void _settingsChanged() {
+    if (!sound.voiceOn && reader.on) {
+      _toggleRead(); // Off: no voice, so nothing to pause
+    }
     final want = rosarySteps(opening: sound.opening, optional: sound.closing);
     String ids(List<RosaryStep> l) => [for (final s in l) s.prayer].join();
     if (ids(want) == ids(steps)) return setState(() {});
@@ -331,9 +334,10 @@ class _RosaryScreenState extends State<RosaryScreen>
                             })
                           : null,
                       child: AnimatedSwitcher(
+                        // at once while read (B04a), and always with the voice Off (Jason 2026-12-20)
                         duration: Duration(
-                          milliseconds: reveal < 4 ? 0 : 300,
-                        ), // the card appears at once while read (B04a)
+                          milliseconds: reveal < 4 || !sound.voiceOn ? 0 : 300,
+                        ),
                         child: title == null
                             ? const SizedBox(key: ValueKey('none'))
                             : TitleBox(
