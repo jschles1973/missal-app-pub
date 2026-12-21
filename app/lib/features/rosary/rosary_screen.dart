@@ -18,6 +18,7 @@ import '../../domain/rosary/sheet.dart';
 import '../../domain/rosary/view_fit.dart';
 import '../../platform/media_session.dart';
 import '../../platform/screen_state.dart';
+import '../../state/rosary_progress.dart';
 import '../../state/rosary_sound.dart';
 import '../../state/settings.dart';
 import '../../ui/theme/tokens.dart';
@@ -28,8 +29,10 @@ import 'prayer_choices_screen.dart';
 import 'measure.dart';
 import 'mystery_wash.dart';
 import 'action_button.dart';
+import 'mystery_cards.dart';
 import 'rosary_launch.dart';
 import 'prayer_box.dart';
+import 'prayer_veil.dart';
 import 'rosary_picture.dart';
 import 'rosary_reader.dart';
 import 'rosary_views.dart';
@@ -82,8 +85,10 @@ class _RosaryScreenState extends State<RosaryScreen>
   ({int view, int node})? old;
   Map<String, dynamic>? marks; // where each group prayer's response begins
   RosaryMysteries? mysteries;
+  RosaryProgress? saved; // an unfinished rosary to continue (R23.16)
   RosaryLook? look;
   int at = 0, reveal = 4;
+  double boxH = 0; // the prayer box, for the veil over the rosary under it
   double titleH = 0, cardH = 250; // cardH: the full mystery card, where a zoomed-out decade view starts
   double slimH = 90; // the small opening card: it alone sets the praying zoom (Jason: never fit the big card)
   // moving to a new view (Jason 21:25): 1 = cards out, old view zooms out to centre; 2 = crossfade, hand slides
@@ -105,6 +110,9 @@ class _RosaryScreenState extends State<RosaryScreen>
           .cast<String, String>();
     });
     sound.load().catchError((Object _) {});
+    RosaryProgressStore.load().then(
+      (p) => mounted ? _set(() => saved = p) : null,
+    );
     sound.addListener(_settingsChanged);
     WidgetsBinding.instance.addObserver(this);
     sound.addListener(_syncMedia);
@@ -237,6 +245,7 @@ class _RosaryScreenState extends State<RosaryScreen>
     });
     _prepare();
     _syncMedia();
+    _saveProgress();
     if (phase == 1) {
       _transition(_trans);
       return;
@@ -313,7 +322,10 @@ class _RosaryScreenState extends State<RosaryScreen>
                     page: context.tokens.paper,
                   ),
                 ),
-              Positioned.fill(bottom: controlsH, child: _rosary(size)),
+              Positioned.fill(
+                bottom: controlsH,
+                child: _rosary(size, PictureLayer.under),
+              ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
                 child: Column(
@@ -358,29 +370,17 @@ class _RosaryScreenState extends State<RosaryScreen>
                   ],
                 ),
               ),
-              // after the closing prayers (Jason 2026-12-16): pray again, or back to the Library
-              if (at == steps.length - 1 && !choosing && phase == 0)
-                Center(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        ActionButton(
-                          key: const Key('begin-again'),
-                          label: 'Begin Again?',
-                          onTap: _restart,
-                        ),
-                        const SizedBox(height: 20),
-                        ActionButton(
-                          key: const Key('rosary-exit'),
-                          label: 'Exit',
-                          onTap: () => Navigator.of(context).pop(),
-                        ),
-                      ],
-                    ),
+              // the bead's light shines over the prayer box (Jason 2026-12-20)
+              if (!choosing)
+                Positioned.fill(
+                  bottom: controlsH,
+                  child: IgnorePointer(
+                    child: _rosary(size, PictureLayer.light),
                   ),
                 ),
+              // after the closing prayers: a new mystery set, pray again, or back to the Library
+              if (at == steps.length - 1 && !choosing && phase == 0)
+                _endChoices(),
               if (choosing && mysteries != null)
                 Positioned.fill(
                   child: RosaryLaunch(
@@ -398,6 +398,7 @@ class _RosaryScreenState extends State<RosaryScreen>
                       ),
                     ),
                     onBegin: _begin,
+                    onContinue: saved == null ? null : _continue,
                     onClosing: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) => PrayerChoicesScreen.closing(sound),
@@ -413,30 +414,34 @@ class _RosaryScreenState extends State<RosaryScreen>
   }
 
   /// The current view, and while it fades in, the previous one gliding to the new camera and fading out (B07).
-  Widget _rosary(Size size) {
+  Widget _rosary(Size size, PictureLayer layer) {
     final f = from,
         early = phase == 1 && f != null; // still the old view, zooming out
-    final view = early ? f.view : step.view, node = early ? f.node : step.node;
+    var view = early ? f.view : step.view, node = early ? f.node : step.node;
+    final back = f ?? old; // the new view still drawing: stay on the one we came from, never a spinner
+    if (views[view] == null && back != null && views[back.view] != null) {
+      (view, node) = (back.view, back.node);
+    }
     final l = views[view], parts = views.parts;
     if (l == null || parts == null) {
       return const Center(child: CircularProgressIndicator());
     }
-    final o = old, ol = o == null ? null : views[o.view];
-    Widget pic(int view, int node, double opacity) => KeyedSubtree(
-      key: ValueKey('${views.preset}-$view-${look?.light}'),
-      child: Opacity(
-        opacity: opacity,
-        child: RosaryPicture(
-          layers: views[view]!,
-          parts: parts,
-          camera: _camera(size, view, node),
-          node: node,
-          dark: !(look?.light ?? false),
-          pulse: at,
-        ),
-      ),
+    final o = old,
+        ol = o == null || early || o.view == view ? null : views[o.view];
+    final t = ol == null ? 1.0 : Curves.easeInOut.transform(fade.value);
+    // one picture, one hand: only the rosary crossfades while the hand glides on (Jason 2026-12-20)
+    final pic = RosaryPicture(
+      key: ValueKey('${views.preset}-${look?.light}'),
+      layers: l,
+      parts: parts,
+      camera: _camera(size, view, node),
+      node: node,
+      dark: !(look?.light ?? false),
+      pulse: at,
+      from: ol,
+      mix: t,
+      layer: layer,
     );
-    final t = o == null ? 1.0 : Curves.easeInOut.transform(fade.value);
     return GestureDetector(
       onTapUp: (d) => _tapBead(d.localPosition, size),
       child: ShaderMask(
@@ -448,15 +453,23 @@ class _RosaryScreenState extends State<RosaryScreen>
           stops: [0, 1 - 28 / r.height, 1],
         ).createShader(r),
         child: ClipRect(
-          child: Stack(
-            children: [
-              if (!early && o != null && ol != null) pic(o.view, o.node, 1 - t),
-              pic(view, node, early ? 1.0 : t),
-            ],
-          ),
+          child: layer == PictureLayer.light
+              ? pic
+              : CustomPaint(foregroundPainter: _veil(size), child: pic),
         ),
       ),
     );
+  }
+
+  /// Where the prayer box sits over the rosary (the Column's padding, title and gap above it).
+  PrayerVeil? _veil(Size size) => boxH <= 0
+      ? null
+      : PrayerVeil(
+          Rect.fromLTWH(12, 18 + titleH, (size.width - 24) * 0.6, boxH),
+        );
+
+  void _boxHeight(double h) {
+    if (h != boxH && mounted) setState(() => boxH = h);
   }
 
   /// Tapping the current or the next bead moves on (Jason 2026-12-16).

@@ -14,9 +14,9 @@ import '../../ui/widgets/surface/footer.dart';
 import '../../ui/widgets/surface/ornaments.dart';
 import '../../ui/widgets/surface/raised.dart';
 import 'action_button.dart';
+import 'mystery_cards.dart';
 import 'rosary_picker_window.dart';
 import 'rosary_views.dart';
-import 'title_box.dart';
 import 'voice_mode.dart';
 
 class RosaryLaunch extends StatelessWidget {
@@ -31,11 +31,13 @@ class RosaryLaunch extends StatelessWidget {
     required this.onOpening,
     required this.onClosing,
     required this.onBegin,
+    this.onContinue,
     required this.sound,
     required this.onSettings,
   });
   final RosarySound sound;
   final VoidCallback onSettings;
+  final VoidCallback? onContinue; // an unfinished rosary is saved (R23.16)
   final RosaryMysteries mysteries;
   final MysteryGroup group;
   final ValueChanged<MysteryGroup> onPick;
@@ -43,13 +45,6 @@ class RosaryLaunch extends StatelessWidget {
   final ValueChanged<String> onPreset;
   final bool dark;
   final VoidCallback onOpening, onClosing, onBegin;
-
-  static const order = [
-    MysteryGroup.joyful,
-    MysteryGroup.luminous,
-    MysteryGroup.sorrowful,
-    MysteryGroup.glorious,
-  ];
 
   @override
   Widget build(BuildContext context) => Stack(
@@ -65,11 +60,7 @@ class RosaryLaunch extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const LaunchHeading('Choose Mysteries and Prayers'),
-              Row(
-                children: [
-                  for (final g in order) Expanded(child: _mystery(context, g)),
-                ],
-              ),
+              MysteryCards(mysteries: mysteries, group: group, onPick: onPick),
               _labelled(context, 'Mystery art', _art(context)),
               _labelled(
                 context,
@@ -104,17 +95,39 @@ class RosaryLaunch extends StatelessWidget {
                 onTap: onSettings,
               ),
               const SizedBox(height: 10),
-              ActionButton(
-                key: const Key('begin-rosary'),
-                label: 'Begin Rosary',
-                onTap: onBegin,
-              ),
+              _beginButtons(),
             ],
           ),
         ),
       ),
     ],
   );
+
+  /// Begin Rosary, and beside it Continue Previous Rosary when one was left unfinished (Jason 2026-12-20).
+  Widget _beginButtons() {
+    final begin = ActionButton(
+      key: const Key('begin-rosary'),
+      label: 'Begin Rosary',
+      onTap: onBegin,
+      twoLines: onContinue != null,
+    );
+    final go = onContinue;
+    if (go == null) return begin;
+    return Row(
+      children: [
+        Expanded(child: begin),
+        const SizedBox(width: 10),
+        Expanded(
+          child: ActionButton(
+            key: const Key('continue-rosary'),
+            label: 'Continue Previous Rosary',
+            onTap: go,
+            twoLines: true,
+          ),
+        ),
+      ],
+    );
+  }
 
   /// A label at the left and its control beside it (Jason's inline labels).
   Widget _labelled(
@@ -169,62 +182,6 @@ class RosaryLaunch extends StatelessWidget {
             ),
           ],
           onChanged: (v) => v == null ? null : sound.update((s) => s.art = v),
-        ),
-      ),
-    );
-  }
-
-  /// A mystery group: its name over its first mystery's picture; the chosen one ringed, its name red, underlined.
-  Widget _mystery(BuildContext context, MysteryGroup g) {
-    final t = context.tokens, m = context.material, on = g == group;
-    final dark = m.cardHi.computeLuminance() < 0.35;
-    return Padding(
-      padding: const EdgeInsets.all(3),
-      child: Container(
-        foregroundDecoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: on ? m.edge : Colors.transparent,
-            width: 2.5,
-          ),
-        ),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: [
-            if (on)
-              BoxShadow(color: m.edge.withValues(alpha: 0.6), blurRadius: 10),
-          ],
-        ),
-        child: RaisedSurface(
-          key: Key('mysteries-${g.name}'),
-          onTap: () => onPick(g),
-          radius: 11,
-          padding: const EdgeInsets.fromLTRB(4, 8, 4, 10),
-          child: Column(
-            children: [
-              const SizedBox(width: double.infinity),
-              Text(
-                mysteries.title(g).split(' ')[1],
-                maxLines: 1,
-                overflow: TextOverflow.visible,
-                softWrap: false,
-                style: TextStyle(
-                  fontFamily: t.textFont,
-                  fontSize: 15,
-                  color: on ? (dark ? m.edge : t.rubric) : m.cardInk,
-                  decoration: on ? TextDecoration.underline : null,
-                  decorationColor: on ? (dark ? m.edge : t.rubric) : null,
-                ),
-              ),
-              const SizedBox(height: 6),
-              SizedBox(
-                width: 58,
-                child: FittedBox(
-                  child: MysteryFrame(asset: mysteries.mystery(g, 1).picture),
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );

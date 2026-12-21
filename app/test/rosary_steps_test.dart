@@ -126,4 +126,13 @@ void main() {
       );
     },
   );
+
+  test('opening Glory Be on the second Our Father bead, first decade Our Father on the medal (Jason 2026-12-20)', () {
+    final s = rosarySteps();
+    final glory = s.firstWhere((x) => x.prayer == 'gloria');
+    expect(
+      (glory.view, glory.node),
+      (0, 6),
+    ); // the bead before the medal, not the chain
+  });
 }

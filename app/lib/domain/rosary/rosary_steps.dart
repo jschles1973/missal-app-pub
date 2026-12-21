@@ -60,12 +60,29 @@ const optionalOpening = [
   ('morning', 'Morning Offering'),
 ];
 
+/// The optional prayers a step list was built with, so a saved place stays on the same list (R23.16).
+({List<String> opening, List<String> closing}) optionalIn(
+  List<RosaryStep> steps,
+) {
+  final ids = {for (final s in steps) s.prayer};
+  return (
+    opening: [
+      for (final (id, _) in optionalOpening)
+        if (ids.contains(id)) id,
+    ],
+    closing: [
+      for (final (id, _) in optionalClosing)
+        if (ids.contains(id)) id,
+    ],
+  );
+}
+
 /// The whole rosary; [opening] and [optional] = the optional opening and closing prayers switched on (pack ids).
 List<RosaryStep> rosarySteps({
   Set<String> opening = const {},
   Set<String> optional = const {},
 }) {
-  const medal = 7; // opening view nodes: crucifix, Our Father, 3 Aves, Glory Be (chain), Our Father, medal
+  const medal = 7; // opening view nodes: crucifix, Our Father, 3 Aves, chain, Glory Be bead, medal
   final s = <RosaryStep>[
     const RosaryStep(view: 0, node: -1, mode: RosaryMode.stage),
     const RosaryStep(
@@ -120,7 +137,7 @@ List<RosaryStep> rosarySteps({
       ),
     const RosaryStep(
       view: 0,
-      node: 5,
+      node: 6, // the second Our Father bead; the first decade's Our Father is on the medal (Jason 2026-12-20)
       mode: RosaryMode.pray,
       title: TitleKind.opening,
       prayer: 'gloria',

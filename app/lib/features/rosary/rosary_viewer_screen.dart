@@ -156,6 +156,13 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
     setState(() => shift = _finger = null);
   }
 
+  /// A gesture the system took over (such as the back swipe): no tap, no swipe, just let go.
+  void _cancel(PointerCancelEvent e) {
+    if (e.pointer != _finger) return;
+    _wait?.cancel();
+    setState(() => shift = _finger = null);
+  }
+
   /// Tapping a bead, the medal, a chain step or the crucifix glows it, as the current bead does when praying.
   void _tap(Offset p) {
     final l = views?[view];
@@ -180,19 +187,11 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final l = views?[view], parts = views?.parts;
     Widget jump(String key, String tip, IconData icon, int d) => RoundButton(
       buttonKey: Key(key),
       tip: tip,
       icon: icon,
       onTap: () => _section(d),
-    );
-    Widget arrow(String key, String tip, IconData icon, int d) => IconButton(
-      key: Key(key),
-      tooltip: tip,
-      icon: Icon(icon, size: 56),
-      color: t.ink,
-      onPressed: () => _rosary(d),
     );
     return ThemedBackground(
       ornaments: false,
@@ -216,71 +215,73 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
             const SizedBox(width: 10),
           ],
         ),
-        body: LayoutBuilder(
-          builder: (_, box) {
-            _body = box.biggest;
-            return Stack(
-              children: [
-                if (l == null || parts == null)
-                  const Center(child: CircularProgressIndicator())
-                else
-                  Positioned.fill(
-                    child: Listener(
-                      onPointerDown: _down,
-                      onPointerMove: _move,
-                      onPointerUp: _up,
-                      onPointerCancel: _up,
-                      child: RosaryPicture(
-                        key: ValueKey('$preset-$view'),
-                        layers: l,
-                        parts: parts,
-                        camera: _camera(l),
-                        node: node,
-                        dark: !views!.look.light,
-                        pulse: pulse,
-                        hands: false,
-                        glide: Duration(
-                          milliseconds: _finger == null ? 300 : 0,
-                        ),
-                      ),
-                    ),
-                  ),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: arrow(
-                    'viewer-prev',
-                    'Previous rosary',
-                    Icons.chevron_left,
-                    -1,
-                  ),
-                ),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: arrow(
-                    'viewer-next',
-                    'Next rosary',
-                    Icons.chevron_right,
-                    1,
-                  ),
-                ),
-                Positioned(
-                  left: 14,
-                  bottom: 12,
-                  child: Text(
-                    viewNames[view],
-                    key: const Key('viewer-section'),
-                    style: TextStyle(
-                      fontFamily: t.textFont,
-                      fontSize: 15,
-                      color: t.ink,
-                    ),
-                  ),
-                ),
-              ],
-            );
-          },
-        ),
+        body: LayoutBuilder(builder: (_, box) => _stage(t, box.biggest)),
       ),
+    );
+  }
+
+  /// The rosary, the ‹ › arrows and the section's name.
+  Widget _stage(MissalTokens t, Size size) {
+    _body = size;
+    final l = views?[view], parts = views?.parts;
+    Widget arrow(String key, String tip, IconData icon, int d) => IconButton(
+      key: Key(key),
+      tooltip: tip,
+      icon: Icon(icon, size: 56),
+      color: t.ink,
+      onPressed: () => _rosary(d),
+    );
+    return Stack(
+      children: [
+        if (l == null || parts == null)
+          const Center(child: CircularProgressIndicator())
+        else
+          Positioned.fill(
+            child: Listener(
+              onPointerDown: _down,
+              onPointerMove: _move,
+              onPointerUp: _up,
+              onPointerCancel: _cancel,
+              child: RosaryPicture(
+                key: ValueKey('$preset-$view'),
+                layers: l,
+                parts: parts,
+                camera: _camera(l),
+                node: node,
+                dark: !views!.look.light,
+                pulse: pulse,
+                hands: false,
+                glide: Duration(milliseconds: _finger == null ? 300 : 0),
+              ),
+            ),
+          ),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: arrow(
+            'viewer-prev',
+            'Previous rosary',
+            Icons.chevron_left,
+            -1,
+          ),
+        ),
+        Align(
+          alignment: Alignment.centerRight,
+          child: arrow('viewer-next', 'Next rosary', Icons.chevron_right, 1),
+        ),
+        Positioned(
+          left: 14,
+          bottom: 12,
+          child: Text(
+            viewNames[view],
+            key: const Key('viewer-section'),
+            style: TextStyle(
+              fontFamily: t.textFont,
+              fontSize: 15,
+              color: t.ink,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

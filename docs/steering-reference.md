@@ -50,3 +50,6 @@ your task; add new one-line lessons here, not to the main files.
 ## Lessons from Jason (rosary voice, 2026-12-19)
 - How the voice reads is fixed only in `responses.json`'s `say` map ("pray for uh sinners", ". Amen" -> ", Amen"); never change the prayer text on screen — readers must see the official wording (with C1).
 - The 2026-12-16 no-added-comma rule has one exception Jason asked for: a comma before "Amen", where the full stop made the voice stop dead.
+
+## Lessons from Jason (rosary hand, 2026-12-20)
+- Before explaining where the hand points, read the step list (`rosary_steps.dart`) and the node order (`intro_layout.dart`); the opening Glory Be is on the second Our Father bead and the first decade's Our Father on the medal.

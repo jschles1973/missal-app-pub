@@ -62,9 +62,18 @@ void main() {
       }
       expect(find.byKey(const Key('rosary-exit')), findsOneWidget);
       expect(michael, isTrue);
+      // the end shows the four mystery cards (Jason 2026-12-20): pick Glorious, Begin Again? goes straight in
+      await t.tap(find.byKey(const Key('mysteries-glorious')));
+      await t.pump();
       await t.tap(find.byKey(const Key('begin-again')));
       await t.pump(const Duration(seconds: 1));
-      expect(find.text('Choose Mysteries and Prayers'), findsOneWidget);
+      expect(find.text('Choose Mysteries and Prayers'), findsNothing);
+      expect(find.byKey(const Key('begin-again')), findsNothing);
+      for (var i = 0; i < 3; i++) {
+        await t.tap(find.byTooltip('Next'), warnIfMissed: false);
+        await t.pump(const Duration(seconds: 3));
+      }
+      expect(find.text('THE GLORIOUS MYSTERIES'), findsOneWidget);
     },
   );
 }
