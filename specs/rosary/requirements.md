@@ -59,8 +59,8 @@ Most rosary apps show (from general knowledge, not a fresh survey): mystery titl
 
 | Section | Nodes (hand stops, bottom to top) |
 | --- | --- |
-| Opening (8) | crucifix (Sign of the Cross, Creed) · Our Father bead · Hail Mary ×3 · Glory Be on the top Our Father bead · medal (announcement, first decade's Our Father) (Jason 2026-12-20) |
-| Decade (12) | bottom Our Father bead · Hail Mary ×10 · top Our Father bead (Glory Be, Fatima Prayer) |
+| Opening (8) | crucifix (Sign of the Cross, Creed) · Our Father bead · Hail Mary ×3 · chain center (Glory Be, First Mystery announcement) · second Our Father bead (First Mystery's Our Father) · medal (closing prayers) (Jason 2026-12-21) |
+| Decade (13 in 1–4; 12 in 5) | bottom medal/Our Father bead · Hail Mary ×10 · chain center above 10th Ave (Glory Be, Fatima Prayer) · top Our Father bead (decades 1–4) (Jason 2026-12-21) |
 
 ## Praying flow (Jason, 2026-12-15)
 
@@ -69,13 +69,13 @@ Most rosary apps show (from general knowledge, not a fresh survey): mystery titl
 | 1 | Start (K1) | Stage | Opening | Holder behind crucifix | Hidden (app bar title only) | Hidden |
 | 2 | Opening announced (K2) | Stage | Opening | Holder | "Opening prayers" + verse (read aloud) | Hidden |
 | 3 | After a pause: Sign of the Cross, Apostles' Creed (K3) | Pray | Opening, zoomed | Pointer beside the crucifix, moved right so it does not touch it (Jason 11:39) | Slim: group + section | Fades in |
-| 4 | Our Father, 3 Hail Marys (Faith, Hope, Charity) (K4), Glory Be on the top Our Father bead | Pray | Opening | Pointer on each node (hand track) | Slim | Prayer + counter |
-| 5 | First Mystery announced (K5) | Stage | Opening | Pointer on medal | "First Mystery: …" + verse + fruit of the mystery | Hidden |
-| 6 | Our Father (first of decade 1) | Pray | **Decade 1** (fade in) | Pointer on the medal, glowing (Jason 2026-12-16) | Full | Our Father |
-| 7 | Decade 1 | Pray | Decade 1 | Pointer from the bottom Ave up (hand track) | Full (name, verse, fruit, picture) | Hail Mary ×1–×10, then Glory Be and Fatima Prayer on the top Our Father bead |
+| 4 | Our Father, 3 Hail Marys (Faith, Hope, Charity) (K4), Glory Be on the chain center between the 3rd Ave and 2nd Our Father | Pray | Opening | Pointer on each node (hand track) | Slim | Prayer + counter |
+| 5 | First Mystery announced (K5) | Stage | Opening | Pointer stays on that chain center | "First Mystery: …" + verse + fruit of the mystery | Hidden |
+| 6 | Our Father (first of decade 1) | Pray | Opening | Pointer on the 2nd Our Father bead, glowing (Jason 2026-12-21) | Full | Our Father |
+| 7 | Decade 1 | Pray | **Decade 1** (direct crossfade from Opening) | Pointer glides down to 1st Ave, climbs through 10th Ave, then chain center above 10th Ave | Full (name, verse, fruit, picture) | Hail Mary ×1–×10, then Glory Be and Fatima Prayer on the chain center above 10th Ave |
 | 8 | Next mystery announced | Stage | Next decade view, Our Father bead at the bottom | Pointer on that bead | "Second Mystery: …" + verse + fruit | Hidden |
-| 9 | Our Father, decade, Glory Be … | Pray | Same decade | As 7 | Full | As 7 |
-| 10 | After decade 5: Hail Holy Queen; "Pray for us, O holy Mother of God…"; the Rosary Prayer (all mandatory); then the optional prayers switched on in Settings | Pray | Opening (return) | Pointer on (or holding) the medal, glowing | "Closing prayers" | One prayer at a time |
+| 9 | Our Father, decade, Glory Be … | Pray | Same decade | As 7 (bottom Our Father, 10 Aves, chain center above 10th Ave) | Full | As 7 |
+| 10 | After decade 5: Hail Holy Queen; "Pray for us, O holy Mother of God…"; the Rosary Prayer (all mandatory); then the optional prayers switched on in Settings | Pray | Opening (direct crossfade, no zoom out) | Pointer glides onto the medal, glowing and flaring | "Closing prayers" | One prayer at a time |
 | 11 | End | Stage | Opening | Holder behind the crucifix | "Closing prayers" | Hidden |
 
 Rows 8–9 repeat for mysteries 2–5. Music under the announcements is out of scope for now.

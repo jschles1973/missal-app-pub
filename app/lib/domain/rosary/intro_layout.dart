@@ -141,7 +141,7 @@ ViewPlan _withStrand(
   final cxc = sh.mpt(sh.fgEyes, 'CX_centroid');
   final cruc = pt(cx.a * cxc.x + cx.tx, cx.d * cxc.y + cx.ty);
   final cxName = sh.part('CX'), cpName = sh.part('CP');
-  // nodes bottom to top: crucifix, Our Father, 3 Aves (Faith, Hope, Charity), chain (unused), Glory Be bead, medal
+  // nodes bottom to top: crucifix, Pater 1, 3 Aves (Faith, Hope, Charity), chain (Glory Be), Pater 2, medal
   b.nodes.add(
     Node(pt(cruc.x + sh.w(cxName) * cx.a * 0.5 + 18, cruc.y), 0, 'crucifix'),
   ); // beside it, not touching (Jason 11:39)

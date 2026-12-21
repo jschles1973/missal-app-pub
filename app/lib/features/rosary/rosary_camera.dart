@@ -3,12 +3,20 @@ part of 'rosary_screen.dart';
 
 extension _RosaryCamera on _RosaryScreenState {
   /// Stage fits the rosary; Pray: one zoom (B08), the hand track (B02), centred beside the crucifix (B03).
-  RosaryCamera _camera(Size body, int view, int node) {
+  RosaryCamera _camera(
+    Size body,
+    int view,
+    int node, {
+    RosaryStep? asStep,
+    double? titleHeight,
+  }) {
+    final s = asStep ?? step;
     final plan = views[view]!.plan;
-    if (phase != 0 || (step.mode == RosaryMode.stage && view != 0)) {
+    if ((asStep == null && phase != 0) ||
+        (s.mode == RosaryMode.stage && s.title == TitleKind.mystery)) {
       return _fit(body, plan);
     }
-    if (step.mode == RosaryMode.stage || (view == 0 && node <= 0)) {
+    if (s.mode == RosaryMode.stage || (view == 0 && node <= 0)) {
       // opening: in place until the Our Father (B04)
       final ys = [
         for (final b in plan.beads) b.at.y,
@@ -19,12 +27,12 @@ extension _RosaryCamera on _RosaryScreenState {
       final room = body.height - _RosaryScreenState.controlsH;
       final k = math.min(body.width / 1150, room / (y1 - y0));
       final dy = math.min(
-        body.height * step.anchor - k * (y0 + y1) / 2,
+        body.height * s.anchor - k * (y0 + y1) / 2,
         room - k * y1,
       );
       return RosaryCamera(k, body.width / 2 - k * 560, dy);
     }
-    final top = titleH + 12 + 50,
+    final top = (titleHeight ?? titleH) + 12 + 50,
         bottom = body.height - _RosaryScreenState.controlsH - 50;
     final intro = views.opening ?? plan;
     // one zoom for every view: the opening's, under its small card, whatever card is showing now (Jason 23:43)
@@ -71,5 +79,25 @@ extension _RosaryCamera on _RosaryScreenState {
     final x = n.at.x + 12 * s - (tip[0] as num) * s;
     final y = n.at.y + n.half + (h['tip_gap'] as num) * s - (tip[1] as num) * s;
     return (x0: x, y0: y, x1: x + img.width * s, y1: y + img.height * s);
+  }
+
+  /// Tapping the current or the next bead moves on (Jason 2026-12-16).
+  void _tapBead(Offset p, Size body) {
+    final l = views[step.view];
+    if (l == null) return;
+    final cam = _camera(body, step.view, step.node);
+    final c = (p - Offset(cam.dx, cam.dy)) / cam.scale;
+    final nodes = l.plan.nodes,
+        next = at + 1 < steps.length ? steps[at + 1] : null;
+    final near = [
+      if (step.node >= 0) nodes[step.node],
+      if (next != null && next.view == step.view && next.node >= 0)
+        nodes[next.node],
+    ];
+    if (near.any(
+      (n) => (Offset(n.at.x, n.at.y) - c).distance * cam.scale < 40,
+    )) {
+      _go(1);
+    }
   }
 }
