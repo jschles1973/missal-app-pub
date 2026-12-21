@@ -117,7 +117,21 @@
   "paternoster_green": 93.74522587663428,
   "paternoster_red": 96.80116178990353,
   "paternoster_white": 198.5252842730546,
-  "paternoster_yellow": 135.93713788158945
+  "paternoster_yellow": 135.93713788158945,
+  "crucifix_alt_five_color": 156.77846670039216,
+  "centerpiece_default": 162.77372724843886,
+  "centerpiece_alt_blue_miraculous": 140.93472819279674,
+  "centerpiece_alt_mary_world": 127.28034074915054,
+  "centerpiece_alt_st_therese": 145.1380773242429,
+  "centerpiece_alt_st_francis_xavier": 138.16098183795503,
+  "centerpiece_alt_cross_over_globe": 134.0881497455487,
+  "centerpiece_alt_devotional": 158.2869113382146,
+  "paternoster_option_yellow_small": 136.49371265888908,
+  "ave_gem_green": 80.03447755501128,
+  "ave_gem_red": 83.01638033121134,
+  "ave_gem_white": 232.6388143459059,
+  "ave_gem_blue": 125.35074306675689,
+  "ave_gem_yellow": 153.6227004292978
  },
  "sizes": {
   "ave_pearl_blue": [
@@ -171,6 +185,62 @@
   "paternoster_yellow": [
    110,
    170
+  ],
+  "crucifix_alt_five_color": [
+   151,
+   264
+  ],
+  "centerpiece_default": [
+   157,
+   239
+  ],
+  "centerpiece_alt_blue_miraculous": [
+   156,
+   238
+  ],
+  "centerpiece_alt_mary_world": [
+   158,
+   238
+  ],
+  "centerpiece_alt_st_therese": [
+   172,
+   213
+  ],
+  "centerpiece_alt_st_francis_xavier": [
+   173,
+   211
+  ],
+  "centerpiece_alt_cross_over_globe": [
+   171,
+   183
+  ],
+  "centerpiece_alt_devotional": [
+   206,
+   187
+  ],
+  "paternoster_option_yellow_small": [
+   102,
+   170
+  ],
+  "ave_gem_green": [
+   60,
+   57
+  ],
+  "ave_gem_red": [
+   62,
+   61
+  ],
+  "ave_gem_white": [
+   62,
+   59
+  ],
+  "ave_gem_blue": [
+   61,
+   59
+  ],
+  "ave_gem_yellow": [
+   62,
+   62
   ]
  },
  "chain": {
@@ -195,5 +265,119 @@
    122.97417471367618
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    73.91846675796813,
+    10.499114652501106
+   ],
+   "CX_centroid": [
+    74.45418818773861,
+    122.97417471367618
+   ]
+  },
+  "crucifix_alt_five_color": {
+   "CX": [
+    73.58612115211936,
+    9.712978303747533
+   ],
+   "CX_centroid": [
+    74.69899480835082,
+    121.76880592068927
+   ]
+  },
+  "centerpiece_alt_fulton_sheen": {
+   "CP": [
+    85.92514718250631,
+    205.63513729246486
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    77.46918352218574,
+    221.0383945976051
+   ]
+  },
+  "centerpiece_alt_blue_miraculous": {
+   "CP": [
+    77.28268434134218,
+    220.05277777777778
+   ]
+  },
+  "centerpiece_alt_mary_world": {
+   "CP": [
+    76.3343064702288,
+    220.7019956850054
+   ]
+  },
+  "centerpiece_alt_st_therese": {
+   "CP": [
+    88.68216705979259,
+    199.66662142598628
+   ]
+  },
+  "centerpiece_alt_st_francis_xavier": {
+   "CP": [
+    86.10761268505917,
+    196.93547242497974
+   ]
+  },
+  "centerpiece_alt_cross_over_globe": {
+   "CP": [
+    85.32311216196247,
+    170.28660862354891
+   ]
+  },
+  "centerpiece_alt_devotional": {
+   "CP": [
+    104.38773525939301,
+    176.2104377104377
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 10.0,
+   "iscord": false,
+   "size": [
+    14,
+    249
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt_five_color"
+  ],
+  "centerpieces": [
+   "centerpiece_alt_fulton_sheen",
+   "centerpiece_default",
+   "centerpiece_alt_blue_miraculous",
+   "centerpiece_alt_mary_world",
+   "centerpiece_alt_st_therese",
+   "centerpiece_alt_st_francis_xavier",
+   "centerpiece_alt_cross_over_globe",
+   "centerpiece_alt_devotional"
+  ],
+  "paters": [
+   "paternoster_green",
+   "paternoster_yellow",
+   "paternoster_red",
+   "paternoster_white",
+   "paternoster_blue",
+   "paternoster_option_yellow_small"
+  ],
+  "aves": [
+   "ave_pearl_green",
+   "ave_pearl_red",
+   "ave_pearl_white",
+   "ave_pearl_blue",
+   "ave_pearl_yellow"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }

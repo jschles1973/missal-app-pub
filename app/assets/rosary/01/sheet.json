@@ -77,7 +77,15 @@
   "centerpiece_default": 101.35339425816207,
   "cord": 136.75714132384618,
   "crucifix_default": 70.54143555474224,
-  "paternoster_grooved_bog_oak": 49.8674214503083
+  "paternoster_grooved_bog_oak": 49.8674214503083,
+  "crucifix_alt_memento_mori": 72.16625817753776,
+  "cross_plain": 69.30764067866849,
+  "centerpiece_alt": 101.61149379274508,
+  "paternoster_dominican_shield": 101.59696023089376,
+  "ave_option_raw_bleached_boxwood": 171.2821968678764,
+  "ave_option_ebonized_blackwood": 47.72800794437769,
+  "ave_option_walnut_stain": 78.93970689056111,
+  "ave_option_olive_drab": 75.91266850313316
  },
  "sizes": {
   "ave_boxwood": [
@@ -99,6 +107,38 @@
   "paternoster_grooved_bog_oak": [
    354,
    533
+  ],
+  "crucifix_alt_memento_mori": [
+   146,
+   244
+  ],
+  "cross_plain": [
+   142,
+   250
+  ],
+  "centerpiece_alt": [
+   165,
+   253
+  ],
+  "paternoster_dominican_shield": [
+   361,
+   530
+  ],
+  "ave_option_raw_bleached_boxwood": [
+   70,
+   70
+  ],
+  "ave_option_ebonized_blackwood": [
+   70,
+   70
+  ],
+  "ave_option_walnut_stain": [
+   70,
+   68
+  ],
+  "ave_option_olive_drab": [
+   70,
+   69
   ]
  },
  "chain": {
@@ -123,5 +163,84 @@
    120.03479832787255
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    74.73354231974922,
+    1.8681732580037664
+   ],
+   "CX_centroid": [
+    74.00406733702407,
+    120.03479832787255
+   ]
+  },
+  "crucifix_alt_memento_mori": {
+   "CX": [
+    73.91823899371069,
+    1.8380414312617703
+   ],
+   "CX_centroid": [
+    72.2815296062005,
+    116.37351114150567
+   ]
+  },
+  "cross_plain": {
+   "CX": [
+    68.64900662251655,
+    1.8832391713747645
+   ],
+   "CX_centroid": [
+    69.88748627881449,
+    119.63556531284303
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    82.35384615384615,
+    229.96223776223775
+   ]
+  },
+  "centerpiece_alt": {
+   "CP": [
+    82.38372093023256,
+    233.44612794612792
+   ]
+  }
+ },
+ "chains": {
+  "cord": {
+   "body": 147.0,
+   "iscord": true,
+   "size": [
+    152,
+    594
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt_memento_mori",
+   "cross_plain"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt"
+  ],
+  "paters": [
+   "paternoster_grooved_bog_oak",
+   "paternoster_dominican_shield"
+  ],
+  "aves": [
+   "ave_boxwood",
+   "ave_option_raw_bleached_boxwood",
+   "ave_option_ebonized_blackwood",
+   "ave_option_walnut_stain",
+   "ave_option_olive_drab"
+  ],
+  "chains": [
+   "cord"
+  ]
+ }
 }

@@ -72,7 +72,15 @@
   "centerpiece_default": 178.90178743511584,
   "chain": 178.20156118234257,
   "crucifix_default": 193.68541834424792,
-  "paternoster_clear_carved_rose": 215.08030947127222
+  "paternoster_clear_carved_rose": 215.08030947127222,
+  "crucifix_alt_white_lily": 202.20111861653675,
+  "crucifix_alt_radiant_silver": 195.40663097016693,
+  "centerpiece_alt_silver_oval": 175.16977106507423,
+  "centerpiece_alt_blue_mantle": 167.33719674757657,
+  "paternoster_option_clear_faceted": 207.06586165263832,
+  "ave_option_pale_aqua": 210.6522543952694,
+  "ave_option_deep_turquoise": 139.97048645654118,
+  "ave_option_ice_blue": 213.14660985543125
  },
  "sizes": {
   "ave_aqua_cats_eye": [
@@ -94,6 +102,38 @@
   "paternoster_clear_carved_rose": [
    105,
    117
+  ],
+  "crucifix_alt_white_lily": [
+   166,
+   255
+  ],
+  "crucifix_alt_radiant_silver": [
+   174,
+   242
+  ],
+  "centerpiece_alt_silver_oval": [
+   159,
+   240
+  ],
+  "centerpiece_alt_blue_mantle": [
+   194,
+   241
+  ],
+  "paternoster_option_clear_faceted": [
+   107,
+   117
+  ],
+  "ave_option_pale_aqua": [
+   74,
+   74
+  ],
+  "ave_option_deep_turquoise": [
+   74,
+   74
+  ],
+  "ave_option_ice_blue": [
+   74,
+   74
   ]
  },
  "chain": {
@@ -118,5 +158,90 @@
    124.49955337204109
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    86.28515438294617,
+    14.15959595959596
+   ],
+   "CX_centroid": [
+    87.74860428762841,
+    124.49955337204109
+   ]
+  },
+  "crucifix_alt_white_lily": {
+   "CX": [
+    82.88196814562002,
+    15.689583333333333
+   ],
+   "CX_centroid": [
+    82.46961104810194,
+    123.39575688838481
+   ]
+  },
+  "crucifix_alt_radiant_silver": {
+   "CX": [
+    87.64844365642239,
+    14.786028368794327
+   ],
+   "CX_centroid": [
+    87.32360286364393,
+    112.8428880626006
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    77.17231638418079,
+    219.4602709190672
+   ]
+  },
+  "centerpiece_alt_silver_oval": {
+   "CP": [
+    80.09432434620679,
+    228.22114868491678
+   ]
+  },
+  "centerpiece_alt_blue_mantle": {
+   "CP": [
+    98.25597392379454,
+    226.86655826558265
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 14.0,
+   "iscord": false,
+   "size": [
+    27,
+    87
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt_white_lily",
+   "crucifix_alt_radiant_silver"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt_silver_oval",
+   "centerpiece_alt_blue_mantle"
+  ],
+  "paters": [
+   "paternoster_clear_carved_rose",
+   "paternoster_option_clear_faceted"
+  ],
+  "aves": [
+   "ave_aqua_cats_eye",
+   "ave_option_pale_aqua",
+   "ave_option_deep_turquoise",
+   "ave_option_ice_blue"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }

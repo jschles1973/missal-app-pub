@@ -9,6 +9,7 @@ class RosaryCustom {
     this.centerpiece,
     this.aveMode,
     this.ave,
+    this.aveFinish,
     this.variation,
     this.paterMode,
     this.pater,
@@ -20,6 +21,7 @@ class RosaryCustom {
   final String? centerpiece;
   final String? aveMode; // 'mono' | 'multi' | 'by_decade'
   final String? ave;
+  final String? aveFinish; // 'pearl' | 'gem' (World Mission #26)
   final String? variation; // 'none' | 'subtle' | 'strong'
   final String? paterMode; // 'mono' | 'series'
   final String? pater;
@@ -31,6 +33,7 @@ class RosaryCustom {
       centerpiece == null &&
       aveMode == null &&
       ave == null &&
+      aveFinish == null &&
       variation == null &&
       paterMode == null &&
       pater == null &&
@@ -42,6 +45,7 @@ class RosaryCustom {
     String? centerpiece,
     String? aveMode,
     String? ave,
+    String? aveFinish,
     String? variation,
     String? paterMode,
     String? pater,
@@ -52,6 +56,7 @@ class RosaryCustom {
     centerpiece: centerpiece ?? this.centerpiece,
     aveMode: aveMode ?? this.aveMode,
     ave: ave ?? this.ave,
+    aveFinish: aveFinish ?? this.aveFinish,
     variation: variation ?? this.variation,
     paterMode: paterMode ?? this.paterMode,
     pater: pater ?? this.pater,
@@ -64,6 +69,7 @@ class RosaryCustom {
     if (centerpiece != null) 'centerpiece': centerpiece,
     if (aveMode != null) 'aveMode': aveMode,
     if (ave != null) 'ave': ave,
+    if (aveFinish != null) 'aveFinish': aveFinish,
     if (variation != null) 'variation': variation,
     if (paterMode != null) 'paterMode': paterMode,
     if (pater != null) 'pater': pater,
@@ -76,6 +82,7 @@ class RosaryCustom {
     centerpiece: j['centerpiece'] as String?,
     aveMode: j['aveMode'] as String?,
     ave: j['ave'] as String?,
+    aveFinish: j['aveFinish'] as String?,
     variation: j['variation'] as String?,
     paterMode: j['paterMode'] as String?,
     pater: j['pater'] as String?,
@@ -100,6 +107,19 @@ class RosaryCustom {
     if (has(centerpiece)) {
       parts['CP'] = centerpiece;
       _applyEye(out, centerpiece!, const ['CP']);
+    }
+    final gemPal = [
+      for (final v in (cfg['ave_palette_gem'] as List?) ?? const [])
+        if (has(v as String)) v,
+    ];
+    if (aveFinish == 'gem' && gemPal.isNotEmpty) {
+      cfg['ave_palette'] = [...gemPal];
+      parts['AB'] = gemPal.first;
+      final intro = [
+        for (final v in (cfg['intro_sequence_aves'] as List?) ?? const [])
+          (v as String).replaceFirst('ave_pearl_', 'ave_gem_'),
+      ];
+      if (intro.isNotEmpty) cfg['intro_sequence_aves'] = intro;
     }
     if (!opts.aveLocked) {
       final mode = aveMode ?? opts.defaultAveMode;
@@ -164,6 +184,7 @@ class RosaryOptions {
     required this.chains,
     required this.aveLocked,
     required this.paterLocked,
+    required this.hasGemPalette,
     required this.defaultAveMode,
     required this.defaultPaterMode,
     required this.defaultVariation,
@@ -173,7 +194,7 @@ class RosaryOptions {
 
   final String name;
   final List<String> crucifixes, centerpieces, paters, aves, chains;
-  final bool aveLocked, paterLocked;
+  final bool aveLocked, paterLocked, hasGemPalette;
   final String defaultAveMode, defaultPaterMode, defaultVariation;
   final String? aveLockNote, paterLockNote;
 
@@ -201,6 +222,7 @@ class RosaryOptions {
     final paterPat = (cfg['pater_pattern'] as String?) ?? 'mono';
     final aveLocked = avePat == 'fixed' || introSeq.isNotEmpty;
     final paterLocked = paterPat == 'fixed';
+    final hasGem = ((cfg['ave_palette_gem'] as List?) ?? const []).isNotEmpty;
     return RosaryOptions(
       name: (raw['name'] as String?) ?? '',
       crucifixes: list('crucifixes', 'CX'),
@@ -210,6 +232,7 @@ class RosaryOptions {
       chains: list('chains', 'CC'),
       aveLocked: aveLocked,
       paterLocked: paterLocked,
+      hasGemPalette: hasGem,
       defaultAveMode: avePat == 'multi' || avePat == 'by_decade'
           ? avePat
           : 'mono',
@@ -240,6 +263,7 @@ String partDisplayName(String id) {
   for (final pre in const [
     'ave_option_',
     'paternoster_option_',
+    'pater_option_',
     'crucifix_default_',
     'crucifix_alt_',
     'cross_default_',
@@ -247,6 +271,7 @@ String partDisplayName(String id) {
     'centerpiece_default_',
     'centerpiece_alt_',
     'paternoster_',
+    'pater_',
     'ave_',
     'crucifix_',
     'centerpiece_',

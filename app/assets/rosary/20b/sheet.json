@@ -76,7 +76,15 @@
   "centerpiece_default": 132.50212594891028,
   "chain": 140.4073837048466,
   "crucifix_default": 145.89092077556856,
-  "paternoster_pearl_caps": 168.89074530710988
+  "paternoster_pearl_caps": 168.89074530710988,
+  "crucifix_alt": 137.48264442907188,
+  "centerpiece_alt": 134.6859614597408,
+  "paternoster_option_ivory_pearl": 173.3671863162689,
+  "paternoster_option_larger_gilt": 131.3283609467613,
+  "ave_option_gold_filigree": 130.49790269607425,
+  "ave_option_silver_filigree": 150.66389461289373,
+  "ave_option_antique_gold": 96.0018856653086,
+  "ave_option_pearl_filigree": 153.55902651758208
  },
  "sizes": {
   "ave_openwork_filigree": [
@@ -98,6 +106,38 @@
   "paternoster_pearl_caps": [
    113,
    131
+  ],
+  "crucifix_alt": [
+   208,
+   329
+  ],
+  "centerpiece_alt": [
+   203,
+   275
+  ],
+  "paternoster_option_ivory_pearl": [
+   115,
+   131
+  ],
+  "paternoster_option_larger_gilt": [
+   125,
+   131
+  ],
+  "ave_option_gold_filigree": [
+   117,
+   124
+  ],
+  "ave_option_silver_filigree": [
+   120,
+   124
+  ],
+  "ave_option_antique_gold": [
+   120,
+   124
+  ],
+  "ave_option_pearl_filigree": [
+   124,
+   121
   ]
  },
  "chain": {
@@ -122,5 +162,74 @@
    172.12649758126497
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    109.0,
+    5.999999999999999
+   ],
+   "CX_centroid": [
+    108.61241466612415,
+    172.12649758126497
+   ]
+  },
+  "crucifix_alt": {
+   "CX": [
+    101.47027027027028,
+    2.8119658119658117
+   ],
+   "CX_centroid": [
+    103.162597190015,
+    169.5217569226572
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    101.85823529411765,
+    260.8405712902445
+   ]
+  },
+  "centerpiece_alt": {
+   "CP": [
+    102.11467594382168,
+    260.88873061095285
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 16.0,
+   "iscord": false,
+   "size": [
+    34,
+    646
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt"
+  ],
+  "paters": [
+   "paternoster_pearl_caps",
+   "paternoster_option_ivory_pearl",
+   "paternoster_option_larger_gilt"
+  ],
+  "aves": [
+   "ave_openwork_filigree",
+   "ave_option_gold_filigree",
+   "ave_option_silver_filigree",
+   "ave_option_antique_gold",
+   "ave_option_pearl_filigree"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }

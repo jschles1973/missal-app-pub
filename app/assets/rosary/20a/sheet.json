@@ -78,7 +78,15 @@
   "centerpiece_default_madonna": 91.61977906557559,
   "cord_braided": 46.81789977312228,
   "crucifix_default": 94.01203036824279,
-  "paternoster_wood_barrel": 60.02660605644804
+  "paternoster_wood_barrel": 60.02660605644804,
+  "crucifix_alt": 78.48718289711623,
+  "centerpiece_alt_redeemer": 99.57824285536812,
+  "paternoster_option_grooved_dark_wood": 57.792290868460995,
+  "paternoster_option_brass_barrel": 109.16920746329406,
+  "ave_option_honey_wood": 102.28818315636921,
+  "ave_option_dark_wood": 55.26717270710554,
+  "ave_option_reddish_wood": 81.93614961044099,
+  "ave_option_natural_ivory_wood": 158.84448387612116
  },
  "sizes": {
   "ave_honey_wood": [
@@ -100,6 +108,38 @@
   "paternoster_wood_barrel": [
    114,
    164
+  ],
+  "crucifix_alt": [
+   218,
+   383
+  ],
+  "centerpiece_alt_redeemer": [
+   178,
+   275
+  ],
+  "paternoster_option_grooved_dark_wood": [
+   110,
+   164
+  ],
+  "paternoster_option_brass_barrel": [
+   113,
+   164
+  ],
+  "ave_option_honey_wood": [
+   105,
+   102
+  ],
+  "ave_option_dark_wood": [
+   105,
+   102
+  ],
+  "ave_option_reddish_wood": [
+   105,
+   103
+  ],
+  "ave_option_natural_ivory_wood": [
+   105,
+   102
   ]
  },
  "chain": {
@@ -124,5 +164,74 @@
    179.99929918644688
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    110.0,
+    3.615819209039548
+   ],
+   "CX_centroid": [
+    110.2765471220939,
+    179.99929918644688
+   ]
+  },
+  "crucifix_alt": {
+   "CX": [
+    108.63907284768213,
+    3.606403013182674
+   ],
+   "CX_centroid": [
+    108.70610722040429,
+    181.78825040521116
+   ]
+  },
+  "centerpiece_default_madonna": {
+   "CP": [
+    106.17235772357725,
+    242.69396051103368
+   ]
+  },
+  "centerpiece_alt_redeemer": {
+   "CP": [
+    88.81456187058687,
+    256.1395627433363
+   ]
+  }
+ },
+ "chains": {
+  "cord_braided": {
+   "body": 59.0,
+   "iscord": true,
+   "size": [
+    62,
+    546
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt"
+  ],
+  "centerpieces": [
+   "centerpiece_default_madonna",
+   "centerpiece_alt_redeemer"
+  ],
+  "paters": [
+   "paternoster_wood_barrel",
+   "paternoster_option_grooved_dark_wood",
+   "paternoster_option_brass_barrel"
+  ],
+  "aves": [
+   "ave_honey_wood",
+   "ave_option_honey_wood",
+   "ave_option_dark_wood",
+   "ave_option_reddish_wood",
+   "ave_option_natural_ivory_wood"
+  ],
+  "chains": [
+   "cord_braided"
+  ]
+ }
 }

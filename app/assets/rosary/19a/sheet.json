@@ -83,7 +83,12 @@
   "centerpiece": 103.95854710656523,
   "chain": 97.96499746759116,
   "cross_default": 94.72997840436629,
-  "paternoster_mother_of_pearl": 202.64810963668003
+  "paternoster_mother_of_pearl": 202.64810963668003,
+  "crucifix_alt": 92.78915014975479,
+  "ave_option_raw_olive_pit": 116.94933243344612,
+  "ave_option_date_seed": 53.45057322725794,
+  "ave_option_red_sandalwood": 77.86160149841231,
+  "ave_option_desert_jasper": 104.93727095364811
  },
  "sizes": {
   "ave_olive_pit": [
@@ -105,6 +110,26 @@
   "paternoster_mother_of_pearl": [
    122,
    114
+  ],
+  "crucifix_alt": [
+   275,
+   333
+  ],
+  "ave_option_raw_olive_pit": [
+   102,
+   141
+  ],
+  "ave_option_date_seed": [
+   103,
+   141
+  ],
+  "ave_option_red_sandalwood": [
+   100,
+   141
+  ],
+  "ave_option_desert_jasper": [
+   100,
+   141
   ]
  },
  "chain": {
@@ -129,5 +154,65 @@
    183.24762173559344
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "cross_default": {
+   "CX": [
+    146.03077975376198,
+    34.0082902670112
+   ],
+   "CX_centroid": [
+    145.72945063337374,
+    183.24762173559344
+   ]
+  },
+  "crucifix_alt": {
+   "CX": [
+    136.74310117928997,
+    32.93531827515401
+   ],
+   "CX_centroid": [
+    137.41204291966682,
+    181.92106099110546
+   ]
+  },
+  "centerpiece": {
+   "CP": [
+    108.07830418162864,
+    286.86941580756013
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 28.0,
+   "iscord": false,
+   "size": [
+    47,
+    664
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "cross_default",
+   "crucifix_alt"
+  ],
+  "centerpieces": [
+   "centerpiece"
+  ],
+  "paters": [
+   "paternoster_mother_of_pearl"
+  ],
+  "aves": [
+   "ave_olive_pit",
+   "ave_option_raw_olive_pit",
+   "ave_option_date_seed",
+   "ave_option_red_sandalwood",
+   "ave_option_desert_jasper"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }

@@ -72,7 +72,12 @@
   "centerpiece_default_miraculous": 158.81349278265253,
   "chain_cable_link": 141.3102287309243,
   "crucifix": 154.35649763274873,
-  "paternoster_dark": 57.70140145334306
+  "paternoster_dark": 57.70140145334306,
+  "centerpiece_alt_madonna": 157.19024990331047,
+  "ave_option_classic_white": 221.89716968899126,
+  "ave_option_ivory": 208.01756209818623,
+  "ave_option_pearl_white": 219.2308126615926,
+  "ave_option_frosted_white": 221.87243669660398
  },
  "sizes": {
   "ave_white": [
@@ -94,6 +99,26 @@
   "paternoster_dark": [
    114,
    112
+  ],
+  "centerpiece_alt_madonna": [
+   229,
+   249
+  ],
+  "ave_option_classic_white": [
+   110,
+   110
+  ],
+  "ave_option_ivory": [
+   110,
+   110
+  ],
+  "ave_option_pearl_white": [
+   108,
+   110
+  ],
+  "ave_option_frosted_white": [
+   106,
+   110
   ]
  },
  "chain": {
@@ -118,5 +143,61 @@
    175.2032125118884
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix": {
+   "CX": [
+    96.75417004048583,
+    20.353118908382065
+   ],
+   "CX_centroid": [
+    97.95905104089613,
+    175.2032125118884
+   ]
+  },
+  "centerpiece_default_miraculous": {
+   "CP": [
+    111.10342032744367,
+    226.39814814814815
+   ]
+  },
+  "centerpiece_alt_madonna": {
+   "CP": [
+    112.30559725032087,
+    228.6142977392977
+   ]
+  }
+ },
+ "chains": {
+  "chain_cable_link": {
+   "body": 17.5,
+   "iscord": false,
+   "size": [
+    37,
+    322
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix"
+  ],
+  "centerpieces": [
+   "centerpiece_default_miraculous",
+   "centerpiece_alt_madonna"
+  ],
+  "paters": [
+   "paternoster_dark"
+  ],
+  "aves": [
+   "ave_white",
+   "ave_option_classic_white",
+   "ave_option_ivory",
+   "ave_option_pearl_white",
+   "ave_option_frosted_white"
+  ],
+  "chains": [
+   "chain_cable_link"
+  ]
+ }
 }

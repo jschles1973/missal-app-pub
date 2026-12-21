@@ -98,7 +98,16 @@
   "centerpiece_default_hex": 106.20570291867169,
   "cross_default": 106.551889679938,
   "paracord": 62.00342311259197,
-  "paternoster_hex_double": 110.69320371832906
+  "paternoster_hex_double": 110.69320371832906,
+  "crucifix_alt": 92.0541355655224,
+  "centerpiece_alt": 95.70022669689293,
+  "centerpiece_alt_reverse_am": 92.54340246981681,
+  "paternoster_hex": 113.33966784592012,
+  "ave_option_golden_brass": 107.55074798193971,
+  "ave_option_olive_drab": 65.25010521294463,
+  "ave_option_flat_dark_earth": 94.86120498191998,
+  "ave_option_blackened_steel": 59.08644429918049,
+  "ave_option_titanium": 136.8854608005771
  },
  "sizes": {
   "ave_knurled": [
@@ -120,6 +129,42 @@
   "paternoster_hex_double": [
    110,
    155
+  ],
+  "crucifix_alt": [
+   179,
+   333
+  ],
+  "centerpiece_alt": [
+   156,
+   253
+  ],
+  "centerpiece_alt_reverse_am": [
+   112,
+   173
+  ],
+  "paternoster_hex": [
+   110,
+   96
+  ],
+  "ave_option_golden_brass": [
+   94,
+   101
+  ],
+  "ave_option_olive_drab": [
+   91,
+   101
+  ],
+  "ave_option_flat_dark_earth": [
+   92,
+   101
+  ],
+  "ave_option_blackened_steel": [
+   93,
+   101
+  ],
+  "ave_option_titanium": [
+   93,
+   101
   ]
  },
  "chain": {
@@ -144,5 +189,81 @@
    161.38818632943813
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "cross_default": {
+   "CX": [
+    93.07843137254902,
+    3.074074074074074
+   ],
+   "CX_centroid": [
+    93.59420521850488,
+    161.38818632943813
+   ]
+  },
+  "crucifix_alt": {
+   "CX": [
+    88.26551724137931,
+    3.0833333333333335
+   ],
+   "CX_centroid": [
+    89.07800392985578,
+    166.55807659511362
+   ]
+  },
+  "centerpiece_default_hex": {
+   "CP": [
+    97.5,
+    159.87654320987653
+   ]
+  },
+  "centerpiece_alt": {
+   "CP": [
+    76.4860989683511,
+    232.4160565604364
+   ]
+  },
+  "centerpiece_alt_reverse_am": {
+   "CP": [
+    55.47391304347826,
+    158.7835648148148
+   ]
+  }
+ },
+ "chains": {
+  "paracord": {
+   "body": 95.0,
+   "iscord": true,
+   "size": [
+    96,
+    600
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "cross_default",
+   "crucifix_alt"
+  ],
+  "centerpieces": [
+   "centerpiece_default_hex",
+   "centerpiece_alt",
+   "centerpiece_alt_reverse_am"
+  ],
+  "paters": [
+   "paternoster_hex_double",
+   "paternoster_hex"
+  ],
+  "aves": [
+   "ave_knurled",
+   "ave_option_golden_brass",
+   "ave_option_olive_drab",
+   "ave_option_flat_dark_earth",
+   "ave_option_blackened_steel",
+   "ave_option_titanium"
+  ],
+  "chains": [
+   "paracord"
+  ]
+ }
 }

@@ -77,7 +77,14 @@
   "centerpiece_default_triquetra": 84.93706439019174,
   "cord": 74.96782862952412,
   "cross_default": 80.47724788542644,
-  "paternoster_bronze_disc": 78.73283042658191
+  "paternoster_bronze_disc": 78.73283042658191,
+  "crucifix_alt": 82.05286736715234,
+  "centerpiece_jesus": 86.78479705259203,
+  "centerpiece_mary": 88.9925032234323,
+  "ave_option_connemara_green": 108.51410305627898,
+  "ave_option_donegal_black": 58.6209982047436,
+  "ave_option_wicklow_grey": 133.19755027804882,
+  "ave_option_bog_oak": 79.36077868182826
  },
  "sizes": {
   "ave_connemara": [
@@ -99,6 +106,34 @@
   "paternoster_bronze_disc": [
    74,
    123
+  ],
+  "crucifix_alt": [
+   179,
+   284
+  ],
+  "centerpiece_jesus": [
+   148,
+   191
+  ],
+  "centerpiece_mary": [
+   149,
+   191
+  ],
+  "ave_option_connemara_green": [
+   74,
+   67
+  ],
+  "ave_option_donegal_black": [
+   74,
+   68
+  ],
+  "ave_option_wicklow_grey": [
+   74,
+   67
+  ],
+  "ave_option_bog_oak": [
+   74,
+   67
   ]
  },
  "chain": {
@@ -123,5 +158,79 @@
    144.8508347283174
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "cross_default": {
+   "CX": [
+    85.27554179566563,
+    2.720306513409962
+   ],
+   "CX_centroid": [
+    87.57308962584264,
+    144.8508347283174
+   ]
+  },
+  "crucifix_alt": {
+   "CX": [
+    89.5,
+    2.720306513409962
+   ],
+   "CX_centroid": [
+    88.75005446860429,
+    143.91956076517496
+   ]
+  },
+  "centerpiece_default_triquetra": {
+   "CP": [
+    70.6593572778828,
+    173.68903202719628
+   ]
+  },
+  "centerpiece_jesus": {
+   "CP": [
+    73.13023335621139,
+    174.2085822381521
+   ]
+  },
+  "centerpiece_mary": {
+   "CP": [
+    74.14027040077256,
+    175.13561369728546
+   ]
+  }
+ },
+ "chains": {
+  "cord": {
+   "body": 101.0,
+   "iscord": true,
+   "size": [
+    103,
+    714
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "cross_default",
+   "crucifix_alt"
+  ],
+  "centerpieces": [
+   "centerpiece_default_triquetra",
+   "centerpiece_jesus",
+   "centerpiece_mary"
+  ],
+  "paters": [
+   "paternoster_bronze_disc"
+  ],
+  "aves": [
+   "ave_connemara",
+   "ave_option_connemara_green",
+   "ave_option_donegal_black",
+   "ave_option_wicklow_grey",
+   "ave_option_bog_oak"
+  ],
+  "chains": [
+   "cord"
+  ]
+ }
 }

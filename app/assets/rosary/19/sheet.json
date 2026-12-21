@@ -83,7 +83,11 @@
   "centerpiece": 107.03206308023361,
   "crucifix": 89.30876194405616,
   "link": 104.26541165129572,
-  "paternoster_chi_rho": 85.14306510882325
+  "paternoster_chi_rho": 85.14306510882325,
+  "ave_option_raw_olive_pit": 116.87308508341445,
+  "ave_option_date_seed": 51.96564211208337,
+  "ave_option_red_sandalwood": 71.84185305208544,
+  "ave_option_desert_jasper": 105.25352450795678
  },
  "sizes": {
   "ave_olive_pit": [
@@ -105,6 +109,22 @@
   "paternoster_chi_rho": [
    168,
    137
+  ],
+  "ave_option_raw_olive_pit": [
+   103,
+   144
+  ],
+  "ave_option_date_seed": [
+   103,
+   144
+  ],
+  "ave_option_red_sandalwood": [
+   101,
+   144
+  ],
+  "ave_option_desert_jasper": [
+   100,
+   144
   ]
  },
  "chain": {
@@ -129,5 +149,54 @@
    176.92173970520193
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix": {
+   "CX": [
+    110.46439628482972,
+    20.77212093414364
+   ],
+   "CX_centroid": [
+    111.06061206953532,
+    176.92173970520193
+   ]
+  },
+  "centerpiece": {
+   "CP": [
+    107.24389375806379,
+    297.34461152882204
+   ]
+  }
+ },
+ "chains": {
+  "link": {
+   "body": 41.0,
+   "iscord": false,
+   "size": [
+    69,
+    960
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix"
+  ],
+  "centerpieces": [
+   "centerpiece"
+  ],
+  "paters": [
+   "paternoster_chi_rho"
+  ],
+  "aves": [
+   "ave_olive_pit",
+   "ave_option_raw_olive_pit",
+   "ave_option_date_seed",
+   "ave_option_red_sandalwood",
+   "ave_option_desert_jasper"
+  ],
+  "chains": [
+   "link"
+  ]
+ }
 }

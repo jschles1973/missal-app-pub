@@ -74,7 +74,14 @@
   "centerpiece_default": 167.20149350962305,
   "cord": 205.9197080970963,
   "crucifix_default": 192.34928148185546,
-  "paternoster_cream_opalescent": 195.51322243737008
+  "paternoster_cream_opalescent": 195.51322243737008,
+  "crucifix_alt_pearl_trefoil": 187.3923383558284,
+  "crucifix_alt_filigree_gold": 170.44093395420725,
+  "centerpiece_alt_scalloped_oval": 169.74096017412518,
+  "centerpiece_alt_crowned_mantle": 185.9252356630548,
+  "paternoster_option_ivory_pearl": 200.6243806308489,
+  "ave_option_russet_marble": 93.46436755635514,
+  "ave_option_cream_burgundy": 133.92153469414166
  },
  "sizes": {
   "ave_burgundy_marble": [
@@ -96,6 +103,34 @@
   "paternoster_cream_opalescent": [
    68,
    80
+  ],
+  "crucifix_alt_pearl_trefoil": [
+   174,
+   253
+  ],
+  "crucifix_alt_filigree_gold": [
+   175,
+   241
+  ],
+  "centerpiece_alt_scalloped_oval": [
+   138,
+   181
+  ],
+  "centerpiece_alt_crowned_mantle": [
+   145,
+   173
+  ],
+  "paternoster_option_ivory_pearl": [
+   69,
+   80
+  ],
+  "ave_option_russet_marble": [
+   65,
+   65
+  ],
+  "ave_option_cream_burgundy": [
+   64,
+   65
   ]
  },
  "chain": {
@@ -120,5 +155,89 @@
    132.49822365979108
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    87.95438270715609,
+    18.47148441627047
+   ],
+   "CX_centroid": [
+    86.01596054933984,
+    132.49822365979108
+   ]
+  },
+  "crucifix_alt_pearl_trefoil": {
+   "CX": [
+    88.41372129176077,
+    18.591550855991944
+   ],
+   "CX_centroid": [
+    86.90032482007516,
+    123.5113050124196
+   ]
+  },
+  "crucifix_alt_filigree_gold": {
+   "CX": [
+    88.3900554250166,
+    15.50926953054196
+   ],
+   "CX_centroid": [
+    87.81993259508907,
+    113.01327464062177
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    69.67466183753417,
+    185.39800226547212
+   ]
+  },
+  "centerpiece_alt_scalloped_oval": {
+   "CP": [
+    68.64927768860353,
+    166.6864875864876
+   ]
+  },
+  "centerpiece_alt_crowned_mantle": {
+   "CP": [
+    72.99705038265306,
+    159.3419025997151
+   ]
+  }
+ },
+ "chains": {
+  "cord": {
+   "body": 22.0,
+   "iscord": true,
+   "size": [
+    22,
+    120
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt_pearl_trefoil",
+   "crucifix_alt_filigree_gold"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt_scalloped_oval",
+   "centerpiece_alt_crowned_mantle"
+  ],
+  "paters": [
+   "paternoster_cream_opalescent",
+   "paternoster_option_ivory_pearl"
+  ],
+  "aves": [
+   "ave_burgundy_marble",
+   "ave_option_russet_marble",
+   "ave_option_cream_burgundy"
+  ],
+  "chains": [
+   "cord"
+  ]
+ }
 }

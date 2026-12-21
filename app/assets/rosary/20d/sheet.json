@@ -74,7 +74,15 @@
   "centerpiece_default_grace": 158.35032296242892,
   "chain_eyepin": 133.56208417683044,
   "crucifix_default_crystal": 149.13843309130922,
-  "paternoster_capped": 166.72310544952126
+  "paternoster_capped": 166.72310544952126,
+  "crucifix_alt_garnet": 134.23898911028905,
+  "centerpiece_alt_rosary": 141.44085174006932,
+  "pater_option_capped": 167.02957593696462,
+  "pater_option_filigree": 158.49220617208576,
+  "ave_option_clear": 205.21376988422213,
+  "ave_option_garnet": 70.28682108191656,
+  "ave_option_sapphire": 81.44719398838184,
+  "ave_option_amethyst": 145.32433174522356
  },
  "sizes": {
   "ave_clear": [
@@ -96,6 +104,38 @@
   "paternoster_capped": [
    142,
    166
+  ],
+  "crucifix_alt_garnet": [
+   196,
+   372
+  ],
+  "centerpiece_alt_rosary": [
+   195,
+   278
+  ],
+  "pater_option_capped": [
+   147,
+   166
+  ],
+  "pater_option_filigree": [
+   147,
+   166
+  ],
+  "ave_option_clear": [
+   94,
+   90
+  ],
+  "ave_option_garnet": [
+   94,
+   92
+  ],
+  "ave_option_sapphire": [
+   94,
+   93
+  ],
+  "ave_option_amethyst": [
+   94,
+   93
   ]
  },
  "chain": {
@@ -120,5 +160,74 @@
    180.09708540258893
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default_crystal": {
+   "CX": [
+    102.46007350484464,
+    16.603063708603187
+   ],
+   "CX_centroid": [
+    102.2980135146137,
+    180.09708540258893
+   ]
+  },
+  "crucifix_alt_garnet": {
+   "CX": [
+    96.5108173076923,
+    17.34403520208605
+   ],
+   "CX_centroid": [
+    97.47241437489456,
+    178.60528091783365
+   ]
+  },
+  "centerpiece_default_grace": {
+   "CP": [
+    92.98033378061054,
+    249.07444503016455
+   ]
+  },
+  "centerpiece_alt_rosary": {
+   "CP": [
+    97.74302093718843,
+    254.86577964519142
+   ]
+  }
+ },
+ "chains": {
+  "chain_eyepin": {
+   "body": 6.0,
+   "iscord": false,
+   "size": [
+    28,
+    527
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default_crystal",
+   "crucifix_alt_garnet"
+  ],
+  "centerpieces": [
+   "centerpiece_default_grace",
+   "centerpiece_alt_rosary"
+  ],
+  "paters": [
+   "paternoster_capped",
+   "pater_option_capped",
+   "pater_option_filigree"
+  ],
+  "aves": [
+   "ave_clear",
+   "ave_option_clear",
+   "ave_option_garnet",
+   "ave_option_sapphire",
+   "ave_option_amethyst"
+  ],
+  "chains": [
+   "chain_eyepin"
+  ]
+ }
 }

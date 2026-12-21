@@ -73,7 +73,15 @@
   "centerpiece_default_jubilee": 97.88168663662454,
   "chain": 114.538593395513,
   "crucifix_default": 106.51309311467912,
-  "paternoster_fluted_melon": 122.83322404552338
+  "paternoster_fluted_melon": 122.83322404552338,
+  "crucifix_alt": 111.4238749775783,
+  "cross_plain": 120.68352865984762,
+  "centerpiece_alt_our_lady": 106.76811343985115,
+  "paternoster_pax_olive": 102.22296434366207,
+  "ave_option_ebony": 47.32463676571774,
+  "ave_option_rosewood": 79.58827705599336,
+  "ave_option_boxwood": 137.72048457111953,
+  "ave_option_lapis": 76.72548531857402
  },
  "sizes": {
   "ave_ebony": [
@@ -95,6 +103,38 @@
   "paternoster_fluted_melon": [
    107,
    108
+  ],
+  "crucifix_alt": [
+   146,
+   250
+  ],
+  "cross_plain": [
+   146,
+   249
+  ],
+  "centerpiece_alt_our_lady": [
+   166,
+   198
+  ],
+  "paternoster_pax_olive": [
+   107,
+   107
+  ],
+  "ave_option_ebony": [
+   77,
+   69
+  ],
+  "ave_option_rosewood": [
+   77,
+   70
+  ],
+  "ave_option_boxwood": [
+   77,
+   66
+  ],
+  "ave_option_lapis": [
+   77,
+   67
   ]
  },
  "chain": {
@@ -119,5 +159,84 @@
    127.23822859003582
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    76.3530862406615,
+    21.247976853109662
+   ],
+   "CX_centroid": [
+    75.93728427222403,
+    127.23822859003582
+   ]
+  },
+  "crucifix_alt": {
+   "CX": [
+    72.46423792806519,
+    19.548757332838353
+   ],
+   "CX_centroid": [
+    73.42222222222222,
+    126.38635226866738
+   ]
+  },
+  "cross_plain": {
+   "CX": [
+    72.04635704295417,
+    19.327974968964558
+   ],
+   "CX_centroid": [
+    72.57134583363498,
+    127.54137406790704
+   ]
+  },
+  "centerpiece_default_jubilee": {
+   "CP": [
+    84.83313399778515,
+    183.81224489795918
+   ]
+  },
+  "centerpiece_alt_our_lady": {
+   "CP": [
+    82.08870458135861,
+    183.51011904761904
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 14.0,
+   "iscord": false,
+   "size": [
+    16,
+    184
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt",
+   "cross_plain"
+  ],
+  "centerpieces": [
+   "centerpiece_default_jubilee",
+   "centerpiece_alt_our_lady"
+  ],
+  "paters": [
+   "paternoster_fluted_melon",
+   "paternoster_pax_olive"
+  ],
+  "aves": [
+   "ave_ebony",
+   "ave_option_ebony",
+   "ave_option_rosewood",
+   "ave_option_boxwood",
+   "ave_option_lapis"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }

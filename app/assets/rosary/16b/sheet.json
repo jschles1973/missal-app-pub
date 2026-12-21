@@ -75,7 +75,13 @@
   "centerpiece_default_miraculous": 140.07851550888722,
   "chain": 168.54537745768653,
   "crucifix_default": 144.307168915712,
-  "paternoster_violet_caps": 109.16471194838172
+  "paternoster_violet_caps": 109.16471194838172,
+  "crucifix_alt": 133.59899826896014,
+  "centerpiece_alt_immaculate_heart": 143.24700873750123,
+  "ave_option_amethyst": 98.94311001651849,
+  "ave_option_black_onyx": 45.30332517216715,
+  "ave_option_ivory_pearl": 212.76370498800793,
+  "ave_option_clear_crystal": 206.21737140005544
  },
  "sizes": {
   "ave_violet": [
@@ -97,6 +103,30 @@
   "paternoster_violet_caps": [
    146,
    216
+  ],
+  "crucifix_alt": [
+   230,
+   380
+  ],
+  "centerpiece_alt_immaculate_heart": [
+   188,
+   292
+  ],
+  "ave_option_amethyst": [
+   80,
+   81
+  ],
+  "ave_option_black_onyx": [
+   81,
+   80
+  ],
+  "ave_option_ivory_pearl": [
+   81,
+   81
+  ],
+  "ave_option_clear_crystal": [
+   81,
+   79
   ]
  },
  "chain": {
@@ -121,5 +151,72 @@
    185.6867651134249
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    114.24070337111401,
+    21.21773400337707
+   ],
+   "CX_centroid": [
+    113.76333188170553,
+    185.6867651134249
+   ]
+  },
+  "crucifix_alt": {
+   "CX": [
+    114.54559510720176,
+    21.89514788966434
+   ],
+   "CX_centroid": [
+    114.21738347381313,
+    187.58165838196095
+   ]
+  },
+  "centerpiece_default_miraculous": {
+   "CP": [
+    95.02713019768235,
+    277.97201646090537
+   ]
+  },
+  "centerpiece_alt_immaculate_heart": {
+   "CP": [
+    91.62855609232422,
+    273.4099378881988
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 7.0,
+   "iscord": false,
+   "size": [
+    21,
+    322
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt"
+  ],
+  "centerpieces": [
+   "centerpiece_default_miraculous",
+   "centerpiece_alt_immaculate_heart"
+  ],
+  "paters": [
+   "paternoster_violet_caps"
+  ],
+  "aves": [
+   "ave_violet",
+   "ave_option_amethyst",
+   "ave_option_black_onyx",
+   "ave_option_ivory_pearl",
+   "ave_option_clear_crystal"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }

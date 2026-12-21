@@ -86,7 +86,12 @@
   "centerpiece_default": 116.29643649680328,
   "chain": 140.44164990374844,
   "crucifix_default": 120.32639546979655,
-  "paternoster_smooth_rock_crystal": 159.49200190497535
+  "paternoster_smooth_rock_crystal": 159.49200190497535,
+  "crucifix_alt_gothic_bronze": 121.68600152685912,
+  "crucifix_alt_fleur_de_lis": 124.7069549997786,
+  "centerpiece_alt_armored_portrait": 116.31064219533896,
+  "centerpiece_alt_sword_banner": 118.403402225481,
+  "paternoster_option_faceted_rock_crystal": 161.53816911346897
  },
  "sizes": {
   "ave_labradorite": [
@@ -120,6 +125,26 @@
   "paternoster_smooth_rock_crystal": [
    63,
    95
+  ],
+  "crucifix_alt_gothic_bronze": [
+   163,
+   242
+  ],
+  "crucifix_alt_fleur_de_lis": [
+   170,
+   224
+  ],
+  "centerpiece_alt_armored_portrait": [
+   161,
+   213
+  ],
+  "centerpiece_alt_sword_banner": [
+   172,
+   209
+  ],
+  "paternoster_option_faceted_rock_crystal": [
+   58,
+   95
   ]
  },
  "chain": {
@@ -144,5 +169,90 @@
    97.6309368191721
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    88.43837535014005,
+    13.213235294117647
+   ],
+   "CX_centroid": [
+    86.42599854756718,
+    97.6309368191721
+   ]
+  },
+  "crucifix_alt_gothic_bronze": {
+   "CX": [
+    80.51042382588774,
+    13.766550925925925
+   ],
+   "CX_centroid": [
+    81.05961735565425,
+    114.40254526819268
+   ]
+  },
+  "crucifix_alt_fleur_de_lis": {
+   "CX": [
+    83.69990739853753,
+    12.428127428127429
+   ],
+   "CX_centroid": [
+    84.27608801955991,
+    108.06092909535452
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    135.85147115508158,
+    184.2490791896869
+   ]
+  },
+  "centerpiece_alt_armored_portrait": {
+   "CP": [
+    81.22853016688062,
+    198.1567944250871
+   ]
+  },
+  "centerpiece_alt_sword_banner": {
+   "CP": [
+    86.063107686663,
+    193.97694394213383
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 10.0,
+   "iscord": false,
+   "size": [
+    19,
+    240
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt_gothic_bronze",
+   "crucifix_alt_fleur_de_lis"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt_armored_portrait",
+   "centerpiece_alt_sword_banner"
+  ],
+  "paters": [
+   "paternoster_smooth_rock_crystal",
+   "paternoster_option_faceted_rock_crystal"
+  ],
+  "aves": [
+   "ave_labradorite",
+   "ave_option_blue_flash",
+   "ave_option_dark_faceted",
+   "ave_option_silver_gray"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }

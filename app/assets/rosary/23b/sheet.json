@@ -106,7 +106,10 @@
   "chain_antique_bronze": 96.72168852464476,
   "crucifix_default": 104.15862644304755,
   "paternoster_broad_nugget": 158.8153133245643,
-  "paternoster_waterworn": 162.61929326418704
+  "paternoster_waterworn": 162.61929326418704,
+  "crucifix_alt_floral": 90.66771894790324,
+  "centerpiece_alt_marian": 91.18479175942952,
+  "chain_hematite_pebble": 102.39868434961315
  },
  "sizes": {
   "ave_option_angular": [
@@ -152,6 +155,18 @@
   "paternoster_waterworn": [
    119,
    171
+  ],
+  "crucifix_alt_floral": [
+   165,
+   275
+  ],
+  "centerpiece_alt_marian": [
+   146,
+   206
+  ],
+  "chain_hematite_pebble": [
+   39,
+   202
   ]
  },
  "chain": {
@@ -176,5 +191,83 @@
    135.15367406642574
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    71.28535641385892,
+    18.007360672975818
+   ],
+   "CX_centroid": [
+    72.09223885733952,
+    135.15367406642574
+   ]
+  },
+  "crucifix_alt_floral": {
+   "CX": [
+    80.50989707046713,
+    15.626154658221166
+   ],
+   "CX_centroid": [
+    81.64929608609125,
+    133.09397803493772
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    75.03510153434988,
+    158.87465631570433
+   ]
+  },
+  "centerpiece_alt_marian": {
+   "CP": [
+    71.4912559618442,
+    188.6786786786787
+   ]
+  }
+ },
+ "chains": {
+  "chain_antique_bronze": {
+   "body": 18.5,
+   "iscord": false,
+   "size": [
+    29,
+    181
+   ]
+  },
+  "chain_hematite_pebble": {
+   "body": 30.0,
+   "iscord": false,
+   "size": [
+    39,
+    197
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt_floral"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt_marian"
+  ],
+  "paters": [
+   "paternoster_waterworn",
+   "paternoster_broad_nugget"
+  ],
+  "aves": [
+   "ave_rose_quartz_rounded",
+   "ave_option_elongated",
+   "ave_option_broad",
+   "ave_option_asymmetric",
+   "ave_option_flat_pebble",
+   "ave_option_angular"
+  ],
+  "chains": [
+   "chain_antique_bronze",
+   "chain_hematite_pebble"
+  ]
+ }
 }

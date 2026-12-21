@@ -1,10 +1,13 @@
 // The Rosary's launch screen (Jason 2026-12-17/18/21, style guide §9), on one phone screen without scrolling: Choose
 // Mysteries and Prayers (four cards, Mystery art, Prayers: Opening / Closing), Choose Rosary and Reading Options
 // (rosary strip ‹ › expand + AI Voice Mode: Off | Leader | Full), More Settings, Begin / Continue Rosary. R23.
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 
 import '../../data/rosary_mysteries.dart';
 import '../../domain/rosary/rosary_steps.dart';
+import '../../state/rosary_custom_store.dart';
 import '../../state/rosary_sound.dart';
 import '../../ui/theme/materials.dart';
 import '../../ui/theme/tokens.dart';
@@ -14,6 +17,7 @@ import '../../ui/widgets/surface/footer.dart';
 import '../../ui/widgets/surface/ornaments.dart';
 import '../../ui/widgets/surface/raised.dart';
 import 'action_button.dart';
+import 'custom_renders.dart';
 import 'mystery_cards.dart';
 import 'rosary_picker_window.dart';
 import 'rosary_views.dart';
@@ -255,12 +259,7 @@ class RosaryLaunch extends StatelessWidget {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.only(right: 22),
-                    child: Image.asset(
-                      'assets/rosary/$preset/strip.webp',
-                      key: Key('rosary-strip-$preset'),
-                      fit: BoxFit.contain,
-                      gaplessPlayback: true,
-                    ),
+                    child: _LaunchStrip(preset: preset),
                   ),
                 ),
                 arrow('rosary-next', 'Next rosary', Icons.chevron_right, 1),
@@ -296,6 +295,76 @@ class RosaryLaunch extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Launch strip: static strip.webp by default, or live rendered custom strip whenever customized (R23.21).
+class _LaunchStrip extends StatefulWidget {
+  const _LaunchStrip({required this.preset});
+  final String preset;
+
+  @override
+  State<_LaunchStrip> createState() => _LaunchStripState();
+}
+
+class _LaunchStripState extends State<_LaunchStrip> {
+  ui.Image? _live;
+  int _gen = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    RosaryCustomStore.instance.addListener(_sync);
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(_LaunchStrip oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.preset != widget.preset) _sync();
+  }
+
+  void _sync() {
+    final c = RosaryCustomStore.instance.forRosary(widget.preset);
+    final g = ++_gen;
+    if (c.isEmpty) {
+      if (_live != null && mounted) setState(() => _live = null);
+      return;
+    }
+    final hit = CustomRosaryRenders.cachedStrip(widget.preset, c);
+    if (hit != null) {
+      if (mounted) setState(() => _live = hit);
+      return;
+    }
+    CustomRosaryRenders.strip(widget.preset, c)
+        .then((img) {
+          if (mounted && g == _gen) setState(() => _live = img);
+        })
+        .catchError((Object _) {});
+  }
+
+  @override
+  void dispose() {
+    RosaryCustomStore.instance.removeListener(_sync);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final img = _live;
+    if (img != null) {
+      return RawImage(
+        key: Key('rosary-strip-${widget.preset}'),
+        image: img,
+        fit: BoxFit.contain,
+      );
+    }
+    return Image.asset(
+      'assets/rosary/${widget.preset}/strip.webp',
+      key: Key('rosary-strip-${widget.preset}'),
+      fit: BoxFit.contain,
+      gaplessPlayback: true,
     );
   }
 }

@@ -78,7 +78,16 @@
   "centerpiece_default": 165.52651516105672,
   "chain": 157.93623118180756,
   "crucifix_default": 158.4446319870665,
-  "paternoster_fatima_crown": 146.83284402967723
+  "paternoster_fatima_crown": 146.83284402967723,
+  "crucifix_alt": 146.14673778505366,
+  "centerpiece_alt": 144.9594672591802,
+  "paternoster_option_silver_crown": 148.81811388672932,
+  "paternoster_option_gold_crown": 139.60589433621087,
+  "paternoster_option_ivory_pearl": 189.89865303762775,
+  "ave_option_white_cobalt": 189.38310050384584,
+  "ave_option_ivory_pearl": 216.46643485294462,
+  "ave_option_celestial_blue": 183.52933044252416,
+  "ave_option_rose_cream": 190.619331429848
  },
  "sizes": {
   "ave_white_cobalt": [
@@ -100,6 +109,42 @@
   "paternoster_fatima_crown": [
    130,
    129
+  ],
+  "crucifix_alt": [
+   231,
+   419
+  ],
+  "centerpiece_alt": [
+   268,
+   357
+  ],
+  "paternoster_option_silver_crown": [
+   130,
+   130
+  ],
+  "paternoster_option_gold_crown": [
+   130,
+   126
+  ],
+  "paternoster_option_ivory_pearl": [
+   106,
+   130
+  ],
+  "ave_option_white_cobalt": [
+   124,
+   124
+  ],
+  "ave_option_ivory_pearl": [
+   124,
+   124
+  ],
+  "ave_option_celestial_blue": [
+   124,
+   124
+  ],
+  "ave_option_rose_cream": [
+   124,
+   121
   ]
  },
  "chain": {
@@ -124,5 +169,75 @@
    199.48642341960118
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    115.39760287573446,
+    20.058939416141587
+   ],
+   "CX_centroid": [
+    113.25381841323717,
+    199.48642341960118
+   ]
+  },
+  "crucifix_alt": {
+   "CX": [
+    116.12811761617222,
+    48.91411601581093
+   ],
+   "CX_centroid": [
+    115.4688893196356,
+    208.297829036635
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    114.28972375690606,
+    326.7692557686058
+   ]
+  },
+  "centerpiece_alt": {
+   "CP": [
+    134.29293174641728,
+    336.06517690875233
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 7.0,
+   "iscord": false,
+   "size": [
+    26,
+    376
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt"
+  ],
+  "paters": [
+   "paternoster_fatima_crown",
+   "paternoster_option_silver_crown",
+   "paternoster_option_gold_crown",
+   "paternoster_option_ivory_pearl"
+  ],
+  "aves": [
+   "ave_white_cobalt",
+   "ave_option_white_cobalt",
+   "ave_option_ivory_pearl",
+   "ave_option_celestial_blue",
+   "ave_option_rose_cream"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }

@@ -163,5 +163,56 @@
    148.98081208219855
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    79.80420204257415,
+    24.362962962962964
+   ],
+   "CX_centroid": [
+    81.04270859123545,
+    148.98081208219855
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    100.95208217140731,
+    230.88806115493233
+   ]
+  }
+ },
+ "chains": {
+  "cord": {
+   "body": 7.0,
+   "iscord": true,
+   "size": [
+    8,
+    164
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default"
+  ],
+  "centerpieces": [
+   "centerpiece_default"
+  ],
+  "paters": [
+   "paternoster_golden_amber"
+  ],
+  "aves": [
+   "ave_bone_skull",
+   "ave_option_skull_rounded",
+   "ave_option_skull_elongated",
+   "ave_option_skull_broad",
+   "ave_option_skull_asymmetric",
+   "ave_option_skull_weathered",
+   "ave_option_skull_angular"
+  ],
+  "chains": [
+   "cord"
+  ]
+ }
 }

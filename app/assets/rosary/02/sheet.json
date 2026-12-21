@@ -103,7 +103,13 @@
   "centerpiece_default": 102.5406311249048,
   "cord": 54.93552573952551,
   "crucifix_tau": 116.63722539932326,
-  "paternoster_terracotta": 102.26617200002687
+  "paternoster_terracotta": 102.26617200002687,
+  "ave_option_olivewood": 121.01665005447276,
+  "ave_option_charred_cedar": 72.25312712979593,
+  "ave_option_terracotta": 110.16709474877882,
+  "ave_option_bone": 189.85984189543348,
+  "ave_option_walnut": 73.71338185292116,
+  "ave_option_bone_unbleached": 198.56166599336964
  },
  "sizes": {
   "ave_olivewood.nohole": [
@@ -149,6 +155,30 @@
   "paternoster_terracotta": [
    143,
    131
+  ],
+  "ave_option_olivewood": [
+   109,
+   162
+  ],
+  "ave_option_charred_cedar": [
+   114,
+   162
+  ],
+  "ave_option_terracotta": [
+   116,
+   162
+  ],
+  "ave_option_bone": [
+   113,
+   162
+  ],
+  "ave_option_walnut": [
+   115,
+   162
+  ],
+  "ave_option_bone_unbleached": [
+   105,
+   162
   ]
  },
  "chain": {
@@ -176,5 +206,60 @@
  "nohole": [
   "ave_olivewood",
   "paternoster_terracotta"
- ]
+ ],
+ "part_eyes": {
+  "crucifix_tau": {
+   "CX": [
+    137.44392523364485,
+    3.1303418803418803
+   ],
+   "CX_centroid": [
+    133.22250603491833,
+    127.84794812777186
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    131.6859971711457,
+    309.3499449944994
+   ]
+  }
+ },
+ "chains": {
+  "cord": {
+   "body": 162.0,
+   "iscord": true,
+   "size": [
+    169,
+    260
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_tau"
+  ],
+  "centerpieces": [
+   "centerpiece_default"
+  ],
+  "paters": [
+   "paternoster_terracotta"
+  ],
+  "aves": [
+   "ave_olivewood",
+   "ave_option_olivewood_grain1",
+   "ave_option_olivewood_grain2",
+   "ave_option_olivewood_grain3",
+   "ave_option_olivewood_grain4",
+   "ave_option_olivewood",
+   "ave_option_charred_cedar",
+   "ave_option_terracotta",
+   "ave_option_bone",
+   "ave_option_walnut",
+   "ave_option_bone_unbleached"
+  ],
+  "chains": [
+   "cord"
+  ]
+ }
 }

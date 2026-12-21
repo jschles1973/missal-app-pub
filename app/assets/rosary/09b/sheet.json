@@ -81,7 +81,15 @@
   "centerpiece_default": 88.50911202894507,
   "chain": 106.63709442026253,
   "crucifix_default": 98.92669359382184,
-  "paternoster_flaming_heart": 86.90495721856057
+  "paternoster_flaming_heart": 86.90495721856057,
+  "crucifix_alt": 124.87696129491066,
+  "centerpiece_alt": 87.47875387315464,
+  "paternoster_option_bronze_heart": 86.17557601353606,
+  "paternoster_option_capped_ruby": 71.27305242145805,
+  "ave_option_ruby_red": 72.92295422304109,
+  "ave_option_garnet": 57.463605024095564,
+  "ave_option_smoky_quartz": 94.50623881896031,
+  "ave_option_black_onyx": 47.74118505524559
  },
  "sizes": {
   "ave_ruby": [
@@ -103,6 +111,38 @@
   "paternoster_flaming_heart": [
    148,
    175
+  ],
+  "crucifix_alt": [
+   170,
+   419
+  ],
+  "centerpiece_alt": [
+   196,
+   266
+  ],
+  "paternoster_option_bronze_heart": [
+   154,
+   175
+  ],
+  "paternoster_option_capped_ruby": [
+   140,
+   175
+  ],
+  "ave_option_ruby_red": [
+   97,
+   130
+  ],
+  "ave_option_garnet": [
+   99,
+   130
+  ],
+  "ave_option_smoky_quartz": [
+   101,
+   130
+  ],
+  "ave_option_black_onyx": [
+   100,
+   130
   ]
  },
  "chain": {
@@ -127,5 +167,74 @@
    220.39474925326206
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    116.12012987012987,
+    3.735042735042735
+   ],
+   "CX_centroid": [
+    115.14972488602422,
+    220.39474925326206
+   ]
+  },
+  "crucifix_alt": {
+   "CX": [
+    86.43459915611814,
+    3.5811965811965814
+   ],
+   "CX_centroid": [
+    84.03948777073211,
+    219.45025940871284
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    91.54248366013071,
+    276.82524005486965
+   ]
+  },
+  "centerpiece_alt": {
+   "CP": [
+    95.98486686305088,
+    248.38556832694763
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 15.0,
+   "iscord": false,
+   "size": [
+    33,
+    608
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt"
+  ],
+  "paters": [
+   "paternoster_flaming_heart",
+   "paternoster_option_bronze_heart",
+   "paternoster_option_capped_ruby"
+  ],
+  "aves": [
+   "ave_ruby",
+   "ave_option_ruby_red",
+   "ave_option_garnet",
+   "ave_option_smoky_quartz",
+   "ave_option_black_onyx"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }

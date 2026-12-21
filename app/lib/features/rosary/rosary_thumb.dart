@@ -2,11 +2,14 @@
 // its hand faded out below; press and hold magnifies under the finger, a drag moves it faster than the finger (so
 // the finger never leaves the box), letting go shows it whole; a quick sideways swipe steps to the next rosary. R23.
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../state/rosary_custom_store.dart';
 import '../../ui/theme/materials.dart';
+import 'custom_renders.dart';
 
 class RosaryThumb extends StatefulWidget {
   const RosaryThumb({
@@ -37,6 +40,42 @@ class RosaryThumbState extends State<RosaryThumb> {
   Offset _from = Offset.zero, _start = Offset.zero, _at = Offset.zero;
   int? _finger;
   Timer? _wait;
+  ui.Image? _live;
+  int _gen = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    RosaryCustomStore.instance.addListener(_syncCustom);
+    _syncCustom();
+  }
+
+  @override
+  void didUpdateWidget(RosaryThumb oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.preset != widget.preset || oldWidget.dark != widget.dark) {
+      _syncCustom();
+    }
+  }
+
+  void _syncCustom() {
+    final c = RosaryCustomStore.instance.forRosary(widget.preset);
+    final g = ++_gen;
+    if (c.isEmpty) {
+      if (_live != null && mounted) setState(() => _live = null);
+      return;
+    }
+    final hit = CustomRosaryRenders.cachedThumb(widget.preset, widget.dark, c);
+    if (hit != null) {
+      if (mounted) setState(() => _live = hit);
+      return;
+    }
+    CustomRosaryRenders.thumb(widget.preset, widget.dark, c)
+        .then((img) {
+          if (mounted && g == _gen) setState(() => _live = img);
+        })
+        .catchError((Object _) {});
+  }
 
   void _down(PointerDownEvent e) {
     if (_finger != null) return; // a second finger is ignored
@@ -75,6 +114,7 @@ class RosaryThumbState extends State<RosaryThumb> {
 
   @override
   void dispose() {
+    RosaryCustomStore.instance.removeListener(_syncCustom);
     _wait?.cancel();
     super.dispose();
   }
@@ -112,17 +152,28 @@ class RosaryThumbState extends State<RosaryThumb> {
               ).createShader(r),
               child: Align(
                 alignment: Alignment.topCenter,
-                child: Image.asset(
-                  'assets/rosary/${widget.preset}/thumb_${widget.dark ? 'dark' : 'light'}.webp',
-                  width: widget.width, // the loop at the box's top, the crucifix at its foot (Jason)
-                  fit: BoxFit.fitWidth,
-                  alignment: Alignment.topCenter,
-                  gaplessPlayback: true,
-                  errorBuilder: (_, _, _) => SvgPicture.asset(
-                    'assets/rosary/icons/icon-rosary.svg',
-                    colorFilter: ColorFilter.mode(m.cardMuted, BlendMode.srcIn),
-                  ),
-                ),
+                child: _live != null
+                    ? RawImage(
+                        key: Key('rosary-thumb-custom-${widget.preset}'),
+                        image: _live,
+                        width: widget.width,
+                        fit: BoxFit.fitWidth,
+                        alignment: Alignment.topCenter,
+                      )
+                    : Image.asset(
+                        'assets/rosary/${widget.preset}/thumb_${widget.dark ? 'dark' : 'light'}.webp',
+                        width: widget.width, // the loop at the box's top, the crucifix at its foot (Jason)
+                        fit: BoxFit.fitWidth,
+                        alignment: Alignment.topCenter,
+                        gaplessPlayback: true,
+                        errorBuilder: (_, _, _) => SvgPicture.asset(
+                          'assets/rosary/icons/icon-rosary.svg',
+                          colorFilter: ColorFilter.mode(
+                            m.cardMuted,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                      ),
               ),
             ),
           ),
