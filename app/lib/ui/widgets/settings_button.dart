@@ -14,6 +14,8 @@ class SettingsIconButton extends StatelessWidget {
     this.where,
     this.onCalendar,
     this.onLibrary,
+    this.onBeforeOpen,
+    this.onAfterClose,
   });
 
   final Settings settings;
@@ -28,6 +30,10 @@ class SettingsIconButton extends StatelessWidget {
   final VoidCallback? onCalendar;
   final VoidCallback? onLibrary;
 
+  /// Optional hooks run before opening Settings and after returning from it.
+  final VoidCallback? onBeforeOpen;
+  final VoidCallback? onAfterClose;
+
   @override
   Widget build(BuildContext context) {
     return IconButton(
@@ -35,6 +41,7 @@ class SettingsIconButton extends StatelessWidget {
       tooltip: 'Settings',
       icon: const Icon(Icons.settings_outlined),
       onPressed: () {
+        onBeforeOpen?.call();
         // From the home screen, Calendar and Library leave Settings first (R21.11).
         VoidCallback? popThen(VoidCallback? open) => open == null
             ? null
@@ -42,17 +49,19 @@ class SettingsIconButton extends StatelessWidget {
                 Navigator.of(context).pop();
                 open();
               };
-        Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (context) => SettingsScreen(
-              settings: settings,
-              packs: packs,
-              where: where,
-              onCalendar: popThen(onCalendar),
-              onLibrary: popThen(onLibrary),
-            ),
-          ),
-        );
+        Navigator.of(context)
+            .push(
+              MaterialPageRoute<void>(
+                builder: (context) => SettingsScreen(
+                  settings: settings,
+                  packs: packs,
+                  where: where,
+                  onCalendar: popThen(onCalendar),
+                  onLibrary: popThen(onLibrary),
+                ),
+              ),
+            )
+            .then((_) => onAfterClose?.call());
       },
     );
   }

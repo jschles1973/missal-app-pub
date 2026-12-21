@@ -206,7 +206,8 @@ class _RosaryScreenState extends State<RosaryScreen>
 
   bool _active = true;
   AppLifecycleState _last = AppLifecycleState.resumed;
-  bool _wasReading = false; // reading when muted: unmuting reads on
+  bool _resumeSoundsOnReturn =
+      false; // re-init ambient loops when returning from minimize/app-switch
   String _mediaKey = '';
 
   @override
@@ -214,12 +215,19 @@ class _RosaryScreenState extends State<RosaryScreen>
     _active = state == AppLifecycleState.resumed;
     if (_active) {
       MediaSession.instance.reopen();
+      if (_resumeSoundsOnReturn) {
+        _resumeSoundsOnReturn = false;
+        reader.setSuspended(false);
+        _syncMedia();
+      }
       _prepare();
     }
     // inactive -> hidden is leaving the app; paused -> hidden is coming back
     if (state == AppLifecycleState.hidden &&
         _last == AppLifecycleState.inactive) {
       _leftApp();
+    } else if (state == AppLifecycleState.detached) {
+      _pauseAll();
     }
     _last = state;
   }
@@ -278,7 +286,7 @@ class _RosaryScreenState extends State<RosaryScreen>
   void _toggleRead() {
     setState(() {
       reader.on = !reader.on;
-      if (reader.on) reader.muted = false;
+      if (reader.on) reader.setSuspended(false);
     });
     reader.on ? _read() : reader.cancel();
     _syncMedia();
@@ -303,26 +311,41 @@ class _RosaryScreenState extends State<RosaryScreen>
             icon: const Icon(Icons.tune),
             onPressed: _openSettings,
           ),
-          SettingsIconButton(settings: widget.settings),
+          SettingsIconButton(
+            settings: widget.settings,
+            onBeforeOpen: _suspendForSettings,
+            onAfterClose: _resumeAfterSettings,
+          ),
         ],
       ),
       body: LayoutBuilder(
         builder: (c, box) {
           final size = box.biggest;
+          final showWash =
+              sound.art == MysteryArt.page && title?.picture != null;
           return Stack(
             children: [
-              if (sound.art == MysteryArt.page && title?.picture != null)
-                Positioned(
-                  left: 12,
-                  right: 12,
-                  top: titleH + 14,
-                  bottom: controlsH + 6,
-                  child: PageWash(
-                    asset: title!.picture!,
-                    page: context.tokens.paper,
-                  ),
+              // fixed slot so RosaryPicture never unmounts on Full screen transitions (Jason 2026-12-21)
+              Positioned(
+                key: const Key('rosary-page-wash'),
+                left: 12,
+                right: 12,
+                top: (titleH > 0 ? titleH : cardH) + 14,
+                bottom: controlsH + 6,
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 650),
+                  reverseDuration: const Duration(milliseconds: 500),
+                  child: showWash
+                      ? PageWash(
+                          key: ValueKey(title!.picture),
+                          asset: title.picture!,
+                          page: context.tokens.paper,
+                        )
+                      : const SizedBox.shrink(key: ValueKey('no-wash')),
                 ),
+              ),
               Positioned.fill(
+                key: const Key('rosary-under'),
                 bottom: controlsH,
                 child: _rosary(size, PictureLayer.under),
               ),
@@ -332,7 +355,7 @@ class _RosaryScreenState extends State<RosaryScreen>
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Measure(
-                      onHeight: (h) => h != titleH
+                      onHeight: (h) => h != titleH && (h > 0 || phase != 1)
                           ? setState(() {
                               titleH = h;
                               if (step.title == TitleKind.mystery && !pray) {
@@ -346,14 +369,24 @@ class _RosaryScreenState extends State<RosaryScreen>
                             })
                           : null,
                       child: AnimatedSwitcher(
-                        // at once while read (B04a), and always with the voice Off (Jason 2026-12-20)
-                        duration: Duration(
-                          milliseconds: reveal < 4 || !sound.voiceOn ? 0 : 300,
+                        // gentle fade in all voice modes; outgoing card positioned so PrayerBox never jumps (Jason 2026-12-21)
+                        duration: const Duration(milliseconds: 650),
+                        reverseDuration: const Duration(milliseconds: 500),
+                        layoutBuilder: (cur, prev) => Stack(
+                          alignment: Alignment.topCenter,
+                          clipBehavior: Clip.none,
+                          children: [
+                            for (final w in prev)
+                              Positioned(top: 0, left: 0, right: 0, child: w),
+                            ?cur,
+                          ],
                         ),
                         child: title == null
                             ? const SizedBox(key: ValueKey('none'))
                             : TitleBox(
-                                key: ValueKey('${title.name}$pray'),
+                                key: ValueKey(
+                                  '${title.name}${pray && step.title != TitleKind.mystery}',
+                                ),
                                 info: title,
                                 slim: pray && step.title != TitleKind.mystery,
                                 reveal: reveal,
@@ -373,6 +406,7 @@ class _RosaryScreenState extends State<RosaryScreen>
               // the bead's light shines over the prayer box (Jason 2026-12-20)
               if (!choosing)
                 Positioned.fill(
+                  key: const Key('rosary-light'),
                   bottom: controlsH,
                   child: IgnorePointer(
                     child: _rosary(size, PictureLayer.light),
@@ -412,66 +446,6 @@ class _RosaryScreenState extends State<RosaryScreen>
       ),
     );
   }
-
-  /// The current view, and while it fades in, the previous one gliding to the new camera and fading out (B07).
-  Widget _rosary(Size size, PictureLayer layer) {
-    final f = from,
-        early = phase == 1 && f != null; // still the old view, zooming out
-    var view = early ? f.view : step.view, node = early ? f.node : step.node;
-    final back = f ?? old; // the new view still drawing: stay on the one we came from, never a spinner
-    if (views[view] == null && back != null && views[back.view] != null) {
-      (view, node) = (back.view, back.node);
-    }
-    final l = views[view], parts = views.parts;
-    if (l == null || parts == null) {
-      return const Center(child: CircularProgressIndicator());
-    }
-    final o = old,
-        ol = o == null || early || o.view == view ? null : views[o.view];
-    final direct = ol != null && phase == 0;
-    final t = ol == null ? 1.0 : Curves.easeInOut.transform(fade.value);
-    // one picture, one hand: only the rosary crossfades while the hand glides on (Jason 2026-12-20)
-    final pic = RosaryPicture(
-      key: ValueKey('${views.preset}-${look?.light}'),
-      layers: l,
-      parts: parts,
-      camera: _camera(size, view, node),
-      node: node,
-      dark: !(look?.light ?? false),
-      pulse: at,
-      from: ol,
-      fromCamera: direct
-          ? _camera(size, o!.view, o.node, asStep: o, titleHeight: oldTitleH)
-          : null,
-      fromNode: direct ? o!.node : null,
-      mix: t,
-      layer: layer,
-    );
-    return GestureDetector(
-      onTapUp: (d) => _tapBead(d.localPosition, size),
-      child: ShaderMask(
-        blendMode: BlendMode.dstIn,
-        shaderCallback: (r) => LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: const [Colors.white, Colors.white, Colors.transparent],
-          stops: [0, 1 - 28 / r.height, 1],
-        ).createShader(r),
-        child: ClipRect(
-          child: layer == PictureLayer.light
-              ? pic
-              : CustomPaint(foregroundPainter: _veil(size), child: pic),
-        ),
-      ),
-    );
-  }
-
-  /// Where the prayer box sits over the rosary (the Column's padding, title and gap above it).
-  PrayerVeil? _veil(Size size) => boxH <= 0
-      ? null
-      : PrayerVeil(
-          Rect.fromLTWH(12, 18 + titleH, (size.width - 24) * 0.6, boxH),
-        );
 
   void _boxHeight(double h) {
     if (h != boxH && mounted) setState(() => boxH = h);

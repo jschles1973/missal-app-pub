@@ -100,4 +100,64 @@ extension _RosaryCamera on _RosaryScreenState {
       _go(1);
     }
   }
+
+  /// The current view, and while it fades in, the previous one gliding to the new camera and fading out (B07).
+  Widget _rosary(Size size, PictureLayer layer) {
+    final f = from,
+        early = phase == 1 && f != null; // still the old view, zooming out
+    var view = early ? f.view : step.view, node = early ? f.node : step.node;
+    final back = f ?? old; // the new view still drawing: stay on the one we came from, never a spinner
+    if (views[view] == null && back != null && views[back.view] != null) {
+      (view, node) = (back.view, back.node);
+    }
+    final l = views[view], parts = views.parts;
+    if (l == null || parts == null) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    final o = old,
+        ol = o == null || early || o.view == view ? null : views[o.view];
+    final direct = ol != null && phase == 0;
+    final t = ol == null ? 1.0 : Curves.easeInOut.transform(fade.value);
+    // one picture, one hand: only the rosary crossfades while the hand glides on (Jason 2026-12-20)
+    final pic = RosaryPicture(
+      key: ValueKey('${views.preset}-${look?.light}'),
+      layers: l,
+      parts: parts,
+      camera: _camera(size, view, node),
+      node: node,
+      dark: !(look?.light ?? false),
+      pulse: at,
+      from: ol,
+      fromCamera: direct
+          ? _camera(size, o!.view, o.node, asStep: o, titleHeight: oldTitleH)
+          : null,
+      fromNode: direct ? o!.node : null,
+      mix: t,
+      layer: layer,
+    );
+    return GestureDetector(
+      onTapUp: (d) => _tapBead(d.localPosition, size),
+      child: ShaderMask(
+        blendMode: BlendMode.dstIn,
+        shaderCallback: (r) => LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: const [Colors.white, Colors.white, Colors.transparent],
+          stops: [0, 1 - 28 / r.height, 1],
+        ).createShader(r),
+        child: ClipRect(
+          child: layer == PictureLayer.light
+              ? pic
+              : CustomPaint(foregroundPainter: _veil(size), child: pic),
+        ),
+      ),
+    );
+  }
+
+  /// Where the prayer box sits over the rosary (the Column's padding, title and gap above it).
+  PrayerVeil? _veil(Size size) => boxH <= 0
+      ? null
+      : PrayerVeil(
+          Rect.fromLTWH(12, 18 + titleH, (size.width - 24) * 0.6, boxH),
+        );
 }
