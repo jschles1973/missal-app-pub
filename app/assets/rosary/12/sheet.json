@@ -74,7 +74,14 @@
   "cable": 113.17925366098625,
   "centerpiece_default_am": 130.8390482311697,
   "cross_default": 61.66942243083626,
-  "paternoster_titanium": 146.76875199417358
+  "paternoster_titanium": 146.76875199417358,
+  "crucifix_alt": 86.71579626343572,
+  "centerpiece_alt_immaculate_heart": 127.23792101786083,
+  "ave_option_carbon_black": 57.77015814747138,
+  "ave_option_red_weave": 67.33541858857525,
+  "ave_option_blue_weave": 77.35302806649736,
+  "ave_option_silver_grey": 129.64940145576196,
+  "ave_option_forged": 70.72484011155635
  },
  "sizes": {
   "ave_carbon": [
@@ -96,6 +103,34 @@
   "paternoster_titanium": [
    98,
    122
+  ],
+  "crucifix_alt": [
+   168,
+   309
+  ],
+  "centerpiece_alt_immaculate_heart": [
+   204,
+   297
+  ],
+  "ave_option_carbon_black": [
+   83,
+   83
+  ],
+  "ave_option_red_weave": [
+   83,
+   83
+  ],
+  "ave_option_blue_weave": [
+   81,
+   83
+  ],
+  "ave_option_silver_grey": [
+   82,
+   83
+  ],
+  "ave_option_forged": [
+   82,
+   83
   ]
  },
  "chain": {
@@ -120,5 +155,73 @@
    150.78514263269014
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "cross_default": {
+   "CX": [
+    84.98823529411766,
+    24.07141224709283
+   ],
+   "CX_centroid": [
+    86.28261403250356,
+    150.78514263269014
+   ]
+  },
+  "crucifix_alt": {
+   "CX": [
+    80.70440981031776,
+    23.867520862080294
+   ],
+   "CX_centroid": [
+    82.16237745098039,
+    149.85498366013073
+   ]
+  },
+  "centerpiece_default_am": {
+   "CP": [
+    91.25156641604009,
+    276.6301169590643
+   ]
+  },
+  "centerpiece_alt_immaculate_heart": {
+   "CP": [
+    93.7456647398844,
+    285.80357142857144
+   ]
+  }
+ },
+ "chains": {
+  "cable": {
+   "body": 86.0,
+   "iscord": true,
+   "size": [
+    88,
+    540
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "cross_default",
+   "crucifix_alt"
+  ],
+  "centerpieces": [
+   "centerpiece_default_am",
+   "centerpiece_alt_immaculate_heart"
+  ],
+  "paters": [
+   "paternoster_titanium"
+  ],
+  "aves": [
+   "ave_carbon",
+   "ave_option_carbon_black",
+   "ave_option_red_weave",
+   "ave_option_blue_weave",
+   "ave_option_silver_grey",
+   "ave_option_forged"
+  ],
+  "chains": [
+   "cable"
+  ]
+ }
 }

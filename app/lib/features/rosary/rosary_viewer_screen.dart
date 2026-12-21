@@ -10,6 +10,8 @@ import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/home_button.dart';
 import '../../ui/widgets/round_button.dart';
 import '../../ui/widgets/surface/background.dart';
+import 'customize_icon.dart';
+import 'rosary_custom_screen.dart';
 import 'rosary_parts.dart';
 import 'rosary_picture.dart';
 import 'rosary_views.dart';
@@ -75,7 +77,11 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
     }
   }
 
-  void _changed() => mounted ? setState(() {}) : null;
+  void _changed() {
+    if (!mounted) return;
+    if (views?[view] == null) _load();
+    setState(() {});
+  }
 
   /// This view first, then its neighbours, so up and down are quick.
   void _load() {
@@ -210,6 +216,11 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
                 .copyWith(fontSize: 22), // long names fit beside the buttons
           ),
           actions: [
+            RosaryCustomizeButton(
+              color: t.ink,
+              size: 22,
+              onPressed: () => RosaryCustomScreen.open(context, preset),
+            ),
             jump('viewer-up', 'Previous section', Icons.keyboard_arrow_up, -1),
             jump('viewer-down', 'Next section', Icons.keyboard_arrow_down, 1),
             const SizedBox(width: 10),

@@ -76,7 +76,16 @@
   "centerpiece_default": 130.71629406864574,
   "chain": 120.02945806653473,
   "crucifix_default": 105.17218448969138,
-  "paternoster_rosebud": 111.46901916745671
+  "paternoster_rosebud": 111.46901916745671,
+  "crucifix_alt": 116.99336994545908,
+  "centerpiece_alt": 126.92606790788105,
+  "paternoster_option_antique_gold": 109.15305169332913,
+  "paternoster_option_dusty_rose": 120.50607078116661,
+  "paternoster_option_oxidized_silver": 113.8553718090882,
+  "ave_option_honey_amber": 118.32962026272503,
+  "ave_option_golden_topaz": 142.59512147044836,
+  "ave_option_smoky_quartz": 97.26734168868619,
+  "ave_option_jet_black": 55.01344992282373
  },
  "sizes": {
   "ave_amber": [
@@ -97,6 +106,42 @@
   ],
   "paternoster_rosebud": [
    110,
+   113
+  ],
+  "crucifix_alt": [
+   252,
+   424
+  ],
+  "centerpiece_alt": [
+   274,
+   369
+  ],
+  "paternoster_option_antique_gold": [
+   113,
+   113
+  ],
+  "paternoster_option_dusty_rose": [
+   112,
+   113
+  ],
+  "paternoster_option_oxidized_silver": [
+   112,
+   113
+  ],
+  "ave_option_honey_amber": [
+   100,
+   113
+  ],
+  "ave_option_golden_topaz": [
+   100,
+   113
+  ],
+  "ave_option_smoky_quartz": [
+   102,
+   113
+  ],
+  "ave_option_jet_black": [
+   103,
    113
   ]
  },
@@ -122,5 +167,75 @@
    202.86914465055276
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    134.72894367576035,
+    16.428974758111284
+   ],
+   "CX_centroid": [
+    134.7444257073262,
+    202.86914465055276
+   ]
+  },
+  "crucifix_alt": {
+   "CX": [
+    124.71943944702207,
+    16.75247116582811
+   ],
+   "CX_centroid": [
+    125.6531431119037,
+    204.278926250088
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    119.57397073170732,
+    330.3015447154471
+   ]
+  },
+  "centerpiece_alt": {
+   "CP": [
+    136.25697386463642,
+    352.90806010928964
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 33.0,
+   "iscord": false,
+   "size": [
+    48,
+    640
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt"
+  ],
+  "paters": [
+   "paternoster_rosebud",
+   "paternoster_option_antique_gold",
+   "paternoster_option_dusty_rose",
+   "paternoster_option_oxidized_silver"
+  ],
+  "aves": [
+   "ave_amber",
+   "ave_option_honey_amber",
+   "ave_option_golden_topaz",
+   "ave_option_smoky_quartz",
+   "ave_option_jet_black"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }

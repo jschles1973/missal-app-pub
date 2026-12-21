@@ -82,7 +82,15 @@
   "ave_blush_rose": 195.6497204318073,
   "centerpiece_default": 145.86017263613462,
   "crucifix_default": 137.38697760152735,
-  "paternoster_pearl_caps": 174.58334356978816
+  "paternoster_pearl_caps": 174.58334356978816,
+  "crucifix_alt": 142.44543529955044,
+  "centerpiece_alt": 147.67427241623815,
+  "paternoster_option_ivory_pearl": 170.5606839906297,
+  "paternoster_option_silver_rosebud": 125.2931392581715,
+  "ave_option_blush_rose": 195.03043609135534,
+  "ave_option_ivory_pearl": 199.85933382416414,
+  "ave_option_celestial_blue": 174.04370975047593,
+  "ave_option_lavender": 188.31840274003562
  },
  "sizes": {
   "ave_blush_rose": [
@@ -104,6 +112,38 @@
   "paternoster_pearl_caps": [
    114,
    209
+  ],
+  "crucifix_alt": [
+   224,
+   369
+  ],
+  "centerpiece_alt": [
+   235,
+   312
+  ],
+  "paternoster_option_ivory_pearl": [
+   124,
+   209
+  ],
+  "paternoster_option_silver_rosebud": [
+   147,
+   209
+  ],
+  "ave_option_blush_rose": [
+   97,
+   169
+  ],
+  "ave_option_ivory_pearl": [
+   96,
+   169
+  ],
+  "ave_option_celestial_blue": [
+   96,
+   169
+  ],
+  "ave_option_lavender": [
+   96,
+   169
   ]
  },
  "chain": {
@@ -128,5 +168,74 @@
    174.84980809616917
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    117.55952380952381,
+    2.5074626865671643
+   ],
+   "CX_centroid": [
+    117.85762908248243,
+    174.84980809616917
+   ]
+  },
+  "crucifix_alt": {
+   "CX": [
+    109.06022043160137,
+    22.50073362003542
+   ],
+   "CX_centroid": [
+    110.78298501161072,
+    169.15191049187248
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    110.93234941564279,
+    324.8608502869066
+   ]
+  },
+  "centerpiece_alt": {
+   "CP": [
+    116.54230283549536,
+    291.4051008303677
+   ]
+  }
+ },
+ "chains": {
+  "chain_cable_link": {
+   "body": 17.5,
+   "iscord": false,
+   "size": [
+    37,
+    322
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt"
+  ],
+  "paters": [
+   "paternoster_pearl_caps",
+   "paternoster_option_ivory_pearl",
+   "paternoster_option_silver_rosebud"
+  ],
+  "aves": [
+   "ave_blush_rose",
+   "ave_option_blush_rose",
+   "ave_option_ivory_pearl",
+   "ave_option_celestial_blue",
+   "ave_option_lavender"
+  ],
+  "chains": [
+   "chain_cable_link"
+  ]
+ }
 }

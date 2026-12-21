@@ -9,6 +9,7 @@ import 'package:missal/domain/rosary/rosary_custom.dart';
 import 'package:missal/features/rosary/rosary_custom_screen.dart';
 import 'package:missal/features/rosary/rosary_custom_tiles.dart';
 import 'package:missal/features/rosary/rosary_picker_window.dart';
+import 'package:missal/features/rosary/rosary_thumb.dart';
 import 'package:missal/state/rosary_custom_store.dart';
 import 'package:missal/ui/theme/materials.dart';
 import 'package:missal/ui/theme/theme.dart';
@@ -56,19 +57,27 @@ void main() {
       raw21['part_eyes']['crucifix_alt_rose_trellis']['CX'],
     );
 
-    // #26 World Mission: locked Ave & Pater patterns stay locked while Variability still applies
+    // #26 World Mission: locked Ave & Pater patterns stay locked while Variability and Pearl/Gem still apply
     final raw26 = _readSheet('26');
     final opt26 = RosaryOptions.fromSheet(raw26);
     expect(opt26.aveLocked, isTrue);
     expect(opt26.paterLocked, isTrue);
+    expect(opt26.hasGemPalette, isTrue);
+    expect(opt26.centerpieces.length, 8);
     final mod26 = const RosaryCustom(
       aveMode: 'mono',
+      aveFinish: 'gem',
       paterMode: 'mono',
       variation: 'strong',
     ).applyToSheetJson(raw26);
     expect(mod26['cfg']['ave_pattern'], 'by_decade');
     expect(mod26['cfg']['pater_pattern'], 'fixed');
     expect(mod26['cfg']['ave_variation'], 'strong');
+    expect((mod26['cfg']['ave_palette'] as List).first, 'ave_gem_green');
+    expect((mod26['cfg']['intro_sequence_aves'] as List).first, 'ave_gem_red');
+    // #30 WWII Combat: both chain options exported
+    final opt30 = RosaryOptions.fromSheet(_readSheet('30'));
+    expect(opt30.chains, ['chain_oval_link', 'chain_ball']);
   });
 
   test('partDisplayName formats readable names', () {
@@ -190,6 +199,43 @@ void main() {
       await t.pump();
       expect(find.byKey(const Key('custom-scroll-left-cx')), findsOneWidget);
       expect(find.byKey(const Key('custom-scroll-right-cx')), findsOneWidget);
+
+      // Saving a customization updates RosaryThumb immediately to a live RawImage; Reset reverts it (R23.21)
+      await RosaryCustomStore.instance.load();
+      await RosaryCustomStore.instance.reset('15');
+      await t.pumpWidget(
+        MaterialApp(
+          key: const ValueKey('thumb-live-test'),
+          theme: buildTheme(MissalTokens.dark, ThemeMaterial.vespers),
+          home: const Scaffold(body: RosaryThumb(preset: '15', dark: true)),
+        ),
+      );
+      await t.pump();
+      expect(find.byKey(const Key('rosary-thumb-custom-15')), findsNothing);
+      await t.runAsync(() async {
+        await RosaryCustomStore.instance.save(
+          '15',
+          const RosaryCustom(
+            crucifix: 'crucifix_alt_st_benedict',
+            chain: 'paracord_black_red',
+          ),
+        );
+      });
+      for (
+        var i = 0;
+        i < 30 &&
+            find.byKey(const Key('rosary-thumb-custom-15')).evaluate().isEmpty;
+        i++
+      ) {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 100)),
+        );
+        await t.pump();
+      }
+      expect(find.byKey(const Key('rosary-thumb-custom-15')), findsOneWidget);
+      await t.runAsync(() => RosaryCustomStore.instance.reset('15'));
+      await t.pump();
+      expect(find.byKey(const Key('rosary-thumb-custom-15')), findsNothing);
     },
   );
 }

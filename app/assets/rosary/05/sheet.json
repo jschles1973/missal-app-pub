@@ -75,7 +75,14 @@
   "centerpiece_default": 117.65486496282817,
   "cord": 144.7289129998558,
   "crucifix_olivewood": 107.57301639358208,
-  "paternoster_olivewood": 110.58718650516346
+  "paternoster_olivewood": 110.58718650516346,
+  "centerpiece_alt": 111.61197436404848,
+  "paternoster_mother_of_pearl": 205.86836283652406,
+  "ave_option_jerusalem_stone": 158.07606282211768,
+  "ave_option_olivewood": 112.0237508408985,
+  "ave_option_red_jasper": 87.54611614521001,
+  "ave_option_desert_sand_jasper": 134.64126172755616,
+  "ave_option_lava_stone": 58.1066239903402
  },
  "sizes": {
   "ave_jerusalem_stone": [
@@ -97,6 +104,34 @@
   "paternoster_olivewood": [
    70,
    70
+  ],
+  "centerpiece_alt": [
+   135,
+   200
+  ],
+  "paternoster_mother_of_pearl": [
+   71,
+   70
+  ],
+  "ave_option_jerusalem_stone": [
+   57,
+   56
+  ],
+  "ave_option_olivewood": [
+   57,
+   54
+  ],
+  "ave_option_red_jasper": [
+   57,
+   56
+  ],
+  "ave_option_desert_sand_jasper": [
+   57,
+   56
+  ],
+  "ave_option_lava_stone": [
+   57,
+   55
   ]
  },
  "chain": {
@@ -121,5 +156,63 @@
    146.9620482551517
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_olivewood": {
+   "CX": [
+    86.95895927185805,
+    26.254213879023624
+   ],
+   "CX_centroid": [
+    87.62534948741845,
+    146.9620482551517
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    66.62470099458642,
+    184.4197061803445
+   ]
+  },
+  "centerpiece_alt": {
+   "CP": [
+    66.8527397260274,
+    183.20287018917156
+   ]
+  }
+ },
+ "chains": {
+  "cord": {
+   "body": 99.0,
+   "iscord": true,
+   "size": [
+    101,
+    646
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_olivewood"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt"
+  ],
+  "paters": [
+   "paternoster_olivewood",
+   "paternoster_mother_of_pearl"
+  ],
+  "aves": [
+   "ave_jerusalem_stone",
+   "ave_option_jerusalem_stone",
+   "ave_option_olivewood",
+   "ave_option_red_jasper",
+   "ave_option_desert_sand_jasper",
+   "ave_option_lava_stone"
+  ],
+  "chains": [
+   "cord"
+  ]
+ }
 }

@@ -84,7 +84,16 @@
   "centerpiece_default": 115.49250430319702,
   "crucifix_default": 106.01556534554291,
   "link": 155.05518133616366,
-  "paternoster_jeweled_spindle": 98.49781705378487
+  "paternoster_jeweled_spindle": 98.49781705378487,
+  "crucifix_alt": 126.25914077883455,
+  "centerpiece_alt": 118.6581680353168,
+  "paternoster_option_sapphire": 101.51662565620288,
+  "paternoster_option_amethyst": 103.66930139878878,
+  "paternoster_option_ivory_pearl": 132.98295494875052,
+  "ave_option_sapphire": 103.08835070951096,
+  "ave_option_amethyst": 100.06389271849865,
+  "ave_option_sapphire_amethyst": 115.32896108424245,
+  "ave_option_pearl_white": 181.99110160053928
  },
  "sizes": {
   "ave_sapphire_caps.nohole": [
@@ -114,6 +123,42 @@
   "paternoster_jeweled_spindle": [
    97,
    232
+  ],
+  "crucifix_alt": [
+   195,
+   343
+  ],
+  "centerpiece_alt": [
+   250,
+   335
+  ],
+  "paternoster_option_sapphire": [
+   76,
+   232
+  ],
+  "paternoster_option_amethyst": [
+   72,
+   232
+  ],
+  "paternoster_option_ivory_pearl": [
+   73,
+   232
+  ],
+  "ave_option_sapphire": [
+   109,
+   130
+  ],
+  "ave_option_amethyst": [
+   123,
+   130
+  ],
+  "ave_option_sapphire_amethyst": [
+   107,
+   130
+  ],
+  "ave_option_pearl_white": [
+   114,
+   130
   ]
  },
  "chain": {
@@ -141,5 +186,75 @@
  "nohole": [
   "ave_sapphire_caps",
   "paternoster_jeweled_spindle"
- ]
+ ],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    122.37998647734955,
+    23.54685532332591
+   ],
+   "CX_centroid": [
+    122.02621510938678,
+    180.2171031361138
+   ]
+  },
+  "crucifix_alt": {
+   "CX": [
+    95.48085331381043,
+    22.6138720071
+   ],
+   "CX_centroid": [
+    97.17747877622938,
+    166.99754391585242
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    104.1838839645447,
+    310.876103500761
+   ]
+  },
+  "centerpiece_alt": {
+   "CP": [
+    125.71635493418981,
+    318.0693858415377
+   ]
+  }
+ },
+ "chains": {
+  "link": {
+   "body": 23.0,
+   "iscord": false,
+   "size": [
+    35,
+    864
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt"
+  ],
+  "paters": [
+   "paternoster_jeweled_spindle",
+   "paternoster_option_sapphire",
+   "paternoster_option_amethyst",
+   "paternoster_option_ivory_pearl"
+  ],
+  "aves": [
+   "ave_sapphire_caps",
+   "ave_option_sapphire",
+   "ave_option_amethyst",
+   "ave_option_sapphire_amethyst",
+   "ave_option_pearl_white"
+  ],
+  "chains": [
+   "link"
+  ]
+ }
 }

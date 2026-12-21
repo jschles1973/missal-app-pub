@@ -77,7 +77,13 @@
   "centerpiece_default": 108.03438670982037,
   "chain_oval_link": 110.51676862368161,
   "crucifix_default": 103.69953845326597,
-  "paternoster_metal": 120.16627733686722
+  "paternoster_metal": 120.16627733686722,
+  "crucifix_alt_square_end": 130.04264289243358,
+  "crucifix_alt_plain": 118.94004397708893,
+  "centerpiece_alt_marian_profile": 117.86822739573998,
+  "centerpiece_alt_sacred_heart_shield": 137.95452393404236,
+  "centerpiece_alt_openwork_sacred_heart": 125.96983746314659,
+  "chain_ball": 110.19725288129654
  },
  "sizes": {
   "ave_metal": [
@@ -99,6 +105,30 @@
   "paternoster_metal": [
    88,
    87
+  ],
+  "crucifix_alt_square_end": [
+   194,
+   336
+  ],
+  "crucifix_alt_plain": [
+   186,
+   339
+  ],
+  "centerpiece_alt_marian_profile": [
+   123,
+   198
+  ],
+  "centerpiece_alt_sacred_heart_shield": [
+   156,
+   210
+  ],
+  "centerpiece_alt_openwork_sacred_heart": [
+   168,
+   204
+  ],
+  "chain_ball": [
+   32,
+   342
   ]
  },
  "chain": {
@@ -123,5 +153,102 @@
    171.2474483318946
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    93.43540009738679,
+    18.879950495049503
+   ],
+   "CX_centroid": [
+    92.5643121921495,
+    171.2474483318946
+   ]
+  },
+  "crucifix_alt_square_end": {
+   "CX": [
+    95.57730432832474,
+    16.089251700680272
+   ],
+   "CX_centroid": [
+    96.91298505858325,
+    161.02724927442762
+   ]
+  },
+  "crucifix_alt_plain": {
+   "CX": [
+    91.54828014919188,
+    15.814068241469814
+   ],
+   "CX_centroid": [
+    93.10400692555034,
+    159.41695523126393
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    67.97790773229369,
+    219.42349420127195
+   ]
+  },
+  "centerpiece_alt_marian_profile": {
+   "CP": [
+    60.73711340206186,
+    181.04123711340208
+   ]
+  },
+  "centerpiece_alt_sacred_heart_shield": {
+   "CP": [
+    77.99648601162319,
+    193.40256873369455
+   ]
+  },
+  "centerpiece_alt_openwork_sacred_heart": {
+   "CP": [
+    82.54473897441834,
+    188.41585668000764
+   ]
+  }
+ },
+ "chains": {
+  "chain_oval_link": {
+   "body": 16.0,
+   "iscord": false,
+   "size": [
+    34,
+    279
+   ]
+  },
+  "chain_ball": {
+   "body": 27.0,
+   "iscord": false,
+   "size": [
+    32,
+    338
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt_square_end",
+   "crucifix_alt_plain"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt_marian_profile",
+   "centerpiece_alt_sacred_heart_shield",
+   "centerpiece_alt_openwork_sacred_heart"
+  ],
+  "paters": [
+   "paternoster_metal"
+  ],
+  "aves": [
+   "ave_metal"
+  ],
+  "chains": [
+   "chain_oval_link",
+   "chain_ball"
+  ]
+ }
 }

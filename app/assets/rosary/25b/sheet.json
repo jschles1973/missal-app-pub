@@ -102,7 +102,9 @@
   "ave_glass_10": 148.85426860739278,
   "centerpiece_default": 173.42052259171408,
   "chain": 170.93729700049326,
-  "crucifix_default": 138.28066567145942
+  "crucifix_default": 138.28066567145942,
+  "crucifix_alt_violet_cross": 140.13618344283776,
+  "centerpiece_alt_cameo": 163.96150014583932
  },
  "sizes": {
   "ave_glass_01": [
@@ -156,6 +158,14 @@
   "crucifix_default": [
    209,
    320
+  ],
+  "crucifix_alt_violet_cross": [
+   208,
+   311
+  ],
+  "centerpiece_alt_cameo": [
+   157,
+   233
   ]
  },
  "chain": {
@@ -180,5 +190,81 @@
    154.2535622798591
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    103.16358233656811,
+    17.890117605757414
+   ],
+   "CX_centroid": [
+    104.19076208773615,
+    154.2535622798591
+   ]
+  },
+  "crucifix_alt_violet_cross": {
+   "CX": [
+    89.48837209302326,
+    7.947777777777778
+   ],
+   "CX_centroid": [
+    103.85652603010116,
+    147.22547084464182
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    75.37779554997002,
+    214.66957954850332
+   ]
+  },
+  "centerpiece_alt_cameo": {
+   "CP": [
+    77.89777522056002,
+    215.9871579038246
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 15.0,
+   "iscord": false,
+   "size": [
+    23,
+    214
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt_violet_cross"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt_cameo"
+  ],
+  "paters": [
+   "ave_glass_06",
+   "ave_glass_02",
+   "ave_glass_04",
+   "ave_glass_08",
+   "ave_glass_10"
+  ],
+  "aves": [
+   "ave_glass_01",
+   "ave_glass_02",
+   "ave_glass_03",
+   "ave_glass_04",
+   "ave_glass_05",
+   "ave_glass_06",
+   "ave_glass_07",
+   "ave_glass_08",
+   "ave_glass_09",
+   "ave_glass_10"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }

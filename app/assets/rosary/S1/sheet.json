@@ -76,7 +76,11 @@
   "centerpiece_veronica": 112.23322079280163,
   "chain": 123.31394689352928,
   "crucifix_holy_face": 97.47783059281805,
-  "paternoster_jerusalem_cross": 80.71693458564756
+  "paternoster_jerusalem_cross": 80.71693458564756,
+  "ave_option_red_jasper": 86.81993781390939,
+  "ave_option_picture_jasper": 177.52231287832953,
+  "ave_option_black_onyx": 55.591557041322325,
+  "ave_option_garnet": 73.22179436250687
  },
  "sizes": {
   "ave_red_jasper": [
@@ -98,6 +102,22 @@
   "paternoster_jerusalem_cross": [
    73,
    100
+  ],
+  "ave_option_red_jasper": [
+   57,
+   53
+  ],
+  "ave_option_picture_jasper": [
+   57,
+   54
+  ],
+  "ave_option_black_onyx": [
+   57,
+   54
+  ],
+  "ave_option_garnet": [
+   57,
+   53
   ]
  },
  "chain": {
@@ -122,5 +142,54 @@
    158.16528632276385
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_holy_face": {
+   "CX": [
+    97.3827935767471,
+    24.262223340040244
+   ],
+   "CX_centroid": [
+    97.70263448493453,
+    158.16528632276385
+   ]
+  },
+  "centerpiece_veronica": {
+   "CP": [
+    71.0657455208017,
+    189.98773773773775
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 11.0,
+   "iscord": false,
+   "size": [
+    16,
+    216
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_holy_face"
+  ],
+  "centerpieces": [
+   "centerpiece_veronica"
+  ],
+  "paters": [
+   "paternoster_jerusalem_cross"
+  ],
+  "aves": [
+   "ave_red_jasper",
+   "ave_option_red_jasper",
+   "ave_option_picture_jasper",
+   "ave_option_black_onyx",
+   "ave_option_garnet"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }

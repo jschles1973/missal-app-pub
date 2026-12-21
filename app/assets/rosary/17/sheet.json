@@ -73,7 +73,15 @@
   "centerpiece_default_quatrefoil": 132.8289072729925,
   "chain": 145.01129225920542,
   "cross_default": 173.31722897452983,
-  "paternoster_filigree": 146.75617267981463
+  "paternoster_filigree": 146.75617267981463,
+  "crucifix_alt": 158.45480706022087,
+  "centerpiece_alt_our_lady_of_grace": 154.05558653258106,
+  "centerpiece_alt_reverse_am": 147.90069548258407,
+  "ave_option_venetian_cobalt": 82.8195807912784,
+  "ave_option_emerald_lagoon": 83.67570286891764,
+  "ave_option_ruby_crimson": 80.73289947082529,
+  "ave_option_amethyst": 107.91097162779113,
+  "ave_option_clear_gold": 168.24559449022445
  },
  "sizes": {
   "ave_cobalt": [
@@ -95,6 +103,38 @@
   "paternoster_filigree": [
    120,
    145
+  ],
+  "crucifix_alt": [
+   212,
+   382
+  ],
+  "centerpiece_alt_our_lady_of_grace": [
+   183,
+   269
+  ],
+  "centerpiece_alt_reverse_am": [
+   109,
+   148
+  ],
+  "ave_option_venetian_cobalt": [
+   101,
+   100
+  ],
+  "ave_option_emerald_lagoon": [
+   101,
+   101
+  ],
+  "ave_option_ruby_crimson": [
+   101,
+   100
+  ],
+  "ave_option_amethyst": [
+   101,
+   99
+  ],
+  "ave_option_clear_gold": [
+   100,
+   101
   ]
  },
  "chain": {
@@ -119,5 +159,80 @@
    187.56521051799547
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "cross_default": {
+   "CX": [
+    104.99627805145047,
+    15.400960895213771
+   ],
+   "CX_centroid": [
+    105.83991147178163,
+    187.56521051799547
+   ]
+  },
+  "crucifix_alt": {
+   "CX": [
+    104.26044412348799,
+    15.367816091954023
+   ],
+   "CX_centroid": [
+    104.97036470532001,
+    184.4405143157593
+   ]
+  },
+  "centerpiece_default_quatrefoil": {
+   "CP": [
+    100.57531272126505,
+    211.75644667223617
+   ]
+  },
+  "centerpiece_alt_our_lady_of_grace": {
+   "CP": [
+    91.70065789473684,
+    256.12375992063494
+   ]
+  },
+  "centerpiece_alt_reverse_am": {
+   "CP": [
+    55.67204301075269,
+    144.47619047619048
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 39.0,
+   "iscord": false,
+   "size": [
+    103,
+    519
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "cross_default",
+   "crucifix_alt"
+  ],
+  "centerpieces": [
+   "centerpiece_default_quatrefoil",
+   "centerpiece_alt_our_lady_of_grace",
+   "centerpiece_alt_reverse_am"
+  ],
+  "paters": [
+   "paternoster_filigree"
+  ],
+  "aves": [
+   "ave_cobalt",
+   "ave_option_venetian_cobalt",
+   "ave_option_emerald_lagoon",
+   "ave_option_ruby_crimson",
+   "ave_option_amethyst",
+   "ave_option_clear_gold"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }

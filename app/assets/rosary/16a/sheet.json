@@ -76,7 +76,13 @@
   "centerpiece_default_miraculous": 129.22899538368586,
   "cord": 60.36618609999812,
   "crucifix_default": 112.34685642744704,
-  "paternoster_wood_spacers": 90.977293382632
+  "paternoster_wood_spacers": 90.977293382632,
+  "crucifix_alt": 137.23833359039543,
+  "centerpiece_alt_madonna": 128.7496147370831,
+  "ave_option_natural_brown": 96.15228501656281,
+  "ave_option_olive_wood": 107.82680025804251,
+  "ave_option_rosewood": 64.23650719107545,
+  "ave_option_ebony": 45.64115591850042
  },
  "sizes": {
   "ave_natural_wood": [
@@ -98,6 +104,30 @@
   "paternoster_wood_spacers": [
    144,
    188
+  ],
+  "crucifix_alt": [
+   203,
+   348
+  ],
+  "centerpiece_alt_madonna": [
+   161,
+   227
+  ],
+  "ave_option_natural_brown": [
+   105,
+   108
+  ],
+  "ave_option_olive_wood": [
+   106,
+   108
+  ],
+  "ave_option_rosewood": [
+   106,
+   108
+  ],
+  "ave_option_ebony": [
+   106,
+   108
   ]
  },
  "chain": {
@@ -122,5 +152,72 @@
    188.55187859339483
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    116.59326836685328,
+    19.082212780645783
+   ],
+   "CX_centroid": [
+    116.99027276373847,
+    188.55187859339483
+   ]
+  },
+  "crucifix_alt": {
+   "CX": [
+    100.10816569456016,
+    20.931848979506743
+   ],
+   "CX_centroid": [
+    101.23357369774595,
+    166.34239322273208
+   ]
+  },
+  "centerpiece_default_miraculous": {
+   "CP": [
+    89.39649681528662,
+    257.8796633303003
+   ]
+  },
+  "centerpiece_alt_madonna": {
+   "CP": [
+    78.52814782982381,
+    208.71425358267464
+   ]
+  }
+ },
+ "chains": {
+  "cord": {
+   "body": 92.0,
+   "iscord": true,
+   "size": [
+    94,
+    576
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt"
+  ],
+  "centerpieces": [
+   "centerpiece_default_miraculous",
+   "centerpiece_alt_madonna"
+  ],
+  "paters": [
+   "paternoster_wood_spacers"
+  ],
+  "aves": [
+   "ave_natural_wood",
+   "ave_option_natural_brown",
+   "ave_option_olive_wood",
+   "ave_option_rosewood",
+   "ave_option_ebony"
+  ],
+  "chains": [
+   "cord"
+  ]
+ }
 }

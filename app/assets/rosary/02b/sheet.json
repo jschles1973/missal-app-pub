@@ -73,7 +73,13 @@
   "centerpiece_default": 105.4016622622194,
   "chain": 120.98557582710113,
   "crucifix_default": 102.91070084300068,
-  "paternoster_lily": 96.6029349564611
+  "paternoster_lily": 96.6029349564611,
+  "crucifix_alt_tau": 96.9887830047684,
+  "centerpiece_alt": 104.77846680566275,
+  "ave_option_ivory_bone": 201.32124882107695,
+  "ave_option_olive_wood": 126.5059751341507,
+  "ave_option_rosewood": 66.91135797734258,
+  "ave_option_walnut": 71.77263139108601
  },
  "sizes": {
   "ave_ivory": [
@@ -95,6 +101,30 @@
   "paternoster_lily": [
    122,
    118
+  ],
+  "crucifix_alt_tau": [
+   210,
+   272
+  ],
+  "centerpiece_alt": [
+   187,
+   264
+  ],
+  "ave_option_ivory_bone": [
+   91,
+   87
+  ],
+  "ave_option_olive_wood": [
+   91,
+   89
+  ],
+  "ave_option_rosewood": [
+   91,
+   89
+  ],
+  "ave_option_walnut": [
+   91,
+   89
   ]
  },
  "chain": {
@@ -119,5 +149,72 @@
    157.7734318346628
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    107.46590454301167,
+    22.314667810913253
+   ],
+   "CX_centroid": [
+    107.74854967367658,
+    157.7734318346628
+   ]
+  },
+  "crucifix_alt_tau": {
+   "CX": [
+    105.32381021003711,
+    24.34998762124917
+   ],
+   "CX_centroid": [
+    103.86399332482576,
+    123.96942181211348
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    89.49452446458434,
+    247.36250536250535
+   ]
+  },
+  "centerpiece_alt": {
+   "CP": [
+    93.47940074906367,
+    245.1633986928105
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 24.5,
+   "iscord": false,
+   "size": [
+    42,
+    448
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt_tau"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt"
+  ],
+  "paters": [
+   "paternoster_lily"
+  ],
+  "aves": [
+   "ave_ivory",
+   "ave_option_ivory_bone",
+   "ave_option_olive_wood",
+   "ave_option_rosewood",
+   "ave_option_walnut"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }

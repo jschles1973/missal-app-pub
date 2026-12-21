@@ -181,5 +181,56 @@
    192.43264176179665
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    131.16254285979056,
+    22.340148964391386
+   ],
+   "CX_centroid": [
+    133.0796292264145,
+    192.43264176179665
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    101.12840383166504,
+    308.91301169590645
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 10.0,
+   "iscord": false,
+   "size": [
+    27,
+    186
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default"
+  ],
+  "centerpieces": [
+   "centerpiece_default"
+  ],
+  "paters": [
+   "paternoster_blue_violet",
+   "paternoster_option_champagne_aurora"
+  ],
+  "aves": [
+   "ave_blush_rose",
+   "ave_option_dusty_amethyst",
+   "ave_option_slate_blue",
+   "ave_option_champagne",
+   "ave_option_smoky_sage",
+   "ave_option_clear_aurora"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }

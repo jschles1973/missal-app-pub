@@ -223,15 +223,38 @@ class _RosaryCustomScreenState extends State<RosaryCustomScreen> {
           'AVE BEADS',
           opts.aveLocked ? 'Locked pattern' : '${opts.aves.length} colors',
         ),
-        if (opts.aveLocked)
+        if (opts.aveLocked) ...[
           RaisedSurface(
             padding: const EdgeInsets.all(10),
             child: Text(
               opts.aveLockNote ?? 'Fixed color pattern for this rosary.',
               style: TextStyle(fontFamily: t.textFont, color: t.muted),
             ),
-          )
-        else ...[
+          ),
+          if (opts.hasGemPalette) ...[
+            const SizedBox(height: 8),
+            Text(
+              'Bead Finish',
+              style: TextStyle(
+                fontFamily: t.textFont,
+                fontSize: 13.5,
+                color: t.muted,
+              ),
+            ),
+            const SizedBox(height: 6),
+            SegmentedButton<String>(
+              key: const Key('custom-ave-finish'),
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(value: 'pearl', label: Text('Pearl')),
+                ButtonSegment(value: 'gem', label: Text('Gem')),
+              ],
+              selected: {_draft.aveFinish ?? 'pearl'},
+              onSelectionChanged: (v) =>
+                  setState(() => _draft = _draft.copyWith(aveFinish: v.first)),
+            ),
+          ],
+        ] else ...[
           if (canMulti)
             SegmentedButton<String>(
               key: const Key('custom-ave-mode'),

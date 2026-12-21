@@ -82,7 +82,13 @@
   "centerpiece_default": 103.17434942560378,
   "cross_default": 110.52056191096116,
   "paracord": 59.385342010489225,
-  "paternoster_metal_sphere": 103.87793587996771
+  "paternoster_metal_sphere": 103.87793587996771,
+  "crucifix_alt": 113.47637799273713,
+  "centerpiece_alt": 116.94952800466744,
+  "ave_option_polished_silver": 160.85637785839128,
+  "ave_option_antique_brass": 108.16654226957877,
+  "ave_option_gunmetal": 89.45150419937553,
+  "ave_option_matte_black": 50.70698569072157
  },
  "sizes": {
   "ave_metal_barrel.nohole": [
@@ -112,6 +118,30 @@
   "paternoster_metal_sphere": [
    114,
    116
+  ],
+  "crucifix_alt": [
+   208,
+   347
+  ],
+  "centerpiece_alt": [
+   204,
+   290
+  ],
+  "ave_option_polished_silver": [
+   84,
+   114
+  ],
+  "ave_option_antique_brass": [
+   81,
+   114
+  ],
+  "ave_option_gunmetal": [
+   80,
+   114
+  ],
+  "ave_option_matte_black": [
+   77,
+   114
   ]
  },
  "chain": {
@@ -139,5 +169,72 @@
  "nohole": [
   "ave_metal_barrel",
   "paternoster_metal_sphere"
- ]
+ ],
+ "part_eyes": {
+  "cross_default": {
+   "CX": [
+    111.74528856654813,
+    33.911904686191576
+   ],
+   "CX_centroid": [
+    110.39226588760091,
+    181.86865831055823
+   ]
+  },
+  "crucifix_alt": {
+   "CX": [
+    100.36965967746639,
+    32.49037568729498
+   ],
+   "CX_centroid": [
+    102.12006355721805,
+    179.8178357443146
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    102.4762033740907,
+    262.7857142857143
+   ]
+  },
+  "centerpiece_alt": {
+   "CP": [
+    100.01598062953995,
+    269.90221088435374
+   ]
+  }
+ },
+ "chains": {
+  "paracord": {
+   "body": 65.0,
+   "iscord": true,
+   "size": [
+    65,
+    272
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "cross_default",
+   "crucifix_alt"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt"
+  ],
+  "paters": [
+   "paternoster_metal_sphere"
+  ],
+  "aves": [
+   "ave_metal_barrel",
+   "ave_option_polished_silver",
+   "ave_option_antique_brass",
+   "ave_option_gunmetal",
+   "ave_option_matte_black"
+  ],
+  "chains": [
+   "paracord"
+  ]
+ }
 }

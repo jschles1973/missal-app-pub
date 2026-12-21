@@ -72,7 +72,14 @@
   "centerpiece_default": 160.57519848891,
   "chain": 172.7266826923077,
   "crucifix_default": 137.0491920885824,
-  "paternoster_blue_white_marble": 137.01798045602604
+  "paternoster_blue_white_marble": 137.01798045602604,
+  "crucifix_alt_royal_blue": 129.2629116252491,
+  "crucifix_alt_radiant_gold": 156.900429224972,
+  "centerpiece_alt_oval_medal": 157.86878824719798,
+  "centerpiece_alt_mantle_crown": 154.50757971995426,
+  "paternoster_option_cobalt_vein": 91.6716894584297,
+  "ave_option_satin_gold": 170.0015571522714,
+  "ave_option_champagne_gold": 194.02308220428858
  },
  "sizes": {
   "ave_polished_gold": [
@@ -94,6 +101,34 @@
   "paternoster_blue_white_marble": [
    59,
    69
+  ],
+  "crucifix_alt_royal_blue": [
+   170,
+   252
+  ],
+  "crucifix_alt_radiant_gold": [
+   168,
+   240
+  ],
+  "centerpiece_alt_oval_medal": [
+   137,
+   201
+  ],
+  "centerpiece_alt_mantle_crown": [
+   167,
+   212
+  ],
+  "paternoster_option_cobalt_vein": [
+   60,
+   69
+  ],
+  "ave_option_satin_gold": [
+   45,
+   44
+  ],
+  "ave_option_champagne_gold": [
+   45,
+   45
   ]
  },
  "chain": {
@@ -118,5 +153,89 @@
    120.77954357158997
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    81.78103448275863,
+    2.8098290598290596
+   ],
+   "CX_centroid": [
+    81.29878737666641,
+    120.77954357158997
+   ]
+  },
+  "crucifix_alt_royal_blue": {
+   "CX": [
+    84.0228059342552,
+    15.66929989137948
+   ],
+   "CX_centroid": [
+    84.81889175043615,
+    120.25081000249232
+   ]
+  },
+  "crucifix_alt_radiant_gold": {
+   "CX": [
+    85.14182358144826,
+    30.678225056463397
+   ],
+   "CX_centroid": [
+    83.2022920142163,
+    114.9432073692609
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    67.14950524150093,
+    193.37362449154355
+   ]
+  },
+  "centerpiece_alt_oval_medal": {
+   "CP": [
+    67.63889413988657,
+    188.0628502415459
+   ]
+  },
+  "centerpiece_alt_mantle_crown": {
+   "CP": [
+    84.07935518717022,
+    198.0890199934448
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 14.0,
+   "iscord": false,
+   "size": [
+    20,
+    120
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt_royal_blue",
+   "crucifix_alt_radiant_gold"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt_oval_medal",
+   "centerpiece_alt_mantle_crown"
+  ],
+  "paters": [
+   "paternoster_blue_white_marble",
+   "paternoster_option_cobalt_vein"
+  ],
+  "aves": [
+   "ave_polished_gold",
+   "ave_option_satin_gold",
+   "ave_option_champagne_gold"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }

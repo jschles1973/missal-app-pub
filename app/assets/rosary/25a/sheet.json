@@ -103,7 +103,11 @@
   "ave_clay_10": 184.90099052455483,
   "centerpiece_default": 158.99856725481186,
   "chain": 165.0902192071748,
-  "crucifix_default": 157.4077871698762
+  "crucifix_default": 157.4077871698762,
+  "crucifix_alt_ii": 183.209852481871,
+  "crucifix_alt_iii": 153.04255734876426,
+  "centerpiece_alt_fatima": 164.9566027669987,
+  "centerpiece_alt_guadalupe": 142.43983371276636
  },
  "sizes": {
   "ave_clay_01": [
@@ -157,6 +161,22 @@
   "crucifix_default": [
    200,
    326
+  ],
+  "crucifix_alt_ii": [
+   198,
+   315
+  ],
+  "crucifix_alt_iii": [
+   216,
+   322
+  ],
+  "centerpiece_alt_fatima": [
+   142,
+   233
+  ],
+  "centerpiece_alt_guadalupe": [
+   145,
+   236
   ]
  },
  "chain": {
@@ -181,5 +201,99 @@
    149.15450285640927
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    99.50331125827815,
+    17.897615894039735
+   ],
+   "CX_centroid": [
+    100.41812696578728,
+    149.15450285640927
+   ]
+  },
+  "crucifix_alt_ii": {
+   "CX": [
+    97.98094945460132,
+    20.795256916996046
+   ],
+   "CX_centroid": [
+    98.40920464334059,
+    148.33053037450264
+   ]
+  },
+  "crucifix_alt_iii": {
+   "CX": [
+    108.58146706435468,
+    39.14252756573367
+   ],
+   "CX_centroid": [
+    107.64654900724867,
+    151.95803130580944
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    71.76986301369863,
+    223.67128205128205
+   ]
+  },
+  "centerpiece_alt_fatima": {
+   "CP": [
+    70.17653078628689,
+    215.65573969842265
+   ]
+  },
+  "centerpiece_alt_guadalupe": {
+   "CP": [
+    72.57897603485839,
+    222.75046086810792
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 10.0,
+   "iscord": false,
+   "size": [
+    17,
+    181
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt_ii",
+   "crucifix_alt_iii"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt_fatima",
+   "centerpiece_alt_guadalupe"
+  ],
+  "paters": [
+   "ave_clay_06",
+   "ave_clay_02",
+   "ave_clay_04",
+   "ave_clay_08",
+   "ave_clay_10"
+  ],
+  "aves": [
+   "ave_clay_01",
+   "ave_clay_02",
+   "ave_clay_03",
+   "ave_clay_04",
+   "ave_clay_05",
+   "ave_clay_06",
+   "ave_clay_07",
+   "ave_clay_08",
+   "ave_clay_09",
+   "ave_clay_10"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }
