@@ -82,7 +82,7 @@ List<RosaryStep> rosarySteps({
   Set<String> opening = const {},
   Set<String> optional = const {},
 }) {
-  const medal = 7; // opening view nodes: crucifix, Our Father, 3 Aves, chain, Glory Be bead, medal
+  const medal = 7; // opening nodes: crucifix, Pater 1, 3 Aves, chain (Glory Be), Pater 2, medal
   final s = <RosaryStep>[
     const RosaryStep(view: 0, node: -1, mode: RosaryMode.stage),
     const RosaryStep(
@@ -137,7 +137,7 @@ List<RosaryStep> rosarySteps({
       ),
     const RosaryStep(
       view: 0,
-      node: 6, // the second Our Father bead; the first decade's Our Father is on the medal (Jason 2026-12-20)
+      node: 5, // center of the chain between 3rd Ave and 2nd Pater (Jason 2026-12-21)
       mode: RosaryMode.pray,
       title: TitleKind.opening,
       prayer: 'gloria',
@@ -145,11 +145,11 @@ List<RosaryStep> rosarySteps({
     ),
   ];
   for (var d = 1; d <= 5; d++) {
-    // announcement: Stage; decade 1 on the opening view at the medal, later ones on their own view at the bottom bead
+    // decade 1 stays on opening view (chain for announcement, 2nd Pater for Our Father); decades 2-5 on own view
     s.add(
       RosaryStep(
-        view: d, // every announcement shows its decade's view, hand on its first node (Jason 21:25)
-        node: 0,
+        view: d == 1 ? 0 : d,
+        node: d == 1 ? 5 : 0,
         mode: RosaryMode.stage,
         title: TitleKind.mystery,
         mystery: d,
@@ -158,8 +158,8 @@ List<RosaryStep> rosarySteps({
     );
     s.add(
       RosaryStep(
-        view: d,
-        node: 0,
+        view: d == 1 ? 0 : d,
+        node: d == 1 ? 6 : 0,
         mode: RosaryMode.pray,
         title: TitleKind.mystery,
         mystery: d,

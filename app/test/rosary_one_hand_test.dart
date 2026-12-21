@@ -53,6 +53,7 @@ void main() {
 
     final steps = rosarySteps();
     final crossfades = <(int, int)>[];
+    final directScales = <(double, double)>[];
     for (var i = 0; i < steps.length - 1; i++) {
       final change = steps[i + 1].view != steps[i].view;
       if (change) {
@@ -61,9 +62,12 @@ void main() {
       await t.tap(find.byTooltip('Next'));
       await t.pump(const Duration(milliseconds: 100));
       if (!change) continue;
-      await t.pump(
-        const Duration(milliseconds: 1300),
-      ); // cards out, then the crossfade
+      final prayDirect = steps[i + 1].mode == RosaryMode.pray;
+      if (!prayDirect) {
+        await t.pump(
+          const Duration(milliseconds: 1300),
+        ); // Stage announcement: cards out, then the crossfade
+      }
       final hands = find.byWidgetPredicate(
         (w) => w is RosaryPicture && w.layer != PictureLayer.light,
       ); // the light layer draws no hand
@@ -74,9 +78,22 @@ void main() {
         p.node,
         steps[i + 1].node,
       ); // the hand heads for the new view's bead
+      if (prayDirect) {
+        // direct Pray-to-Pray crossfade (1a and 1d): no zoom out, steady cameras at the same Pray scale
+        expect(p.from, isNotNull);
+        expect(p.fromCamera, isNotNull);
+        directScales.add((p.fromCamera!.scale, p.camera.scale));
+      }
       await settle();
     }
     expect(crossfades.where((c) => c.$1 == 1), isNotEmpty);
+    expect(
+      directScales,
+      hasLength(2),
+    ); // 1a (opening -> d1 Ave 1) and 1d (d5 -> closing medal)
+    for (final (a, b) in directScales) {
+      expect(a, closeTo(b, 1e-6)); // same Pray zoom, no zoom out
+    }
     expect(
       crossfades.last.$2,
       7,

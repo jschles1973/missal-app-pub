@@ -51,5 +51,6 @@ your task; add new one-line lessons here, not to the main files.
 - How the voice reads is fixed only in `responses.json`'s `say` map ("pray for uh sinners", ". Amen" -> ", Amen"); never change the prayer text on screen — readers must see the official wording (with C1).
 - The 2026-12-16 no-added-comma rule has one exception Jason asked for: a comma before "Amen", where the full stop made the voice stop dead.
 
-## Lessons from Jason (rosary hand, 2026-12-20)
-- Before explaining where the hand points, read the step list (`rosary_steps.dart`) and the node order (`intro_layout.dart`); the opening Glory Be is on the second Our Father bead and the first decade's Our Father on the medal.
+## Lessons from Jason (rosary hand, 2026-12-20 / 2026-12-21)
+- Before explaining where the hand points, read the step list (`rosary_steps.dart`) and node order (`intro_layout.dart`, `decade_layout.dart`).
+- Opening Glory Be and First Mystery announcement point to the chain center between the 3rd Ave and 2nd Pater (`view 0, node 5`), First Mystery Our Father points to the 2nd Pater (`view 0, node 6`), then Decade 1 starts at Ave 1 (`view 1, node 1`); every decade's Glory Be and Fatima Prayer point to the chain center above the 10th Ave (`node 11`) (Jason, 2026-12-21).

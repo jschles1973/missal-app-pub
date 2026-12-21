@@ -136,18 +136,34 @@ void main() {
       expect(d1.beads.first.at.x, closeTo(744.62, 1.5));
       expect(d1.beads.first.at.y, closeTo(146.03, 1.5));
       expect(d1.beads.length, 43 + 5);
-      expect(d1.nodes.length, 12);
+      expect(d1.nodes.length, 13);
+      // decades 1-4: node 11 is the chain midpoint between Ave 10 and the top Our Father (Jason 2026-12-21)
+      expect(d1.nodes[11].kind, 'chain');
+      expect(d1.nodes[12].kind, 'pater');
+      expect(
+        d1.nodes[11].at.y,
+        closeTo((d1.nodes[10].at.y + d1.nodes[12].at.y) / 2, 0.5),
+      );
+      // decade 5: node 11 is centered on the top chain well above Ave 10 (Jason 2026-12-21)
+      final d5 = decadePlan(sh, _geo, 5);
+      expect(d5.nodes.length, 12);
+      expect(d5.nodes[11].kind, 'chain');
+      final ave10Top = d5.nodes[10].at.y - d5.nodes[10].half;
+      final medalEyeY = d5.chains.first.curve
+          .p(d5.chains.first.curve.length - 1)
+          .y;
+      expect(d5.nodes[11].at.y, closeTo((ave10Top + medalEyeY) / 2, 15));
     },
   );
 
-  test('every preset lays out all six views with 8 or 12 hand nodes', () {
+  test('every preset lays out all six views with 8, 13 (d1-4) or 12 (d5) hand nodes', () {
     for (final id in ['18', '02', '13a', '09b', '13b', '25b']) {
       final sh = _sheet(id);
       expect(introPlan(sh, _geo).nodes.length, 8, reason: id);
       for (var d = 1; d <= 5; d++) {
         expect(
           decadePlan(sh, _geo, d).nodes.length,
-          12,
+          d < 5 ? 13 : 12,
           reason: '$id decade $d',
         );
       }

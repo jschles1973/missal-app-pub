@@ -82,7 +82,8 @@ class _RosaryScreenState extends State<RosaryScreen>
               ? setState(() => old = null)
               : null,
         );
-  ({int view, int node})? old;
+  RosaryStep? old, from;
+  double? oldTitleH; // previous step's title height for a steady Pray-mode crossfade (Jason 2026-12-21)
   Map<String, dynamic>? marks; // where each group prayer's response begins
   RosaryMysteries? mysteries;
   RosaryProgress? saved; // an unfinished rosary to continue (R23.16)
@@ -93,7 +94,6 @@ class _RosaryScreenState extends State<RosaryScreen>
   double slimH = 90; // the small opening card: it alone sets the praying zoom (Jason: never fit the big card)
   // moving to a new view (Jason 21:25): 1 = cards out, old view zooms out to centre; 2 = crossfade, hand slides
   int phase = 0, _trans = 0;
-  ({int view, int node})? from;
   static const controlsH = 76.0;
 
   RosaryStep get step => steps[at];
@@ -235,11 +235,12 @@ class _RosaryScreenState extends State<RosaryScreen>
       at = n;
       reveal = 4;
       phase = 0;
-      if (change && d > 0) {
+      if (change && d > 0 && steps[n].mode == RosaryMode.stage) {
         phase = 1;
-        from = (view: was.view, node: was.node);
+        from = was;
       } else if (change) {
-        old = (view: was.view, node: was.node);
+        old = was;
+        oldTitleH = titleH;
         fade.forward(from: 0);
       }
     });
@@ -250,11 +251,10 @@ class _RosaryScreenState extends State<RosaryScreen>
       _transition(_trans);
       return;
     }
-    // the holder crossfades to the pointer before reading (B04c)
+    // wait for a view crossfade or holder-to-pointer swap before reading (B04c)
     final swap = was.node < 0 && step.node >= 0;
-    if (reader.on) {
-      _read(wait: Duration(milliseconds: swap ? 700 : (auto ? 900 : 250)));
-    }
+    final waitMs = change ? 800 : (swap ? 700 : (auto ? 900 : 250));
+    if (reader.on) _read(wait: Duration(milliseconds: waitMs));
   }
 
   /// New view (Jason 21:25): cards out, zoom out, beat; title back, views crossfade, hand slides; staged reading.
@@ -265,7 +265,7 @@ class _RosaryScreenState extends State<RosaryScreen>
     setState(() {
       phase = 2;
       reveal = reader.on && step.title == TitleKind.mystery ? 2 : 4;
-      old = (view: f.view, node: step.node);
+      old = f;
       fade.forward(from: 0);
     });
     await Future<void>.delayed(const Duration(milliseconds: 850));
@@ -428,6 +428,7 @@ class _RosaryScreenState extends State<RosaryScreen>
     }
     final o = old,
         ol = o == null || early || o.view == view ? null : views[o.view];
+    final direct = ol != null && phase == 0;
     final t = ol == null ? 1.0 : Curves.easeInOut.transform(fade.value);
     // one picture, one hand: only the rosary crossfades while the hand glides on (Jason 2026-12-20)
     final pic = RosaryPicture(
@@ -439,6 +440,10 @@ class _RosaryScreenState extends State<RosaryScreen>
       dark: !(look?.light ?? false),
       pulse: at,
       from: ol,
+      fromCamera: direct
+          ? _camera(size, o!.view, o.node, asStep: o, titleHeight: oldTitleH)
+          : null,
+      fromNode: direct ? o!.node : null,
       mix: t,
       layer: layer,
     );
@@ -470,25 +475,5 @@ class _RosaryScreenState extends State<RosaryScreen>
 
   void _boxHeight(double h) {
     if (h != boxH && mounted) setState(() => boxH = h);
-  }
-
-  /// Tapping the current or the next bead moves on (Jason 2026-12-16).
-  void _tapBead(Offset p, Size body) {
-    final l = views[step.view];
-    if (l == null) return;
-    final cam = _camera(body, step.view, step.node);
-    final c = (p - Offset(cam.dx, cam.dy)) / cam.scale;
-    final nodes = l.plan.nodes,
-        next = at + 1 < steps.length ? steps[at + 1] : null;
-    final near = [
-      if (step.node >= 0) nodes[step.node],
-      if (next != null && next.view == step.view && next.node >= 0)
-        nodes[next.node],
-    ];
-    if (near.any(
-      (n) => (Offset(n.at.x, n.at.y) - c).distance * cam.scale < 40,
-    )) {
-      _go(1);
-    }
   }
 }

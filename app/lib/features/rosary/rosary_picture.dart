@@ -23,6 +23,14 @@ class RosaryCamera {
         ui.lerpDouble(a.dx, b.dx, t)!,
         ui.lerpDouble(a.dy, b.dy, t)!,
       );
+  @override
+  bool operator ==(Object other) =>
+      other is RosaryCamera &&
+      other.scale == scale &&
+      other.dx == dx &&
+      other.dy == dy;
+  @override
+  int get hashCode => Object.hash(scale, dx, dy);
 }
 
 class _CameraTween extends Tween<RosaryCamera> {
@@ -44,12 +52,16 @@ class RosaryPicture extends StatefulWidget {
     this.hands = true,
     this.glide = const Duration(milliseconds: 650),
     this.from,
+    this.fromCamera,
+    this.fromNode,
     this.mix = 1,
     this.layer = PictureLayer.all,
   });
   final PictureLayer layer; // the light over the prayer box (Jason 2026-12-20)
   final ViewLayers?
   from; // the view fading out under the one hand (Jason 2026-12-20)
+  final RosaryCamera? fromCamera; // steady camera for [from] during a direct Pray crossfade (Jason 2026-12-21)
+  final int? fromNode; // previous node in [from] for screen-space hand glide during a direct crossfade
   final double mix; // 0 = only [from], 1 = only [layers]
   final bool
   hands; // false: the full-screen viewer, the rosary alone (Jason 2026-12-19)
@@ -76,30 +88,45 @@ class _RosaryPictureState extends State<RosaryPicture> {
       builder: (_, cam, _) => TweenAnimationBuilder<Offset>(
         tween: Tween(end: Offset(n.at.x, n.at.y + n.half)),
         // a longer glide while the views crossfade: the hand travels to the new view's bead
-        duration: Duration(milliseconds: widget.from == null ? 450 : 850),
+        duration: Duration(milliseconds: widget.from == null ? 450 : 750),
         curve: Curves.easeInOut,
         // holder and pointer swap at once, so it reads as one hand (Jason 2026-12-20)
         builder: (_, hand, _) => TweenAnimationBuilder<double>(
           key: ValueKey(widget.pulse),
           tween: Tween(begin: 0, end: 1),
           duration: const Duration(milliseconds: 450 + 1100),
-          builder: (_, t, _) => CustomPaint(
-            size: Size.infinite,
-            painter: _Painter(
-              widget.layers,
-              widget.parts,
-              cam,
-              n,
-              hand,
-              widget.dark,
-              flareAt(t),
-              widget.node < 0 ? 1 : 0,
-              widget.hands,
-              widget.from,
-              widget.mix,
-              widget.layer,
-            ),
-          ),
+          builder: (_, t, _) {
+            final direct = widget.from != null && widget.fromCamera != null;
+            final drawCam = direct ? widget.camera : cam;
+            final drawHand = direct
+                ? _screenHand(
+                    widget.from!,
+                    widget.fromCamera!,
+                    widget.fromNode ?? 0,
+                    n,
+                    drawCam,
+                    widget.mix,
+                  )
+                : hand;
+            return CustomPaint(
+              size: Size.infinite,
+              painter: _Painter(
+                widget.layers,
+                widget.parts,
+                drawCam,
+                n,
+                drawHand,
+                widget.dark,
+                flareAt(t),
+                widget.node < 0 ? 1 : 0,
+                widget.hands,
+                widget.from,
+                widget.fromCamera,
+                widget.mix,
+                widget.layer,
+              ),
+            );
+          },
         ),
       ),
     );
@@ -125,6 +152,29 @@ double flareAt(double t) {
   _ => (Offset(n.at.x, n.at.y), n.half * 2.2 + 18),
 };
 
+/// Screen-space hand glide from [from]'s node under [fc] to [to] under [tc], returned in [tc]'s canvas coords.
+Offset _screenHand(
+  ViewLayers from,
+  RosaryCamera fc,
+  int fromNode,
+  Node to,
+  RosaryCamera tc,
+  double mix,
+) {
+  final nodes = from.plan.nodes;
+  final fn = nodes[fromNode.clamp(0, nodes.length - 1)];
+  final p0 = Offset(
+    fc.dx + fn.at.x * fc.scale,
+    fc.dy + (fn.at.y + fn.half) * fc.scale,
+  );
+  final p1 = Offset(
+    tc.dx + to.at.x * tc.scale,
+    tc.dy + (to.at.y + to.half) * tc.scale,
+  );
+  final p = Offset.lerp(p0, p1, mix)!;
+  return (p - Offset(tc.dx, tc.dy)) / tc.scale;
+}
+
 class _Painter extends CustomPainter {
   _Painter(
     this.l,
@@ -137,6 +187,7 @@ class _Painter extends CustomPainter {
     this.hold,
     this.hands,
     this.from,
+    this.fromCam,
     this.mix,
     this.layer,
   );
@@ -150,26 +201,28 @@ class _Painter extends CustomPainter {
   final double hold; // 1 = holder hand, 0 = pointer hand
   final bool hands; // false: only the glow is drawn, no hand
   final ViewLayers? from; // crossfading out
+  final RosaryCamera? fromCam; // optional steady camera for [from]
   final double mix; // the current view's share of the crossfade
   final PictureLayer layer;
+
+  /// Runs [draw] in camera [k]'s canvas coordinates.
+  void _in(Canvas c, RosaryCamera k, VoidCallback draw) {
+    c.save();
+    c.translate(k.dx, k.dy);
+    c.scale(k.scale);
+    draw();
+    c.restore();
+  }
 
   @override
   void paint(Canvas c, Size size) {
     final h = parts.hands;
-    c.save();
-    c.translate(cam.dx, cam.dy);
-    c.scale(cam.scale);
     if (layer == PictureLayer.light) {
-      _light(c);
-      return c.restore();
+      return _in(c, cam, () => _light(c));
     }
-    final f = from;
-    if (f != null && mix < 1) _img(c, f.back, 1 - mix);
-    _img(c, l.back, f == null ? 1 : mix);
+    final f = from, fc = fromCam ?? cam;
+    if (f != null && mix < 1) _in(c, fc, () => _img(c, f.back, 1 - mix));
     final n = node, point = 1 - hold;
-    final g = _glowAt(n);
-    if (point > 0) _pool(c, g.$1, g.$2, point);
-    // holder (compose_final.holding): palm on the crucifix, slid right, fully behind it
     final palm = h['palm'] as List,
         hs = (h['hold_scale'] as num).toDouble(),
         cx = l.plan.crucifixCentre;
@@ -177,25 +230,34 @@ class _Painter extends CustomPainter {
       cx.x - (palm[0] as num) * hs + (h['hold_dx'] as num),
       cx.y - (palm[1] as num) * hs,
     );
-    if (hold > 0 && hands) {
-      _hand(c, parts['hand:holder_H2'], holdAt, hs, hold);
-    }
-    // pointer (compose_final.pointing): thumb tip just below the bead, fingers behind, thumb in front
     final tip = h['tip'] as List, s = (h['point_scale'] as num).toDouble();
     final t = Offset(hand.dx + 12 * s, hand.dy + (h['tip_gap'] as num) * s);
     final at = Offset(t.dx - (tip[0] as num) * s, t.dy - (tip[1] as num) * s);
-    if (point > 0 && hands) {
-      _hand(c, parts['hand:pointer_P2_fingers'], at, s, point);
+    _in(c, cam, () {
+      _img(c, l.back, f == null ? 1 : mix);
+      final g = _glowAt(n);
+      if (point > 0) _pool(c, g.$1, g.$2, point * (fromCam == null ? 1 : mix));
+      if (hold > 0 && hands) {
+        _hand(c, parts['hand:holder_H2'], holdAt, hs, hold);
+      }
+      if (point > 0 && hands) {
+        _hand(c, parts['hand:pointer_P2_fingers'], at, s, point);
+      }
+    });
+    if (f != null && mix < 1) {
+      _in(c, fc, () {
+        _near(c, f, 1 - mix);
+        _img(c, f.front, 1 - mix);
+      });
     }
-    if (f != null && mix < 1) _near(c, f, 1 - mix);
-    _near(c, l, f == null ? 1 : mix);
-    if (f != null && mix < 1) _img(c, f.front, 1 - mix);
-    _img(c, l.front, f == null ? 1 : mix);
-    if (point > 0 && hands) {
-      _hand(c, parts['hand:pointer_P2_thumb'], at, s, point);
-    }
-    if (layer == PictureLayer.all) _light(c);
-    c.restore();
+    _in(c, cam, () {
+      _near(c, l, f == null ? 1 : mix);
+      _img(c, l.front, f == null ? 1 : mix);
+      if (point > 0 && hands) {
+        _hand(c, parts['hand:pointer_P2_thumb'], at, s, point);
+      }
+      if (layer == PictureLayer.all) _light(c);
+    });
   }
 
   /// The current piece's shine and lens flare, over the thumb (and, on the praying screen, over the prayer box).
@@ -387,6 +449,7 @@ class _Painter extends CustomPainter {
       o.hold != hold ||
       o.hands != hands ||
       o.from != from ||
+      o.fromCam != fromCam ||
       o.mix != mix ||
       o.layer != layer;
 }

@@ -260,7 +260,7 @@ ViewPlan _strand(
     b.sprites.addAll(t.sprites);
     srun = t.run;
   }
-  // nodes bottom to top: bottom Our Father (decade 1: the medal), Aves 1-10, top Our Father (decade 5: the chain)
+  // nodes bottom to top: bottom Our Father (decade 1: medal), Aves 1-10, Glory Be chain, top Our Father (decades 1-4)
   if (d == 1) {
     final cp = sh.part('CP'), m = v.medal.m;
     final w = sh.w(cp) / 2, h = sh.h(cp) / 2;
@@ -278,9 +278,18 @@ ViewPlan _strand(
     b.ave(297 + 144.0 * (10 - n), ave(d, n));
   }
   if (d < 5) {
+    // Glory Be & Fatima Prayer on the chain center between Ave 10 (297) and top Pater (99) (Jason 2026-12-21)
+    b.nodes.add(Node(b.to(0, 198), 0, 'chain'));
     b.pater(99, d + 1);
   } else {
-    b.nodes.add(Node(b.to(0, 247), 0, 'chain'));
+    // Decade 5: center of the chain section above Ave 10 leading to the medal (Jason 2026-12-21)
+    b.nodes.add(
+      Node(
+        _d5ChainMid(b.nodes.last, b.to(0, 198), runs.first.curve),
+        0,
+        'chain',
+      ),
+    );
   }
   final plan = ViewPlan(
     chains: runs,
@@ -294,4 +303,14 @@ ViewPlan _strand(
   );
   if (srun != null) plan.strandRuns.add(srun);
   return plan;
+}
+
+/// Arc-length midpoint of decade 5's top chain from Ave 10's top edge through [jt] up to the medal eye.
+Pt _d5ChainMid(Node ave10, Pt jt, Curve top) {
+  final topEdge = ave10.at.y - ave10.half;
+  final seg1 = math.max(0.0, topEdge - jt.y);
+  final seg2 = math.max(0.0, top.len - overlap);
+  final half = (seg1 + seg2) / 2;
+  if (half <= seg1) return pt(ave10.at.x, topEdge - half);
+  return top.p(top.index(overlap + half - seg1));
 }

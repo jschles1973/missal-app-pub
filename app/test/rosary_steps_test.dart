@@ -18,17 +18,18 @@ void main() {
     );
   });
 
-  test('decade 1 Our Father on the decade-1 view at its first node (the medal); announcements are Stage', () {
-    final i = s.indexWhere((x) => x.view == 1 && x.prayer == 'pater');
-    expect(s[i].prayer, 'pater');
-    expect(s[i].node, 0);
-    expect(s[i - 1].mode, RosaryMode.stage);
-    expect(s[i - 1].view, 1); // announced on the decade's own view
-    final d2 = s.indexWhere((x) => x.view == 2);
+  test('opening Glory Be and First Mystery stay on opening view; decade 1 starts at Ave 1 (Jason 2026-12-21)', () {
+    final glory = s.firstWhere((x) => x.prayer == 'gloria');
+    final i = s.indexOf(glory);
+    expect((glory.view, glory.node, glory.mode), (0, 5, RosaryMode.pray));
     expect(
-      s[d2].mode,
-      RosaryMode.stage,
-    ); // decade 2 view appears at its announcement
+      (s[i + 1].view, s[i + 1].node, s[i + 1].mode),
+      (0, 5, RosaryMode.stage),
+    );
+    expect((s[i + 2].view, s[i + 2].node, s[i + 2].prayer), (0, 6, 'pater'));
+    expect((s[i + 3].view, s[i + 3].node, s[i + 3].prayer), (1, 1, 'ave'));
+    final d2 = s.indexWhere((x) => x.view == 2);
+    expect(s[d2].mode, RosaryMode.stage);
     expect(
       s
           .where((x) => x.view >= 1 && x.prayer == 'ave')
@@ -127,12 +128,12 @@ void main() {
     },
   );
 
-  test('opening Glory Be on the second Our Father bead, first decade Our Father on the medal (Jason 2026-12-20)', () {
+  test('every decade Glory Be and Fatima Prayer point to node 11 (the chain above Ave 10)', () {
     final s = rosarySteps();
-    final glory = s.firstWhere((x) => x.prayer == 'gloria');
-    expect(
-      (glory.view, glory.node),
-      (0, 6),
-    ); // the bead before the medal, not the chain
+    for (var d = 1; d <= 5; d++) {
+      final g = s.firstWhere((x) => x.view == d && x.prayer == 'gloria');
+      final f = s.firstWhere((x) => x.view == d && x.prayer == 'fatima');
+      expect((g.node, f.node), (11, 11), reason: 'decade $d');
+    }
   });
 }
