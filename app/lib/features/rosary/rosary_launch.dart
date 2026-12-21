@@ -1,6 +1,6 @@
-// The Rosary's launch screen (Jason 2026-12-17/18, style guide §9), on one phone screen without scrolling: Choose
-// Mysteries and Prayers (four cards, Mystery art, Prayers: Opening / Closing), Choose the Rosary (its opening laid
-// on its side, ‹ ›, expand), Reading Options (AI Voice Mode: Off | Leader | Full), More Settings, Begin Rosary. R23.
+// The Rosary's launch screen (Jason 2026-12-17/18/21, style guide §9), on one phone screen without scrolling: Choose
+// Mysteries and Prayers (four cards, Mystery art, Prayers: Opening / Closing), Choose Rosary and Reading Options
+// (rosary strip ‹ › expand + AI Voice Mode: Off | Leader | Full), More Settings, Begin / Continue Rosary. R23.
 import 'package:flutter/material.dart';
 
 import '../../data/rosary_mysteries.dart';
@@ -55,11 +55,11 @@ class RosaryLaunch extends StatelessWidget {
       ListenableBuilder(
         listenable: sound,
         builder: (context, _) => SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(14, 6, 14, 8),
+          padding: const EdgeInsets.fromLTRB(14, 4, 14, 6),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const LaunchHeading('Choose Mysteries and Prayers'),
+              const LaunchHeading('Choose Mysteries and Prayers', bottom: 8),
               MysteryCards(mysteries: mysteries, group: group, onPick: onPick),
               _labelled(context, 'Mystery art', _art(context)),
               _labelled(
@@ -77,24 +77,26 @@ class RosaryLaunch extends StatelessWidget {
                   ],
                 ),
               ),
-              const LaunchDivider(),
-              const LaunchHeading('Choose the Rosary'),
+              const LaunchDivider(space: 10),
+              const LaunchHeading(
+                'Choose Rosary and Reading Options',
+                singleLine: true,
+                bottom: 8,
+              ),
               _rosaryCard(context),
-              const LaunchDivider(),
-              const LaunchHeading('Reading Options'),
               _labelled(
                 context,
                 'AI Voice Mode',
                 VoiceModeSwitch(sound: sound),
                 labelWidth: 122,
               ),
-              const LaunchDivider(),
+              const LaunchDivider(space: 8),
               ActionButton(
                 key: const Key('rosary-more-settings'),
                 label: 'More Settings',
                 onTap: onSettings,
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               _beginButtons(),
             ],
           ),
@@ -138,7 +140,7 @@ class RosaryLaunch extends StatelessWidget {
   }) {
     final t = context.tokens;
     return Padding(
-      padding: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.only(top: 6),
       child: Row(
         children: [
           SizedBox(
@@ -162,6 +164,7 @@ class RosaryLaunch extends StatelessWidget {
   Widget _art(BuildContext context) {
     final t = context.tokens, m = context.material;
     return Container(
+      height: 44,
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
         border: Border.all(color: m.edge),
@@ -199,7 +202,7 @@ class RosaryLaunch extends StatelessWidget {
       key: Key('$which-prayers'),
       role: SurfaceRole.control,
       onTap: onTap,
-      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -243,9 +246,9 @@ class RosaryLaunch extends StatelessWidget {
     return Stack(
       children: [
         RaisedSurface(
-          padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
+          padding: const EdgeInsets.fromLTRB(4, 6, 4, 6),
           child: SizedBox(
-            height: 80,
+            height: 76,
             child: Row(
               children: [
                 arrow('rosary-prev', 'Previous rosary', Icons.chevron_left, -1),

@@ -49,12 +49,11 @@ class RosaryReader extends ChangeNotifier {
   /// The phone moves on by itself only when reading everything.
   bool get autoAdvance => on && sound.mode == ReadMode.all;
 
-  /// True Rosary mute: silences voice and ambient loops without pausing progression (Jason 2026-12-21).
+  /// True Rosary mute: silences voice and ambient loops without pausing or advancing (Jason 2026-12-21).
   void setMuted(bool v) {
     if (muted == v) return;
     muted = v;
     speech.setVolume(v ? 0.0 : 1.0).catchError((Object _) {});
-    if (v && speaking) speech.stop().catchError((Object _) {});
     _soundChanged();
     notifyListeners();
   }

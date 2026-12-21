@@ -43,16 +43,11 @@ extension _RosaryControls on _RosaryScreenState {
     a.previous = () => _go(-1);
   }
 
-  /// True Rosary mute (Jason 2026-12-21): deadens all in-app Rosary sound without pausing progression.
+  /// True Rosary mute (Jason 2026-12-21): deadens all in-app Rosary sound without pausing, advancing, or restarting.
   void _toggleMute() {
     final next = !reader.muted;
     reader.setMuted(next);
     if (!next && reader.suspended) reader.setSuspended(false);
-    if (!next && reader.on && reader.speaking) {
-      reader.cancel().then((_) {
-        if (mounted && reader.on) _read();
-      });
-    }
     _syncMedia();
   }
 
@@ -91,11 +86,11 @@ extension _RosaryControls on _RosaryScreenState {
     _syncMedia();
   }
 
-  /// The mute button at the top: deadens all in-app Rosary sound without pausing progression (Jason 2026-12-21).
+  /// The mute button at the top: speaker with waves when audible, crossed-out speaker when muted (Jason 2026-12-21).
   Widget _muteButton() => IconButton(
     key: const Key('rosary-mute'),
     tooltip: reader.muted ? 'Unmute Rosary' : 'Mute Rosary',
-    icon: Icon(reader.muted ? Icons.volume_up : Icons.volume_off),
+    icon: Icon(reader.muted ? Icons.volume_off : Icons.volume_up),
     onPressed: _toggleMute,
   );
 

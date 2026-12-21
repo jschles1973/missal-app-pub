@@ -65,12 +65,43 @@ class VoiceInfo {
   final bool network;
 }
 
+/// Where to resume an utterance after a mid-prayer mute/unmute without advancing or restarting (Jason 2026-12-21).
+int resumeWordOffset(
+  String text,
+  int offset,
+  int cursor,
+  int elapsedMs,
+  double speed,
+) {
+  int i;
+  if (cursor > offset) {
+    i = cursor;
+  } else if (elapsedMs < 250) {
+    return offset;
+  } else {
+    i = (offset + (elapsedMs * speed / 65).round()).clamp(offset, text.length);
+    while (i < text.length && !RegExp(r'[\s,;:.!?—–-]').hasMatch(text[i])) {
+      i++;
+    }
+  }
+  while (i < text.length && RegExp(r'[\s,;:.!?—–-]').hasMatch(text[i])) {
+    i++;
+  }
+  return i;
+}
+
 /// Android's and iOS's built-in voices through flutter_tts.
 class PhoneSpeech implements Speech {
   final _tts = FlutterTts();
   Future<void>? _ready;
   List<VoiceInfo>? _voices;
   double _volume = 1.0;
+  int _gen = 0;
+  bool _restarting = false;
+  String? _text;
+  double _speed = 1;
+  int _offset = 0, _cursor = 0;
+  DateTime _chunkStart = DateTime.now();
   @override
   void Function(int start, int end)? onWord;
 
@@ -88,7 +119,12 @@ class PhoneSpeech implements Speech {
       IosTextToSpeechAudioCategoryOptions.duckOthers,
     ]);
     // Android onRangeStart / iOS willSpeakRange: the word now being said (Jason 2026-12-17, word highlight)
-    _tts.setProgressHandler((_, start, end, _) => onWord?.call(start, end));
+    _tts.setProgressHandler((_, start, end, _) {
+      if (_restarting) return; // ignore late callbacks from a flushed chunk
+      final a = _offset + start, b = _offset + end;
+      _cursor = b;
+      onWord?.call(a, b);
+    });
   }();
 
   @override
@@ -112,22 +148,55 @@ class PhoneSpeech implements Speech {
 
   @override
   Future<void> setVolume(double volume) async {
-    _volume = volume.clamp(0.0, 1.0);
+    final v = volume.clamp(0.0, 1.0);
+    if (v == _volume) return;
+    _volume = v;
+    final text = _text;
+    if (text != null) {
+      // swap volume seamlessly at the next word without advancing or restarting (Jason 2026-12-21)
+      final elapsed = DateTime.now().difference(_chunkStart).inMilliseconds;
+      _offset = resumeWordOffset(text, _offset, _cursor, elapsed, _speed);
+      _cursor = _offset;
+      _restarting = true;
+      await _tts.stop();
+      return;
+    }
     await _start();
     await _tts.setVolume(_volume);
   }
 
   @override
   Future<void> say(String text, {double speed = 1, double pitch = 1}) async {
+    final id = ++_gen;
     await _start();
-    await _tts.setVolume(_volume);
-    await _tts.setPitch(pitch);
-    await _tts.setSpeechRate(speed / 2); // the plugin's 0.5 is the normal pace
-    await _tts.speak(text);
+    if (id != _gen) return;
+    _text = text;
+    _speed = speed;
+    _offset = 0;
+    _cursor = 0;
+    while (id == _gen) {
+      _restarting = false;
+      final chunk = _offset >= text.length ? '' : text.substring(_offset);
+      if (chunk.isEmpty) break;
+      _chunkStart = DateTime.now();
+      await _tts.setVolume(_volume);
+      await _tts.setPitch(pitch);
+      await _tts.setSpeechRate(
+        speed / 2,
+      ); // the plugin's 0.5 is the normal pace
+      await _tts.speak(chunk);
+      if (id != _gen || !_restarting) break;
+    }
+    if (id == _gen) _text = null;
   }
 
   @override
-  Future<void> stop() async => _tts.stop();
+  Future<void> stop() async {
+    _gen++;
+    _restarting = false;
+    _text = null;
+    await _tts.stop();
+  }
 }
 
 /// The Beelink: speech-dispatcher's command line (espeak-ng voice), one process per phrase.
