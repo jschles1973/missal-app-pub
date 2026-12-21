@@ -75,7 +75,13 @@
   "centerpiece_default_st_james": 94.27832705570495,
   "cord": 78.16560403689365,
   "cross_scallop_default": 102.60941941689144,
-  "paternoster_scallop": 101.742245165932
+  "paternoster_scallop": 101.742245165932,
+  "crucifix_alt": 103.14109111086941,
+  "centerpiece_alt_pillar": 93.14305155861219,
+  "ave_option_galician_granite": 103.06070948318381,
+  "ave_option_rioja_garnet": 61.31565985032138,
+  "ave_option_atlantic_sea_glass": 155.42649014248997,
+  "ave_option_golden_amber": 119.39133882940817
  },
  "sizes": {
   "ave_jet": [
@@ -97,6 +103,30 @@
   "paternoster_scallop": [
    89,
    85
+  ],
+  "crucifix_alt": [
+   193,
+   325
+  ],
+  "centerpiece_alt_pillar": [
+   162,
+   247
+  ],
+  "ave_option_galician_granite": [
+   91,
+   88
+  ],
+  "ave_option_rioja_garnet": [
+   91,
+   90
+  ],
+  "ave_option_atlantic_sea_glass": [
+   91,
+   89
+  ],
+  "ave_option_golden_amber": [
+   91,
+   88
   ]
  },
  "chain": {
@@ -121,5 +151,72 @@
    166.12404661924757
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "cross_scallop_default": {
+   "CX": [
+    97.909902326569,
+    27.28470226775312
+   ],
+   "CX_centroid": [
+    98.40791841631673,
+    166.12404661924757
+   ]
+  },
+  "crucifix_alt": {
+   "CX": [
+    92.75353342524835,
+    27.536920295781794
+   ],
+   "CX_centroid": [
+    95.26462006850184,
+    167.12296503023384
+   ]
+  },
+  "centerpiece_default_st_james": {
+   "CP": [
+    78.18386432790405,
+    218.5537012509198
+   ]
+  },
+  "centerpiece_alt_pillar": {
+   "CP": [
+    79.85639370713997,
+    229.2307462686567
+   ]
+  }
+ },
+ "chains": {
+  "cord": {
+   "body": 93.0,
+   "iscord": true,
+   "size": [
+    96,
+    492
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "cross_scallop_default",
+   "crucifix_alt"
+  ],
+  "centerpieces": [
+   "centerpiece_default_st_james",
+   "centerpiece_alt_pillar"
+  ],
+  "paters": [
+   "paternoster_scallop"
+  ],
+  "aves": [
+   "ave_jet",
+   "ave_option_galician_granite",
+   "ave_option_rioja_garnet",
+   "ave_option_atlantic_sea_glass",
+   "ave_option_golden_amber"
+  ],
+  "chains": [
+   "cord"
+  ]
+ }
 }

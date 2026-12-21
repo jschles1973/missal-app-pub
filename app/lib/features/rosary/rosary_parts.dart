@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 
 import '../../domain/rosary/geometry.dart';
 import '../../domain/rosary/plan.dart';
+import '../../domain/rosary/rosary_custom.dart';
 import '../../domain/rosary/sheet.dart';
 
 class RosaryParts {
@@ -25,13 +26,19 @@ class RosaryParts {
     return (await codec.getNextFrame()).image;
   }
 
-  static Future<RosaryParts> load(String id, {AssetBundle? bundle}) async {
+  static Future<RosaryParts> load(
+    String id, {
+    RosaryCustom? custom,
+    AssetBundle? bundle,
+  }) async {
     final b = bundle ?? rootBundle;
-    final sheet = RosarySheet(
-      id,
-      jsonDecode(await b.loadString('assets/rosary/$id/sheet.json'))
-          as Map<String, dynamic>,
-    );
+    final raw = jsonDecode(
+      await b.loadString('assets/rosary/$id/sheet.json'),
+    ) as Map<String, dynamic>;
+    final applied = custom == null || custom.isEmpty
+        ? raw
+        : custom.applyToSheetJson(raw);
+    final sheet = RosarySheet(id, applied);
     final geo = RosaryGeometry(
       jsonDecode(await b.loadString('assets/rosary/geometry.json'))
           as Map<String, dynamic>,
@@ -39,14 +46,34 @@ class RosaryParts {
     final hands = jsonDecode(
       await b.loadString('assets/rosary/hands/hands.json'),
     ) as Map<String, dynamic>;
-    final names = [...sheet.sizeNames, 'chain_tile'];
+    final cfg = sheet.cfg;
+    final names = <String>{
+      for (final v in (cfg['parts'] as Map).values) v as String,
+      for (final k in const [
+        'ave_palette',
+        'pater_palette',
+        'decade_sequence',
+        'intro_sequence_aves',
+      ])
+        for (final v in (cfg[k] as List?) ?? const []) v as String,
+      if (cfg['construction'] == 'double_chain') ...const [
+        'connector_ex',
+        'connector_triangle',
+      ],
+    };
+    for (final n in names.toList()) {
+      if (sheet.nohole.contains(n)) names.add('$n.nohole');
+    }
     final images = <String, ui.Image>{};
-    for (final n in names.toSet()) {
+    for (final n in names) {
+      if (!sheet.sizeNames.contains(n)) continue;
       images[n] = await _decode(
         b,
         'assets/rosary/$id/$n.webp',
       ); // WebP q90 (Jason 2026-12-19)
     }
+    final tileName = (applied['chain_tile_name'] as String?) ?? 'chain_tile';
+    images['chain_tile'] = await _decode(b, 'assets/rosary/$id/$tileName.webp');
     for (final h in ['holder_H2', 'pointer_P2_fingers', 'pointer_P2_thumb']) {
       images['hand:$h'] = await _decode(b, 'assets/rosary/hands/$h.png');
     }
