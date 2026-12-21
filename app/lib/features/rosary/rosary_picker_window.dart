@@ -6,6 +6,8 @@ import '../../ui/theme/materials.dart';
 import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/surface/ornaments.dart';
 import '../../ui/widgets/surface/raised.dart';
+import 'customize_icon.dart';
+import 'rosary_custom_screen.dart';
 import 'rosary_thumb.dart';
 import 'rosary_viewer_screen.dart';
 import 'rosary_views.dart';
@@ -95,6 +97,12 @@ class _RosaryPickerWindowState extends State<RosaryPickerWindow> {
                           ],
                           onChanged: (id) => id == null ? null : _pick(id),
                         ),
+                      ),
+                      RosaryCustomizeButton(
+                        color: m.cardInk,
+                        size: 22,
+                        onPressed: () =>
+                            RosaryCustomScreen.open(context, preset),
                       ),
                       IconButton(
                         key: const Key('picker-full-screen'),

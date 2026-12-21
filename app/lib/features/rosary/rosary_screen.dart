@@ -18,6 +18,7 @@ import '../../domain/rosary/sheet.dart';
 import '../../domain/rosary/view_fit.dart';
 import '../../platform/media_session.dart';
 import '../../platform/screen_state.dart';
+import '../../state/rosary_custom_store.dart';
 import '../../state/rosary_progress.dart';
 import '../../state/rosary_sound.dart';
 import '../../state/settings.dart';
@@ -110,6 +111,7 @@ class _RosaryScreenState extends State<RosaryScreen>
           .cast<String, String>();
     });
     sound.load().catchError((Object _) {});
+    RosaryCustomStore.instance.load().catchError((Object _) {});
     RosaryProgressStore.load().then(
       (p) => mounted ? _set(() => saved = p) : null,
     );
@@ -139,6 +141,7 @@ class _RosaryScreenState extends State<RosaryScreen>
 
   void _changed() {
     if (!mounted) return;
+    if (views[step.view] == null) _prepare();
     setState(() {});
     _syncMedia();
   }
@@ -236,7 +239,9 @@ class _RosaryScreenState extends State<RosaryScreen>
     final n = (at + d).clamp(0, steps.length - 1);
     if (n == at) return;
     final was = step;
-    if (reader.speaking) reader.cancel(); // cut off at once (B12)
+    if (reader.speaking || reader.canResume) {
+      reader.cancel(); // cut off and clear paused word on step change (B12)
+    }
     final change = was.view != steps[n].view && views[was.view] != null;
     _trans++;
     setState(() {
@@ -282,13 +287,17 @@ class _RosaryScreenState extends State<RosaryScreen>
     if (reader.on) _read(wait: const Duration(milliseconds: 300));
   }
 
-  /// Read aloud on or off; on reads the current step at once.
+  /// Read aloud on or off; pauses right on the current word and resumes there on Play (Jason 2026-12-21).
   void _toggleRead() {
     setState(() {
       reader.on = !reader.on;
       if (reader.on) reader.setSuspended(false);
     });
-    reader.on ? _read() : reader.cancel();
+    if (reader.on) {
+      reader.canResume ? reader.resume() : _read();
+    } else {
+      reader.pause();
+    }
     _syncMedia();
   }
 

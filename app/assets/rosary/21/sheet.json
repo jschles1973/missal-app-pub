@@ -78,7 +78,17 @@
   "centerpiece_default": 155.5720881282685,
   "chain": 150.8005006426721,
   "crucifix_default": 139.1771836824436,
-  "paternoster_scarlet_rose": 85.45942029121024
+  "paternoster_scarlet_rose": 85.45942029121024,
+  "crucifix_alt_rose_trellis": 125.81422052460988,
+  "crucifix_alt_lily_vine": 149.8081319909078,
+  "centerpiece_alt_our_lady_rosary": 137.04823474505724,
+  "centerpiece_alt_immaculate_heart": 144.70373305225232,
+  "paternoster_option_ivory_rose": 203.15979929944666,
+  "paternoster_option_pink_peony": 173.46345168948562,
+  "paternoster_option_golden_rosebud": 132.85869217326626,
+  "ave_option_jade_leaf": 145.09715744387,
+  "ave_option_blush_pearl": 175.59312384445784,
+  "ave_option_dewdrop": 155.78524206704756
  },
  "sizes": {
   "ave_emerald_green": [
@@ -100,6 +110,46 @@
   "paternoster_scarlet_rose": [
    157,
    148
+  ],
+  "crucifix_alt_rose_trellis": [
+   173,
+   282
+  ],
+  "crucifix_alt_lily_vine": [
+   194,
+   263
+  ],
+  "centerpiece_alt_our_lady_rosary": [
+   200,
+   253
+  ],
+  "centerpiece_alt_immaculate_heart": [
+   202,
+   259
+  ],
+  "paternoster_option_ivory_rose": [
+   157,
+   147
+  ],
+  "paternoster_option_pink_peony": [
+   157,
+   138
+  ],
+  "paternoster_option_golden_rosebud": [
+   141,
+   157
+  ],
+  "ave_option_jade_leaf": [
+   113,
+   200
+  ],
+  "ave_option_blush_pearl": [
+   135,
+   200
+  ],
+  "ave_option_dewdrop": [
+   112,
+   200
   ]
  },
  "chain": {
@@ -124,5 +174,92 @@
    127.89209946828508
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default": {
+   "CX": [
+    78.15217825160464,
+    17.181288915036525
+   ],
+   "CX_centroid": [
+    78.3917503625329,
+    127.89209946828508
+   ]
+  },
+  "crucifix_alt_rose_trellis": {
+   "CX": [
+    89.49675255211199,
+    16.783260233918128
+   ],
+   "CX_centroid": [
+    86.45835425383542,
+    143.55018131101812
+   ]
+  },
+  "crucifix_alt_lily_vine": {
+   "CX": [
+    97.28115942028985,
+    2.8098290598290596
+   ],
+   "CX_centroid": [
+    96.56066874468688,
+    122.59971663360726
+   ]
+  },
+  "centerpiece_default": {
+   "CP": [
+    82.45818033455733,
+    206.03851359665313
+   ]
+  },
+  "centerpiece_alt_our_lady_rosary": {
+   "CP": [
+    99.49748743718592,
+    236.0051952798663
+   ]
+  },
+  "centerpiece_alt_immaculate_heart": {
+   "CP": [
+    100.5154022668799,
+    241.7389649923896
+   ]
+  }
+ },
+ "chains": {
+  "chain": {
+   "body": 19.0,
+   "iscord": false,
+   "size": [
+    36,
+    437
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default",
+   "crucifix_alt_rose_trellis",
+   "crucifix_alt_lily_vine"
+  ],
+  "centerpieces": [
+   "centerpiece_default",
+   "centerpiece_alt_our_lady_rosary",
+   "centerpiece_alt_immaculate_heart"
+  ],
+  "paters": [
+   "paternoster_scarlet_rose",
+   "paternoster_option_ivory_rose",
+   "paternoster_option_pink_peony",
+   "paternoster_option_golden_rosebud"
+  ],
+  "aves": [
+   "ave_emerald_green",
+   "ave_option_jade_leaf",
+   "ave_option_blush_pearl",
+   "ave_option_dewdrop"
+  ],
+  "chains": [
+   "chain"
+  ]
+ }
 }

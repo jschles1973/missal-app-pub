@@ -220,4 +220,45 @@ void main() {
     expect(est, greaterThan(0));
     expect(text[est - 1], ' ');
   });
+
+  test('Pause stops on the current word and Play resumes right on that word (R23.20)', () async {
+    final speech = StandInSpeech(msPerLetter: 30);
+    final sound = RosarySound()
+      ..mode = ReadMode.all
+      ..speed = 1;
+    final r = RosaryReader(sound, speech: speech)..on = true;
+    var moved = false;
+    final first = r.read([
+      ('Hail Mary, full of grace, the Lord is with thee.', null),
+    ], () => moved = true);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    // Simulate TTS reporting word "full" (index 11..15) right before Pause
+    speech.onWord?.call(11, 15);
+    await r.pause();
+    await first;
+    expect(r.speaking, isFalse);
+    expect(r.canResume, isTrue);
+    expect(moved, isFalse);
+    expect(r.word.value, (part: 0, start: 11, end: 15));
+
+    // Resuming starts right on "full" instead of restarting from "Hail Mary"
+    r.on = true;
+    await r.resume();
+    expect(speech.spoken.last, 'full of grace, the Lord is with thee.');
+    expect(moved, isTrue);
+    expect(r.canResume, isFalse);
+
+    // Navigating away (cancel) clears any paused bookmark
+    r.on = true;
+    final second = r.read([('Glory be to the Father.', null)], () {});
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    speech.onWord?.call(6, 8);
+    await r.pause();
+    await second;
+    expect(r.canResume, isTrue);
+    await r.cancel();
+    expect(r.canResume, isFalse);
+    expect(r.word.value, isNull);
+    r.dispose();
+  });
 }

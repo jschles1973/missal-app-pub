@@ -78,7 +78,14 @@
   "centerpiece_default_victorious": 124.88578127689848,
   "crucifix_default_sword": 115.40989791330975,
   "paracord_camo": 83.8840028193828,
-  "paternoster_wood_spacers": 111.38646808942248
+  "paternoster_wood_spacers": 111.38646808942248,
+  "crucifix_alt_st_benedict": 86.45471457066652,
+  "centerpiece_alt_defender": 119.81501938866784,
+  "ave_option_dark_wood": 58.8055532299233,
+  "ave_option_black_onyx": 34.651953501735264,
+  "ave_option_walnut_brown": 76.80456559808205,
+  "ave_option_weathered_wood": 105.09775692586601,
+  "paracord_black_red": 44.32888457774567
  },
  "sizes": {
   "ave_dark_wood": [
@@ -100,6 +107,34 @@
   "paternoster_wood_spacers": [
    108,
    135
+  ],
+  "crucifix_alt_st_benedict": [
+   200,
+   403
+  ],
+  "centerpiece_alt_defender": [
+   191,
+   274
+  ],
+  "ave_option_dark_wood": [
+   108,
+   107
+  ],
+  "ave_option_black_onyx": [
+   108,
+   108
+  ],
+  "ave_option_walnut_brown": [
+   106,
+   108
+  ],
+  "ave_option_weathered_wood": [
+   108,
+   106
+  ],
+  "paracord_black_red": [
+   85,
+   572
   ]
  },
  "chain": {
@@ -124,5 +159,81 @@
    201.33302867038677
   ]
  },
- "nohole": []
+ "nohole": [],
+ "part_eyes": {
+  "crucifix_default_sword": {
+   "CX": [
+    112.04807970804612,
+    18.7959618412522
+   ],
+   "CX_centroid": [
+    110.8529440061574,
+    201.33302867038677
+   ]
+  },
+  "crucifix_alt_st_benedict": {
+   "CX": [
+    99.51621477937267,
+    22.63787623484323
+   ],
+   "CX_centroid": [
+    99.25044221698113,
+    198.78862028301887
+   ]
+  },
+  "centerpiece_default_victorious": {
+   "CP": [
+    95.748078169862,
+    253.2276867030965
+   ]
+  },
+  "centerpiece_alt_defender": {
+   "CP": [
+    97.39914772727272,
+    253.4379188712522
+   ]
+  }
+ },
+ "chains": {
+  "paracord_camo": {
+   "body": 79.0,
+   "iscord": true,
+   "size": [
+    81,
+    552
+   ]
+  },
+  "paracord_black_red": {
+   "body": 83.0,
+   "iscord": true,
+   "size": [
+    85,
+    572
+   ]
+  }
+ },
+ "options": {
+  "crucifixes": [
+   "crucifix_default_sword",
+   "crucifix_alt_st_benedict"
+  ],
+  "centerpieces": [
+   "centerpiece_default_victorious",
+   "centerpiece_alt_defender"
+  ],
+  "paters": [
+   "paternoster_wood_spacers"
+  ],
+  "aves": [
+   "ave_dark_wood",
+   "ave_option_dark_wood",
+   "ave_option_black_onyx",
+   "ave_option_walnut_brown",
+   "ave_option_weathered_wood"
+  ],
+  "chains": [
+   "paracord_camo",
+   "paracord_black_red"
+  ]
+ }
 }

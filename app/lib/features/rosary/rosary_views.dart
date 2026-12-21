@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import '../../domain/rosary/decade_layout.dart';
 import '../../domain/rosary/intro_layout.dart';
 import '../../domain/rosary/plan.dart';
+import '../../state/rosary_custom_store.dart';
 import 'rosary_parts.dart';
 import 'view_render.dart';
 
@@ -65,14 +66,25 @@ const rosaryPresets = {
 };
 
 class RosaryViews extends ChangeNotifier {
-  RosaryViews(this.preset, this.look);
+  RosaryViews(this.preset, this.look, {RosaryCustomStore? custom})
+    : _custom = custom ?? RosaryCustomStore.instance {
+    _custom.addListener(_customChanged);
+  }
   String preset;
   RosaryLook look;
+  final RosaryCustomStore _custom;
   RosaryParts? _parts;
   final _views = <int, ViewLayers>{};
   final _pending = <int, Future<ViewLayers>>{};
   int _gen = 0;
   bool _closed = false; // the screen left while a view was still drawing
+
+  void _customChanged() {
+    if (_closed) return;
+    final id = _custom.lastChangedId;
+    if (id != null && id != preset) return;
+    reset(preset: preset);
+  }
 
   ViewLayers? operator [](int v) => _views[v];
 
@@ -99,7 +111,10 @@ class RosaryViews extends ChangeNotifier {
   }
 
   Future<ViewLayers> _render(int v, int gen, Set<int> keep) async {
-    _parts ??= await RosaryParts.load(preset);
+    _parts ??= await RosaryParts.load(
+      preset,
+      custom: _custom.forRosary(preset),
+    );
     final p = _parts!;
     final plan = v == 0
         ? introPlan(p.sheet, p.geometry)
@@ -147,6 +162,7 @@ class RosaryViews extends ChangeNotifier {
   @override
   void dispose() {
     _closed = true;
+    _custom.removeListener(_customChanged);
     for (final l in _views.values) {
       l.dispose();
     }

@@ -13,6 +13,8 @@ import '../../ui/widgets/screen_title.dart';
 import '../../ui/widgets/settings_button.dart';
 import '../../ui/widgets/surface/ornaments.dart';
 import '../../ui/widgets/surface/slide_switch.dart';
+import 'customize_icon.dart';
+import 'rosary_custom_screen.dart';
 import 'rosary_viewer_screen.dart';
 import 'rosary_views.dart';
 import 'voice_mode.dart';
@@ -215,6 +217,13 @@ class _SoundPanelState extends State<SoundPanel> {
                   Row(
                     children: [
                       Expanded(child: _style()),
+                      RosaryCustomizeButton(
+                        color: t.ink,
+                        onPressed: () => RosaryCustomScreen.open(
+                          context,
+                          widget.style.preset(),
+                        ),
+                      ),
                       IconButton(
                         key: const Key('sound-full-screen'),
                         tooltip: 'See it full screen',

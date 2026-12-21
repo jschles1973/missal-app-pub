@@ -38,6 +38,10 @@ class RosaryReader extends ChangeNotifier {
       false; // ambient sounds suspended while backgrounded or lock-paused
   bool speaking = false;
   int _token = 0;
+  List<SpokenPart> _parts = const [];
+  VoidCallback? _next;
+  int _partIdx = 0, _charOffset = 0;
+  bool _pausedAtWord = false;
 
   /// Speech-only respellings (responses.json "say"), e.g. lead -> leed.
   Map<String, String> respell = const {};
@@ -48,6 +52,9 @@ class RosaryReader extends ChangeNotifier {
 
   /// The phone moves on by itself only when reading everything.
   bool get autoAdvance => on && sound.mode == ReadMode.all;
+
+  /// True when paused mid-prayer so Play can resume right on that word (Jason 2026-12-21).
+  bool get canResume => _pausedAtWord && _parts.isNotEmpty;
 
   /// True Rosary mute: silences voice and ambient loops without pausing or advancing (Jason 2026-12-21).
   void setMuted(bool v) {
@@ -86,9 +93,28 @@ class RosaryReader extends ChangeNotifier {
     }
   }
 
-  /// Stops whatever is being said at once (the user moved on, or paused).
+  /// Pauses right on the current word (keeps highlight & bookmark) so Play resumes there (Jason 2026-12-21).
+  Future<void> pause() async {
+    if (!speaking) {
+      on = false;
+      notifyListeners();
+      return;
+    }
+    _token++;
+    _pausedAtWord = true;
+    on = false;
+    _speaking(false);
+    await speech.stop();
+  }
+
+  /// Stops whatever is being said and clears any paused word position (moving beads or restarting).
   Future<void> cancel() async {
     _token++;
+    _pausedAtWord = false;
+    _parts = const [];
+    _next = null;
+    _partIdx = 0;
+    _charOffset = 0;
     word.value = null;
     _speaking(false);
     await speech.stop();
@@ -106,6 +132,29 @@ class RosaryReader extends ChangeNotifier {
     List<SpokenPart> parts,
     VoidCallback next, {
     Duration wait = Duration.zero,
+  }) {
+    _pausedAtWord = false;
+    _parts = parts;
+    _next = next;
+    _partIdx = 0;
+    _charOffset = 0;
+    return _run(parts, next, wait: wait);
+  }
+
+  /// Resumes from the exact word where [pause] stopped without restarting the prayer (Jason 2026-12-21).
+  Future<void> resume() {
+    if (!canResume) return Future<void>.value();
+    final parts = _parts, next = _next!, p = _partIdx, c = _charOffset;
+    _pausedAtWord = false;
+    return _run(parts, next, startPart: p, startChar: c);
+  }
+
+  Future<void> _run(
+    List<SpokenPart> parts,
+    VoidCallback next, {
+    Duration wait = Duration.zero,
+    int startPart = 0,
+    int startChar = 0,
   }) async {
     final t = ++_token;
     if (wait > Duration.zero) await Future<void>.delayed(wait);
@@ -113,21 +162,31 @@ class RosaryReader extends ChangeNotifier {
     _speaking(true);
     await speech.setVolume(muted ? 0.0 : 1.0);
     if (sound.voice != _voice) await speech.useVoice(_voice = sound.voice);
-    for (final (i, (text, onStart)) in parts.indexed) {
+    for (var i = startPart; i < parts.length; i++) {
       if (t != _token) return;
-      onStart?.call();
+      _partIdx = i;
+      final (text, onStart) = parts[i];
+      if (i > startPart || startChar == 0) onStart?.call();
       if (text.trim().isEmpty) continue;
       final m = respellMapped(text, respell);
+      final off = i == startPart ? startChar.clamp(0, m.text.length) : 0;
+      _charOffset = off;
+      final chunk = off == 0 ? m.text : m.text.substring(off);
+      if (chunk.trim().isEmpty) continue;
       speech.onWord = (a, b) {
-        if (t != _token || a >= m.back.length) return;
+        final ra = off + a, rb = off + b;
+        if (t != _token || ra >= m.back.length) return;
+        _charOffset = ra;
         word.value = (
           part: i,
-          start: m.back[a],
-          end: m.back[b.clamp(a, m.back.length - 1)],
+          start: m.back[ra],
+          end: m.back[rb.clamp(ra, m.back.length - 1)],
         );
       };
-      await speech.say(m.text, speed: sound.speed, pitch: 0.95);
-      if (t == _token) word.value = null;
+      await speech.say(chunk, speed: sound.speed, pitch: 0.95);
+      if (t != _token) return;
+      word.value = null;
+      _charOffset = 0;
       if (parts.length > 1) {
         await Future<void>.delayed(
           const Duration(milliseconds: 700),
@@ -135,6 +194,10 @@ class RosaryReader extends ChangeNotifier {
       }
     }
     if (t != _token) return;
+    _parts = const [];
+    _next = null;
+    _partIdx = 0;
+    _charOffset = 0;
     _speaking(false);
     if (!on || sound.mode != ReadMode.all) return;
     await Future<void>.delayed(const Duration(milliseconds: 500));
