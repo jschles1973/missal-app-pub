@@ -162,39 +162,42 @@ class RosaryCustomPreview extends StatelessWidget {
             ),
           ),
           Divider(height: 12, color: m.edge.withValues(alpha: 0.3)),
-          Row(
-            children: [
-              for (var d = 1; d <= 5; d++)
-                Expanded(
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          _bead(pat.paterPart(d), 14, null),
-                          const SizedBox(width: 2),
-                          for (var b = 1; b <= 3; b++)
-                            _bead(
-                              pat.avePart(ave(d, b)),
-                              11,
-                              pat.variation(ave(d, b)),
-                            ),
-                        ],
+          // All 5 decades with Pater + all 10 Ave beads (1..10) so per-bead decade patterns are clear (Jason 2026-12-21)
+          for (var d = 1; d <= 5; d++)
+            Padding(
+              key: Key('preview-decade-$d'),
+              padding: const EdgeInsets.symmetric(vertical: 1.5),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 22,
+                    child: Text(
+                      'D$d',
+                      style: TextStyle(
+                        fontFamily: t.textFont,
+                        fontSize: 11,
+                        color: m.cardMuted,
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        'D$d',
-                        style: TextStyle(
-                          fontFamily: t.textFont,
-                          fontSize: 11,
-                          color: m.cardMuted,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-            ],
-          ),
+                  _bead(pat.paterPart(d), 16, null),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        for (var b = 1; b <= 10; b++)
+                          _bead(
+                            pat.avePart(ave(d, b)),
+                            14,
+                            pat.variation(ave(d, b)),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
         ],
       ),
     );

@@ -133,8 +133,7 @@ class _RosaryCustomScreenState extends State<RosaryCustomScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  customPartSection(
-                    context,
+                  CustomPartCarousel(
                     preset: widget.preset,
                     title: 'CRUCIFIX',
                     items: opts.crucifixes,
@@ -143,8 +142,7 @@ class _RosaryCustomScreenState extends State<RosaryCustomScreen> {
                         setState(() => _draft = _draft.copyWith(crucifix: v)),
                     keyPrefix: 'cx',
                   ),
-                  customPartSection(
-                    context,
+                  CustomPartCarousel(
                     preset: widget.preset,
                     title: 'CENTERPIECE',
                     items: opts.centerpieces,

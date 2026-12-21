@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:missal/domain/rosary/rosary_custom.dart';
 import 'package:missal/features/rosary/rosary_custom_screen.dart';
+import 'package:missal/features/rosary/rosary_custom_tiles.dart';
 import 'package:missal/features/rosary/rosary_picker_window.dart';
 import 'package:missal/state/rosary_custom_store.dart';
 import 'package:missal/ui/theme/materials.dart';
@@ -100,6 +101,18 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text('CHAIN / CORD'), findsOneWidget);
       expect(find.byKey(const Key('custom-accessories-tbd')), findsOneWidget);
+      // Live preview displays all 5 decades with 1 Pater + all 10 Ave beads (11 images per decade row)
+      for (var d = 1; d <= 5; d++) {
+        expect(
+          find.descendant(
+            of: find.byKey(Key('preview-decade-$d')),
+            matching: find.byType(Image),
+          ),
+          findsNWidgets(11),
+        );
+      }
+      expect(find.byKey(const Key('custom-row-cx')), findsOneWidget);
+      expect(find.byKey(const Key('custom-row-cp')), findsOneWidget);
       await t.tap(find.byKey(const Key('custom-cx-crucifix_alt_st_benedict')));
       await t.pump();
       await t.ensureVisible(
@@ -151,6 +164,32 @@ void main() {
       await t.tap(find.byKey(const Key('customize-rosary')));
       await t.pumpAndSettle();
       expect(find.byKey(const Key('custom-pater-mode')), findsOneWidget);
+
+      // Carousel shows left/right side-scroll controls when a row has >3 options
+      await t.pumpWidget(
+        MaterialApp(
+          key: const ValueKey('carousel-test'),
+          theme: buildTheme(MissalTokens.dark, ThemeMaterial.vespers),
+          home: Scaffold(
+            body: CustomPartCarousel(
+              preset: '21',
+              title: 'CRUCIFIX',
+              items: const [
+                'crucifix_default',
+                'crucifix_alt_rose_trellis',
+                'crucifix_alt_lily_vine',
+                'paternoster_scarlet_rose',
+              ],
+              active: 'crucifix_default',
+              onPick: (_) {},
+              keyPrefix: 'cx',
+            ),
+          ),
+        ),
+      );
+      await t.pump();
+      expect(find.byKey(const Key('custom-scroll-left-cx')), findsOneWidget);
+      expect(find.byKey(const Key('custom-scroll-right-cx')), findsOneWidget);
     },
   );
 }

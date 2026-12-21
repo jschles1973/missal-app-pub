@@ -38,6 +38,98 @@ Widget customHeading(BuildContext context, String title, [String? trailing]) {
   );
 }
 
+/// Horizontally scrollable row with side-scroll buttons (for Crucifix and Centerpiece, Jason 2026-12-21).
+class CustomPartCarousel extends StatefulWidget {
+  const CustomPartCarousel({
+    super.key,
+    required this.preset,
+    required this.title,
+    required this.items,
+    required this.active,
+    required this.onPick,
+    required this.keyPrefix,
+  });
+  final String preset, title, active, keyPrefix;
+  final List<String> items;
+  final ValueChanged<String> onPick;
+
+  @override
+  State<CustomPartCarousel> createState() => _CustomPartCarouselState();
+}
+
+class _CustomPartCarouselState extends State<CustomPartCarousel> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _step(double delta) {
+    if (!_scroll.hasClients) return;
+    final target = (_scroll.offset + delta).clamp(
+      0.0,
+      _scroll.position.maxScrollExtent,
+    );
+    _scroll.animateTo(
+      target,
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOut,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final n = widget.items.length;
+    final showArrows = n > 3;
+    Widget arrow(String dir, IconData icon, double delta) => IconButton(
+      key: Key('custom-scroll-$dir-${widget.keyPrefix}'),
+      tooltip: dir == 'left' ? 'Scroll left' : 'Scroll right',
+      icon: Icon(icon, size: 22, color: t.ink),
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints(minWidth: 28, minHeight: 44),
+      onPressed: () => _step(delta),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        customHeading(context, widget.title, '$n option${n == 1 ? '' : 's'}'),
+        Row(
+          children: [
+            if (showArrows) arrow('left', Icons.chevron_left, -220),
+            Expanded(
+              child: SingleChildScrollView(
+                key: Key('custom-row-${widget.keyPrefix}'),
+                controller: _scroll,
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    for (final id in widget.items)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: customPartTile(
+                          context,
+                          key: Key('custom-${widget.keyPrefix}-$id'),
+                          preset: widget.preset,
+                          id: id,
+                          selected: id == widget.active,
+                          onTap: () => widget.onPick(id),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            if (showArrows) arrow('right', Icons.chevron_right, 220),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
 /// Grid of selectable part thumbnail tiles under a section heading.
 Widget customPartSection(
   BuildContext context, {
