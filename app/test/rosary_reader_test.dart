@@ -174,4 +174,50 @@ void main() {
     expect(music.playing, isFalse);
     r.dispose();
   });
+
+  test('muting and unmuting mid-prayer neither advances early nor restarts (R23.19)', () async {
+    final speech = StandInSpeech(msPerLetter: 30);
+    final sound = RosarySound()
+      ..mode = ReadMode.all
+      ..speed = 1;
+    final r = RosaryReader(sound, speech: speech)..on = true;
+    var moved = false;
+    final reading = r.read([
+      ('Hail Mary, full of grace, the Lord is with thee.', null),
+    ], () => moved = true);
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    expect(r.speaking, isTrue);
+    r.setMuted(true);
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    // Must still be speaking the same prayer (not advanced to the next prayer)
+    expect(r.speaking, isTrue);
+    expect(moved, isFalse);
+    expect(speech.spoken.length, 1);
+    r.setMuted(false);
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    // Must not have restarted the prayer from the beginning
+    expect(speech.spoken.length, 1);
+    expect(moved, isFalse);
+    await reading;
+    expect(moved, isTrue);
+    r.dispose();
+  });
+
+  test('resumeWordOffset picks up at the next word cleanly on mute/unmute (R23.19)', () {
+    const text = 'Hail Mary, full of grace.';
+    // After "Hail" (0..4), resume at "Mary,"
+    expect(
+      text.substring(resumeWordOffset(text, 0, 4, 200, 1)),
+      'Mary, full of grace.',
+    );
+    // After "Mary" (5..9, followed by ", "), skip punctuation and space to "full"
+    expect(
+      text.substring(resumeWordOffset(text, 0, 9, 400, 1)),
+      'full of grace.',
+    );
+    // Fallback when no word callback fired yet: snaps to next word boundary after elapsed time
+    final est = resumeWordOffset(text, 0, 0, 650, 1);
+    expect(est, greaterThan(0));
+    expect(text[est - 1], ' ');
+  });
 }

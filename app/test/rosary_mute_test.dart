@@ -58,15 +58,22 @@ void main() {
       await t.pump();
       expect(find.byTooltip('Pause reading'), findsOneWidget);
 
-      // True Mute: deadens sound without pausing progression (R23.18)
+      // True Mute: deadens sound without pausing, advancing, or restarting; speaker icon reflects state (R23.19)
+      IconData? muteIcon() =>
+          (t.widget<IconButton>(find.byKey(const Key('rosary-mute'))).icon
+                  as Icon)
+              .icon;
       expect(find.byTooltip('Mute Rosary'), findsOneWidget);
+      expect(muteIcon(), Icons.volume_up);
       await t.tap(find.byKey(const Key('rosary-mute')));
       await t.pump();
       expect(find.byTooltip('Unmute Rosary'), findsOneWidget);
+      expect(muteIcon(), Icons.volume_off);
       expect(find.byTooltip('Pause reading'), findsOneWidget);
       await t.tap(find.byKey(const Key('rosary-mute')));
       await t.pump();
       expect(find.byTooltip('Mute Rosary'), findsOneWidget);
+      expect(muteIcon(), Icons.volume_up);
       expect(find.byTooltip('Pause reading'), findsOneWidget);
 
       // Opening Rosary Settings pauses the active reader (R23.18)
