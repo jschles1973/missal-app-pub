@@ -37,49 +37,77 @@ extension _RosaryControls on _RosaryScreenState {
   /// The notification's buttons pray along with the screen's (Build 15).
   void _wireMedia() {
     final a = MediaSession.instance.actions;
-    a.play = () {
-      _wasReading = true; // the notification's Play always reads
-      _unmute();
-    };
-    a.pause = _hush;
+    a.play = _resumeAll;
+    a.pause = _pauseAll;
     a.next = () => _go(1);
     a.previous = () => _go(-1);
   }
 
-  /// Mute (Jason 2026-12-19): the voice and the sounds stop and the rosary stays on its bead until unmuted.
-  void _hush() {
-    if (reader.muted) return;
-    _wasReading = reader.on;
-    if (reader.on) _toggleRead();
-    reader.muted = true;
-    sound.update((_) {}); // stops the sounds without changing them
-    _syncMedia();
-  }
-
-  /// Unmute: the sounds come back, and the voice and its forward motion if it was reading.
-  void _unmute() {
-    _set(() => reader.muted = false);
-    if (_wasReading && !reader.on && sound.voiceOn) {
-      _toggleRead();
-    } else {
-      sound.update((_) {}); // the sounds start again
+  /// True Rosary mute (Jason 2026-12-21): deadens all in-app Rosary sound without pausing progression.
+  void _toggleMute() {
+    final next = !reader.muted;
+    reader.setMuted(next);
+    if (!next && reader.suspended) reader.setSuspended(false);
+    if (!next && reader.on && reader.speaking) {
+      reader.cancel().then((_) {
+        if (mounted && reader.on) _read();
+      });
     }
     _syncMedia();
   }
 
-  /// The mute button at the top: its icon says what a press will do (Jason 2026-12-19).
+  /// Pause voice and suspend ambient sounds (leaving app, screen lock, calls, headphones).
+  void _pauseAll() {
+    if (reader.on) _toggleRead();
+    reader.setSuspended(true);
+    _syncMedia();
+  }
+
+  /// Resume from notification Play: restore ambient sounds and start reading if voice is enabled.
+  void _resumeAll() {
+    reader.setSuspended(false);
+    if (!reader.on && sound.voiceOn) _toggleRead();
+    _syncMedia();
+  }
+
+  /// Entering Settings pauses any active reader and quiets ambient sound until adjusted or closed (Jason 2026-12-21).
+  void _suspendForSettings() {
+    if (reader.on) _toggleRead();
+    reader.setSuspended(true);
+    _syncMedia();
+  }
+
+  /// Returning from Settings restores ambient sounds (unless user muted); reader stays paused.
+  void _resumeAfterSettings() {
+    if (!mounted) return;
+    reader.setSuspended(false);
+    _syncMedia();
+  }
+
+  /// User adjusted a sound switch or volume in Rosary Settings: ensure sound playback is live.
+  void _enableSoundFromSettings() {
+    reader.setSuspended(false);
+    if (reader.muted) reader.setMuted(false);
+    _syncMedia();
+  }
+
+  /// The mute button at the top: deadens all in-app Rosary sound without pausing progression (Jason 2026-12-21).
   Widget _muteButton() => IconButton(
     key: const Key('rosary-mute'),
-    tooltip: reader.muted ? 'Unmute and carry on' : 'Mute and pause',
+    tooltip: reader.muted ? 'Unmute Rosary' : 'Mute Rosary',
     icon: Icon(reader.muted ? Icons.volume_up : Icons.volume_off),
-    onPressed: reader.muted ? _unmute : _hush,
+    onPressed: _toggleMute,
   );
 
-  /// Leaving the app always mutes; locking the screen mutes only when set to Pause (Jason 2026-12-19).
+  /// Leaving/minimizing pauses and quiets sounds (resuming ambient sound on return); screen lock respects Pause/Keep.
   Future<void> _leftApp() async {
-    if (!(reader.on || sound.on.values.any((v) => v)) || reader.muted) return;
-    if (sound.keepOnLock && !await screenIsOn()) return;
-    if (mounted) _hush();
+    final anyAudio = reader.on || sound.on.values.any((v) => v);
+    if (!anyAudio) return;
+    final onScreen = await screenIsOn();
+    if (!onScreen && sound.keepOnLock) return;
+    if (!mounted || _active) return;
+    _resumeSoundsOnReturn = onScreen;
+    _pauseAll();
   }
 
   void _unwireMedia() {
@@ -88,10 +116,12 @@ extension _RosaryControls on _RosaryScreenState {
     MediaSession.instance.hide();
   }
 
-  /// The notification and lock screen (Build 15): playing while reading or any sound is on.
+  /// The notification and lock screen (Build 15): playing while reading or any sound is on and active.
   void _syncMedia() {
     final playing =
-        (reader.on || sound.on.values.any((v) => v)) && !reader.muted;
+        (reader.on || sound.on.values.any((v) => v)) &&
+        !reader.muted &&
+        !reader.suspended;
     final key = '$playing|${step.label}|${step.mystery}';
     if (key == _mediaKey) return;
     _mediaKey = key;
@@ -117,18 +147,24 @@ extension _RosaryControls on _RosaryScreenState {
     views.reset(preset: id).then((_) => _prepare());
   }
 
-  /// The rosary settings panel (the slider icon, and More Settings on the launch screen, Jason 2026-12-18).
-  void _openSettings() => SoundPanel.show(
-    context,
-    sound,
-    speech: reader.speech,
-    style: (preset: () => views.preset, set: _setPreset),
-    views: views,
-    settings: widget.settings,
-  );
+  /// The rosary settings page: pauses any active reader and quiets sound while open, then resumes ambient sound.
+  void _openSettings() {
+    _suspendForSettings();
+    SoundPanel.show(
+      context,
+      sound,
+      speech: reader.speech,
+      style: (preset: () => views.preset, set: _setPreset),
+      views: views,
+      settings: widget.settings,
+      onSoundActive: _enableSoundFromSettings,
+    ).then((_) => _resumeAfterSettings());
+  }
 
   /// Begin Rosary: this rosary's prayers; the voice starts with Play on the first screen (Jason 2026-12-20).
   void _begin() {
+    _resumeSoundsOnReturn = false;
+    reader.setSuspended(false);
     _set(() {
       steps = rosarySteps(opening: sound.opening, optional: sound.closing);
       choosing = false;
@@ -141,6 +177,8 @@ extension _RosaryControls on _RosaryScreenState {
   void _continue() {
     final p = saved;
     if (p == null) return;
+    _resumeSoundsOnReturn = false;
+    reader.setSuspended(false);
     _set(() {
       group = p.group;
       steps = rosarySteps(opening: {...p.opening}, optional: {...p.closing});

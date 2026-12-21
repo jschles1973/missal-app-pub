@@ -4,14 +4,36 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:missal/data/content_pack.dart';
+import 'package:missal/data/rosary_sounds.dart';
 import 'package:missal/domain/rosary/lead_response.dart';
 import 'package:missal/features/rosary/rosary_reader.dart';
+import 'package:missal/platform/loop_player.dart';
 import 'package:missal/platform/speech.dart';
 import 'package:missal/state/rosary_sound.dart';
 
 const _ave = {'la': 'Sancta María', 'en': 'Holy Mary'};
 
+class _FakeLoop implements LoopPlayer {
+  bool playing = false;
+  double lastVolume = 0;
+  int playCalls = 0;
+
+  @override
+  Future<void> play(String asset, double volume) async {
+    playing = true;
+    lastVolume = volume;
+    playCalls++;
+  }
+
+  @override
+  Future<void> stop() async => playing = false;
+
+  @override
+  Future<void> dispose() async => playing = false;
+}
+
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   final hail = leadResponse(
     'Ave María, grátia plena. Sancta María, Mater Dei, ora pro nobis.',
     'Hail Mary, full of grace. Holy Mary, Mother of God, pray for us.',
@@ -101,5 +123,55 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 300));
     expect(speech.spoken.join(' '), contains('world without end, Amen.'));
     expect(shown, contains('. Amen.')); // the shown text is untouched
+  });
+
+  test('true Mute silences voice and loops without stopping progression; suspend resumes cleanly (R23.18)', () async {
+    await RosarySounds.load();
+    final speech = StandInSpeech(msPerLetter: 0);
+    final loops = <_FakeLoop>[];
+    final sound = RosarySound()
+      ..mode = ReadMode.all
+      ..speed = 4;
+    sound.on['music'] = true;
+    final r = RosaryReader(
+      sound,
+      speech: speech,
+      player: () {
+        final l = _FakeLoop();
+        loops.add(l);
+        return l;
+      },
+    )..on = true;
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    final music = loops.first;
+    expect(music.playing, isTrue);
+
+    // True Mute: deadens speech and ambient loops, yet Full mode still progresses silently
+    r.setMuted(true);
+    expect(speech.volume, 0.0);
+    expect(music.playing, isFalse);
+    var moved = false;
+    await r.read([('Amen.', null)], () => moved = true);
+    expect(moved, isTrue);
+    expect(speech.volume, 0.0);
+
+    // Unmuting restores speech volume and restarts active ambient loops
+    r.setMuted(false);
+    expect(speech.volume, 1.0);
+    expect(music.playing, isTrue);
+
+    // Suspending (minimize / settings) stops loops without muting; resuming re-initializes them
+    r.setSuspended(true);
+    expect(r.muted, isFalse);
+    expect(music.playing, isFalse);
+    r.setSuspended(false);
+    expect(music.playing, isTrue);
+
+    // User mute stays respected even after suspend clears
+    r.setMuted(true);
+    r.setSuspended(true);
+    r.setSuspended(false);
+    expect(music.playing, isFalse);
+    r.dispose();
   });
 }

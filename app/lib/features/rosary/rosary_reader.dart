@@ -33,7 +33,9 @@ class RosaryReader extends ChangeNotifier {
   final _loops = <String, LoopPlayer>{};
   RosarySounds? _sounds;
   bool on = false; // the Read button is pressed
-  bool muted = false; // paused from the notification: the sounds stop too, the settings stay
+  bool muted = false; // true Rosary mute: deadens all in-app Rosary sound without pausing (Jason 2026-12-21)
+  bool suspended =
+      false; // ambient sounds suspended while backgrounded or lock-paused
   bool speaking = false;
   int _token = 0;
 
@@ -47,13 +49,32 @@ class RosaryReader extends ChangeNotifier {
   /// The phone moves on by itself only when reading everything.
   bool get autoAdvance => on && sound.mode == ReadMode.all;
 
+  /// True Rosary mute: silences voice and ambient loops without pausing progression (Jason 2026-12-21).
+  void setMuted(bool v) {
+    if (muted == v) return;
+    muted = v;
+    speech.setVolume(v ? 0.0 : 1.0).catchError((Object _) {});
+    if (v && speaking) speech.stop().catchError((Object _) {});
+    _soundChanged();
+    notifyListeners();
+  }
+
+  /// Suspends or restores ambient loops (for backgrounding or screen lock) without changing user mute.
+  void setSuspended(bool v) {
+    if (suspended == v) return;
+    suspended = v;
+    _soundChanged();
+    notifyListeners();
+  }
+
   /// Each ambient layer on or off at its volume, dipped to half while the voice speaks.
   void _soundChanged() {
     final s = _sounds;
     if (s == null) return;
+    final silent = muted || suspended;
     for (final k in soundLayers) {
       final p = _loops[k]!;
-      if (sound.on[k]! && !muted) {
+      if (sound.on[k]! && !silent) {
         p
             .play(
               s.file(k, sound.track),
@@ -91,6 +112,7 @@ class RosaryReader extends ChangeNotifier {
     if (wait > Duration.zero) await Future<void>.delayed(wait);
     if (t != _token) return;
     _speaking(true);
+    await speech.setVolume(muted ? 0.0 : 1.0);
     if (sound.voice != _voice) await speech.useVoice(_voice = sound.voice);
     for (final (i, (text, onStart)) in parts.indexed) {
       if (t != _token) return;

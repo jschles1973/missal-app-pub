@@ -21,6 +21,9 @@ abstract class Speech {
   Future<void> say(String text, {double speed = 1, double pitch = 1});
   Future<void> stop();
 
+  /// Sets in-app speech volume (0 = muted, 1 = normal) without touching phone volume (Jason 2026-12-21).
+  Future<void> setVolume(double volume);
+
   /// Called with each word's range in the text being said, where the phone's voice reports it.
   void Function(int start, int end)? onWord;
 
@@ -67,6 +70,7 @@ class PhoneSpeech implements Speech {
   final _tts = FlutterTts();
   Future<void>? _ready;
   List<VoiceInfo>? _voices;
+  double _volume = 1.0;
   @override
   void Function(int start, int end)? onWord;
 
@@ -107,8 +111,16 @@ class PhoneSpeech implements Speech {
   }
 
   @override
+  Future<void> setVolume(double volume) async {
+    _volume = volume.clamp(0.0, 1.0);
+    await _start();
+    await _tts.setVolume(_volume);
+  }
+
+  @override
   Future<void> say(String text, {double speed = 1, double pitch = 1}) async {
     await _start();
+    await _tts.setVolume(_volume);
     await _tts.setPitch(pitch);
     await _tts.setSpeechRate(speed / 2); // the plugin's 0.5 is the normal pace
     await _tts.speak(text);
@@ -121,15 +133,25 @@ class PhoneSpeech implements Speech {
 /// The Beelink: speech-dispatcher's command line (espeak-ng voice), one process per phrase.
 class LinuxSpeech implements Speech {
   Process? _now;
+  double _volume = 1.0;
   @override
   void Function(int start, int end)? onWord;
   @override
   Future<List<VoiceInfo>> voices() async => const [];
   @override
   Future<void> useVoice(String? name) async {}
+  @override
+  Future<void> setVolume(double volume) async =>
+      _volume = volume.clamp(0.0, 1.0);
 
   @override
   Future<void> say(String text, {double speed = 1, double pitch = 1}) async {
+    if (_volume <= 0) {
+      await Future<void>.delayed(
+        Duration(milliseconds: (text.length * 60 / speed).round()),
+      );
+      return;
+    }
     final rate = ((speed - 1) * 100).round().clamp(-100, 100);
     final p = await Process.start('spd-say', [
       '-w',
@@ -159,6 +181,7 @@ class StandInSpeech implements Speech {
   final List<VoiceInfo> voiceList;
   final spoken = <String>[];
   String? voice;
+  double volume = 1.0;
   Completer<void>? _now;
   @override
   void Function(int start, int end)? onWord;
@@ -166,6 +189,8 @@ class StandInSpeech implements Speech {
   Future<List<VoiceInfo>> voices() async => voiceList;
   @override
   Future<void> useVoice(String? name) async => voice = name;
+  @override
+  Future<void> setVolume(double v) async => volume = v.clamp(0.0, 1.0);
 
   @override
   Future<void> say(String text, {double speed = 1, double pitch = 1}) {

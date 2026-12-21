@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:missal/data/content_pack.dart';
+import 'package:missal/features/rosary/prayer_box.dart';
 import 'package:missal/features/rosary/rosary_screen.dart';
 import 'package:missal/features/rosary/title_box.dart';
 import 'package:missal/state/settings.dart';
@@ -54,7 +55,7 @@ void main() {
       final play = t.widget<RoundButton>(find.byKey(const Key('read-aloud')));
       expect(play.onTap, isNull);
       expect(find.byTooltip('Back'), findsOneWidget);
-      // the title card appears at once, never fading in, with the voice Off
+      // the title card fades in gently in every voice mode, including Off (R23.18)
       final card = t.widget<AnimatedSwitcher>(
         find
             .ancestor(
@@ -63,7 +64,23 @@ void main() {
             )
             .first,
       );
-      expect(card.duration, Duration.zero);
+      expect(
+        card.duration,
+        greaterThanOrEqualTo(const Duration(milliseconds: 500)),
+      );
+      // advancing to Sign of the Cross shows Next immediately alongside the prayer, top-aligned (R23.18)
+      await t.tap(find.byTooltip('Next'));
+      await t.pump();
+      expect(find.byType(PrayerBox), findsOneWidget);
+      expect(find.byKey(const Key('prayer-next')), findsOneWidget);
+      final box = t.widget<AnimatedSwitcher>(
+        find.descendant(
+          of: find.byType(PrayerBox),
+          matching: find.byType(AnimatedSwitcher),
+        ),
+      );
+      final stack = box.layoutBuilder(const SizedBox(), const []) as Stack;
+      expect(stack.alignment, Alignment.topLeft);
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 5));
     });

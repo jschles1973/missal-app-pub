@@ -29,7 +29,10 @@ class _PhoneLoop implements LoopPlayer {
 
   @override
   Future<void> play(String asset, double volume) async {
-    if (_asset != asset) {
+    // re-initialize if Android tore down the player while backgrounded (Jason 2026-12-21)
+    if (_asset != asset ||
+        _p.processingState == ProcessingState.idle ||
+        _p.processingState == ProcessingState.completed) {
       _asset = asset;
       await _p.setAsset(asset);
       await _p.setLoopMode(LoopMode.one);

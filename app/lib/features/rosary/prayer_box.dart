@@ -151,8 +151,12 @@ class PrayerBox extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 200),
+          // top-aligned so switching prayers never shifts text or Next vertically (Jason 2026-12-21)
+          layoutBuilder: (cur, prev) =>
+              Stack(alignment: Alignment.topLeft, children: [...prev, ?cur]),
           child: SingleChildScrollView(
-            key: ValueKey('$label${lines.map((l) => l.id).join()}'),
+            // key by prayer lines (not counter label) so repeated Hail Marys keep text and Next steady (R23.3a)
+            key: ValueKey(lines.map((l) => l.id).join()),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

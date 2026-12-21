@@ -28,12 +28,15 @@ class SoundPanel extends StatefulWidget {
     required this.speech,
     required this.style,
     required this.changes,
+    this.onSoundActive,
   });
   final RosarySound sound;
   final RosarySounds sounds;
   final Speech speech;
   final RosaryStyle style;
   final Listenable changes; // the settings and the rosary in use
+  final VoidCallback?
+  onSoundActive; // ensures sound playback is active when user adjusts sounds
 
   static Future<void> show(
     BuildContext context,
@@ -42,6 +45,7 @@ class SoundPanel extends StatefulWidget {
     required RosaryStyle style,
     required Listenable views,
     required Settings settings,
+    VoidCallback? onSoundActive,
   }) async {
     final sounds = await RosarySounds.load();
     if (!context.mounted) return;
@@ -60,6 +64,7 @@ class SoundPanel extends StatefulWidget {
             speech: speech,
             style: style,
             changes: Listenable.merge([sound, views]),
+            onSoundActive: onSoundActive,
           ),
         ),
       ),
@@ -264,7 +269,10 @@ class _SoundPanelState extends State<SoundPanel> {
       Switch(
         key: Key('sound-$k'),
         value: sound.on[k]!,
-        onChanged: (v) => sound.update((s) => s.on[k] = v),
+        onChanged: (v) {
+          if (v) widget.onSoundActive?.call();
+          sound.update((s) => s.on[k] = v);
+        },
       ),
       const SizedBox(width: 10),
       SizedBox(width: 72, child: Text(widget.sounds.title(k), style: ink)),
@@ -273,7 +281,10 @@ class _SoundPanelState extends State<SoundPanel> {
           key: Key('volume-$k'),
           value: sound.volume[k]!,
           onChanged: sound.on[k]!
-              ? (v) => sound.update((s) => s.volume[k] = v)
+              ? (v) {
+                  widget.onSoundActive?.call();
+                  sound.update((s) => s.volume[k] = v);
+                }
               : null,
         ),
       ),
@@ -295,8 +306,11 @@ class _SoundPanelState extends State<SoundPanel> {
               for (final (id, title) in widget.sounds.music)
                 DropdownMenuItem(value: id, child: Text(title)),
             ],
-            onChanged: (v) =>
-                v == null ? null : sound.update((s) => s.track = v),
+            onChanged: (v) {
+              if (v == null) return;
+              widget.onSoundActive?.call();
+              sound.update((s) => s.track = v);
+            },
           ),
         ),
       ],
