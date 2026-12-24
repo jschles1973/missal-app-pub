@@ -66,6 +66,15 @@ void main() {
         t.widget<RosaryPicture>(find.byType(RosaryPicture)).node,
         isNot(-1),
       );
+      // Build 35 (R23.23): view-cycle (^ v) and zoom (- +) buttons sit inline at the top of the stage, not the AppBar
+      final upRect = t.getRect(find.byKey(const Key('viewer-up')));
+      final downRect = t.getRect(find.byKey(const Key('viewer-down')));
+      final zOutRect = t.getRect(find.byKey(const Key('viewer-zoom-out')));
+      final zInRect = t.getRect(find.byKey(const Key('viewer-zoom-in')));
+      expect(upRect.top, closeTo(zInRect.top, 2));
+      expect(downRect.top, closeTo(zOutRect.top, 2));
+      expect(upRect.left, lessThan(zOutRect.left));
+      expect(find.byKey(const Key('customize-rosary')), findsOneWidget);
       // 2-level zoom controls (Build 34, R23.22): mag-glass + / - step 1x -> 2x -> 4x and back to 1x
       final baseScale = t
           .widget<RosaryPicture>(find.byType(RosaryPicture))

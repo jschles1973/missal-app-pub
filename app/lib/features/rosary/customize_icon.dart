@@ -1,6 +1,8 @@
-// Icon-only Customize Rosary button (Jason 2026-12-21, Build 34): standard pencil-on-box edit icon; placed in Rosary
-// Settings, the large Choose Rosary popup window, and the full-screen rosary viewer. R23.20, R23.22.
+// Icon-only Customize Rosary button and shared selection highlight color (Jason 2026-12-21/24, Build 34/35). R23.22.
 import 'package:flutter/material.dart';
+
+/// Bright yellow border/glow color for active Mystery cards and selected Customize part tiles (Jason 2026-12-24).
+const rosarySelectionColor = Color(0xFFF6D53B);
 
 class RosaryCustomizeButton extends StatelessWidget {
   const RosaryCustomizeButton({

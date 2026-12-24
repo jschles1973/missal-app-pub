@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../domain/rosary/rosary_custom.dart';
 import '../../domain/rosary/view_fit.dart';
 import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/home_button.dart';
@@ -28,18 +29,30 @@ const viewNames = [
 ];
 
 class RosaryViewerScreen extends StatefulWidget {
-  const RosaryViewerScreen({super.key, required this.preset, this.onPreset});
+  const RosaryViewerScreen({
+    super.key,
+    required this.preset,
+    this.onPreset,
+    this.customOverride,
+  });
   final String preset;
   final ValueChanged<String>?
   onPreset; // ‹ › also change the chosen rosary, as in the picker window
+  final RosaryCustom?
+  customOverride; // live draft preview when opened from Customize Rosary
 
   static Future<void> open(
     BuildContext context,
     String preset, {
     ValueChanged<String>? onPreset,
+    RosaryCustom? customOverride,
   }) => Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => RosaryViewerScreen(preset: preset, onPreset: onPreset),
+      builder: (_) => RosaryViewerScreen(
+        preset: preset,
+        onPreset: onPreset,
+        customOverride: customOverride,
+      ),
     ),
   );
 
@@ -75,7 +88,8 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
       paperLum: (t.paper.r + t.paper.g + t.paper.b) / 3 * 255,
     );
     if (views == null) {
-      views = RosaryViews(preset, look)..addListener(_changed);
+      views = RosaryViews(preset, look, customOverride: widget.customOverride)
+        ..addListener(_changed);
       _load();
     } else if (views!.look.light != look.light) {
       views!.reset(look: look).then((_) => _load());
@@ -248,12 +262,6 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    Widget jump(String key, String tip, IconData icon, int d) => RoundButton(
-      buttonKey: Key(key),
-      tip: tip,
-      icon: icon,
-      onTap: () => _section(d),
-    );
     return ThemedBackground(
       ornaments: false,
       child: Scaffold(
@@ -268,17 +276,16 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
             key: const Key('viewer-name'),
             overflow: TextOverflow.ellipsis,
             style: screenTitleStyle(t)
-                .copyWith(fontSize: 22), // long names fit beside the buttons
+                .copyWith(fontSize: 22), // full room for the rosary's name
           ),
           actions: [
-            RosaryCustomizeButton(
-              color: t.ink,
-              size: 22,
-              onPressed: () => RosaryCustomScreen.open(context, preset),
-            ),
-            jump('viewer-up', 'Previous section', Icons.keyboard_arrow_up, -1),
-            jump('viewer-down', 'Next section', Icons.keyboard_arrow_down, 1),
-            const SizedBox(width: 10),
+            if (widget.customOverride == null)
+              RosaryCustomizeButton(
+                color: t.ink,
+                size: 22,
+                onPressed: () => RosaryCustomScreen.open(context, preset),
+              ),
+            const SizedBox(width: 4),
           ],
         ),
         body: LayoutBuilder(builder: (_, box) => _stage(t, box.biggest)),
@@ -290,16 +297,36 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
     String key,
     String tip,
     IconData icon,
-    VoidCallback? onTap,
-  ) => Opacity(
+    VoidCallback? onTap, {
+    double gap = 8,
+  }) => Opacity(
     opacity: onTap == null ? 0.4 : 1,
-    child: RoundButton(buttonKey: Key(key), tip: tip, icon: icon, onTap: onTap),
+    child: RoundButton(
+      buttonKey: Key(key),
+      tip: tip,
+      icon: icon,
+      gap: gap,
+      onTap: onTap,
+    ),
   );
 
-  /// The rosary, the ‹ › arrows, the section's name, and the 2-level zoom controls.
+  /// The rosary, top-row view-cycle and 2-level zoom buttons, ‹ › arrows, and the section's name.
   Widget _stage(MissalTokens t, Size size) {
     _body = size;
     final l = views?[view], parts = views?.parts;
+    Widget jump(
+      String key,
+      String tip,
+      IconData icon,
+      int d, {
+      double gap = 8,
+    }) => RoundButton(
+      buttonKey: Key(key),
+      tip: tip,
+      icon: icon,
+      gap: gap,
+      onTap: () => _section(d),
+    );
     Widget arrow(String key, String tip, IconData icon, int d) => IconButton(
       key: Key(key),
       tooltip: tip,
@@ -331,6 +358,38 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
               ),
             ),
           ),
+        // View-cycle (left) and 2-level zoom (right) buttons inline at top of stage (Jason 2026-12-24, Build 35).
+        Positioned(
+          top: 10,
+          left: 12,
+          right: 12,
+          child: Row(
+            children: [
+              jump(
+                'viewer-up',
+                'Previous section',
+                Icons.keyboard_arrow_up,
+                -1,
+                gap: 0,
+              ),
+              jump('viewer-down', 'Next section', Icons.keyboard_arrow_down, 1),
+              const Spacer(),
+              _zoomButton(
+                'viewer-zoom-out',
+                'Zoom out',
+                Icons.zoom_out,
+                _zoomLevel > 0 ? () => _stepZoom(-1) : null,
+                gap: 0,
+              ),
+              _zoomButton(
+                'viewer-zoom-in',
+                'Zoom in',
+                Icons.zoom_in,
+                _zoomLevel < zoomLevels.length - 1 ? () => _stepZoom(1) : null,
+              ),
+            ],
+          ),
+        ),
         Align(
           alignment: Alignment.centerLeft,
           child: arrow(
@@ -355,27 +414,6 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
               fontSize: 15,
               color: t.ink,
             ),
-          ),
-        ),
-        Positioned(
-          right: 12,
-          bottom: 10,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _zoomButton(
-                'viewer-zoom-out',
-                'Zoom out',
-                Icons.zoom_out,
-                _zoomLevel > 0 ? () => _stepZoom(-1) : null,
-              ),
-              _zoomButton(
-                'viewer-zoom-in',
-                'Zoom in',
-                Icons.zoom_in,
-                _zoomLevel < zoomLevels.length - 1 ? () => _stepZoom(1) : null,
-              ),
-            ],
           ),
         ),
       ],

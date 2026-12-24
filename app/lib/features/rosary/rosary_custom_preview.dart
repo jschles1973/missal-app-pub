@@ -16,11 +16,13 @@ class RosaryCustomPreview extends StatelessWidget {
     required this.effectiveSheet,
     required this.custom,
     required this.options,
+    this.onFullScreen,
   });
   final String preset;
   final Map<String, dynamic> effectiveSheet;
   final RosaryCustom custom;
   final RosaryOptions options;
+  final VoidCallback? onFullScreen;
 
   String _asset(String part) => 'assets/rosary/$preset/$part.webp';
 
@@ -66,7 +68,6 @@ class RosaryCustomPreview extends StatelessWidget {
       child: Column(
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 'LIVE PREVIEW',
@@ -79,12 +80,14 @@ class RosaryCustomPreview extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Flexible(
+              Expanded(
                 child: Text(
                   '$modeText · $varText',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.right,
+                  textAlign: onFullScreen == null
+                      ? TextAlign.right
+                      : TextAlign.center,
                   style: TextStyle(
                     fontFamily: t.textFont,
                     fontSize: 12.5,
@@ -92,6 +95,32 @@ class RosaryCustomPreview extends StatelessWidget {
                   ),
                 ),
               ),
+              if (onFullScreen != null) ...[
+                const SizedBox(width: 8),
+                Material(
+                  color: m.cardHi.withValues(alpha: 0.9),
+                  shape: RoundedRectangleBorder(
+                    side: BorderSide(color: m.edge),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Tooltip(
+                    message: 'Full screen',
+                    child: InkWell(
+                      key: const Key('custom-preview-full-screen'),
+                      borderRadius: BorderRadius.circular(6),
+                      onTap: onFullScreen,
+                      child: Padding(
+                        padding: const EdgeInsets.all(3),
+                        child: Icon(
+                          Icons.fullscreen,
+                          size: 17,
+                          color: m.cardInk,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
           const SizedBox(height: 6),

@@ -7,6 +7,7 @@ import '../../domain/rosary/rosary_custom.dart';
 import '../../ui/theme/materials.dart';
 import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/surface/raised.dart';
+import 'customize_icon.dart';
 
 /// Section heading with rubric label and optional right-aligned count/status.
 Widget customHeading(BuildContext context, String title, [String? trailing]) {
@@ -106,6 +107,7 @@ class _CustomPartCarouselState extends State<CustomPartCarousel> {
                 key: Key('custom-row-${widget.keyPrefix}'),
                 controller: _scroll,
                 scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(vertical: 3),
                 child: Row(
                   children: [
                     for (final id in widget.items)
@@ -264,11 +266,21 @@ Widget customPartTile(
       width: 108,
       child: Container(
         foregroundDecoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(11),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: selected ? m.edge : Colors.transparent,
-            width: 2,
+            color: selected ? rosarySelectionColor : Colors.transparent,
+            width: 3,
           ),
+        ),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: [
+            if (selected)
+              BoxShadow(
+                color: rosarySelectionColor.withValues(alpha: 0.65),
+                blurRadius: 10,
+              ),
+          ],
         ),
         child: RaisedSurface(
           key: key,
