@@ -1,5 +1,5 @@
-// Rosary Customization (R23.20, Jason 2026-12-21, Build 32): pure-Dart overrides, locked patterns, persistence,
-// pilot assets (#06, #15, #20c, #21), standard rosaries (#18), and Rosary+Pencil icon entry points.
+// Rosary Customization (R23.20-R23.22, Jason 2026-12-21, Build 32/33/34): pure-Dart overrides, locked patterns,
+// persistence, full asset variants, pencil-on-box icon, scrollbar, 4x part loupe, and popup live refresh.
 import 'dart:convert';
 import 'dart:io';
 
@@ -9,6 +9,7 @@ import 'package:missal/domain/rosary/rosary_custom.dart';
 import 'package:missal/features/rosary/rosary_custom_screen.dart';
 import 'package:missal/features/rosary/rosary_custom_tiles.dart';
 import 'package:missal/features/rosary/rosary_picker_window.dart';
+import 'package:missal/features/rosary/rosary_picture.dart';
 import 'package:missal/features/rosary/rosary_thumb.dart';
 import 'package:missal/state/rosary_custom_store.dart';
 import 'package:missal/ui/theme/materials.dart';
@@ -108,6 +109,23 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
+      // Build 34 (R23.22): fixed "Customize Rosary" title, right scrollbar, and 4x press-and-hold loupe
+      expect(find.text('Customize Rosary'), findsOneWidget);
+      expect(find.byKey(const Key('custom-scrollbar')), findsOneWidget);
+      final holdCx = await t.startGesture(
+        t.getCenter(
+          find.byKey(const Key('custom-cx-crucifix_alt_st_benedict')),
+        ),
+      );
+      await t.pump(const Duration(milliseconds: 600));
+      expect(find.byKey(const Key('custom-part-loupe')), findsOneWidget);
+      expect(
+        find.byKey(const Key('custom-part-loupe-img-crucifix_alt_st_benedict')),
+        findsOneWidget,
+      );
+      await holdCx.up();
+      await t.pump();
+      expect(find.byKey(const Key('custom-part-loupe')), findsNothing);
       expect(find.text('CHAIN / CORD'), findsOneWidget);
       expect(find.byKey(const Key('custom-accessories-tbd')), findsOneWidget);
       // Live preview displays all 5 decades with 1 Pater + all 10 Ave beads (11 images per decade row)
@@ -155,7 +173,7 @@ void main() {
       expect(find.byKey(const Key('custom-accessories-tbd')), findsOneWidget);
       expect(find.text('CHAIN / CORD'), findsNothing);
 
-      // Picker window exposes the custom Rosary+Pencil icon-only button
+      // Picker window exposes the pencil-on-box Customize icon button (R23.22)
       await t.pumpWidget(
         MaterialApp(
           theme: buildTheme(MissalTokens.dark, ThemeMaterial.vespers),
@@ -170,6 +188,13 @@ void main() {
       );
       await t.pumpAndSettle();
       expect(find.byKey(const Key('customize-rosary')), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('customize-rosary')),
+          matching: find.byIcon(Icons.edit_square),
+        ),
+        findsOneWidget,
+      );
       await t.tap(find.byKey(const Key('customize-rosary')));
       await t.pumpAndSettle();
       expect(find.byKey(const Key('custom-pater-mode')), findsOneWidget);
@@ -200,7 +225,7 @@ void main() {
       expect(find.byKey(const Key('custom-scroll-left-cx')), findsOneWidget);
       expect(find.byKey(const Key('custom-scroll-right-cx')), findsOneWidget);
 
-      // Saving a customization updates RosaryThumb immediately to a live RawImage; Reset reverts it (R23.21)
+      // Saving a customization updates RosaryThumb live via RosaryPicture (same pipeline as viewer); Reset reverts it
       await RosaryCustomStore.instance.load();
       await RosaryCustomStore.instance.reset('15');
       await t.pumpWidget(
@@ -233,9 +258,12 @@ void main() {
         await t.pump();
       }
       expect(find.byKey(const Key('rosary-thumb-custom-15')), findsOneWidget);
+      expect(find.byType(RosaryPicture), findsOneWidget);
       await t.runAsync(() => RosaryCustomStore.instance.reset('15'));
       await t.pump();
       expect(find.byKey(const Key('rosary-thumb-custom-15')), findsNothing);
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 3));
     },
   );
 }

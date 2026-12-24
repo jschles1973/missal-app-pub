@@ -1,15 +1,19 @@
-// The whole rosary's picture (Jason 2026-12-17/18), now in the launch screen's expand window: drawn ahead of time,
-// its hand faded out below; press and hold magnifies under the finger, a drag moves it faster than the finger (so
-// the finger never leaves the box), letting go shows it whole; a quick sideways swipe steps to the next rosary. R23.
+// The whole rosary's picture (Jason 2026-12-17/18), now in the launch screen's expand window: pre-baked when default
+// and rendered live via RosaryViews + RosaryPicture when customized (same pipeline as full-screen viewer, R23.22);
+// press and hold magnifies under the finger, drag pans faster, release shows it whole; sideways swipe steps rosaries.
 import 'dart:async';
-import 'dart:ui' as ui;
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../domain/rosary/view_fit.dart';
 import '../../state/rosary_custom_store.dart';
 import '../../ui/theme/materials.dart';
-import 'custom_renders.dart';
+import 'rosary_parts.dart';
+import 'rosary_picture.dart';
+import 'rosary_views.dart';
+import 'view_render.dart';
 
 class RosaryThumb extends StatefulWidget {
   const RosaryThumb({
@@ -40,8 +44,7 @@ class RosaryThumbState extends State<RosaryThumb> {
   Offset _from = Offset.zero, _start = Offset.zero, _at = Offset.zero;
   int? _finger;
   Timer? _wait;
-  ui.Image? _live;
-  int _gen = 0;
+  RosaryViews? _views;
 
   @override
   void initState() {
@@ -60,21 +63,32 @@ class RosaryThumbState extends State<RosaryThumb> {
 
   void _syncCustom() {
     final c = RosaryCustomStore.instance.forRosary(widget.preset);
-    final g = ++_gen;
     if (c.isEmpty) {
-      if (_live != null && mounted) setState(() => _live = null);
+      final old = _views;
+      _views = null;
+      old?.removeListener(_viewsChanged);
+      old?.dispose();
+      if (mounted) setState(() {});
       return;
     }
-    final hit = CustomRosaryRenders.cachedThumb(widget.preset, widget.dark, c);
-    if (hit != null) {
-      if (mounted) setState(() => _live = hit);
-      return;
+    final look = RosaryLook(light: !widget.dark, paperLum: 227);
+    if (_views == null) {
+      _views = RosaryViews(widget.preset, look)..addListener(_viewsChanged);
+      _views!.ensure(0);
+      if (mounted) setState(() {});
+    } else if (_views!.preset != widget.preset ||
+        _views!.look.light != look.light) {
+      _views!
+          .reset(preset: widget.preset, look: look)
+          .then<void>((_) => _views?.ensure(0));
     }
-    CustomRosaryRenders.thumb(widget.preset, widget.dark, c)
-        .then((img) {
-          if (mounted && g == _gen) setState(() => _live = img);
-        })
-        .catchError((Object _) {});
+  }
+
+  void _viewsChanged() {
+    if (!mounted) return;
+    final v = _views;
+    if (v != null && v[0] == null) v.ensure(0);
+    setState(() {});
   }
 
   void _down(PointerDownEvent e) {
@@ -115,8 +129,71 @@ class RosaryThumbState extends State<RosaryThumb> {
   @override
   void dispose() {
     RosaryCustomStore.instance.removeListener(_syncCustom);
+    _views?.removeListener(_viewsChanged);
+    _views?.dispose();
     _wait?.cancel();
     super.dispose();
+  }
+
+  /// Fits the opening rosary and cupped holder hand inside the popup box, matching thumb_{dark,light}.webp.
+  RosaryCamera _thumbCamera(ViewLayers l, RosaryParts parts, Size size) {
+    final b = viewBox(l.plan);
+    final h = parts.hands, holder = parts['hand:holder_H2'];
+    final palm = h['palm'] as List;
+    final hs = (h['hold_scale'] as num).toDouble();
+    final cx = l.plan.crucifixCentre;
+    final hx = cx.x - (palm[0] as num) * hs + (h['hold_dx'] as num);
+    final hy = cx.y - (palm[1] as num) * hs;
+    final full = (
+      x0: math.min(b.x0, hx),
+      y0: math.min(b.y0, hy),
+      x1: math.max(b.x1, hx + holder.width * hs),
+      y1: math.max(b.y1, hy + holder.height * hs),
+    );
+    final f = fitInto(full, 0, 0, size.width, size.height);
+    return RosaryCamera(f.scale, f.dx, f.dy);
+  }
+
+  Widget _picture(ThemeMaterial m) {
+    final v = _views;
+    if (v != null) {
+      final l = v[0], parts = v.parts;
+      if (l == null || parts == null) {
+        return const Center(
+          child: SizedBox.square(
+            dimension: 28,
+            child: CircularProgressIndicator(strokeWidth: 2.5),
+          ),
+        );
+      }
+      return LayoutBuilder(
+        builder: (_, box) => RosaryPicture(
+          key: Key('rosary-thumb-custom-${widget.preset}'),
+          layers: l,
+          parts: parts,
+          camera: _thumbCamera(l, parts, box.biggest),
+          node: -1,
+          dark: widget.dark,
+          pulse: 0,
+          hands: true,
+          glide: Duration.zero,
+        ),
+      );
+    }
+    return Align(
+      alignment: Alignment.topCenter,
+      child: Image.asset(
+        'assets/rosary/${widget.preset}/thumb_${widget.dark ? 'dark' : 'light'}.webp',
+        width: widget.width, // the loop at the box's top, the crucifix at its foot (Jason)
+        fit: BoxFit.fitWidth,
+        alignment: Alignment.topCenter,
+        gaplessPlayback: true,
+        errorBuilder: (_, _, _) => SvgPicture.asset(
+          'assets/rosary/icons/icon-rosary.svg',
+          colorFilter: ColorFilter.mode(m.cardMuted, BlendMode.srcIn),
+        ),
+      ),
+    );
   }
 
   @override
@@ -150,31 +227,7 @@ class RosaryThumbState extends State<RosaryThumb> {
                 stops: [0.95, 1],
                 colors: [Colors.white, Colors.transparent],
               ).createShader(r),
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: _live != null
-                    ? RawImage(
-                        key: Key('rosary-thumb-custom-${widget.preset}'),
-                        image: _live,
-                        width: widget.width,
-                        fit: BoxFit.fitWidth,
-                        alignment: Alignment.topCenter,
-                      )
-                    : Image.asset(
-                        'assets/rosary/${widget.preset}/thumb_${widget.dark ? 'dark' : 'light'}.webp',
-                        width: widget.width, // the loop at the box's top, the crucifix at its foot (Jason)
-                        fit: BoxFit.fitWidth,
-                        alignment: Alignment.topCenter,
-                        gaplessPlayback: true,
-                        errorBuilder: (_, _, _) => SvgPicture.asset(
-                          'assets/rosary/icons/icon-rosary.svg',
-                          colorFilter: ColorFilter.mode(
-                            m.cardMuted,
-                            BlendMode.srcIn,
-                          ),
-                        ),
-                      ),
-              ),
+              child: _picture(m),
             ),
           ),
         ),

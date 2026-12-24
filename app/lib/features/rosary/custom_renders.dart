@@ -1,5 +1,5 @@
-// Live on-device strip and full-rosary thumbnail renderer for customized rosaries (R23.21, Jason 2026-12-21):
-// mirrors rosary_thumbnails_test.dart using the user's RosaryCustom overrides so launcher and picker update at once.
+// Live on-device horizontal launch-strip renderer for customized rosaries (R23.21, Jason 2026-12-21):
+// uses the user's RosaryCustom overrides so the launcher card updates immediately after saving.
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -7,24 +7,19 @@ import 'dart:ui' as ui;
 import 'package:flutter/painting.dart';
 
 import '../../domain/rosary/bead_pattern.dart';
-import '../../domain/rosary/intro_layout.dart';
 import '../../domain/rosary/rosary_custom.dart';
 import 'rosary_parts.dart';
 import 'view_render.dart';
 
-/// In-memory cache of rendered custom strips and thumbnails, keyed by preset + look + customization JSON.
+/// In-memory cache of rendered custom launch strips, keyed by preset + customization JSON.
 class CustomRosaryRenders {
   static final _strips = <String, ui.Image>{};
-  static final _thumbs = <String, ui.Image>{};
 
-  static String _key(String preset, RosaryCustom c, [String suffix = '']) =>
-      '$preset|$suffix|${jsonEncode(c.toJson())}';
+  static String _key(String preset, RosaryCustom c) =>
+      '$preset|${jsonEncode(c.toJson())}';
 
   static ui.Image? cachedStrip(String preset, RosaryCustom c) =>
       _strips[_key(preset, c)];
-
-  static ui.Image? cachedThumb(String preset, bool dark, RosaryCustom c) =>
-      _thumbs[_key(preset, c, dark ? 'd' : 'l')];
 
   /// Renders the horizontal launch strip (crucifix, Pater 0, 3 intro Aves, Pater 1, centerpiece on chosen chain).
   static Future<ui.Image> strip(String preset, RosaryCustom custom) async {
@@ -114,68 +109,6 @@ class CustomRosaryRenders {
       pic.dispose();
       _evictOld(_strips, 12);
       return _strips[key] = out;
-    } finally {
-      parts.dispose();
-    }
-  }
-
-  /// Renders the full-rosary thumbnail (opening view + cupped hand, identical framing to thumb_{dark,light}.webp).
-  static Future<ui.Image> thumb(
-    String preset,
-    bool dark,
-    RosaryCustom custom,
-  ) async {
-    final key = _key(preset, custom, dark ? 'd' : 'l');
-    if (_thumbs[key] case final hit?) return hit;
-    final parts = await RosaryParts.load(preset, custom: custom);
-    try {
-      final plan = introPlan(parts.sheet, parts.geometry);
-      final l = await renderView(
-        plan,
-        parts,
-        RosaryLook(light: !dark, paperLum: 227),
-        res: 0.6,
-      );
-      try {
-        final h = parts.hands, holder = parts['hand:holder_H2'];
-        final palm = h['palm'] as List,
-            hs = (h['hold_scale'] as num).toDouble(),
-            cx = plan.crucifixCentre;
-        final at = Offset(
-          cx.x - (palm[0] as num) * hs + (h['hold_dx'] as num),
-          cx.y - (palm[1] as num) * hs,
-        );
-        const cropW = 1240.0, cropH = 2000.0, k = 0.6;
-        final rec = ui.PictureRecorder(), c = Canvas(rec);
-        c.scale(k);
-        final q = Paint()..filterQuality = FilterQuality.high;
-        c.drawImageRect(
-          l.back,
-          Offset.zero & Size(l.back.width.toDouble(), l.back.height.toDouble()),
-          const Rect.fromLTWH(0, 0, 1444, 2056),
-          q,
-        );
-        c.drawImageRect(
-          holder,
-          Offset.zero & Size(holder.width.toDouble(), holder.height.toDouble()),
-          at & Size(holder.width * hs, holder.height * hs),
-          q,
-        );
-        c.drawImageRect(
-          l.front,
-          Offset.zero &
-              Size(l.front.width.toDouble(), l.front.height.toDouble()),
-          const Rect.fromLTWH(0, 0, 1444, 2056),
-          q,
-        );
-        final pic = rec.endRecording();
-        final out = await pic.toImage((cropW * k).round(), (cropH * k).round());
-        pic.dispose();
-        _evictOld(_thumbs, 8);
-        return _thumbs[key] = out;
-      } finally {
-        l.dispose();
-      }
     } finally {
       parts.dispose();
     }
