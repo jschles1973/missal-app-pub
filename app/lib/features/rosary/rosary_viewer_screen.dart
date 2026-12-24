@@ -1,6 +1,6 @@
-// The full-screen rosary viewer (Jason 2026-12-19, Build 27): one rosary filling the screen on the theme's
-// background; press and move to pan with a slight zoom; tap a piece to glow it; ‹ › change rosary; up and down
-// cycle its six views (opening, decades 1-5). R23.13.
+// The full-screen rosary viewer (Jason 2026-12-19/21, Build 27/34): one rosary filling the screen on the theme's
+// background; 2-level zoom in/out controls with drag pan; press-and-hold quick zoom when unzoomed; tap a piece to glow
+// it; ‹ › change rosary; up and down cycle its six views (opening, decades 1-5). R23.13, R23.22.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -52,7 +52,12 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
   RosaryViews? views;
   int view = 0, node = -1, pulse = 0;
 
-  /// Pressed: the picture is magnified by [zoom] and shifted by [shift] (screen px); null = the whole rosary.
+  /// Two zoom-in levels above default fit (Jason 2026-12-21, Build 34).
+  static const zoomLevels = [1.0, 2.0, 4.0];
+  int _zoomLevel = 0;
+  Offset _pan = Offset.zero, _panStart = Offset.zero;
+
+  /// Pressed while unzoomed: magnified by [zoom] and shifted by [shift] (screen px); null = not held.
   Offset? shift;
   static const zoom = 1.5;
   static const hold = Duration(milliseconds: 220);
@@ -93,9 +98,16 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
   }
 
   void _section(int d) {
+    final z = zoomLevels[_zoomLevel];
     setState(() {
       view = (view + d + 6) % 6; // rolls over both ways (Jason)
       node = -1;
+      _pan = z <= 1.0
+          ? Offset.zero
+          : _clampPan(
+              Offset(-_body.width * (z - 1) / 2, -_body.height * (z - 1) / 2),
+              z,
+            );
     });
     _load();
   }
@@ -105,9 +117,34 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
     setState(() {
       preset = ids[(i + d + ids.length) % ids.length];
       node = -1;
+      _zoomLevel = 0;
+      _pan = Offset.zero;
     });
     widget.onPreset?.call(preset);
     views!.reset(preset: preset).then((_) => _load());
+  }
+
+  Offset _clampPan(Offset o, double z) {
+    final k = z - 1;
+    if (k <= 0) return Offset.zero;
+    return Offset(
+      o.dx.clamp(-_body.width * k, 0.0),
+      o.dy.clamp(-_body.height * k, 0.0),
+    );
+  }
+
+  void _stepZoom(int delta) {
+    final next = (_zoomLevel + delta).clamp(0, zoomLevels.length - 1);
+    if (next == _zoomLevel) return;
+    final zOld = zoomLevels[_zoomLevel], zNew = zoomLevels[next];
+    final center = Offset(_body.width / 2, _body.height / 2);
+    // Keep the viewport center anchored when stepping zoom in or out.
+    final u = (center - _pan) / zOld;
+    setState(() {
+      _zoomLevel = next;
+      shift = null;
+      _pan = zNew <= 1.0 ? Offset.zero : _clampPan(center - u * zNew, zNew);
+    });
   }
 
   @override
@@ -117,9 +154,13 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
     super.dispose();
   }
 
-  /// The whole rosary fitted to the body; pressed, magnified around the finger.
+  /// The whole rosary fitted to the body, zoomed by [_zoomLevel] or by press-and-hold [shift].
   RosaryCamera _camera(ViewLayers l) {
     final f = fitInto(viewBox(l.plan), 4, 4, _body.width - 4, _body.height - 4);
+    if (_zoomLevel > 0) {
+      final z = zoomLevels[_zoomLevel];
+      return RosaryCamera(f.scale * z, f.dx * z + _pan.dx, f.dy * z + _pan.dy);
+    }
     final s = shift;
     if (s == null) return RosaryCamera(f.scale, f.dx, f.dy);
     return RosaryCamera(f.scale * zoom, f.dx * zoom + s.dx, f.dy * zoom + s.dy);
@@ -129,6 +170,10 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
     if (_finger != null) return; // a second finger is ignored
     _finger = e.pointer;
     _from = _at = e.localPosition;
+    if (_zoomLevel > 0) {
+      _panStart = _pan;
+      return;
+    }
     _wait = Timer(hold, () {
       if (!mounted || _finger == null) return;
       _from = _at;
@@ -137,10 +182,17 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
     });
   }
 
-  /// The picture moves with the finger, faster by the zoom, never past its edges (as the picker window's).
+  /// Pans smoothly while zoomed in; when unzoomed, moves the press-and-hold magnifier.
   void _move(PointerMoveEvent e) {
     if (e.pointer != _finger) return;
     _at = e.localPosition;
+    if (_zoomLevel > 0) {
+      setState(
+        () =>
+            _pan = _clampPan(_panStart + (_at - _from), zoomLevels[_zoomLevel]),
+      );
+      return;
+    }
     if (shift == null) return;
     final k = zoom - 1, o = _start + (_at - _from) * zoom;
     setState(
@@ -156,7 +208,10 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
     _wait?.cancel();
     final d = _at - _from;
     if (shift == null && d.distance < 12) _tap(_at);
-    if (shift == null && d.dx.abs() > 60 && d.dx.abs() > d.dy.abs() * 2) {
+    if (_zoomLevel == 0 &&
+        shift == null &&
+        d.dx.abs() > 60 &&
+        d.dx.abs() > d.dy.abs() * 2) {
       _rosary(d.dx < 0 ? 1 : -1); // a sideways swipe, as in the picker window
     }
     setState(() => shift = _finger = null);
@@ -231,7 +286,17 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
     );
   }
 
-  /// The rosary, the ‹ › arrows and the section's name.
+  Widget _zoomButton(
+    String key,
+    String tip,
+    IconData icon,
+    VoidCallback? onTap,
+  ) => Opacity(
+    opacity: onTap == null ? 0.4 : 1,
+    child: RoundButton(buttonKey: Key(key), tip: tip, icon: icon, onTap: onTap),
+  );
+
+  /// The rosary, the ‹ › arrows, the section's name, and the 2-level zoom controls.
   Widget _stage(MissalTokens t, Size size) {
     _body = size;
     final l = views?[view], parts = views?.parts;
@@ -262,7 +327,7 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
                 dark: !views!.look.light,
                 pulse: pulse,
                 hands: false,
-                glide: Duration(milliseconds: _finger == null ? 300 : 0),
+                glide: Duration(milliseconds: _finger == null ? 240 : 0),
               ),
             ),
           ),
@@ -290,6 +355,27 @@ class _RosaryViewerScreenState extends State<RosaryViewerScreen> {
               fontSize: 15,
               color: t.ink,
             ),
+          ),
+        ),
+        Positioned(
+          right: 12,
+          bottom: 10,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _zoomButton(
+                'viewer-zoom-out',
+                'Zoom out',
+                Icons.zoom_out,
+                _zoomLevel > 0 ? () => _stepZoom(-1) : null,
+              ),
+              _zoomButton(
+                'viewer-zoom-in',
+                'Zoom in',
+                Icons.zoom_in,
+                _zoomLevel < zoomLevels.length - 1 ? () => _stepZoom(1) : null,
+              ),
+            ],
           ),
         ),
       ],

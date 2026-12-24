@@ -1,4 +1,6 @@
-// Shared section headers, part thumbnail tiles, and TBD placeholder for the Rosary Customization screen. R23.20.
+// Shared section headers, part thumbnail tiles with 4x press-and-hold borderless loupe, and TBD placeholder. R23.20.
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../domain/rosary/rosary_custom.dart';
@@ -166,6 +168,84 @@ Widget customPartSection(
   );
 }
 
+/// Press-and-hold trigger showing a borderless 4x proportional popup of a rosary component until released (R23.22).
+class PartLoupeTrigger extends StatefulWidget {
+  const PartLoupeTrigger({
+    super.key,
+    required this.preset,
+    required this.id,
+    this.fallbackSize = 44,
+    required this.builder,
+  });
+  final String preset, id;
+  final double fallbackSize;
+  final Widget Function(BuildContext context, GlobalKey imageKey) builder;
+
+  @override
+  State<PartLoupeTrigger> createState() => _PartLoupeTriggerState();
+}
+
+class _PartLoupeTriggerState extends State<PartLoupeTrigger> {
+  final _imgKey = GlobalKey();
+  OverlayEntry? _entry;
+
+  void _show() {
+    _hide();
+    final overlay = Overlay.maybeOf(context, rootOverlay: true);
+    if (overlay == null) return;
+    final box = _imgKey.currentContext?.findRenderObject() as RenderBox?;
+    final base = box != null && box.hasSize && !box.size.isEmpty
+        ? box.size
+        : Size.square(widget.fallbackSize);
+    final screen = MediaQuery.sizeOf(context);
+    final rawW = base.width * 4, rawH = base.height * 4;
+    final fit = math.min(
+      1.0,
+      math.min(screen.width * 0.88 / rawW, screen.height * 0.78 / rawH),
+    );
+    final w = rawW * fit, h = rawH * fit;
+    _entry = OverlayEntry(
+      builder: (_) => IgnorePointer(
+        child: ColoredBox(
+          key: const Key('custom-part-loupe'),
+          color: const Color(0x8C000000),
+          child: Center(
+            child: Image.asset(
+              'assets/rosary/${widget.preset}/${widget.id}.webp',
+              key: Key('custom-part-loupe-img-${widget.id}'),
+              width: w,
+              height: h,
+              fit: BoxFit.contain,
+              filterQuality: FilterQuality.high,
+            ),
+          ),
+        ),
+      ),
+    );
+    overlay.insert(_entry!);
+  }
+
+  void _hide() {
+    _entry?.remove();
+    _entry = null;
+  }
+
+  @override
+  void dispose() {
+    _hide();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.translucent,
+    onLongPressStart: (_) => _show(),
+    onLongPressEnd: (_) => _hide(),
+    onLongPressCancel: _hide,
+    child: widget.builder(context, _imgKey),
+  );
+}
+
 /// One thumbnail card showing the actual exported WebP part artwork and its human-readable label.
 Widget customPartTile(
   BuildContext context, {
@@ -177,65 +257,70 @@ Widget customPartTile(
   String? badge,
 }) {
   final t = context.tokens, m = context.material;
-  return SizedBox(
-    width: 108,
-    child: Container(
-      foregroundDecoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(11),
-        border: Border.all(
-          color: selected ? m.edge : Colors.transparent,
-          width: 2,
+  return PartLoupeTrigger(
+    preset: preset,
+    id: id,
+    builder: (_, imgKey) => SizedBox(
+      width: 108,
+      child: Container(
+        foregroundDecoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(11),
+          border: Border.all(
+            color: selected ? m.edge : Colors.transparent,
+            width: 2,
+          ),
         ),
-      ),
-      child: RaisedSurface(
-        key: key,
-        onTap: onTap,
-        padding: const EdgeInsets.fromLTRB(6, 8, 6, 6),
-        child: Stack(
-          children: [
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SizedBox(
-                  height: 48,
-                  child: Center(
-                    child: Image.asset(
-                      'assets/rosary/$preset/$id.webp',
-                      height: 44,
-                      fit: BoxFit.contain,
-                      gaplessPlayback: true,
+        child: RaisedSurface(
+          key: key,
+          onTap: onTap,
+          padding: const EdgeInsets.fromLTRB(6, 8, 6, 6),
+          child: Stack(
+            children: [
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(
+                    height: 48,
+                    child: Center(
+                      child: Image.asset(
+                        'assets/rosary/$preset/$id.webp',
+                        key: imgKey,
+                        height: 44,
+                        fit: BoxFit.contain,
+                        gaplessPlayback: true,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    partDisplayName(id),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: t.textFont,
+                      fontSize: 12.5,
+                      color: m.cardInk,
+                    ),
+                  ),
+                ],
+              ),
+              if (badge != null)
+                Positioned(
+                  right: 0,
+                  top: 0,
+                  child: Text(
+                    badge,
+                    style: TextStyle(
+                      fontFamily: t.textFont,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: m.edge,
                     ),
                   ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  partDisplayName(id),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: t.textFont,
-                    fontSize: 12.5,
-                    color: m.cardInk,
-                  ),
-                ),
-              ],
-            ),
-            if (badge != null)
-              Positioned(
-                right: 0,
-                top: 0,
-                child: Text(
-                  badge,
-                  style: TextStyle(
-                    fontFamily: t.textFont,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: m.edge,
-                  ),
-                ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     ),

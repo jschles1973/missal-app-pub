@@ -66,6 +66,55 @@ void main() {
         t.widget<RosaryPicture>(find.byType(RosaryPicture)).node,
         isNot(-1),
       );
+      // 2-level zoom controls (Build 34, R23.22): mag-glass + / - step 1x -> 2x -> 4x and back to 1x
+      final baseScale = t
+          .widget<RosaryPicture>(find.byType(RosaryPicture))
+          .camera
+          .scale;
+      expect(
+        t
+            .widget<IconButton>(find.byKey(const Key('viewer-zoom-out')))
+            .onPressed,
+        isNull,
+      );
+      expect(
+        t.widget<IconButton>(find.byKey(const Key('viewer-zoom-in'))).onPressed,
+        isNotNull,
+      );
+      await t.tap(find.byKey(const Key('viewer-zoom-in')));
+      await t.pump();
+      expect(
+        t.widget<RosaryPicture>(find.byType(RosaryPicture)).camera.scale,
+        closeTo(baseScale * 2.0, 0.001),
+      );
+      await t.tap(find.byKey(const Key('viewer-zoom-in')));
+      await t.pump();
+      expect(
+        t.widget<RosaryPicture>(find.byType(RosaryPicture)).camera.scale,
+        closeTo(baseScale * 4.0, 0.001),
+      );
+      expect(
+        t.widget<IconButton>(find.byKey(const Key('viewer-zoom-in'))).onPressed,
+        isNull,
+      );
+      await t.tap(find.byKey(const Key('viewer-zoom-out')));
+      await t.pump();
+      expect(
+        t.widget<RosaryPicture>(find.byType(RosaryPicture)).camera.scale,
+        closeTo(baseScale * 2.0, 0.001),
+      );
+      await t.tap(find.byKey(const Key('viewer-zoom-out')));
+      await t.pump();
+      expect(
+        t.widget<RosaryPicture>(find.byType(RosaryPicture)).camera.scale,
+        closeTo(baseScale, 0.001),
+      );
+      expect(
+        t
+            .widget<IconButton>(find.byKey(const Key('viewer-zoom-out')))
+            .onPressed,
+        isNull,
+      );
       await t.tap(find.byKey(const Key('viewer-next')));
       await t.pump();
       expect(find.text('Dominican Habit'), findsOneWidget);

@@ -14,7 +14,6 @@ import '../../ui/widgets/surface/raised.dart';
 import 'action_button.dart';
 import 'rosary_custom_preview.dart';
 import 'rosary_custom_tiles.dart';
-import 'rosary_views.dart';
 
 class RosaryCustomScreen extends StatefulWidget {
   const RosaryCustomScreen({super.key, required this.preset, this.store});
@@ -36,6 +35,7 @@ class RosaryCustomScreen extends StatefulWidget {
 }
 
 class _RosaryCustomScreenState extends State<RosaryCustomScreen> {
+  final _scroll = ScrollController();
   Map<String, dynamic>? _raw;
   RosaryOptions? _opts;
   RosaryCustom _draft = const RosaryCustom();
@@ -46,6 +46,12 @@ class _RosaryCustomScreenState extends State<RosaryCustomScreen> {
   void initState() {
     super.initState();
     _load();
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
   }
 
   @override
@@ -84,12 +90,11 @@ class _RosaryCustomScreenState extends State<RosaryCustomScreen> {
   @override
   Widget build(BuildContext context) {
     final raw = _raw, opts = _opts;
-    final title = rosaryPresets[widget.preset] ?? widget.preset;
     return Scaffold(
       appBar: AppBar(
         leading: const NavLeading(),
         leadingWidth: NavLeading.width,
-        title: ScreenTitle('Customize · $title'),
+        title: const ScreenTitle('Customize Rosary'),
         actions: [
           TextButton(
             key: const Key('custom-reset-top'),
@@ -128,56 +133,63 @@ class _RosaryCustomScreenState extends State<RosaryCustomScreen> {
             ),
           ),
           Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(12, 6, 12, 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  CustomPartCarousel(
-                    preset: widget.preset,
-                    title: 'CRUCIFIX',
-                    items: opts.crucifixes,
-                    active: parts['CX'] as String,
-                    onPick: (v) =>
-                        setState(() => _draft = _draft.copyWith(crucifix: v)),
-                    keyPrefix: 'cx',
-                  ),
-                  CustomPartCarousel(
-                    preset: widget.preset,
-                    title: 'CENTERPIECE',
-                    items: opts.centerpieces,
-                    active: parts['CP'] as String,
-                    onPick: (v) => setState(
-                      () => _draft = _draft.copyWith(centerpiece: v),
-                    ),
-                    keyPrefix: 'cp',
-                  ),
-                  _aveSection(
-                    context,
-                    opts,
-                    aveMode,
-                    parts['AB'] as String,
-                    variation,
-                  ),
-                  _paterSection(
-                    context,
-                    opts,
-                    paterMode,
-                    parts['PB'] as String,
-                  ),
-                  if (opts.chains.length > 1)
-                    customPartSection(
-                      context,
+            child: Scrollbar(
+              key: const Key('custom-scrollbar'),
+              controller: _scroll,
+              thumbVisibility: true,
+              interactive: true,
+              child: SingleChildScrollView(
+                controller: _scroll,
+                padding: const EdgeInsets.fromLTRB(12, 6, 16, 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    CustomPartCarousel(
                       preset: widget.preset,
-                      title: 'CHAIN / CORD',
-                      items: opts.chains,
-                      active: parts['CC'] as String,
+                      title: 'CRUCIFIX',
+                      items: opts.crucifixes,
+                      active: parts['CX'] as String,
                       onPick: (v) =>
-                          setState(() => _draft = _draft.copyWith(chain: v)),
-                      keyPrefix: 'cc',
+                          setState(() => _draft = _draft.copyWith(crucifix: v)),
+                      keyPrefix: 'cx',
                     ),
-                  customAccessoriesPlaceholder(context),
-                ],
+                    CustomPartCarousel(
+                      preset: widget.preset,
+                      title: 'CENTERPIECE',
+                      items: opts.centerpieces,
+                      active: parts['CP'] as String,
+                      onPick: (v) => setState(
+                        () => _draft = _draft.copyWith(centerpiece: v),
+                      ),
+                      keyPrefix: 'cp',
+                    ),
+                    _aveSection(
+                      context,
+                      opts,
+                      aveMode,
+                      parts['AB'] as String,
+                      variation,
+                    ),
+                    _paterSection(
+                      context,
+                      opts,
+                      paterMode,
+                      parts['PB'] as String,
+                    ),
+                    if (opts.chains.length > 1)
+                      customPartSection(
+                        context,
+                        preset: widget.preset,
+                        title: 'CHAIN / CORD',
+                        items: opts.chains,
+                        active: parts['CC'] as String,
+                        onPick: (v) =>
+                            setState(() => _draft = _draft.copyWith(chain: v)),
+                        keyPrefix: 'cc',
+                      ),
+                    customAccessoriesPlaceholder(context),
+                  ],
+                ),
               ),
             ),
           ),
@@ -298,10 +310,16 @@ class _RosaryCustomScreenState extends State<RosaryCustomScreen> {
                       runSpacing: 6,
                       children: [
                         for (final id in opts.aves)
-                          Image.asset(
-                            'assets/rosary/${widget.preset}/$id.webp',
-                            width: 24,
-                            height: 24,
+                          PartLoupeTrigger(
+                            preset: widget.preset,
+                            id: id,
+                            fallbackSize: 24,
+                            builder: (_, imgKey) => Image.asset(
+                              'assets/rosary/${widget.preset}/$id.webp',
+                              key: imgKey,
+                              width: 24,
+                              height: 24,
+                            ),
                           ),
                       ],
                     ),
