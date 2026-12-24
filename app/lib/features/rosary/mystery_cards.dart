@@ -7,6 +7,7 @@ import '../../domain/rosary/rosary_steps.dart';
 import '../../ui/theme/materials.dart';
 import '../../ui/theme/tokens.dart';
 import '../../ui/widgets/surface/raised.dart';
+import 'customize_icon.dart';
 import 'title_box.dart';
 
 class MysteryCards extends StatelessWidget {
@@ -43,15 +44,18 @@ class MysteryCards extends StatelessWidget {
         foregroundDecoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: on ? m.edge : Colors.transparent,
-            width: 2.5,
+            color: on ? rosarySelectionColor : Colors.transparent,
+            width: 3,
           ),
         ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             if (on)
-              BoxShadow(color: m.edge.withValues(alpha: 0.6), blurRadius: 10),
+              BoxShadow(
+                color: rosarySelectionColor.withValues(alpha: 0.65),
+                blurRadius: 10,
+              ),
           ],
         ),
         child: RaisedSurface(

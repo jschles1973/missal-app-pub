@@ -19,7 +19,9 @@ import '../../ui/widgets/surface/raised.dart';
 import 'action_button.dart';
 import 'custom_renders.dart';
 import 'mystery_cards.dart';
+import 'rosary_custom_screen.dart';
 import 'rosary_picker_window.dart';
+import 'rosary_viewer_screen.dart';
 import 'rosary_views.dart';
 import 'voice_mode.dart';
 
@@ -247,6 +249,26 @@ class RosaryLaunch extends StatelessWidget {
       constraints: const BoxConstraints(minWidth: 32, minHeight: 48),
       onPressed: () => step(d),
     );
+    Widget miniBtn(String key, String tip, IconData icon, VoidCallback onTap) =>
+        Material(
+          color: m.cardHi.withValues(alpha: 0.9),
+          shape: RoundedRectangleBorder(
+            side: BorderSide(color: m.edge),
+            borderRadius: BorderRadius.circular(6),
+          ),
+          child: Tooltip(
+            message: tip,
+            child: InkWell(
+              key: Key(key),
+              borderRadius: BorderRadius.circular(6),
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.all(3),
+                child: Icon(icon, size: 17, color: m.cardInk),
+              ),
+            ),
+          ),
+        );
     return Stack(
       children: [
         RaisedSurface(
@@ -258,11 +280,19 @@ class RosaryLaunch extends StatelessWidget {
                 arrow('rosary-prev', 'Previous rosary', Icons.chevron_left, -1),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.only(right: 22),
+                    padding: const EdgeInsets.only(top: 10, right: 6),
                     child: _LaunchStrip(preset: preset),
                   ),
                 ),
-                arrow('rosary-next', 'Next rosary', Icons.chevron_right, 1),
+                Padding(
+                  padding: const EdgeInsets.only(top: 18),
+                  child: arrow(
+                    'rosary-next',
+                    'Next rosary',
+                    Icons.chevron_right,
+                    1,
+                  ),
+                ),
               ],
             ),
           ),
@@ -270,28 +300,43 @@ class RosaryLaunch extends StatelessWidget {
         const Positioned.fill(
           child: IgnorePointer(child: CornerOrnaments(card: true)),
         ),
+        // Popup picker, full-screen viewer, and customize buttons inline at top-right (Jason 2026-12-24, Build 35).
         Positioned(
           top: 6,
           right: 6,
-          child: Material(
-            color: m.cardHi.withValues(alpha: 0.9),
-            shape: RoundedRectangleBorder(
-              side: BorderSide(color: m.edge),
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: InkWell(
-              key: const Key('rosary-expand'),
-              onTap: () => RosaryPickerWindow.show(
-                context,
-                preset: preset,
-                onPreset: onPreset,
-                dark: dark,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              miniBtn(
+                'rosary-expand',
+                'Choose rosary window',
+                Icons.open_in_full,
+                () => RosaryPickerWindow.show(
+                  context,
+                  preset: preset,
+                  onPreset: onPreset,
+                  dark: dark,
+                ),
               ),
-              child: Padding(
-                padding: const EdgeInsets.all(3),
-                child: Icon(Icons.open_in_full, size: 18, color: m.cardInk),
+              const SizedBox(width: 4),
+              miniBtn(
+                'rosary-launch-full-screen',
+                'Full screen',
+                Icons.fullscreen,
+                () => RosaryViewerScreen.open(
+                  context,
+                  preset,
+                  onPreset: onPreset,
+                ),
               ),
-            ),
+              const SizedBox(width: 4),
+              miniBtn(
+                'rosary-launch-customize',
+                'Customize rosary',
+                Icons.edit_square,
+                () => RosaryCustomScreen.open(context, preset),
+              ),
+            ],
           ),
         ),
       ],

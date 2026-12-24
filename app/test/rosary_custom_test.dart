@@ -109,9 +109,13 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
-      // Build 34 (R23.22): fixed "Customize Rosary" title, right scrollbar, and 4x press-and-hold loupe
+      // Build 34/35 (R23.22/23): fixed title, right scrollbar, preview full-screen button, and 4x press-and-hold loupe
       expect(find.text('Customize Rosary'), findsOneWidget);
       expect(find.byKey(const Key('custom-scrollbar')), findsOneWidget);
+      expect(
+        find.byKey(const Key('custom-preview-full-screen')),
+        findsOneWidget,
+      );
       final holdCx = await t.startGesture(
         t.getCenter(
           find.byKey(const Key('custom-cx-crucifix_alt_st_benedict')),

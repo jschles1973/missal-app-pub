@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import '../../domain/rosary/decade_layout.dart';
 import '../../domain/rosary/intro_layout.dart';
 import '../../domain/rosary/plan.dart';
+import '../../domain/rosary/rosary_custom.dart';
 import '../../state/rosary_custom_store.dart';
 import 'rosary_parts.dart';
 import 'view_render.dart';
@@ -66,13 +67,18 @@ const rosaryPresets = {
 };
 
 class RosaryViews extends ChangeNotifier {
-  RosaryViews(this.preset, this.look, {RosaryCustomStore? custom})
-    : _custom = custom ?? RosaryCustomStore.instance {
+  RosaryViews(
+    this.preset,
+    this.look, {
+    RosaryCustomStore? custom,
+    this.customOverride,
+  }) : _custom = custom ?? RosaryCustomStore.instance {
     _custom.addListener(_customChanged);
   }
   String preset;
   RosaryLook look;
   final RosaryCustomStore _custom;
+  RosaryCustom? customOverride;
   RosaryParts? _parts;
   final _views = <int, ViewLayers>{};
   final _pending = <int, Future<ViewLayers>>{};
@@ -91,6 +97,7 @@ class RosaryViews extends ChangeNotifier {
   /// Switch preset or theme: drop every picture and start again.
   Future<void> reset({String? preset, RosaryLook? look}) async {
     _gen++;
+    if (preset != null && preset != this.preset) customOverride = null;
     this.preset = preset ?? this.preset;
     this.look = look ?? this.look;
     _views.values.forEach(_retire);
@@ -113,7 +120,7 @@ class RosaryViews extends ChangeNotifier {
   Future<ViewLayers> _render(int v, int gen, Set<int> keep) async {
     _parts ??= await RosaryParts.load(
       preset,
-      custom: _custom.forRosary(preset),
+      custom: customOverride ?? _custom.forRosary(preset),
     );
     final p = _parts!;
     final plan = v == 0

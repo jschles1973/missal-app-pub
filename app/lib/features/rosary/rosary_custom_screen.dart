@@ -14,6 +14,7 @@ import '../../ui/widgets/surface/raised.dart';
 import 'action_button.dart';
 import 'rosary_custom_preview.dart';
 import 'rosary_custom_tiles.dart';
+import 'rosary_viewer_screen.dart';
 
 class RosaryCustomScreen extends StatefulWidget {
   const RosaryCustomScreen({super.key, required this.preset, this.store});
@@ -130,6 +131,11 @@ class _RosaryCustomScreenState extends State<RosaryCustomScreen> {
               effectiveSheet: eff,
               custom: _draft,
               options: opts,
+              onFullScreen: () => RosaryViewerScreen.open(
+                context,
+                widget.preset,
+                customOverride: _draft,
+              ),
             ),
           ),
           Expanded(

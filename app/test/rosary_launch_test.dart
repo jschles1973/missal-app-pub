@@ -41,6 +41,18 @@ void main() {
       await t.pump();
       final begin = t.getRect(find.byKey(const Key('begin-rosary')));
       expect(begin.bottom, lessThanOrEqualTo(2400 / 2.625 - 24));
+      // Build 35 (R23.23): launch rosary box exposes popup picker, full-screen viewer, and customize buttons inline
+      final expandRect = t.getRect(find.byKey(const Key('rosary-expand')));
+      final fullRect = t.getRect(
+        find.byKey(const Key('rosary-launch-full-screen')),
+      );
+      final editRect = t.getRect(
+        find.byKey(const Key('rosary-launch-customize')),
+      );
+      expect(expandRect.top, closeTo(fullRect.top, 1));
+      expect(fullRect.top, closeTo(editRect.top, 1));
+      expect(expandRect.right, lessThan(fullRect.left));
+      expect(fullRect.right, lessThan(editRect.left));
       // expand window (Jason 12-18): hold magnifies, drags move it by the zoom, letting go shows it whole; swipes step
       await t.tap(find.byKey(const Key('rosary-expand')));
       await t.pump();
